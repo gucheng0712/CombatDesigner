@@ -1,0 +1,32 @@
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1msavepack[22m | Started Packing (102 steps)[39m[0m
+[   1% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-d13a697e6445277385c58a8405e09250-launch.scn[39m[0m
+[  15% ] [90m[1msavepack[22m | Storing File: res://samples/phase1/launch.gdc[39m[0m
+[  29% ] [90m[1msavepack[22m | Storing File: res://.godot/exported/133200997/export-52fc198ca5bccecf386e8cb7b4b3beba-light_attack.res[39m[0m
+[  42% ] [90m[1msavepack[22m | Storing File: res://addons/combat_designer/behavior_def.gdc[39m[0m
+[  57% ] [90m[1msavepack[22m | Storing File: res://addons/combat_designer/behavior_track.gdc[39m[0m
+[  70% ] [90m[1msavepack[22m | Storing File: res://addons/combat_designer/behavior_transition.gdc[39m[0m
+[  84% ] [90m[1msavepack[22m | Storing File: res://addons/combat_designer/behavior_library.gdc[39m[0m
+[  84% ] [90m[1msavepack[22m | Storing File: res://samples/phase1/launch.tscn.remap[39m[0m
+[  84% ] [90m[1msavepack[22m | Storing File: res://samples/phase1/launch.gd.remap[39m[0m
+[  84% ] [90m[1msavepack[22m | Storing File: res://samples/phase1/light_attack.tres.remap[39m[0m
+[  84% ] [90m[1msavepack[22m | Storing File: res://addons/combat_designer/behavior_def.gd.remap[39m[0m
+[  84% ] [90m[1msavepack[22m | Storing File: res://addons/combat_designer/behavior_track.gd.remap[39m[0m
+[  84% ] [90m[1msavepack[22m | Storing File: res://addons/combat_designer/behavior_transition.gd.remap[39m[0m
+[  84% ] [90m[1msavepack[22m | Storing File: res://addons/combat_designer/behavior_library.gd.remap[39m[0m
+[  84% ] [90m[1msavepack[22m | Storing File: res://.godot/global_script_class_cache.cfg[39m[0m
+[  84% ] [90m[1msavepack[22m | Storing File: res://icon.svg[39m[0m
+[  84% ] [90m[1msavepack[22m | Storing File: res://.godot/uid_cache.bin[39m[0m
+[  84% ] [90m[1msavepack[22m | Storing File: res://project.binary[39m[0m
+[92m[ DONE ][39m [1msavepack[22m
+[0m

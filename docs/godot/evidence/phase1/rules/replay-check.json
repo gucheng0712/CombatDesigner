@@ -1,0 +1,17 @@
+{
+  "pass": true,
+  "exit_code": 0,
+  "replay_directory": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-rules-review-a56e70de8a9241e0abf78d097b4fcbcc",
+  "checks": [
+    {
+      "file": "results.json",
+      "archived": "2640FE4E68569CE58983386A7F088FD25E9909A13C4A880C2C2FBA170EF76E64",
+      "replayed": "2640FE4E68569CE58983386A7F088FD25E9909A13C4A880C2C2FBA170EF76E64"
+    },
+    {
+      "file": "steps.jsonl",
+      "archived": "4630068C7E0511F237296AE4E0EA4DDE16086E17358402F9E2B5DDB2E93C7F20",
+      "replayed": "4630068C7E0511F237296AE4E0EA4DDE16086E17358402F9E2B5DDB2E93C7F20"
+    }
+  ]
+}

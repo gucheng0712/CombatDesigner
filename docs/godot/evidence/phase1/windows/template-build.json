@@ -1,0 +1,32 @@
+{
+  "source_sha256": "32f2204cb3ceef182cb5748da372f41d9244d8db18d5b4f9eee491273cded8f2",
+  "gd_sng_source_commit": "a98fd89c1d46bc47857fbf81b1c8a4a4ccd03e28",
+  "gd_sng_worktree": "clean at build",
+  "editor_version": "4.8.rc.custom_build.a98fd89c1",
+  "template_version": "4.8.rc.custom_build.a98fd89c1",
+  "template_sha256": "FD0E8AE544426B91E09EB66BC015C1CBF345F40E8123058F976C5D0AB20A69CE",
+  "build_tool": [
+    "SCons by Steven Knight et al.:",
+    "\tSCons: v4.11.1.b97f32b9adab83a96af767ec1d7dc8d7a41c7c74, Wed, 26 Aug 2026 21:18:42 -0700, by bdbaddog on M1Dog2021"
+  ],
+  "build_directory": "D:\\GitRepo\\ProjectSNG\\GD-SNG",
+  "executable": "C:/Users/Administrator/.codex/visualizations/2026/12/03/01a23c8f-7525-71c0-ab99-9844ad2d396d/godot-build/venv/Scripts/scons.exe",
+  "arguments": [
+    "platform=windows",
+    "target=template_release",
+    "arch=x86_64",
+    "-j26",
+    "progress=no",
+    "d3d12=yes",
+    "mesa_libs=C:/Users/Administrator/.codex/visualizations/2026/12/03/01a23c8f-7525-71c0-ab99-9844ad2d396d/godot-build/mesa-x86_64-msvc",
+    "agility_sdk_path=C:/Users/Administrator/.codex/visualizations/2026/12/03/01a23c8f-7525-71c0-ab99-9844ad2d396d/godot-build/agility-sdk",
+    "angle=no",
+    "accesskit=yes",
+    "accesskit_sdk_path=C:/Users/Administrator/.codex/visualizations/2026/12/03/01a23c8f-7525-71c0-ab99-9844ad2d396d/godot-build/accesskit-c-0.23.1"
+  ],
+  "build_log": "template-build.log",
+  "exit_code": 0,
+  "temporary_template_installation": "export/every run: isolated APPDATA/Godot/export_templates/4.8.rc with windows_release_x86_64.exe, D3D12Core.x86_64.dll",
+  "export_record": "export-result.json",
+  "launch_record": "windows-result.json"
+}

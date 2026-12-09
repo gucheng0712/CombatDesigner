@@ -1,0 +1,52 @@
+{
+  "result": "pass",
+  "checked_at": "2026-12-09T20:11:39.5471842+08:00",
+  "archive_sha256": "3BF172B3943D949CEBB63FF998EA1454DF9F6980E426D8E334616C6AC09C2C8C",
+  "windows": "Microsoft Windows 11 专业版",
+  "build": "26300",
+  "architecture": "64-bit",
+  "source": "D:\\GitRepo\\CombatDesigner\\combat-designer",
+  "source_read_lock_count": 147,
+  "source_access_probe": "source-read-probe.json",
+  "working_directory": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-W4-fe3b0623a5124183890ab87b3ab8d6ae\\release",
+  "executable": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-W4-fe3b0623a5124183890ab87b3ab8d6ae\\release\\CombatDesigner.exe",
+  "process_id": 38876,
+  "exit_code": 0,
+  "window_title": "",
+  "client_pixels": [
+    493,
+    260
+  ],
+  "expected": {
+    "behavior_id": "light_attack",
+    "frame_count": 40,
+    "schema_version": 1
+  },
+  "actual": {
+    "behavior_id": "light_attack",
+    "executable": "C:/Users/Administrator/AppData/Local/Temp/CombatDesigner-W4-fe3b0623a5124183890ab87b3ab8d6ae/release/CombatDesigner.exe",
+    "frame_count": 40,
+    "pid": 38876,
+    "resource_path": "res://samples/phase1/light_attack.tres",
+    "schema_version": 1
+  },
+  "capture_pid": 62304,
+  "image_source": "Godot PNG frame writer, same archive and source locks",
+  "files": [
+    {
+      "name": "CombatDesigner.exe",
+      "bytes": 74424320,
+      "sha256": "FD0E8AE544426B91E09EB66BC015C1CBF345F40E8123058F976C5D0AB20A69CE"
+    },
+    {
+      "name": "CombatDesigner.pck",
+      "bytes": 13208,
+      "sha256": "D8711E8369675E4C92260225729030D158D3908DA0A1CF986CB37576E77251B6"
+    },
+    {
+      "name": "D3D12Core.dll",
+      "bytes": 4821064,
+      "sha256": "560F9574372A52AB66AD95EE1222F1EB4C9F6161D8F6B7B025D89F684B07246C"
+    }
+  ]
+}

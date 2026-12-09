@@ -1,0 +1,20 @@
+{
+  "process_id": 65764,
+  "checks": [
+    {
+      "file": "project.godot",
+      "win32_error": 32,
+      "sharing_violation": true
+    },
+    {
+      "file": "samples/phase1/light_attack.tres",
+      "win32_error": 32,
+      "sharing_violation": true
+    },
+    {
+      "file": "addons/combat_designer/behavior_library.gd",
+      "win32_error": 32,
+      "sharing_violation": true
+    }
+  ]
+}
