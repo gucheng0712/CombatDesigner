@@ -58,3 +58,7 @@ sysinfo.txt
 # Crashlytics generated file
 crashlytics-build.properties
 
+# Local copies extracted from the archived Windows playtest packages.
+/docs/godot/evidence/**/windows/CombatDesigner*-win64/
+__pycache__/
+

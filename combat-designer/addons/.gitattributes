@@ -1,0 +1,7 @@
+# Keep the exact bytes recorded in the accepted Windows source manifests.
+combat_designer/behavior_library.gd -text !eol
+combat_designer/behavior_track.gd -text !eol
+combat_designer/editor/timeline_document.gd -text !eol
+combat_designer/spatial/arena_space.gd -text !eol
+combat_designer/spatial/attack_region.gd -text !eol
+combat_designer/world.gd -text !eol

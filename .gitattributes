@@ -1,0 +1,10 @@
+# Archived reports and captures are verified by their original byte hashes.
+docs/godot/evidence/** -text
+docs/godot/*.md text eol=lf
+
+tools/** text=auto eol=lf
+tools/phase2_device_physical.ps1 -text !eol
+tools/phase2_device_windows.py -text !eol
+tools/phase3/package_editor_project.py -text !eol
+tools/phase3/project_probe.gd -text !eol
+tools/phase3/verify_plain_launch.py -text !eol

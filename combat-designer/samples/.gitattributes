@@ -1,0 +1,3 @@
+# These signed sample scripts contain mixed line endings.
+phase2/devices/session_recorder.gd -text !eol
+phase2/fighter_view.gd -text !eol

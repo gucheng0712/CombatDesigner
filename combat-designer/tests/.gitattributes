@@ -1,0 +1,11 @@
+# Keep the exact bytes recorded in the accepted Windows source manifests.
+phase2/collision_plot.py -text !eol
+phase2/collision_suite.gd -text !eol
+phase2/collision_suite.tscn -text !eol
+phase2/control_check.gd -text !eol
+phase2/device_probe.gd -text !eol
+phase2/device_probe.tscn -text !eol
+phase3/authoring_runtime_check.gd -text !eol
+phase3/authoring_runtime_check.tscn -text !eol
+phase3/document_check.gd -text !eol
+phase3/prepare_fixtures.gd -text !eol
