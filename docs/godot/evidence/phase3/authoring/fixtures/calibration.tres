@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="1_milsu"]
+
+[sub_resource type="Curve" id="Curve_jl77w"]
+_data = [Vector2(0, 0), 1.0, 1.0, 0, 0, Vector2(1, 1), 1.0, 1.0, 0, 0]
+point_count = 2
+
+[resource]
+script = ExtResource("1_milsu")
+behavior_id = &"calibrate"
+frame_count = 40
+end_behavior = &"idle"
+motion_curve = SubResource("Curve_jl77w")
+motion_distance = 0.8
+motion_start_frame = 2
+motion_end_frame = 10

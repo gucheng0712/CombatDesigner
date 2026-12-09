@@ -1,0 +1,25 @@
+{
+  "pid": 35440,
+  "hwnd": "0xa71096",
+  "package_sha256": "73C6D4CF1E52EC5D4F295FFCE048A25A8974ACA1DB53CE24680B680FFF660403",
+  "capture": {
+    "method": "Windows composed desktop, launched topmost HWND client rectangle",
+    "foreground_at_capture": false,
+    "screen_client_origin": [
+      1984,
+      360
+    ],
+    "client_size_px": [
+      1152,
+      648
+    ],
+    "capture_size_px": [
+      1152,
+      648
+    ],
+    "file": "arena.png",
+    "sha256": "A4C3DE774138FA03C32B9DA0C104571EBB965BCCDD54A61F86D901BDF35546F3",
+    "captured_at": "2026-12-09T23:55:42.355+08:00"
+  },
+  "visible_observation": "演武庭 / 待机，练习者和陪练的生命、精力各为 100；底部显示键鼠操作和自由瞄准、斜俯视。"
+}

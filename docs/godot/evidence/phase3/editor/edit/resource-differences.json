@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "restored_differences": [],
+  "sha256": {
+    "before": "53443ca68c7090bec0e169f964ed6f1edf5bd624512bf8826c74b1af64a3662e",
+    "restored": "53443ca68c7090bec0e169f964ed6f1edf5bd624512bf8826c74b1af64a3662e",
+    "variant": "d76e7ceab0c49e91bc3d94f00f2e71b506dbf626d20ee3ff2a096aa0a6115205"
+  },
+  "variant_differences": [
+    {
+      "after": "41",
+      "before": "37",
+      "field": "behavior.tracks[&\"follow_window\"].start_frame"
+    }
+  ]
+}

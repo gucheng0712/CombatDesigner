@@ -1,0 +1,74 @@
+{
+	"checks": {
+		"1H_Sword_near_player_hover": true,
+		"1H_Sword_visible_then_hidden": true,
+		"Badge_Shield_near_player_hover": true,
+		"Badge_Shield_visible_then_hidden": true,
+		"chest_and_ground_benchmark_target": true,
+		"clear_head_is_not_persistent_lock": true,
+		"drawn_head": true,
+		"empty_pixel_between_drawn_parts": true,
+		"ground_below_raised_opponent": true,
+		"player_in_front_hides_head": true,
+		"raised_opponent_head": true,
+		"removed_wall_reveals_head": true,
+		"tested_pixels_on_screen": true,
+		"wall_hides_head": true
+	},
+	"cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+	"editor_build": false,
+	"hover_cpu": {
+		"1H_Sword": {
+			"max_us": 247,
+			"median_us": 153,
+			"p95_us": 195,
+			"samples": 180,
+			"targeted": true,
+			"warmup": 24
+		},
+		"Badge_Shield": {
+			"max_us": 405,
+			"median_us": 154,
+			"p95_us": 278,
+			"samples": 180,
+			"targeted": true,
+			"warmup": 24
+		},
+		"chest": {
+			"max_us": 1336,
+			"median_us": 561,
+			"p95_us": 931,
+			"samples": 180,
+			"targeted": true,
+			"warmup": 24
+		},
+		"empty_ground": {
+			"max_us": 36,
+			"median_us": 14,
+			"p95_us": 16,
+			"samples": 180,
+			"targeted": false,
+			"warmup": 24
+		}
+	},
+	"passed": true,
+	"pixels": {
+		"1H_Sword": [
+			666.219543457031,
+			373.963745117188
+		],
+		"Badge_Shield": [
+			481.200775146484,
+			340.573547363281
+		],
+		"between_silhouettes": [
+			518.823547363281,
+			466.034210205078
+		],
+		"occlusion_head": [
+			576.0,
+			211.867706298828
+		]
+	},
+	"source": "Constructed Godot pointer events against the posed KayKit meshes"
+}

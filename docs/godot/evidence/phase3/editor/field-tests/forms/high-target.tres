@@ -1,0 +1,7 @@
+[gd_resource type="Resource" script_class="CDHurtRegion" format=3 uid="uid://ddgnxd1dbthyf"]
+
+[ext_resource type="Script" uid="uid://dnoh6v04q1kjw" path="res://addons/combat_designer/spatial/hurt_region.gd" id="1_lx0ia"]
+
+[resource]
+script = ExtResource("1_lx0ia")
+offset = Vector3(0, 3.9, 0)

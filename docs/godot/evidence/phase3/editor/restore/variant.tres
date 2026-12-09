@@ -1,0 +1,83 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3 uid="uid://xwpohcdvghg0"]
+
+[ext_resource type="Script" uid="uid://d0sicqgd3fyb1" path="res://addons/combat_designer/behavior_def.gd" id="1_uxv11"]
+[ext_resource type="Script" uid="uid://yp21b1tqja30" path="res://addons/combat_designer/spatial/attack_region.gd" id="2_m188y"]
+[ext_resource type="Script" uid="uid://bsjt2n43yw1po" path="res://addons/combat_designer/behavior_track.gd" id="3_exjv5"]
+[ext_resource type="Script" uid="uid://bv203mvglo1fk" path="res://addons/combat_designer/behavior_transition.gd" id="4_x31l6"]
+
+[sub_resource type="Curve" id="Curve_bnjgg"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Resource" id="Resource_vvoh8"]
+script = ExtResource("2_m188y")
+region_id = &"strike_a_edge"
+offset = Vector3(0, 0.96, -1.15)
+radius = 0.64
+damage = 8
+block_cost = 6
+
+[sub_resource type="Resource" id="Resource_qqfw4"]
+script = ExtResource("3_exjv5")
+track_id = &"strike_a"
+kind = &"attack"
+start_frame = 18
+end_frame = 23
+regions = Array[Resource]([SubResource("Resource_vvoh8")])
+
+[sub_resource type="Resource" id="Resource_hyf8v"]
+script = ExtResource("3_exjv5")
+track_id = &"swing"
+start_frame = 18
+end_frame = 19
+
+[sub_resource type="Resource" id="Resource_ggt53"]
+script = ExtResource("3_exjv5")
+track_id = &"follow_window"
+kind = &"window"
+start_frame = 41
+end_frame = 54
+
+[sub_resource type="Resource" id="Resource_8pv30"]
+script = ExtResource("3_exjv5")
+track_id = &"cancel_window"
+kind = &"window"
+start_frame = 37
+end_frame = 54
+
+[sub_resource type="Resource" id="Resource_0jvs7"]
+script = ExtResource("4_x31l6")
+rule_id = &"follow"
+intent = &"attack"
+target = &"light_follow"
+window_id = &"follow_window"
+priority = 10
+
+[sub_resource type="Resource" id="Resource_hepg2"]
+script = ExtResource("4_x31l6")
+rule_id = &"finisher"
+intent = &"special"
+target = &"special"
+window_id = &"follow_window"
+priority = 30
+cost = 4
+required_hit = &"strike_a"
+
+[sub_resource type="Resource" id="Resource_dyjkd"]
+script = ExtResource("4_x31l6")
+rule_id = &"dodge"
+intent = &"dodge"
+target = &"dodge"
+window_id = &"cancel_window"
+priority = 20
+cost = 8
+
+[resource]
+script = ExtResource("1_uxv11")
+behavior_id = &"light_attack"
+frame_count = 54
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("Resource_qqfw4"), SubResource("Resource_hyf8v"), SubResource("Resource_ggt53"), SubResource("Resource_8pv30")])
+transitions = Array[Resource]([SubResource("Resource_0jvs7"), SubResource("Resource_hepg2"), SubResource("Resource_dyjkd")])
+motion_curve = SubResource("Curve_bnjgg")
+motion_distance = 0.32

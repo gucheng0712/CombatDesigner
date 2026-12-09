@@ -1,0 +1,52 @@
+{
+  "signed_zip_sha256": "5E3D99B78F0BD0991531E1ECA030D7D0EEF25B6930D89A4487C314931C121B0D",
+  "matches_signed_export": true,
+  "project_manifest_sha256": "E119D37EB3C7A9D64839D3A5DF496603FCDCA85AFC25439D6F78982F87F086DC",
+  "checked": 126,
+  "changed_manifest_entries": [],
+  "engine": "4.8.rc.custom_build.a98fd89c1",
+  "template": "4.8.rc.custom_build.a98fd89c1",
+  "tool_sha256": [
+    {
+      "sha256": "0A4AA2FC2F91FE8618012B147656573D3530E91D95957F818D737C0866626E44",
+      "name": "verify_phase2_windows.py"
+    },
+    {
+      "sha256": "7F21BBA9BFE08F5891CEEB1BF46A59CB39D16DB0387645B99282A1D6DA3009F4",
+      "name": "verify_phase2_presentation.py"
+    },
+    {
+      "sha256": "487A2F345731027E994E1BA1F43E1D156009218CB98BECB404BFF19B51B43140",
+      "name": "verify_motion_candidate.py"
+    },
+    {
+      "sha256": "7F5B0E28EE900BB0DA6F6EAF97B3D373B4BF925B45F0FA3784F21844743EB0B2",
+      "name": "verify_single_attack_motion.py"
+    }
+  ],
+  "git_status": [
+    "## godot...origin/godot",
+    " D imgs/SystemDiagram.png",
+    " D imgs/actorcreator.gif",
+    " D imgs/addaction.gif",
+    " D imgs/addatk.gif",
+    " D imgs/addinputmanager.gif",
+    " D imgs/animtor.png",
+    " D imgs/behaivordata.bmp",
+    " D imgs/behavior.png",
+    " D imgs/behaviorEditorUsage.gif",
+    " D imgs/behavioreditor.png",
+    " D imgs/chaineditor.gif",
+    " D imgs/chaineditor.png",
+    " D imgs/comments.png",
+    " D imgs/createbehavior.png",
+    " D imgs/createmodel.png",
+    " D imgs/editortool.png",
+    " D imgs/fillbehaviors.gif",
+    " D \"imgs/setup 1 2.png\"",
+    " D imgs/updateanimation.gif",
+    "?? combat-designer/",
+    "?? docs/",
+    "?? tools/"
+  ]
+}

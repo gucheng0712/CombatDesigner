@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "actual": "res://samples/phase2/actions/playable/light_attack.tres",
+      "check": "opened playable first attack",
+      "expected": "res://samples/phase2/actions/playable/light_attack.tres",
+      "pass": true
+    },
+    {
+      "actual": 3.96,
+      "check": "edit attack sphere Y through inspector",
+      "expected": 3.96,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "numeric edit saved",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": 0.96,
+      "check": "undo attack sphere Y",
+      "expected": 0.96,
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "check": "create second owned sphere",
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "check": "remove selected sphere",
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "actual": 3.9,
+      "check": "edit target-owned torso Y",
+      "expected": 3.9,
+      "pass": true
+    },
+    {
+      "actual": 0.9,
+      "check": "undo target torso Y",
+      "expected": 0.9,
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "check": "create midpoint",
+      "expected": 3,
+      "pass": true
+    },
+    {
+      "actual": 0.25,
+      "check": "edit midpoint Y through inspector",
+      "expected": 0.25,
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "check": "undo curve changes",
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "actual": "event",
+      "check": "create event from toolbar",
+      "expected": "event",
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "check": "event follows integer body drag",
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "check": "event is exactly one frame",
+      "expected": 3,
+      "pass": true
+    },
+    {
+      "actual": "event_1",
+      "check": "reorder preserves ID",
+      "expected": "event_1",
+      "pass": true
+    },
+    {
+      "actual": "event_1",
+      "check": "undo deletes preserves event ID",
+      "expected": "event_1",
+      "pass": true
+    }
+  ],
+  "mode": "forms",
+  "pid": 59960,
+  "video_frames": 0
+}

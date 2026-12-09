@@ -1,0 +1,21 @@
+{
+  "pid": 61632,
+  "hwnd": "0x870dc6",
+  "method": "Windows composed desktop; same launch PID, temporarily made topmost, client rectangle, no synthesized game input",
+  "screen_client_origin": [
+    1984,
+    360
+  ],
+  "client_size_px": [
+    1152,
+    648
+  ],
+  "capture_size_px": [
+    1152,
+    648
+  ],
+  "file": "arena.png",
+  "sha256": "71F6583982C48A33063B137F84DE23C3782A0D176A4A8F96B53CFF6050A712E0",
+  "captured_at": "2026-12-09T23:49:07.757+08:00",
+  "visible_observation": "演武庭 / 待机，练习者和陪练各生命100与精力100，底部为自由瞄准、斜俯视与键鼠操作提示"
+}

@@ -1,0 +1,46 @@
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+TIMELINE_GUI opened playable first attack = res://samples/phase2/actions/playable/light_attack.tres / res://samples/phase2/actions/playable/light_attack.tres
+TIMELINE_GUI pre-existing redo available = true / true
+TIMELINE_GUI Escape: left handle held = left / left
+TIMELINE_GUI Escape: provisional left edge = 41 / 41
+TIMELINE_GUI Escape: uncommitted draft start = 37 / 37
+TIMELINE_GUI Escape: provisional drag cleared before release =  / 
+TIMELINE_GUI Escape: source interval after release = [37, 54] / [37, 54]
+TIMELINE_GUI Escape: native history preserved = { "entries": 1, "current": -1, "version": 1, "undo": false, "redo": true } / { "entries": 1, "current": -1, "version": 1, "undo": false, "redo": true }
+TIMELINE_GUI Escape: no new document transaction = 1 / 1
+TIMELINE_GUI focus loss: left handle held = left / left
+TIMELINE_GUI focus loss: provisional left edge = 41 / 41
+TIMELINE_GUI focus loss: uncommitted draft start = 37 / 37
+TIMELINE_GUI focus passed to frame input = true / true
+TIMELINE_GUI focus loss: provisional drag cleared before release =  / 
+TIMELINE_GUI focus loss: source interval after release = [37, 54] / [37, 54]
+TIMELINE_GUI focus loss: native history preserved = { "entries": 1, "current": -1, "version": 1, "undo": false, "redo": true } / { "entries": 1, "current": -1, "version": 1, "undo": false, "redo": true }
+TIMELINE_GUI focus loss: no new document transaction = 1 / 1
+TIMELINE_GUI switch resource: left handle held = left / left
+TIMELINE_GUI switch resource: provisional left edge = 41 / 41
+TIMELINE_GUI switch resource: uncommitted draft start = 37 / 37
+TIMELINE_GUI different action selected before release = res://samples/phase2/actions/dodge.tres / res://samples/phase2/actions/dodge.tres
+TIMELINE_GUI switch resource: provisional drag cleared before release = left / 
+TIMELINE_GUI new action interval protected = [41, 54] / [0, 6]
+TIMELINE_GUI switch resource: source interval after release = [37, 54] / [37, 54]
+TIMELINE_GUI switch resource: native history preserved = { "entries": 1, "current": 0, "version": 2, "undo": true, "redo": false } / { "entries": 1, "current": -1, "version": 1, "undo": false, "redo": true }
+TIMELINE_GUI switch resource: no new document transaction = 2 / 1
+TIMELINE_GUI original file unchanged = 53443ca68c7090bec0e169f964ed6f1edf5bd624512bf8826c74b1af64a3662e / 53443ca68c7090bec0e169f964ed6f1edf5bd624512bf8826c74b1af64a3662e
+TIMELINE_GUI other file unchanged = 0aeb024b0ba16a4307526d3ab62f16257cf8e1a2ddd629bf6a54661dcbb545e8 / 0aeb024b0ba16a4307526d3ab62f16257cf8e1a2ddd629bf6a54661dcbb545e8
+TIMELINE_GUI the previous redo still performs its original edit = 37 / 38
+TIMELINE_GUI_EXIT 1

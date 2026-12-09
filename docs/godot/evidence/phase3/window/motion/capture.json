@@ -1,0 +1,12 @@
+{
+  "archive_sha256": "97543a608a21d3e3fd38fa1831a6abb9162acac3956c1406364eba4aadf37a93",
+  "world_steps": 1023,
+  "video": {
+    "file": "window.mp4",
+    "width": 1152,
+    "height": 648,
+    "r_frame_rate": "60/1",
+    "nb_frames": "1026",
+    "sha256": "952f825212a40bc2b782866e1e6f5c20675c8403da288520e955693c209fa57f"
+  }
+}

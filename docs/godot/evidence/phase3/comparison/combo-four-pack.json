@@ -1,0 +1,672 @@
+{
+  "passed": true,
+  "lane": "combo",
+  "fps": 60,
+  "frame_mapping": "World steps use the in-game HUD. Source frame zero is the first decoded picture.",
+  "inputs": {
+    "baseline": {
+      "video": "baseline/motion/combat-redesign.mp4",
+      "trace": "baseline/motion/pose-steps.jsonl.gz",
+      "video_sha256": "6fb51da9fdf43192f23874135124aee5714ba0a7c1ce1baf86f60d74967b8b64",
+      "trace_sha256": "09dcb032016b94796528cd369630fcc584efd05cd39d76cb9b6f2476fe51d278",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1152,
+            "height": 648,
+            "pix_fmt": "yuvj420p",
+            "r_frame_rate": "60/1",
+            "avg_frame_rate": "60/1",
+            "duration": "17.100000",
+            "nb_frames": "1026"
+          }
+        ],
+        "format": {
+          "duration": "17.100000",
+          "size": "9143878"
+        }
+      },
+      "package_sha256": "5e3d99b78f0bd0991531e1eca030d7d0eef25b6930d89a4487c314931c121b0d",
+      "trace_steps": 1023,
+      "leading_video_frames": 3,
+      "source_index_for_step_1": 449,
+      "combo": {
+        "press": [
+          4,
+          47
+        ],
+        "commit": [
+          [
+            47,
+            40
+          ]
+        ],
+        "hits": [
+          [
+            22,
+            "strike_a",
+            8
+          ],
+          [
+            62,
+            "follow_cut",
+            13
+          ]
+        ]
+      },
+      "source_indices_zero_based": {
+        "47": 495,
+        "48": 496,
+        "62": 510,
+        "63": 511
+      }
+    },
+    "candidate": {
+      "video": "candidate/motion/combat-redesign.mp4",
+      "trace": "candidate/motion/pose-steps.jsonl.gz",
+      "video_sha256": "6fb51da9fdf43192f23874135124aee5714ba0a7c1ce1baf86f60d74967b8b64",
+      "trace_sha256": "09dcb032016b94796528cd369630fcc584efd05cd39d76cb9b6f2476fe51d278",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1152,
+            "height": 648,
+            "pix_fmt": "yuvj420p",
+            "r_frame_rate": "60/1",
+            "avg_frame_rate": "60/1",
+            "duration": "17.100000",
+            "nb_frames": "1026"
+          }
+        ],
+        "format": {
+          "duration": "17.100000",
+          "size": "9143878"
+        }
+      },
+      "package_sha256": "73c6d4cf1e52ec5d4f295ffce048a25a8974aca1db53ce24680b680fff660403",
+      "trace_steps": 1023,
+      "leading_video_frames": 3,
+      "source_index_for_step_1": 449,
+      "combo": {
+        "press": [
+          4,
+          47
+        ],
+        "commit": [
+          [
+            47,
+            40
+          ]
+        ],
+        "hits": [
+          [
+            22,
+            "strike_a",
+            8
+          ],
+          [
+            62,
+            "follow_cut",
+            13
+          ]
+        ]
+      },
+      "source_indices_zero_based": {
+        "47": 495,
+        "48": 496,
+        "62": 510,
+        "63": 511
+      }
+    },
+    "window": {
+      "video": "window/motion/window.mp4",
+      "trace": "window/motion/pose-steps.jsonl.gz",
+      "video_sha256": "952f825212a40bc2b782866e1e6f5c20675c8403da288520e955693c209fa57f",
+      "trace_sha256": "c2a29b67276ac9f1518c75192295ba92cdb1062860e4cc43113490f58daf0b12",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1152,
+            "height": 648,
+            "pix_fmt": "yuvj420p",
+            "r_frame_rate": "60/1",
+            "avg_frame_rate": "60/1",
+            "duration": "17.100000",
+            "nb_frames": "1026"
+          }
+        ],
+        "format": {
+          "duration": "17.100000",
+          "size": "9183897"
+        }
+      },
+      "package_sha256": "97543a608a21d3e3fd38fa1831a6abb9162acac3956c1406364eba4aadf37a93",
+      "trace_steps": 1023,
+      "leading_video_frames": 3,
+      "source_index_for_step_1": 449,
+      "combo": {
+        "press": [
+          4,
+          47
+        ],
+        "commit": [
+          [
+            48,
+            41
+          ]
+        ],
+        "hits": [
+          [
+            22,
+            "strike_a",
+            8
+          ],
+          [
+            63,
+            "follow_cut",
+            13
+          ]
+        ]
+      },
+      "source_indices_zero_based": {
+        "47": 495,
+        "48": 496,
+        "62": 510,
+        "63": 511
+      }
+    },
+    "restored": {
+      "video": "restored/motion/combat-redesign.mp4",
+      "trace": "restored/motion/pose-steps.jsonl.gz",
+      "video_sha256": "6fb51da9fdf43192f23874135124aee5714ba0a7c1ce1baf86f60d74967b8b64",
+      "trace_sha256": "09dcb032016b94796528cd369630fcc584efd05cd39d76cb9b6f2476fe51d278",
+      "ffprobe": {
+        "programs": [],
+        "stream_groups": [],
+        "streams": [
+          {
+            "codec_name": "h264",
+            "width": 1152,
+            "height": 648,
+            "pix_fmt": "yuvj420p",
+            "r_frame_rate": "60/1",
+            "avg_frame_rate": "60/1",
+            "duration": "17.100000",
+            "nb_frames": "1026"
+          }
+        ],
+        "format": {
+          "duration": "17.100000",
+          "size": "9143878"
+        }
+      },
+      "package_sha256": "2313a891e9b4ef9b6da7d0d409ce049a7a2421d67c150d12de237dce5b3b71b4",
+      "trace_steps": 1023,
+      "leading_video_frames": 3,
+      "source_index_for_step_1": 449,
+      "combo": {
+        "press": [
+          4,
+          47
+        ],
+        "commit": [
+          [
+            47,
+            40
+          ]
+        ],
+        "hits": [
+          [
+            22,
+            "strike_a",
+            8
+          ],
+          [
+            62,
+            "follow_cut",
+            13
+          ]
+        ]
+      },
+      "source_indices_zero_based": {
+        "47": 495,
+        "48": 496,
+        "62": 510,
+        "63": 511
+      }
+    }
+  },
+  "output": {
+    "video": "combo-four-pack.mp4",
+    "sha256": "d1dbdcdd2ee298f605f34d98609fa94bd964b532216cde1738da11ee3d0ae742",
+    "ffprobe": {
+      "programs": [],
+      "stream_groups": [],
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1360,
+          "height": 860,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "60/1",
+          "avg_frame_rate": "60/1",
+          "duration": "13.400000",
+          "nb_frames": "804"
+        }
+      ],
+      "format": {
+        "duration": "13.400000",
+        "size": "1867316"
+      }
+    },
+    "timeline": [
+      {
+        "world_step": 1,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 0
+      },
+      {
+        "world_step": 2,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 4
+      },
+      {
+        "world_step": 3,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 8
+      },
+      {
+        "world_step": 4,
+        "shown_for_output_frames": 36,
+        "first_output_frame_zero_based": 12
+      },
+      {
+        "world_step": 5,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 48
+      },
+      {
+        "world_step": 6,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 52
+      },
+      {
+        "world_step": 7,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 56
+      },
+      {
+        "world_step": 8,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 60
+      },
+      {
+        "world_step": 9,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 64
+      },
+      {
+        "world_step": 10,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 68
+      },
+      {
+        "world_step": 11,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 72
+      },
+      {
+        "world_step": 12,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 76
+      },
+      {
+        "world_step": 13,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 80
+      },
+      {
+        "world_step": 14,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 84
+      },
+      {
+        "world_step": 15,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 88
+      },
+      {
+        "world_step": 16,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 92
+      },
+      {
+        "world_step": 17,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 96
+      },
+      {
+        "world_step": 18,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 100
+      },
+      {
+        "world_step": 19,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 104
+      },
+      {
+        "world_step": 20,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 108
+      },
+      {
+        "world_step": 21,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 112
+      },
+      {
+        "world_step": 22,
+        "shown_for_output_frames": 42,
+        "first_output_frame_zero_based": 116
+      },
+      {
+        "world_step": 23,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 158
+      },
+      {
+        "world_step": 24,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 162
+      },
+      {
+        "world_step": 25,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 166
+      },
+      {
+        "world_step": 26,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 170
+      },
+      {
+        "world_step": 27,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 174
+      },
+      {
+        "world_step": 28,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 178
+      },
+      {
+        "world_step": 29,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 182
+      },
+      {
+        "world_step": 30,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 186
+      },
+      {
+        "world_step": 31,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 190
+      },
+      {
+        "world_step": 32,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 194
+      },
+      {
+        "world_step": 33,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 198
+      },
+      {
+        "world_step": 34,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 202
+      },
+      {
+        "world_step": 35,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 206
+      },
+      {
+        "world_step": 36,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 210
+      },
+      {
+        "world_step": 37,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 214
+      },
+      {
+        "world_step": 38,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 218
+      },
+      {
+        "world_step": 39,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 222
+      },
+      {
+        "world_step": 40,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 226
+      },
+      {
+        "world_step": 41,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 230
+      },
+      {
+        "world_step": 42,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 234
+      },
+      {
+        "world_step": 43,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 238
+      },
+      {
+        "world_step": 44,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 242
+      },
+      {
+        "world_step": 45,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 246
+      },
+      {
+        "world_step": 46,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 250
+      },
+      {
+        "world_step": 47,
+        "shown_for_output_frames": 100,
+        "first_output_frame_zero_based": 254
+      },
+      {
+        "world_step": 48,
+        "shown_for_output_frames": 88,
+        "first_output_frame_zero_based": 354
+      },
+      {
+        "world_step": 49,
+        "shown_for_output_frames": 52,
+        "first_output_frame_zero_based": 442
+      },
+      {
+        "world_step": 50,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 494
+      },
+      {
+        "world_step": 51,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 498
+      },
+      {
+        "world_step": 52,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 502
+      },
+      {
+        "world_step": 53,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 506
+      },
+      {
+        "world_step": 54,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 510
+      },
+      {
+        "world_step": 55,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 514
+      },
+      {
+        "world_step": 56,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 518
+      },
+      {
+        "world_step": 57,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 522
+      },
+      {
+        "world_step": 58,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 526
+      },
+      {
+        "world_step": 59,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 530
+      },
+      {
+        "world_step": 60,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 534
+      },
+      {
+        "world_step": 61,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 538
+      },
+      {
+        "world_step": 62,
+        "shown_for_output_frames": 100,
+        "first_output_frame_zero_based": 542
+      },
+      {
+        "world_step": 63,
+        "shown_for_output_frames": 88,
+        "first_output_frame_zero_based": 642
+      },
+      {
+        "world_step": 64,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 730
+      },
+      {
+        "world_step": 65,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 734
+      },
+      {
+        "world_step": 66,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 738
+      },
+      {
+        "world_step": 67,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 742
+      },
+      {
+        "world_step": 68,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 746
+      },
+      {
+        "world_step": 69,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 750
+      },
+      {
+        "world_step": 70,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 754
+      },
+      {
+        "world_step": 71,
+        "shown_for_output_frames": 4,
+        "first_output_frame_zero_based": 758
+      },
+      {
+        "world_step": 72,
+        "shown_for_output_frames": 42,
+        "first_output_frame_zero_based": 762
+      }
+    ],
+    "decoded_keyframes": [
+      {
+        "world_step": 47,
+        "output_frame_zero_based": 254,
+        "mean_absolute_error_RGB_0_to_255": [
+          1.6887046853625172,
+          1.390985807113543,
+          1.4295092339261286
+        ]
+      },
+      {
+        "world_step": 48,
+        "output_frame_zero_based": 354,
+        "mean_absolute_error_RGB_0_to_255": [
+          1.6927060533515732,
+          1.3951957934336525,
+          1.4177710328317374
+        ]
+      },
+      {
+        "world_step": 62,
+        "output_frame_zero_based": 542,
+        "mean_absolute_error_RGB_0_to_255": [
+          1.700013679890561,
+          1.3985029069767443,
+          1.4432959986320109
+        ]
+      },
+      {
+        "world_step": 63,
+        "output_frame_zero_based": 642,
+        "mean_absolute_error_RGB_0_to_255": [
+          1.7101530437756498,
+          1.3971998974008208,
+          1.4516014021887824
+        ]
+      }
+    ]
+  }
+}

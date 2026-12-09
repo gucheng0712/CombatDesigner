@@ -1,0 +1,72 @@
+{
+  "passed": true,
+  "archive": "CombatDesigner-phase3-win64.zip",
+  "archive_sha256": "3C116FFEE708F0FF05EC76FCE69F406207E59B0C3A13CD73DCC81C1515089867",
+  "os": "Windows-11-10.0.26300-SP0",
+  "method": "CreateProcess executable only, fresh extraction as working directory, no command-line arguments or input events",
+  "arguments": [],
+  "fresh_working_directory": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-no-arguments-suq3w890",
+  "release_files": [
+    {
+      "path": "CombatDesigner.exe",
+      "bytes": 74424320,
+      "sha256": "fd0e8ae544426b91e09eb66bc015c1cbf345f40e8123058f976c5d0ab20a69ce"
+    },
+    {
+      "path": "CombatDesigner.pck",
+      "bytes": 647256,
+      "sha256": "035eef3cb8489f3ae268de3d40123ff5a14a6bcef4bdc97081793c5b7396818a"
+    },
+    {
+      "path": "D3D12Core.dll",
+      "bytes": 4821064,
+      "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c"
+    }
+  ],
+  "executable": "CombatDesigner.exe",
+  "exe_sha256": "FD0E8AE544426B91E09EB66BC015C1CBF345F40E8123058F976C5D0AB20A69CE",
+  "started_at": "2026-12-09T23:48:29.311+08:00",
+  "pid": 61632,
+  "close_requested_at": "2026-12-09T23:49:16.806+08:00",
+  "close_message": "WM_CLOSE",
+  "close_message_sent": true,
+  "exit_code": 0,
+  "exited_at": "2026-12-09T23:49:16.936+08:00",
+  "checks": {
+    "fresh_archive_matches_export": true,
+    "no_command_line_arguments": true,
+    "same_pid": true,
+    "capture_within_process_lifetime": true,
+    "screenshot_unchanged": true,
+    "crop_matches_client_size": true,
+    "arena_visually_confirmed": true,
+    "normal_close": true
+  },
+  "window_title": "CombatDesigner",
+  "hwnd": "0x870dc6",
+  "screenshot": {
+    "pid": 61632,
+    "hwnd": "0x870dc6",
+    "method": "Windows composed desktop; same launch PID, temporarily made topmost, client rectangle, no synthesized game input",
+    "screen_client_origin": [
+      1984,
+      360
+    ],
+    "client_size_px": [
+      1152,
+      648
+    ],
+    "capture_size_px": [
+      1152,
+      648
+    ],
+    "file": "arena.png",
+    "sha256": "71F6583982C48A33063B137F84DE23C3782A0D176A4A8F96B53CFF6050A712E0",
+    "captured_at": "2026-12-09T23:49:07.757+08:00",
+    "visible_observation": "演武庭 / 待机，练习者和陪练各生命100与精力100，底部为自由瞄准、斜俯视与键鼠操作提示"
+  },
+  "process_log": "process.log",
+  "single_game_process": true,
+  "capture_note": "The first foreground/PrintWindow detector timed out on the D3D12 window. A separate capture of the same running PID temporarily raised its window, captured its visible client and restored its z-order before the process received WM_CLOSE. The game was launched exactly once.",
+  "visual_review": "Two knights in the courtyard, status 演武庭 / 待机, both health and stamina 100, the normal keyboard and mouse instructions and free-aim top-down view are visible."
+}

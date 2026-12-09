@@ -1,0 +1,1024 @@
+{
+  "signed_archive_vs_rerun": {
+    "passed": true,
+    "reports": {
+      "fight/fight.json": {
+        "tolerance_m": 0.025,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "collision/collision.json": {
+        "tolerance_m": 0.01,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "gameplay/controls.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "spatial/directional-motion.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "ground/ground-chain.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "air/air-rhythm.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "pointer/pointer.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "devices/equivalence/results.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "devices/equivalence/intent-pairs.jsonl": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "presentation/observations.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "presentation/profile-trace.jsonl": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "presentation/profile.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "motion/pose-steps.jsonl.gz": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      }
+    }
+  },
+  "signed_vs_candidate": {
+    "passed": true,
+    "reports": {
+      "fight/fight.json": {
+        "tolerance_m": 0.025,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "collision/collision.json": {
+        "tolerance_m": 0.01,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "gameplay/controls.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "spatial/directional-motion.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "ground/ground-chain.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "air/air-rhythm.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "pointer/pointer.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "devices/equivalence/results.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "devices/equivalence/intent-pairs.jsonl": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "presentation/observations.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "presentation/profile-trace.jsonl": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "presentation/profile.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "motion/pose-steps.jsonl.gz": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      }
+    }
+  },
+  "signed_vs_restored": {
+    "passed": true,
+    "reports": {
+      "fight/fight.json": {
+        "tolerance_m": 0.025,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "collision/collision.json": {
+        "tolerance_m": 0.01,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "gameplay/controls.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "spatial/directional-motion.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "ground/ground-chain.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "air/air-rhythm.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "pointer/pointer.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "devices/equivalence/results.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "devices/equivalence/intent-pairs.jsonl": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "presentation/observations.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "presentation/profile-trace.jsonl": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "presentation/profile.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "motion/pose-steps.jsonl.gz": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      }
+    }
+  },
+  "candidate_vs_restored": {
+    "passed": true,
+    "reports": {
+      "fight/fight.json": {
+        "tolerance_m": 0.025,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "collision/collision.json": {
+        "tolerance_m": 0.01,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "gameplay/controls.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "spatial/directional-motion.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "ground/ground-chain.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "air/air-rhythm.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "pointer/pointer.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "devices/equivalence/results.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "devices/equivalence/intent-pairs.jsonl": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "presentation/observations.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "presentation/profile-trace.jsonl": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "presentation/profile.json": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      },
+      "motion/pose-steps.jsonl.gz": {
+        "tolerance_m": 0.001,
+        "first_difference": null,
+        "exact_after_excluding_provenance_and_timings": true
+      }
+    }
+  },
+  "window": {
+    "passed": true,
+    "routes": {
+      "triple": {
+        "passed": true,
+        "first_different_step": 46,
+        "steps": 165,
+        "signed": {
+          "hits": [
+            [
+              22,
+              8,
+              "strike_a",
+              "torso"
+            ],
+            [
+              61,
+              13,
+              "follow_cut",
+              "torso"
+            ],
+            [
+              105,
+              18,
+              "third_cut",
+              "torso"
+            ]
+          ],
+          "commits": [
+            [
+              4,
+              0,
+              "start",
+              100
+            ],
+            [
+              46,
+              39,
+              "follow",
+              100
+            ],
+            [
+              84,
+              34,
+              "third_cut",
+              100
+            ]
+          ],
+          "presses": [
+            [
+              4,
+              "attack",
+              1
+            ],
+            [
+              46,
+              "attack",
+              3
+            ],
+            [
+              84,
+              "attack",
+              5
+            ]
+          ]
+        },
+        "edited": {
+          "hits": [
+            [
+              22,
+              8,
+              "strike_a",
+              "torso"
+            ],
+            [
+              63,
+              13,
+              "follow_cut",
+              "torso"
+            ],
+            [
+              105,
+              18,
+              "third_cut",
+              "torso"
+            ]
+          ],
+          "commits": [
+            [
+              4,
+              0,
+              "start",
+              100
+            ],
+            [
+              48,
+              41,
+              "follow",
+              100
+            ],
+            [
+              84,
+              32,
+              "third_cut",
+              100
+            ]
+          ],
+          "presses": [
+            [
+              4,
+              "attack",
+              1
+            ],
+            [
+              46,
+              "attack",
+              3
+            ],
+            [
+              84,
+              "attack",
+              5
+            ]
+          ]
+        }
+      },
+      "locomotion": {
+        "passed": true,
+        "first_different_step": null,
+        "steps": 105,
+        "signed": {
+          "hits": [],
+          "commits": [],
+          "presses": []
+        },
+        "edited": {
+          "hits": [],
+          "commits": [],
+          "presses": []
+        }
+      },
+      "ground_attack": {
+        "passed": true,
+        "first_different_step": null,
+        "steps": 80,
+        "signed": {
+          "hits": [
+            [
+              22,
+              8,
+              "strike_a",
+              "torso"
+            ]
+          ],
+          "commits": [
+            [
+              4,
+              0,
+              "start",
+              100
+            ]
+          ],
+          "presses": [
+            [
+              4,
+              "attack",
+              1
+            ]
+          ]
+        },
+        "edited": {
+          "hits": [
+            [
+              22,
+              8,
+              "strike_a",
+              "torso"
+            ]
+          ],
+          "commits": [
+            [
+              4,
+              0,
+              "start",
+              100
+            ]
+          ],
+          "presses": [
+            [
+              4,
+              "attack",
+              1
+            ]
+          ]
+        }
+      },
+      "held_attack": {
+        "passed": true,
+        "first_different_step": null,
+        "steps": 96,
+        "signed": {
+          "hits": [
+            [
+              22,
+              8,
+              "strike_a",
+              "torso"
+            ]
+          ],
+          "commits": [
+            [
+              4,
+              0,
+              "start",
+              100
+            ]
+          ],
+          "presses": [
+            [
+              4,
+              "attack",
+              1
+            ]
+          ]
+        },
+        "edited": {
+          "hits": [
+            [
+              22,
+              8,
+              "strike_a",
+              "torso"
+            ]
+          ],
+          "commits": [
+            [
+              4,
+              0,
+              "start",
+              100
+            ]
+          ],
+          "presses": [
+            [
+              4,
+              "attack",
+              1
+            ]
+          ]
+        }
+      },
+      "combo": {
+        "passed": true,
+        "first_different_step": 47,
+        "steps": 112,
+        "signed": {
+          "hits": [
+            [
+              22,
+              8,
+              "strike_a",
+              "torso"
+            ],
+            [
+              62,
+              13,
+              "follow_cut",
+              "torso"
+            ]
+          ],
+          "commits": [
+            [
+              4,
+              0,
+              "start",
+              100
+            ],
+            [
+              47,
+              40,
+              "follow",
+              100
+            ]
+          ],
+          "presses": [
+            [
+              4,
+              "attack",
+              1
+            ],
+            [
+              47,
+              "attack",
+              3
+            ]
+          ]
+        },
+        "edited": {
+          "hits": [
+            [
+              22,
+              8,
+              "strike_a",
+              "torso"
+            ],
+            [
+              63,
+              13,
+              "follow_cut",
+              "torso"
+            ]
+          ],
+          "commits": [
+            [
+              4,
+              0,
+              "start",
+              100
+            ],
+            [
+              48,
+              41,
+              "follow",
+              100
+            ]
+          ],
+          "presses": [
+            [
+              4,
+              "attack",
+              1
+            ],
+            [
+              47,
+              "attack",
+              3
+            ]
+          ]
+        }
+      },
+      "special": {
+        "passed": true,
+        "first_different_step": 47,
+        "steps": 97,
+        "signed": {
+          "hits": [
+            [
+              22,
+              8,
+              "strike_a",
+              "torso"
+            ],
+            [
+              55,
+              20,
+              "finisher",
+              "torso"
+            ]
+          ],
+          "commits": [
+            [
+              4,
+              0,
+              "start",
+              100
+            ],
+            [
+              47,
+              40,
+              "finisher",
+              96
+            ]
+          ],
+          "presses": [
+            [
+              4,
+              "attack",
+              1
+            ],
+            [
+              47,
+              "special",
+              3
+            ]
+          ]
+        },
+        "edited": {
+          "hits": [
+            [
+              22,
+              8,
+              "strike_a",
+              "torso"
+            ],
+            [
+              56,
+              20,
+              "finisher",
+              "torso"
+            ]
+          ],
+          "commits": [
+            [
+              4,
+              0,
+              "start",
+              100
+            ],
+            [
+              48,
+              41,
+              "finisher",
+              96
+            ]
+          ],
+          "presses": [
+            [
+              4,
+              "attack",
+              1
+            ],
+            [
+              47,
+              "special",
+              3
+            ]
+          ]
+        }
+      },
+      "special_miss": {
+        "passed": true,
+        "first_different_step": null,
+        "steps": 85,
+        "signed": {
+          "hits": [],
+          "commits": [
+            [
+              4,
+              0,
+              "start",
+              100
+            ]
+          ],
+          "presses": [
+            [
+              4,
+              "attack",
+              1
+            ],
+            [
+              47,
+              "special",
+              3
+            ]
+          ]
+        },
+        "edited": {
+          "hits": [],
+          "commits": [
+            [
+              4,
+              0,
+              "start",
+              100
+            ]
+          ],
+          "presses": [
+            [
+              4,
+              "attack",
+              1
+            ],
+            [
+              47,
+              "special",
+              3
+            ]
+          ]
+        }
+      },
+      "air_guard_dodge": {
+        "passed": true,
+        "first_different_step": null,
+        "steps": 157,
+        "signed": {
+          "hits": [
+            [
+              64,
+              11,
+              "air_cut",
+              "torso"
+            ]
+          ],
+          "commits": [
+            [
+              4,
+              0,
+              "guard",
+              100
+            ],
+            [
+              30,
+              0,
+              "lower_guard",
+              100
+            ],
+            [
+              38,
+              0,
+              "jump",
+              100
+            ],
+            [
+              47,
+              9,
+              "air",
+              100
+            ],
+            [
+              109,
+              0,
+              "dodge",
+              92
+            ]
+          ],
+          "presses": [
+            [
+              4,
+              "guard",
+              1
+            ],
+            [
+              38,
+              "jump",
+              3
+            ],
+            [
+              47,
+              "attack",
+              5
+            ],
+            [
+              109,
+              "dodge",
+              7
+            ]
+          ]
+        },
+        "edited": {
+          "hits": [
+            [
+              64,
+              11,
+              "air_cut",
+              "torso"
+            ]
+          ],
+          "commits": [
+            [
+              4,
+              0,
+              "guard",
+              100
+            ],
+            [
+              30,
+              0,
+              "lower_guard",
+              100
+            ],
+            [
+              38,
+              0,
+              "jump",
+              100
+            ],
+            [
+              47,
+              9,
+              "air",
+              100
+            ],
+            [
+              109,
+              0,
+              "dodge",
+              92
+            ]
+          ],
+          "presses": [
+            [
+              4,
+              "guard",
+              1
+            ],
+            [
+              38,
+              "jump",
+              3
+            ],
+            [
+              47,
+              "attack",
+              5
+            ],
+            [
+              109,
+              "dodge",
+              7
+            ]
+          ]
+        }
+      },
+      "guard_impact": {
+        "passed": true,
+        "first_different_step": null,
+        "steps": 126,
+        "signed": {
+          "hits": [
+            [
+              100,
+              8,
+              "strike_a",
+              "torso"
+            ]
+          ],
+          "commits": [
+            [
+              3,
+              0,
+              "guard",
+              100
+            ],
+            [
+              58,
+              0,
+              "lower_guard",
+              94
+            ]
+          ],
+          "presses": [
+            [
+              3,
+              "guard",
+              1
+            ]
+          ]
+        },
+        "edited": {
+          "hits": [
+            [
+              100,
+              8,
+              "strike_a",
+              "torso"
+            ]
+          ],
+          "commits": [
+            [
+              3,
+              0,
+              "guard",
+              100
+            ],
+            [
+              58,
+              0,
+              "lower_guard",
+              94
+            ]
+          ],
+          "presses": [
+            [
+              3,
+              "guard",
+              1
+            ]
+          ]
+        }
+      }
+    }
+  },
+  "pck_candidate": {
+    "passed": true,
+    "entries": 152,
+    "editor_or_lab_files": [],
+    "arena": [
+      "samples/phase2/arena.tscn.remap"
+    ],
+    "archive_sha256": "73c6d4cf1e52ec5d4f295ffce048a25a8974aca1db53ce24680b680fff660403"
+  },
+  "pck_window": {
+    "passed": true,
+    "entries": 152,
+    "editor_or_lab_files": [],
+    "arena": [
+      "samples/phase2/arena.tscn.remap"
+    ],
+    "archive_sha256": "97543a608a21d3e3fd38fa1831a6abb9162acac3956c1406364eba4aadf37a93"
+  },
+  "pck_restored": {
+    "passed": true,
+    "entries": 152,
+    "editor_or_lab_files": [],
+    "arena": [
+      "samples/phase2/arena.tscn.remap"
+    ],
+    "archive_sha256": "2313a891e9b4ef9b6da7d0d409ce049a7a2421d67c150d12de237dce5b3b71b4"
+  },
+  "archives": {
+    "passed": true,
+    "groups": {
+      "baseline": {
+        "sha256": "5e3d99b78f0bd0991531e1eca030d7d0eef25b6930d89a4487c314931c121b0d",
+        "passed": true
+      },
+      "candidate": {
+        "sha256": "73c6d4cf1e52ec5d4f295ffce048a25a8974aca1db53ce24680b680fff660403",
+        "passed": true
+      },
+      "window": {
+        "sha256": "97543a608a21d3e3fd38fa1831a6abb9162acac3956c1406364eba4aadf37a93",
+        "passed": true
+      },
+      "restored": {
+        "sha256": "2313a891e9b4ef9b6da7d0d409ce049a7a2421d67c150d12de237dce5b3b71b4",
+        "passed": true
+      }
+    }
+  },
+  "phase1": {
+    "passed": true,
+    "matched_signed_sha256": {
+      "rules/results.json": "2640fe4e68569ce58983386a7f088fd25e9909a13c4a880c2c2fba170ef76e64",
+      "rules/steps.jsonl": "4630068c7e0511f237296ae4e0ea4dde16086e17358402f9e2b5ddb2e93c7f20",
+      "render/trace-30.json.gz": "7c80e727e60bb730b98f7f6c9f34ce297dbf2d2214bb9696c90fc5784ee431e1",
+      "render/trace-60.json.gz": "7c80e727e60bb730b98f7f6c9f34ce297dbf2d2214bb9696c90fc5784ee431e1",
+      "render/trace-120.json.gz": "7c80e727e60bb730b98f7f6c9f34ce297dbf2d2214bb9696c90fc5784ee431e1",
+      "render/trace-144.json.gz": "7c80e727e60bb730b98f7f6c9f34ce297dbf2d2214bb9696c90fc5784ee431e1"
+    }
+  },
+  "passed": true
+}

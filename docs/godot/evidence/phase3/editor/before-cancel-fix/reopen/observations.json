@@ -1,0 +1,25 @@
+{
+  "checks": [
+    {
+      "actual": "res://samples/phase2/actions/playable/light_attack.tres",
+      "check": "opened playable first attack",
+      "expected": "res://samples/phase2/actions/playable/light_attack.tres",
+      "pass": true
+    },
+    {
+      "actual": 41,
+      "check": "cold disk window",
+      "expected": 41,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "explicit test started",
+      "expected": true,
+      "pass": true
+    }
+  ],
+  "mode": "reopen",
+  "pid": 52104,
+  "video_frames": 31
+}
