@@ -1,0 +1,398 @@
+class_name CDArenaSpace
+extends RefCounted
+## CharacterBody3D resolves solid movement in Jolt. Local spherical attack and
+## hurt volumes are tested on immutable snapshots of those resolved paths.
+const Region = preload("attack_region.gd")
+const HurtRegion = preload("hurt_region.gd")
+const Track = preload("../behavior_track.gd")
+const Definition = preload("../behavior_def.gd")
+const Actor = preload("../actor_state.gd")
+const TORSO = preload("torso.tres")
+const DT: float = 1.0 / 60.0
+const GRAVITY: float = 19.0
+const SLIDES: int = 5
+const EPS: float = 0.00001
+const ARC_ERROR: float = 0.002
+
+var bodies: Dictionary[StringName, CharacterBody3D] = {}
+var hurtboxes: Dictionary = {}
+var trace_enabled: bool = true
+var max_subdivisions: int = 128
+var max_candidates: int = 65536
+var query_batch_size: int = 32
+var debug_shapes: Array = []
+var last_details: Dictionary = {}
+var stats: Dictionary = {}
+var faults: Array[String] = []
+var _controls: Dictionary = {}
+var _motion: Dictionary = {}
+var _paths: Dictionary = {}
+var _step: int = 0
+var _floor_probe := KinematicCollision3D.new()
+
+
+func register_actor(id: StringName, body: CharacterBody3D) -> void:
+	bodies[id] = body
+	set_hurt_region(id, TORSO)
+	teleport(id, body.global_position, -body.global_basis.z)
+
+
+func set_hurt_region(id: StringName, region: HurtRegion) -> void:
+	set_hurtboxes(id, [{"part":region.part, "offset":region.offset, "radius":region.radius,
+			"layer":region.layer, "mask":region.mask}])
+
+
+func set_hurtboxes(id: StringName, parts: Array) -> void:
+	hurtboxes[id] = parts.duplicate(true)
+
+
+func teleport(id: StringName, foot_position: Vector3, facing: Vector3 = Vector3.FORWARD) -> void:
+	var body := bodies[id]
+	body.global_position = foot_position
+	body.global_rotation.y = atan2(-facing.x, -facing.z)
+	body.force_update_transform()
+	body.velocity = Vector3.ZERO
+	_controls[id] = {"move":Vector3.ZERO,"facing":Vector3.ZERO}
+	_motion[id] = {"grounded":_on_floor(body, 0.03),
+			"execution":-1, "prior":null, "curve_direction":Vector3.ZERO,
+			"exit_inertia":false, "impulse_pending":false, "discontinuity":true}
+	_paths.erase(id)
+
+
+func set_velocity(id: StringName, velocity: Vector3) -> void:
+	bodies[id].velocity = velocity
+	_motion[id].impulse_pending = true
+
+
+func drive(id: StringName, move_world: Vector3, facing_world: Vector3) -> void:
+	var horizontal := Vector3(move_world.x, 0.0, move_world.z).limit_length(1.0)
+	var facing := Vector3(facing_world.x, 0.0, facing_world.z).normalized()
+	_controls[id] = {"move": horizontal, "facing": facing}
+
+
+func advance(step: int, actors: Dictionary) -> Dictionary:
+	_step = step
+	debug_shapes.clear()
+	faults.clear()
+	stats = {"step":step, "broad_pairs":0, "candidates":0, "queries":0, "shapes":0,
+			"actors":actors.size(), "movement_us":0, "query_us":0,
+			"candidate_budget":max_candidates,"subdivision_budget":max_subdivisions,
+			"batches":0,"peak_batch":0,"batch_capacity":query_batch_size}
+	var start := Time.get_ticks_usec()
+	var ids := actors.keys()
+	ids.sort()
+	# A buffered click on a character resolves against everyone's pose at the
+	# start of this step, before the first movement body gets advanced.
+	var aim_positions: Dictionary[StringName, Vector3] = {}
+	for id: StringName in ids:
+		if not actors[id].defeated:
+			aim_positions[id] = bodies[id].global_position
+	var movement: Dictionary = {}
+	for id: StringName in ids:
+		movement[id] = _move(id, actors[id], aim_positions)
+	stats.movement_us = Time.get_ticks_usec() - start
+	start = Time.get_ticks_usec()
+	var contacts: Array[Dictionary] = []
+	for id: StringName in ids:
+		var actor: Actor = actors[id]
+		if actor.defeated or actor.frozen_this_step:
+			continue
+		for item: Resource in actor.behavior.tracks:
+			var track := item as Track
+			if track.kind != &"attack" or not actor.attack_segments.has(track.track_id):
+				continue
+			for authored: Resource in track.regions:
+				var region := authored as Region
+				if region != null:
+					_query_region(id, actor, track, region, ids, contacts)
+	for id: StringName in ids:
+		for hurt: Dictionary in hurtboxes[id]:
+			stats.shapes += 1
+			if trace_enabled:
+				debug_shapes.append({"kind":"hurt","actor":id,"region":hurt.part,
+						"pos":bodies[id].global_transform * Vector3(hurt.offset), "radius":hurt.radius})
+	stats.query_us = Time.get_ticks_usec() - start
+	last_details = {"step":step,"faults":faults.duplicate(),"stats":stats.duplicate()}
+	if trace_enabled:
+		last_details["paths"] = _paths.duplicate(true)
+		last_details["contacts"] = contacts.duplicate(true)
+	return {"movement":movement,"contacts":contacts}
+
+
+func _move(id: StringName, actor: Actor, aim_positions: Dictionary[StringName, Vector3]) -> Dictionary:
+	var body := bodies[id]
+	var state: Dictionary = _motion[id]
+	var ctrl: Dictionary = _controls[id]
+	var origin := body.global_position
+	var yaw := body.global_rotation.y
+	var path := {"points":[origin], "times":[0.0], "yaw0":yaw, "yaw1":yaw,
+			"expected":origin, "actual":origin}
+	var landed := false
+	if not actor.frozen_this_step and not actor.defeated:
+		var definition := actor.behavior
+		var entering: bool = state.execution != actor.execution
+		var old: Definition = state.prior
+		var carry_exit := entering and old != null and old.exit_speed != 0.0
+		var wanted: Vector3 = ctrl.facing
+		if entering:
+			if not actor.execution_aim_direction.is_zero_approx():
+				wanted = actor.execution_aim_direction
+			var aim_target := actor.execution_aim_target
+			if aim_target != id and aim_positions.has(aim_target):
+				var toward := aim_positions[aim_target] - aim_positions[id]
+				toward.y = 0
+				if not toward.is_zero_approx(): wanted = toward.normalized()
+		if (entering or definition.turn_during_action) and not wanted.is_zero_approx():
+			body.global_rotation.y = atan2(-wanted.x, -wanted.z)
+		body.force_update_transform()
+		path.yaw1 = body.global_rotation.y
+		var forward := -body.global_basis.z.normalized()
+		var exit_direction: Vector3 = state.curve_direction if carry_exit and old.motion_uses_input else forward
+		if entering and definition.motion_uses_input:
+			var direction := actor.execution_move_direction
+			state.curve_direction = forward if direction.is_zero_approx() else direction
+		if state.impulse_pending:
+			state.exit_inertia = true
+			state.impulse_pending = false
+			carry_exit = false
+		elif entering or (definition.ground_speed > 0.0 and not Vector3(ctrl.move).is_zero_approx()):
+			state.exit_inertia = carry_exit
+		if state.grounded and not state.exit_inertia:
+			var velocity: Vector3 = ctrl.move * definition.ground_speed
+			body.velocity.x = velocity.x
+			body.velocity.z = velocity.z
+		if carry_exit:
+			exit_direction = old.motion_axis(exit_direction)
+			body.velocity.x = exit_direction.x * old.exit_speed
+			body.velocity.z = exit_direction.z * old.exit_speed
+		if entering and definition.launch_speed > 0.0 and state.grounded:
+			body.velocity.y = definition.launch_speed
+		body.velocity.y -= GRAVITY * definition.gravity_scale * DT
+		var request := body.velocity * DT
+		if definition.motion_curve != null and definition.motion_distance != 0.0:
+			var a := definition.motion_fraction_at(actor.frame)
+			var b := definition.motion_fraction_at(actor.frame + 1)
+			var axis: Vector3 = state.curve_direction if definition.motion_uses_input else forward
+			request += definition.motion_axis(axis) * definition.motion_distance * (b - a)
+		path.expected = origin + request
+		var on_floor := _slide(body, request, path)
+		landed = not bool(state.grounded) and on_floor
+		state.grounded = on_floor
+		state.prior = definition
+		state.execution = actor.execution
+	if state.discontinuity and trace_enabled:
+		debug_shapes.append({"kind":"break","actor":id,"pos":origin,"from":origin,"to":origin})
+	state.discontinuity = false
+	path.points.append(body.global_position)
+	path.times.append(1.0)
+	path.actual = body.global_position
+	_paths[id] = path
+	if trace_enabled:
+		debug_shapes.append({"kind":"requested","actor":id,"from":origin,"to":path.expected})
+		for i in range(1,path.points.size()):
+			debug_shapes.append({"kind":"movement","actor":id,"from":path.points[i-1],"to":path.points[i]})
+	var movement := {"position":body.global_position, "velocity":body.velocity,
+			"facing":-body.global_basis.z, "grounded":state.grounded, "landed":landed}
+	if actor.behavior.motion_uses_input and state.execution == actor.execution:
+		movement["motion_direction"] = state.curve_direction
+	return movement
+
+
+func _slide(body: CharacterBody3D, request: Vector3, path: Dictionary) -> bool:
+	var remaining := request
+	var t := 0.0
+	var grounded := false
+	for index in SLIDES:
+		if remaining.length_squared() < EPS * EPS:
+			break
+		var hit := body.move_and_collide(remaining)
+		if hit == null:
+			path.points.append(body.global_position)
+			path.times.append(1.0)
+			remaining = Vector3.ZERO
+			break
+		var normal := hit.get_normal()
+		if normal.dot(Vector3.UP) > 0.65:
+			grounded = true
+		if body.velocity.dot(normal) < 0.0:
+			body.velocity = body.velocity.slide(normal)
+		var fraction := clampf(hit.get_travel().dot(remaining) / remaining.length_squared(), 0.0, 1.0)
+		t += (1.0-t) * fraction
+		path.points.append(body.global_position)
+		path.times.append(t)
+		var leftover := hit.get_remainder()
+		remaining = leftover.slide(normal) if leftover.dot(normal) < 0.0 else leftover
+	body.force_update_transform()
+	return grounded or (body.velocity.y <= EPS and _on_floor(body, 0.015))
+
+
+func _on_floor(body: CharacterBody3D, distance: float) -> bool:
+	if not body.test_move(body.global_transform, Vector3.DOWN * distance, _floor_probe, 0.001, false, 4):
+		return false
+	for i: int in _floor_probe.get_collision_count():
+		if _floor_probe.get_normal(i).dot(Vector3.UP) > 0.65:
+			return true
+	return false
+
+
+func _foot(path: Dictionary, time: float) -> Vector3:
+	var times: Array = path.times
+	var points: Array = path.points
+	for i in range(1,times.size()):
+		if time <= float(times[i]):
+			var span: float = times[i] - times[i-1]
+			if span <= EPS:
+				return points[i]
+			return Vector3(points[i-1]).lerp(points[i], (time-float(times[i-1]))/span)
+	return points.back()
+
+
+func _point(path: Dictionary, local0: Vector3, local1: Vector3, time: float, spin: Vector2 = Vector2.ZERO) -> Vector3:
+	var yaw := lerp_angle(path.yaw0,path.yaw1,time) + lerpf(spin.x,spin.y,time)
+	return _foot(path,time) + local0.lerp(local1,time).rotated(Vector3.UP,yaw)
+
+
+func _bounds(path: Dictionary, reach: float) -> AABB:
+	var box := AABB(path.points[0], Vector3.ZERO)
+	for p: Vector3 in path.points:
+		box = box.expand(p)
+	return box.grow(reach)
+
+
+func _query_region(source: StringName, actor: Actor, track: Track, region: Region, ids: Array, contacts: Array[Dictionary]) -> void:
+	var path: Dictionary = _paths[source]
+	var duration := float(track.end_frame - track.start_frame)
+	var start := (actor.frame - track.start_frame) / duration
+	var end := (actor.frame + 1 - track.start_frame) / duration
+	var local0 := region.local_offset(start)
+	var local1 := region.local_offset(end)
+	var spin := Vector2(region.yaw_at(start), region.yaw_at(end))
+	var endpoint := _point(path,local0,local1,1.0,spin)
+	stats.shapes += 1
+	if trace_enabled:
+		debug_shapes.append({"kind":"attack", "actor":source, "region":region.region_id, "pos":endpoint,"radius":region.radius})
+		if region.sweep:
+			_draw_sweep(source,region,path,local0,local1,spin)
+		if actor.frame == track.start_frame:
+			var start_point := _point(path,local0,local1,0.0,spin)
+			debug_shapes.append({"kind":"break","actor":source,"region":region.region_id,"pos":start_point,
+					"from":start_point,"to":start_point})
+	var broad := _bounds(path,maxf(local0.length(),local1.length()) + region.radius)
+	for target: StringName in ids:
+		if target == source:
+			continue
+		var parts: Array = hurtboxes[target]
+		var capacity := maxi(1,query_batch_size)
+		for first: int in range(0,parts.size(),capacity):
+			var past_last := mini(first+capacity,parts.size())
+			stats.batches += 1
+			stats.peak_batch = maxi(stats.peak_batch,past_last-first)
+			for index: int in range(first,past_last):
+				var hurt: Dictionary = parts[index]
+				if (region.mask & int(hurt.get("layer",8))) == 0 or (int(hurt.get("mask",4)) & region.layer) == 0:
+					continue
+				stats.broad_pairs += 1
+				var target_path: Dictionary = _paths[target]
+				var offset: Vector3 = hurt.offset
+				if not broad.grow(EPS).intersects(_bounds(target_path,offset.length()+float(hurt.radius))):
+					continue
+				stats.candidates += 1
+				if stats.candidates > max_candidates:
+					_fault(source,region.region_id,"candidate budget")
+					return
+				var time := _first_contact(path,target_path,region,local0,local1,hurt,source,spin)
+				if time < 0.0:
+					continue
+				var direction: Vector3 = _foot(path,time) - _foot(target_path,time)
+				direction.y = 0
+				var defender_forward := Vector3.FORWARD.rotated(Vector3.UP,lerp_angle(target_path.yaw0,target_path.yaw1,time))
+				var impact := region.knockback.rotated(Vector3.UP,lerp_angle(path.yaw0,path.yaw1,time))
+				contacts.append({"source":source,"target":target,"execution":actor.execution,"segment":track.track_id,
+						"region":region.region_id,"part":hurt.part,"step":_step,"attack_instance":"%s/%d" % [source,actor.execution],
+						"time":time,"damage":region.damage,"block_cost":region.block_cost,"interrupt":region.interrupt,
+						"priority":region.priority,"attacker_freeze":region.attacker_freeze,"target_freeze":region.target_freeze,
+						"impact_velocity":impact,
+						"guard_front": defender_forward.dot(direction.normalized()) >= 0.0})
+
+
+func _fault(actor: StringName, region: StringName, message: String) -> void:
+	var detail := "step=%d actor=%s region=%s %s" % [_step,actor,region,message]
+	if not faults.has(detail):
+		faults.append(detail)
+
+
+func _first_contact(a: Dictionary,b: Dictionary,region: Region,local0: Vector3,local1: Vector3,hurt: Dictionary,source: StringName,spin: Vector2) -> float:
+	var offset: Vector3 = hurt.offset
+	var radii: float = region.radius + hurt.radius
+	if not region.sweep:
+		stats.queries += 1
+		return 1.0 if _point(a,local0,local1,1.0,spin).distance_squared_to(_point(b,offset,offset,1.0)) <= radii*radii else -1.0
+	var curvature := _curvature(a,local0,local1,spin)
+	var target_turn := angle_difference(b.yaw0,b.yaw1)
+	curvature += offset.length() * target_turn * target_turn
+	var knots := _knots(a.times,b.times,curvature)
+	if knots.is_empty():
+		_fault(source,region.region_id,"subdivision budget")
+		return -1.0
+	for i in range(1,knots.size()):
+		var t0 := knots[i-1]
+		var t1 := knots[i]
+		var a0 := _point(a,local0,local1,t0,spin)
+		var a1 := _point(a,local0,local1,t1,spin)
+		var h0 := _point(b,offset,offset,t0)
+		var h1 := _point(b,offset,offset,t1)
+		stats.queries += 1
+		var tolerance := curvature * (t1-t0)*(t1-t0) / 8.0
+		var fraction := _segment_sphere(a0-h0,(a1-h1)-(a0-h0),radii+tolerance)
+		if fraction >= 0.0:
+			return lerpf(t0,t1,fraction)
+	return -1.0
+
+
+# The second derivative of a rotating, linearly extending offset is bounded by
+# radius*yaw^2 + 2*travel*abs(yaw). A chord deviates by at most M*h^2/8.
+func _curvature(path: Dictionary, local0: Vector3, local1: Vector3, spin: Vector2) -> float:
+	var yaw := angle_difference(path.yaw0,path.yaw1) + spin.y-spin.x
+	return maxf(local0.length(),local1.length())*yaw*yaw + 2.0*local0.distance_to(local1)*absf(yaw)
+
+
+func _knots(owner_times: Array, target_times: Array, curvature: float) -> Array[float]:
+	var subdivisions := maxi(1,ceili(sqrt(curvature/(8.0*ARC_ERROR))))
+	if subdivisions > max_subdivisions:
+		return []
+	var result: Array[float] = [0.0,1.0]
+	for times: Array in [owner_times,target_times]:
+		for t: float in times:
+			if not result.has(t):
+				result.append(t)
+	for i: int in range(1,subdivisions):
+		var t := float(i)/subdivisions
+		if not result.has(t):
+			result.append(t)
+	if result.size()-1 > max_subdivisions:
+		return []
+	result.sort()
+	return result
+
+
+func _draw_sweep(source: StringName, region: Region, path: Dictionary, local0: Vector3, local1: Vector3, spin: Vector2) -> void:
+	var knots := _knots(path.times,[],_curvature(path,local0,local1,spin))
+	for i: int in range(1,knots.size()):
+		debug_shapes.append({"kind":"sweep","actor":source,"region":region.region_id,
+				"from":_point(path,local0,local1,knots[i-1],spin),
+				"to":_point(path,local0,local1,knots[i],spin)})
+
+
+static func _segment_sphere(start: Vector3, displacement: Vector3, radius: float) -> float:
+	var c := start.length_squared() - radius*radius
+	if c <= 0.0:
+		return 0.0
+	var lensq := displacement.length_squared()
+	if lensq <= 0.0000000001:
+		return -1.0
+	var dot := start.dot(displacement)
+	var discriminant := dot*dot-lensq*c
+	if dot >= 0 or discriminant < 0:
+		return -1.0
+	var t := (-dot - sqrt(discriminant)) / lensq
+	return t if t <= 1.0 else -1.0

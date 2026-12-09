@@ -1,0 +1,35 @@
+@tool
+class_name CDAttackRegion
+extends Resource
+
+## Spherical local volume. motion is the local travel over the owning track.
+@export var region_id: StringName = &"weapon"
+@export var offset := Vector3(0.0, 0.95, -0.9)
+@export_range(0.001, 10.0) var radius: float = 0.48
+@export var motion := Vector3.ZERO
+## Local angle of the weapon about the character's vertical axis, in degrees.
+@export var yaw_start_degrees: float = 0.0
+@export var yaw_travel_degrees: float = 0.0
+@export_flags_3d_physics var layer: int = 4
+@export_flags_3d_physics var mask: int = 8
+@export var sweep: bool = false
+@export var damage: int = 10
+@export var block_cost: int = 3
+@export var interrupt: bool = true
+@export var attacker_freeze: int = 3
+@export var target_freeze: int = 4
+@export var priority: int = 0
+## Optional local velocity applied by the winning hit reaction (-Z is forward).
+@export var knockback := Vector3.ZERO
+
+
+func local_center(progress: float) -> Vector3:
+	return local_offset(progress).rotated(Vector3.UP, yaw_at(progress))
+
+
+func local_offset(progress: float) -> Vector3:
+	return offset + motion * progress
+
+
+func yaw_at(progress: float) -> float:
+	return deg_to_rad(yaw_start_degrees + progress * yaw_travel_degrees)

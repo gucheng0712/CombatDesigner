@@ -1,0 +1,80 @@
+extends RefCounted
+
+const Actor = preload("actor_state.gd")
+const ValueRules = preload("value_rules.gd")
+
+# All actors see the same post-movement contact state. No balance or ledger is
+# mutated while trials are collected, including when a trade will be lethal.
+var results: Array[Dictionary] = []
+var reactions: Dictionary = {}
+var freezes: Dictionary[StringName, int] = {}
+var spent: Dictionary[StringName, int] = {}
+var damage: Dictionary[StringName, int] = {}
+
+
+func collect(contacts: Array, actors: Dictionary, values: ValueRules) -> void:
+	var ordered: Array[Dictionary] = []
+	for contact: Dictionary in contacts:
+		if not actors.has(contact.source) or not actors.has(contact.target):
+			continue
+		var source: Actor = actors[contact.source]
+		var target: Actor = actors[contact.target]
+		if target.defeated or not source.attack_segments.has(contact.segment):
+			continue
+		if source.execution != int(contact.get("execution", source.execution)):
+			continue
+		ordered.append(contact)
+	ordered.sort_custom(_contact_before)
+	var previous: Dictionary = {}
+	for contact: Dictionary in ordered:
+		var source: Actor = actors[contact.source]
+		var targets: Dictionary = source.settled.get(contact.segment, {})
+		if targets.has(contact.target) or _same_group(previous, contact):
+			continue
+		var target: Actor = actors[contact.target]
+		var available: int = values.stamina(target.id) - spent.get(target.id, 0)
+		var result := values.evaluate_contact(contact, available, target.effects)
+		results.append({"contact": contact, "result": result, "source_execution": source.execution})
+		if not result.settles:
+			continue
+		previous = contact
+		spent[target.id] = spent.get(target.id, 0) + int(result.stamina_cost)
+		damage[target.id] = damage.get(target.id, 0) + int(result.damage)
+		_merge_freeze(source.id, int(contact.get("attacker_freeze", 0)))
+		_merge_freeze(target.id, int(contact.get("target_freeze", 0)))
+		if result.interrupt:
+			_select_reaction(target.id, contact)
+
+
+func _merge_freeze(id: StringName, duration: int) -> void:
+	freezes[id] = maxi(freezes.get(id, 0), duration)
+
+
+func _select_reaction(target: StringName, contact: Dictionary) -> void:
+	var current: Dictionary = reactions.get(target, {})
+	if current.is_empty() or int(contact.get("priority", 0)) > int(current.get("priority", 0)):
+		reactions[target] = contact
+
+
+func _same_group(a: Dictionary, b: Dictionary) -> bool:
+	return not a.is_empty() and a.source == b.source and a.segment == b.segment and a.target == b.target
+
+
+static func _contact_before(a: Dictionary, b: Dictionary) -> bool:
+	# One active behavior execution per source during this query. These fields
+	# therefore also order instance IDs within this step independently of input order.
+	for field: String in ["source", "segment", "target"]:
+		var left := String(a[field])
+		var right := String(b[field])
+		if left != right:
+			return left < right
+	var first_time := float(a.get("time", 1.0))
+	var second_time := float(b.get("time", 1.0))
+	if first_time != second_time:
+		return first_time < second_time
+	for field: String in ["part", "region"]:
+		var left := String(a.get(field, ""))
+		var right := String(b.get(field, ""))
+		if left != right:
+			return left < right
+	return false
