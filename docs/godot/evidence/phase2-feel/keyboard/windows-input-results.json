@@ -1,0 +1,20 @@
+{
+  "source": "Windows SendInput, software-generated OS input",
+  "physical_operation": "pending",
+  "target_relative_lock_test": true,
+  "single_cut": true,
+  "expected_dodge_distance": 2.4,
+  "executable": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\combat-feel-win64-435c5c550b4449ce9ac0caf22a6daf99\\CombatDesigner.exe",
+  "sha256": "fd0e8ae544426b91e09eb66bc015c1cbf345f40e8123058f976c5d0ab20a69ce",
+  "pck_sha256": {
+    "CombatDesigner.pck": "7123b3ec90f6b4331000a8b74b8acfc2dba112c1bf4456dcd7975a167cdd829d"
+  },
+  "release_zip": "CombatDesigner-feel-win64.zip",
+  "release_zip_sha256": "e22a09ba215e979aecd2dd1838a5cf033fcd76f7a47bcc38793126cb14dc60cc",
+  "captured_samples": 0,
+  "images": 4,
+  "pass": false,
+  "error": "Game window lost foreground ownership. Stopped all injected input.",
+  "markers": [],
+  "checks": {}
+}

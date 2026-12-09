@@ -1,0 +1,44 @@
+[
+  {
+    "file": "rules/results.json",
+    "reference": "phase2/regression/rules/results.json",
+    "reference_sha256": "2640FE4E68569CE58983386A7F088FD25E9909A13C4A880C2C2FBA170EF76E64",
+    "current_sha256": "2640FE4E68569CE58983386A7F088FD25E9909A13C4A880C2C2FBA170EF76E64",
+    "identical": true
+  },
+  {
+    "file": "rules/steps.jsonl",
+    "reference": "phase2/regression/rules/steps.jsonl",
+    "reference_sha256": "4630068C7E0511F237296AE4E0EA4DDE16086E17358402F9E2B5DDB2E93C7F20",
+    "current_sha256": "4630068C7E0511F237296AE4E0EA4DDE16086E17358402F9E2B5DDB2E93C7F20",
+    "identical": true
+  },
+  {
+    "file": "render/trace-30.json.gz",
+    "reference": "phase2/regression/render/trace-30.json.gz",
+    "reference_sha256": "7C80E727E60BB730B98F7F6C9F34CE297DBF2D2214BB9696C90FC5784EE431E1",
+    "current_sha256": "7C80E727E60BB730B98F7F6C9F34CE297DBF2D2214BB9696C90FC5784EE431E1",
+    "identical": true
+  },
+  {
+    "file": "render/trace-60.json.gz",
+    "reference": "phase2/regression/render/trace-60.json.gz",
+    "reference_sha256": "7C80E727E60BB730B98F7F6C9F34CE297DBF2D2214BB9696C90FC5784EE431E1",
+    "current_sha256": "7C80E727E60BB730B98F7F6C9F34CE297DBF2D2214BB9696C90FC5784EE431E1",
+    "identical": true
+  },
+  {
+    "file": "render/trace-120.json.gz",
+    "reference": "phase2/regression/render/trace-120.json.gz",
+    "reference_sha256": "7C80E727E60BB730B98F7F6C9F34CE297DBF2D2214BB9696C90FC5784EE431E1",
+    "current_sha256": "7C80E727E60BB730B98F7F6C9F34CE297DBF2D2214BB9696C90FC5784EE431E1",
+    "identical": true
+  },
+  {
+    "file": "render/trace-144.json.gz",
+    "reference": "phase2/regression/render/trace-144.json.gz",
+    "reference_sha256": "7C80E727E60BB730B98F7F6C9F34CE297DBF2D2214BB9696C90FC5784EE431E1",
+    "current_sha256": "7C80E727E60BB730B98F7F6C9F34CE297DBF2D2214BB9696C90FC5784EE431E1",
+    "identical": true
+  }
+]

@@ -1,0 +1,85 @@
+{
+	"input": "constructed Godot keyboard events through the normal arena, opening positions, Q then one held WASD direction",
+	"pack_sha256": "7123b3ec90f6b4331000a8b74b8acfc2dba112c1bf4456dcd7975a167cdd829d",
+	"release_sha256": "e22a09ba215e979aecd2dd1838a5cf033fcd76f7a47bcc38793126cb14dc60cc",
+	"samples": [
+		{
+			"camera": "top",
+			"eight_step_screen_delta_px": [
+				32.2099914550781,
+				0.416778564453125
+			],
+			"first_step_error_deg": 91.1887559483839,
+			"key": "W"
+		},
+		{
+			"camera": "top",
+			"eight_step_screen_delta_px": [
+				7.14218139648438,
+				-20.5498046875
+			],
+			"first_step_error_deg": 91.1887491181947,
+			"key": "A"
+		},
+		{
+			"camera": "top",
+			"eight_step_screen_delta_px": [
+				-32.2100219726562,
+				-0.46484375
+			],
+			"first_step_error_deg": 91.1887559483839,
+			"key": "S"
+		},
+		{
+			"camera": "top",
+			"eight_step_screen_delta_px": [
+				5.84506225585938,
+				20.6796569824219
+			],
+			"first_step_error_deg": 91.1887491181947,
+			"key": "D"
+		},
+		{
+			"camera": "follow",
+			"eight_step_screen_delta_px": [
+				-22.13037109375,
+				-11.2774047851562
+			],
+			"first_step_error_deg": 34.7931441414905,
+			"key": "W"
+		},
+		{
+			"camera": "follow",
+			"eight_step_screen_delta_px": [
+				0.6173095703125,
+				0.285736083984375
+			],
+			"first_step_error_deg": 34.7931509716796,
+			"key": "A"
+		},
+		{
+			"camera": "follow",
+			"eight_step_screen_delta_px": [
+				20.3216552734375,
+				10.8777160644531
+			],
+			"first_step_error_deg": 34.7931441414905,
+			"key": "S"
+		},
+		{
+			"camera": "follow",
+			"eight_step_screen_delta_px": [
+				0.6173095703125,
+				0.2857666015625
+			],
+			"first_step_error_deg": 34.7931509716796,
+			"key": "D"
+		}
+	],
+	"steps_per_hold": 8,
+	"viewport": [
+		1152,
+		648
+	],
+	"world_hz": 60
+}

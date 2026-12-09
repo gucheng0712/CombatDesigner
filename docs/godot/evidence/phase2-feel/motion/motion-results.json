@@ -1,0 +1,844 @@
+{
+  "candidate_sha256": "e22a09ba215e979aecd2dd1838a5cf033fcd76f7a47bcc38793126cb14dc60cc",
+  "passed": true,
+  "source": "Unpacked Windows release, fixed 60 Hz; scripted keyboard/mouse events sent to the normal arena input handler.",
+  "checks": {
+    "all_fixed_steps": true,
+    "presentation_uses_executed_logic_frame": true,
+    "jump_attack_fall_land_dodge_guard": true,
+    "air_height_and_recovery": true,
+    "follow_attack_hits": true,
+    "conditional_finisher_hits": true,
+    "blocked_then_unguarded_impact_have_distinct_poses": true,
+    "hitstop_holds_measured_joints": true,
+    "locked_motion_has_measurable_gait": true,
+    "every_full_or_interrupted_region_has_expected_logic_frames": true,
+    "blade_overlaps_authored_sphere_on_every_active_frame": true,
+    "blade_keeps_moving_between_active_logic_frames": true,
+    "ground_attack_distinct_press_per_swing_and_damage": true,
+    "held_attack_distinct_press_per_swing_and_damage": true,
+    "held_through_return_to_idle_without_retriggering": true,
+    "combo_distinct_press_per_swing_and_damage": true,
+    "second_click_commits_in_recovery_window": true,
+    "ground_attack_full_single_clip_and_moving_startup_recovery": true,
+    "ground_attack_one_measured_strike_crossing": true,
+    "held_attack_full_single_clip_and_moving_startup_recovery": true,
+    "held_attack_one_measured_strike_crossing": true,
+    "combo_full_single_clip_and_moving_startup_recovery": true,
+    "combo_one_measured_strike_crossing": true,
+    "finisher_requires_first_cut_hit": true
+  },
+  "measures": {
+    "jump_peak_foot_height_m": 1.05921077728271,
+    "hit_steps_and_segments": {
+      "ground_attack": [
+        [
+          22,
+          "strike_a"
+        ]
+      ],
+      "combo": [
+        [
+          22,
+          "strike_a"
+        ],
+        [
+          62,
+          "follow_cut"
+        ]
+      ],
+      "special": [
+        [
+          22,
+          "strike_a"
+        ],
+        [
+          55,
+          "finisher"
+        ]
+      ]
+    },
+    "guard_then_hurt_steps": [
+      [
+        30,
+        "block"
+      ],
+      [
+        100,
+        "hit"
+      ]
+    ],
+    "frozen_samples": 29,
+    "max_frozen_joint_drift_m": 0.0,
+    "max_frozen_body_drift_m": 0.0,
+    "locked_movement": {
+      "travel_m": 2.0053079674437844,
+      "min_facing_dot": 0.9996355655780993,
+      "relative_ankle_swing_m": 0.8672634059022034
+    },
+    "active_window_audit": {
+      "windows": [
+        {
+          "case": "ground_attack",
+          "execution": 2,
+          "region": "strike_a_edge",
+          "logic_frames": [
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "world_steps": [
+            22,
+            26,
+            27,
+            28,
+            29
+          ],
+          "blade_to_center_m": [
+            0.608804750480689,
+            0.5188685103847812,
+            0.47639148479833177,
+            0.514923040841559,
+            0.6077198468845086
+          ],
+          "radius_m": 0.64,
+          "overlapping_samples": 5,
+          "successive_local_tip_motion_m": [
+            0.2323052582637955,
+            0.23856749040998262,
+            0.2411620682949895,
+            0.18665667955790255
+          ],
+          "total_tip_travel_m": 0.8986914965266701
+        },
+        {
+          "case": "held_attack",
+          "execution": 2,
+          "region": "strike_a_edge",
+          "logic_frames": [
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "world_steps": [
+            22,
+            26,
+            27,
+            28,
+            29
+          ],
+          "blade_to_center_m": [
+            0.608804963889305,
+            0.518868667607474,
+            0.4763914051483771,
+            0.5149229643484421,
+            0.6077197770376783
+          ],
+          "radius_m": 0.64,
+          "overlapping_samples": 5,
+          "successive_local_tip_motion_m": [
+            0.23230489102774937,
+            0.2385673245003931,
+            0.24116196915141527,
+            0.18665646797589025
+          ],
+          "total_tip_travel_m": 0.898690652655448
+        },
+        {
+          "case": "combo",
+          "execution": 2,
+          "region": "strike_a_edge",
+          "logic_frames": [
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "world_steps": [
+            22,
+            26,
+            27,
+            28,
+            29
+          ],
+          "blade_to_center_m": [
+            0.6088051418605005,
+            0.5188687993544614,
+            0.47639150512853706,
+            0.5149228600351734,
+            0.607719744135123
+          ],
+          "radius_m": 0.64,
+          "overlapping_samples": 5,
+          "successive_local_tip_motion_m": [
+            0.23230481546075632,
+            0.2385671993749674,
+            0.24116152811073643,
+            0.18665649572417148
+          ],
+          "total_tip_travel_m": 0.8986900386706316
+        },
+        {
+          "case": "combo",
+          "execution": 3,
+          "region": "follow_cut_edge",
+          "logic_frames": [
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20
+          ],
+          "world_steps": [
+            62,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71
+          ],
+          "blade_to_center_m": [
+            0.6000501586218572,
+            0.5558229873250866,
+            0.5262895018566154,
+            0.5160525961370724,
+            0.527320195870549,
+            0.5588524825129344,
+            0.6066479614411778
+          ],
+          "radius_m": 0.64,
+          "overlapping_samples": 7,
+          "successive_local_tip_motion_m": [
+            0.12084320412849657,
+            0.12152517889802117,
+            0.12210341612858835,
+            0.1225884690892378,
+            0.1229896141929555,
+            0.12331788421347825
+          ],
+          "total_tip_travel_m": 0.7333677666507776
+        },
+        {
+          "case": "special",
+          "execution": 2,
+          "region": "strike_a_edge",
+          "logic_frames": [
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "world_steps": [
+            22,
+            26,
+            27,
+            28,
+            29
+          ],
+          "blade_to_center_m": [
+            0.6088054640555364,
+            0.5188690092570102,
+            0.47639148866622266,
+            0.5149228431927805,
+            0.6077196327289213
+          ],
+          "radius_m": 0.64,
+          "overlapping_samples": 5,
+          "successive_local_tip_motion_m": [
+            0.2323047900328398,
+            0.2385669795950711,
+            0.24116143498352197,
+            0.18665624612730639
+          ],
+          "total_tip_travel_m": 0.8986894507387393
+        },
+        {
+          "case": "special",
+          "execution": 3,
+          "region": "finisher_edge",
+          "logic_frames": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "world_steps": [
+            55,
+            59,
+            60,
+            61,
+            62,
+            63
+          ],
+          "blade_to_center_m": [
+            0.6141313691050264,
+            0.5572528840041506,
+            0.5153812836485284,
+            0.49461227080010095,
+            0.4905071525213338,
+            0.4837150110829836
+          ],
+          "radius_m": 0.64,
+          "overlapping_samples": 6,
+          "successive_local_tip_motion_m": [
+            0.09954535193749187,
+            0.16868764999089683,
+            0.16929394561547562,
+            0.10677053438889351,
+            0.09036785088065157
+          ],
+          "total_tip_travel_m": 0.6346653328134094
+        },
+        {
+          "case": "special_miss",
+          "execution": 2,
+          "region": "strike_a_edge",
+          "logic_frames": [
+            18,
+            19,
+            20,
+            21,
+            22
+          ],
+          "world_steps": [
+            22,
+            23,
+            24,
+            25,
+            26
+          ],
+          "blade_to_center_m": [
+            0.6088058299162686,
+            0.5188692880582899,
+            0.47639170168609996,
+            0.514922887623792,
+            0.60771967090428
+          ],
+          "radius_m": 0.64,
+          "overlapping_samples": 5,
+          "successive_local_tip_motion_m": [
+            0.23230460004026984,
+            0.23856649107002229,
+            0.2411614183379357,
+            0.18665612488227012
+          ],
+          "total_tip_travel_m": 0.898688634330498
+        },
+        {
+          "case": "air_guard_dodge",
+          "execution": 5,
+          "region": "air_cut_edge",
+          "logic_frames": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "world_steps": [
+            51,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ],
+          "blade_to_center_m": [
+            0.575205366687505,
+            0.47042831466844265,
+            0.3604162435819911,
+            0.25591419776350294,
+            0.18750848620720142,
+            0.2089393138752952,
+            0.31037014625240944,
+            0.4385870855110854,
+            0.5702314856989822
+          ],
+          "radius_m": 0.64,
+          "overlapping_samples": 9,
+          "successive_local_tip_motion_m": [
+            0.14110817711144086,
+            0.14203336224046487,
+            0.14284434931782172,
+            0.14354433771156144,
+            0.1441436406315798,
+            0.14669786907297366,
+            0.14867733189825197,
+            0.14895575364456326
+          ],
+          "total_tip_travel_m": 1.1580048216286576
+        }
+      ],
+      "total_samples": 47,
+      "overlapping_samples": 47,
+      "min_tip_motion_requirement_m": 0.015,
+      "minimum_tested_tip_motion_m": 0.09036785088065157
+    },
+    "clips_seen": [
+      "1H_Melee_Attack_Chop",
+      "1H_Melee_Attack_Slice_Diagonal",
+      "1H_Melee_Attack_Slice_Horizontal",
+      "1H_Melee_Attack_Stab",
+      "Block_Hit",
+      "Blocking",
+      "Dodge_Forward",
+      "Hit_A",
+      "Idle",
+      "Jump_Idle",
+      "Jump_Land",
+      "Jump_Start",
+      "Running_Strafe_Left",
+      "Walking_Backwards"
+    ],
+    "attack_inputs_and_results": {
+      "ground_attack": {
+        "inputs": [
+          {
+            "step": 4,
+            "intent": "attack",
+            "pressed": true,
+            "input_id": 1,
+            "logic_frame": 0
+          },
+          {
+            "step": 4,
+            "intent": "attack",
+            "pressed": false,
+            "input_id": 2,
+            "logic_frame": 0
+          }
+        ],
+        "consumed": [
+          {
+            "step": 4,
+            "intent": "attack",
+            "input_id": 1
+          }
+        ],
+        "swings": [
+          {
+            "step": 22,
+            "action": "light_attack",
+            "frame": 18,
+            "execution": 2
+          }
+        ],
+        "hits": [
+          {
+            "step": 22,
+            "segment": "strike_a",
+            "damage": 8,
+            "execution": 2
+          }
+        ],
+        "transitions": [
+          {
+            "step": 4,
+            "target": "light_attack",
+            "frame": 0,
+            "reason": "free"
+          },
+          {
+            "step": 60,
+            "target": "idle",
+            "frame": 53,
+            "reason": "natural_end"
+          }
+        ]
+      },
+      "held_attack": {
+        "inputs": [
+          {
+            "step": 4,
+            "intent": "attack",
+            "pressed": true,
+            "input_id": 1,
+            "logic_frame": 0
+          },
+          {
+            "step": 83,
+            "intent": "attack",
+            "pressed": false,
+            "input_id": 2,
+            "logic_frame": 0
+          }
+        ],
+        "consumed": [
+          {
+            "step": 4,
+            "intent": "attack",
+            "input_id": 1
+          }
+        ],
+        "swings": [
+          {
+            "step": 22,
+            "action": "light_attack",
+            "frame": 18,
+            "execution": 2
+          }
+        ],
+        "hits": [
+          {
+            "step": 22,
+            "segment": "strike_a",
+            "damage": 8,
+            "execution": 2
+          }
+        ],
+        "transitions": [
+          {
+            "step": 4,
+            "target": "light_attack",
+            "frame": 0,
+            "reason": "free"
+          },
+          {
+            "step": 60,
+            "target": "idle",
+            "frame": 53,
+            "reason": "natural_end"
+          }
+        ]
+      },
+      "combo": {
+        "inputs": [
+          {
+            "step": 4,
+            "intent": "attack",
+            "pressed": true,
+            "input_id": 1,
+            "logic_frame": 0
+          },
+          {
+            "step": 4,
+            "intent": "attack",
+            "pressed": false,
+            "input_id": 2,
+            "logic_frame": 0
+          },
+          {
+            "step": 47,
+            "intent": "attack",
+            "pressed": true,
+            "input_id": 3,
+            "logic_frame": 40
+          },
+          {
+            "step": 47,
+            "intent": "attack",
+            "pressed": false,
+            "input_id": 4,
+            "logic_frame": 40
+          }
+        ],
+        "consumed": [
+          {
+            "step": 4,
+            "intent": "attack",
+            "input_id": 1
+          },
+          {
+            "step": 47,
+            "intent": "attack",
+            "input_id": 3
+          }
+        ],
+        "swings": [
+          {
+            "step": 22,
+            "action": "light_attack",
+            "frame": 18,
+            "execution": 2
+          },
+          {
+            "step": 62,
+            "action": "light_follow",
+            "frame": 14,
+            "execution": 3
+          }
+        ],
+        "hits": [
+          {
+            "step": 22,
+            "segment": "strike_a",
+            "damage": 8,
+            "execution": 2
+          },
+          {
+            "step": 62,
+            "segment": "follow_cut",
+            "damage": 13,
+            "execution": 3
+          }
+        ],
+        "transitions": [
+          {
+            "step": 4,
+            "target": "light_attack",
+            "frame": 0,
+            "reason": "free"
+          },
+          {
+            "step": 47,
+            "target": "light_follow",
+            "frame": 40,
+            "reason": "active"
+          },
+          {
+            "step": 96,
+            "target": "idle",
+            "frame": 45,
+            "reason": "natural_end"
+          }
+        ]
+      },
+      "special": {
+        "inputs": [
+          {
+            "step": 4,
+            "intent": "attack",
+            "pressed": true,
+            "input_id": 1,
+            "logic_frame": 0
+          },
+          {
+            "step": 4,
+            "intent": "attack",
+            "pressed": false,
+            "input_id": 2,
+            "logic_frame": 0
+          },
+          {
+            "step": 47,
+            "intent": "special",
+            "pressed": true,
+            "input_id": 3,
+            "logic_frame": 40
+          },
+          {
+            "step": 47,
+            "intent": "special",
+            "pressed": false,
+            "input_id": 4,
+            "logic_frame": 40
+          }
+        ],
+        "consumed": [
+          {
+            "step": 4,
+            "intent": "attack",
+            "input_id": 1
+          },
+          {
+            "step": 47,
+            "intent": "special",
+            "input_id": 3
+          }
+        ],
+        "swings": [
+          {
+            "step": 22,
+            "action": "light_attack",
+            "frame": 18,
+            "execution": 2
+          },
+          {
+            "step": 55,
+            "action": "special",
+            "frame": 7,
+            "execution": 3
+          }
+        ],
+        "hits": [
+          {
+            "step": 22,
+            "segment": "strike_a",
+            "damage": 8,
+            "execution": 2
+          },
+          {
+            "step": 55,
+            "segment": "finisher",
+            "damage": 20,
+            "execution": 3
+          }
+        ],
+        "transitions": [
+          {
+            "step": 4,
+            "target": "light_attack",
+            "frame": 0,
+            "reason": "free"
+          },
+          {
+            "step": 47,
+            "target": "special",
+            "frame": 40,
+            "reason": "active"
+          },
+          {
+            "step": 83,
+            "target": "idle",
+            "frame": 32,
+            "reason": "natural_end"
+          }
+        ]
+      },
+      "special_miss": {
+        "inputs": [
+          {
+            "step": 4,
+            "intent": "attack",
+            "pressed": true,
+            "input_id": 1,
+            "logic_frame": 0
+          },
+          {
+            "step": 4,
+            "intent": "attack",
+            "pressed": false,
+            "input_id": 2,
+            "logic_frame": 0
+          },
+          {
+            "step": 47,
+            "intent": "special",
+            "pressed": true,
+            "input_id": 3,
+            "logic_frame": 43
+          },
+          {
+            "step": 47,
+            "intent": "special",
+            "pressed": false,
+            "input_id": 4,
+            "logic_frame": 43
+          }
+        ],
+        "consumed": [
+          {
+            "step": 4,
+            "intent": "attack",
+            "input_id": 1
+          }
+        ],
+        "swings": [
+          {
+            "step": 22,
+            "action": "light_attack",
+            "frame": 18,
+            "execution": 2
+          }
+        ],
+        "hits": [],
+        "transitions": [
+          {
+            "step": 4,
+            "target": "light_attack",
+            "frame": 0,
+            "reason": "free"
+          },
+          {
+            "step": 57,
+            "target": "idle",
+            "frame": 53,
+            "reason": "natural_end"
+          }
+        ]
+      }
+    },
+    "swing_timing": {
+      "ground_attack": {
+        "action": "light_attack",
+        "clip": "1H_Melee_Attack_Slice_Horizontal",
+        "phases": {
+          "startup": {
+            "frames": 18,
+            "local_tip_travel_m": 1.9563228833247792
+          },
+          "active": {
+            "frames": 5,
+            "local_tip_travel_m": 0.8986914965266701
+          },
+          "recovery": {
+            "frames": 31,
+            "local_tip_travel_m": 2.4907055116348227
+          }
+        },
+        "forward_sweep_crossings": [
+          21
+        ]
+      },
+      "held_attack": {
+        "action": "light_attack",
+        "clip": "1H_Melee_Attack_Slice_Horizontal",
+        "phases": {
+          "startup": {
+            "frames": 18,
+            "local_tip_travel_m": 1.9563213550451777
+          },
+          "active": {
+            "frames": 5,
+            "local_tip_travel_m": 0.898690652655448
+          },
+          "recovery": {
+            "frames": 31,
+            "local_tip_travel_m": 2.490703275690425
+          }
+        },
+        "forward_sweep_crossings": [
+          21
+        ]
+      },
+      "combo": {
+        "action": "light_follow",
+        "clip": "1H_Melee_Attack_Chop",
+        "phases": {
+          "startup": {
+            "frames": 14,
+            "local_tip_travel_m": 2.7816093346902475
+          },
+          "active": {
+            "frames": 7,
+            "local_tip_travel_m": 0.7333677666507776
+          },
+          "recovery": {
+            "frames": 25,
+            "local_tip_travel_m": 0.41544249410851386
+          }
+        },
+        "forward_sweep_crossings": [
+          17
+        ]
+      }
+    }
+  },
+  "world_steps": 858,
+  "video": {
+    "file": "single-attack.mp4",
+    "width": 1152,
+    "height": 648,
+    "r_frame_rate": "60/1",
+    "nb_frames": "861",
+    "sha256": "7a54f662736349a6a9e5aaf277fe75cf664f894019d0d441e525c89567f3124d"
+  }
+}

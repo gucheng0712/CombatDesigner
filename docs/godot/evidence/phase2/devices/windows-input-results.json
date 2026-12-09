@@ -1,0 +1,90 @@
+{
+  "source": "Windows SendInput, software-generated OS input",
+  "physical_operation": "pending",
+  "executable": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-Device-Release-210726\\package\\CombatDesigner.exe",
+  "sha256": "fd0e8ae544426b91e09eb66bc015c1cbf345f40e8123058f976c5d0ab20a69ce",
+  "pck_sha256": {
+    "CombatDesigner.pck": "8a66424879c63586dbe3f309a88b809f3a80377f6b2aa9e406df323d26c619a1"
+  },
+  "release_zip": "CombatDesigner-phase2-win64.zip",
+  "release_zip_sha256": "a42004caefac8f81cd93654738558bc2b9da089aa6bbc92e5f5cac5163a68274",
+  "captured_samples": 307,
+  "images": 16,
+  "pass": true,
+  "error": null,
+  "markers": [
+    {
+      "label": "K1_pointer_cardinal_diagonal",
+      "first_sample": 11,
+      "last_sample": 31
+    },
+    {
+      "label": "K1_ground_combo",
+      "first_sample": 35,
+      "last_sample": 86
+    },
+    {
+      "label": "K1_guard_release",
+      "first_sample": 93,
+      "last_sample": 118
+    },
+    {
+      "label": "K1_lock_strafe",
+      "first_sample": 125,
+      "last_sample": 138
+    },
+    {
+      "label": "K1_air_and_landing",
+      "first_sample": 139,
+      "last_sample": 188
+    },
+    {
+      "label": "K2_freeze_attempt_1",
+      "first_sample": 192,
+      "last_sample": 242
+    },
+    {
+      "label": "K2_interrupted_then_new_input",
+      "first_sample": 249,
+      "last_sample": 307
+    }
+  ],
+  "checks": {
+    "K1_pointer_cardinal_diagonal": {
+      "free_aim_changed": true,
+      "two_directions_equal_speed": true
+    },
+    "K1_ground_combo": {
+      "light_to_follow": true,
+      "edge_order": true
+    },
+    "K1_guard_release": {
+      "held": true,
+      "blocked": true,
+      "released_to_idle": true
+    },
+    "K1_lock_strafe": {
+      "locked_strafe": true
+    },
+    "K1_air_and_landing": {
+      "jump": true,
+      "air_attack": true,
+      "fall": true,
+      "land": true,
+      "idle": true
+    },
+    "K2_freeze_attempt_1": {
+      "one_remaining": true,
+      "expired_not_used": true,
+      "freeze_press_release_pair": true,
+      "batch_commits_once": true
+    },
+    "K2_interrupted_then_new_input": {
+      "old_invalid": true,
+      "new_press_cached": true
+    }
+  },
+  "godot_gamepads_at_open": [],
+  "godot_gamepads_at_close": [],
+  "diagnostics_steps": 307
+}

@@ -1,0 +1,308 @@
+{
+	"checks": [
+		{
+			"case": "dodge_top_keyboard_(0, -1)",
+			"observations": {
+				"clip": "Dodge_Backward",
+				"end": [
+					-3.05021619796753,
+					-0.000179719820152968,
+					0.864227890968323
+				],
+				"max_course_error_deg": 0.00000770955951322976,
+				"min_facing_dot": 0.999999940395355,
+				"range_gain_m": 2.40000009536743,
+				"start": [
+					-0.741111934185028,
+					0.000681596109643579,
+					0.209981724619865
+				],
+				"travel_m": 2.40000009536743
+			},
+			"passed": true
+		},
+		{
+			"case": "aim_top_head",
+			"observations": {
+				"cursor_over_rival": true,
+				"facing_error_deg": 0.0,
+				"hits": 1,
+				"locked": false,
+				"pixel": [
+					644.0,
+					259.0
+				],
+				"rival_health": 92
+			},
+			"passed": true
+		},
+		{
+			"case": "aim_top_chest",
+			"observations": {
+				"cursor_over_rival": true,
+				"facing_error_deg": 0.0,
+				"hits": 1,
+				"locked": false,
+				"pixel": [
+					644.0,
+					313.0
+				],
+				"rival_health": 92
+			},
+			"passed": true
+		},
+		{
+			"case": "aim_top_ground",
+			"observations": {
+				"cursor_over_rival": false,
+				"facing_error_deg": 0.0,
+				"hits": 0,
+				"locked": false,
+				"pixel": [
+					285.0,
+					483.0
+				],
+				"rival_health": 100
+			},
+			"passed": true
+		},
+		{
+			"case": "dodge_follow_keyboard_(0, -1)",
+			"observations": {
+				"clip": "Dodge_Backward",
+				"end": [
+					-3.05021619796753,
+					-0.000179719820152968,
+					0.864227890968323
+				],
+				"max_course_error_deg": 0.00000770955951322976,
+				"min_facing_dot": 0.999999105930328,
+				"range_gain_m": 2.40000009536743,
+				"start": [
+					-0.741111934185028,
+					0.000681596109643579,
+					0.209981724619865
+				],
+				"travel_m": 2.40000009536743
+			},
+			"passed": true
+		},
+		{
+			"case": "aim_follow_head",
+			"observations": {
+				"cursor_over_rival": true,
+				"facing_error_deg": 0.0,
+				"hits": 1,
+				"locked": false,
+				"pixel": [
+					531.0,
+					211.0
+				],
+				"rival_health": 92
+			},
+			"passed": true
+		},
+		{
+			"case": "aim_follow_chest",
+			"observations": {
+				"cursor_over_rival": true,
+				"facing_error_deg": 0.0,
+				"hits": 1,
+				"locked": false,
+				"pixel": [
+					532.0,
+					290.0
+				],
+				"rival_health": 92
+			},
+			"passed": true
+		},
+		{
+			"case": "aim_follow_ground",
+			"observations": {
+				"cursor_over_rival": false,
+				"facing_error_deg": 0.00000341509784189437,
+				"hits": 0,
+				"locked": false,
+				"pixel": [
+					1013.0,
+					516.0
+				],
+				"rival_health": 100
+			},
+			"passed": true
+		},
+		{
+			"case": "dodge_top_pad_(0, -1)",
+			"observations": {
+				"clip": "Dodge_Backward",
+				"end": [
+					-3.0020318031311,
+					-0.000179671740625054,
+					0.850575566291809
+				],
+				"max_course_error_deg": 0.0000103487705568007,
+				"min_facing_dot": 0.999999105930328,
+				"range_gain_m": 2.40000009536743,
+				"start": [
+					-0.692927360534668,
+					0.000699694966897368,
+					0.196329429745674
+				],
+				"travel_m": 2.40000033378601
+			},
+			"passed": true
+		},
+		{
+			"case": "dodge_top_keyboard_(1, 0)",
+			"observations": {
+				"clip": "Dodge_Right",
+				"end": [
+					0.191836833953857,
+					-0.000179674825631082,
+					2.59035468101501
+				],
+				"max_course_error_deg": 0.00000385478016372588,
+				"min_facing_dot": 0.999999046325684,
+				"range_gain_m": 0.743549585342407,
+				"start": [
+					-0.55854469537735,
+					0.000681620091199875,
+					0.310677707195282
+				],
+				"travel_m": 2.39999985694885
+			},
+			"passed": true
+		},
+		{
+			"case": "dodge_top_keyboard_(-1, 0)",
+			"observations": {
+				"clip": "Dodge_Left",
+				"end": [
+					-1.19546186923981,
+					-0.000179651542566717,
+					-2.30599427223206
+				],
+				"max_course_error_deg": 0.00001252201212132,
+				"min_facing_dot": 0.99999862909317,
+				"range_gain_m": 0.743549585342407,
+				"start": [
+					-0.63849937915802,
+					0.000681572360917926,
+					0.0284847840666771
+				],
+				"travel_m": 2.40000009536743
+			},
+			"passed": true
+		},
+		{
+			"case": "dodge_top_keyboard_(0, 1)",
+			"observations": {
+				"clip": "Dodge_Forward",
+				"end": [
+					1.8502162694931,
+					-0.000179673370439559,
+					-0.524227917194366
+				],
+				"max_course_error_deg": 0.00000620926062421423,
+				"min_facing_dot": 0.999998569488525,
+				"range_gain_m": -2.39999997615814,
+				"start": [
+					-0.458888083696365,
+					0.000681572360917926,
+					0.130018293857574
+				],
+				"travel_m": 2.40000033378601
+			},
+			"passed": true
+		},
+		{
+			"case": "dodge_top_keyboard_(1, -1)",
+			"observations": {
+				"clip": "Dodge_Backward",
+				"end": [
+					-1.67175304889679,
+					-0.000179626164026558,
+					2.4798731803894
+				],
+				"max_course_error_deg": 0.0000103487697425787,
+				"min_facing_dot": 0.999998569488525,
+				"range_gain_m": 2.13739633560181,
+				"start": [
+					-0.668927788734436,
+					0.000681524630635977,
+					0.299427658319473
+				],
+				"travel_m": 2.40000009536743
+			},
+			"passed": true
+		},
+		{
+			"case": "locked_orbit",
+			"observations": {
+				"distance_m": 1.90666681528091,
+				"max_step_heading_error_deg": 0.0000756753949252691,
+				"radius_change_m": 0.0548470020294189
+			},
+			"passed": true
+		},
+		{
+			"case": "free_camera_axes",
+			"observations": {
+				"distance_m": 1.90666674077511,
+				"max_step_heading_error_deg": 0.0000407483391800543,
+				"radius_change_m": -1.90576541423798
+			},
+			"passed": true
+		},
+		{
+			"case": "aim_top_head_same_step_flick",
+			"observations": {
+				"cursor_over_rival": false,
+				"facing_error_deg": 0.00000170755034583568,
+				"hits": 1,
+				"locked": false,
+				"pixel": [
+					644.0,
+					259.0
+				],
+				"rival_health": 92
+			},
+			"passed": true
+		},
+		{
+			"case": "aim_top_ground_same_step_flick",
+			"observations": {
+				"cursor_over_rival": true,
+				"facing_error_deg": 0.00000170755075294668,
+				"hits": 0,
+				"locked": false,
+				"pixel": [
+					285.0,
+					483.0
+				],
+				"rival_health": 100
+			},
+			"passed": true
+		},
+		{
+			"case": "aim_top_ground_lock",
+			"observations": {
+				"cursor_over_rival": true,
+				"facing_error_deg": 0.0,
+				"hits": 1,
+				"locked": true,
+				"pixel": [
+					285.0,
+					483.0
+				],
+				"rival_health": 92
+			},
+			"passed": true
+		}
+	],
+	"editor_build": false,
+	"executable": "C:/Users/Administrator/AppData/Local/Temp/CombatDesigner-P2-bmohyh90/release/CombatDesigner.exe",
+	"input": "constructed Godot key, mouse and gamepad events",
+	"passed": true
+}

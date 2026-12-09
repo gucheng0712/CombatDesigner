@@ -1,0 +1,385 @@
+{
+	"archive": "CombatDesigner-feel-win64.zip",
+	"archive_sha256": "e22a09ba215e979aecd2dd1838a5cf033fcd76f7a47bcc38793126cb14dc60cc",
+	"cases": [
+		{
+			"active_frames": {
+				"strike_a": [
+					18,
+					19,
+					20,
+					21,
+					22
+				]
+			},
+			"attack_entries": [
+				{
+					"behavior": "light_attack",
+					"execution": 2,
+					"step": 4
+				}
+			],
+			"case": "tap",
+			"consumed": [
+				{
+					"execution": 1,
+					"frame": 0,
+					"from": "idle",
+					"input_id": 1,
+					"rule": "start",
+					"step": 4
+				}
+			],
+			"expired_input_ids": [
+				2
+			],
+			"observed_inputs": [
+				{
+					"input_id": 1,
+					"pressed": true,
+					"step": 4
+				},
+				{
+					"input_id": 2,
+					"pressed": false,
+					"step": 5
+				}
+			],
+			"passed": true,
+			"pressed_steps": [
+				4
+			],
+			"released_steps": [
+				5
+			],
+			"settled_hits": [
+				{
+					"clip": "1H_Melee_Attack_Slice_Horizontal",
+					"damage": 8,
+					"execution": 2,
+					"remaining_hp": 92,
+					"segment": "strike_a",
+					"source_frame": 18,
+					"step": 22
+				}
+			],
+			"timelines": {
+				"light_attack": {
+					"clips": [
+						"1H_Melee_Attack_Slice_Horizontal"
+					],
+					"first_frame": 0,
+					"first_step": 4,
+					"frame_count": 54,
+					"last_clip_time": 1.06669998168945,
+					"last_frame": 53,
+					"last_step": 60,
+					"time_restarts": 0
+				}
+			}
+		},
+		{
+			"active_frames": {
+				"strike_a": [
+					18,
+					19,
+					20,
+					21,
+					22
+				]
+			},
+			"attack_entries": [
+				{
+					"behavior": "light_attack",
+					"execution": 2,
+					"step": 4
+				}
+			],
+			"case": "hold",
+			"consumed": [
+				{
+					"execution": 1,
+					"frame": 0,
+					"from": "idle",
+					"input_id": 1,
+					"rule": "start",
+					"step": 4
+				}
+			],
+			"expired_input_ids": [
+				2
+			],
+			"observed_inputs": [
+				{
+					"input_id": 1,
+					"pressed": true,
+					"step": 4
+				},
+				{
+					"input_id": 2,
+					"pressed": false,
+					"step": 64
+				}
+			],
+			"passed": true,
+			"pressed_steps": [
+				4
+			],
+			"released_steps": [
+				64
+			],
+			"settled_hits": [
+				{
+					"clip": "1H_Melee_Attack_Slice_Horizontal",
+					"damage": 8,
+					"execution": 2,
+					"remaining_hp": 92,
+					"segment": "strike_a",
+					"source_frame": 18,
+					"step": 22
+				}
+			],
+			"timelines": {
+				"light_attack": {
+					"clips": [
+						"1H_Melee_Attack_Slice_Horizontal"
+					],
+					"first_frame": 0,
+					"first_step": 4,
+					"frame_count": 54,
+					"last_clip_time": 1.06669998168945,
+					"last_frame": 53,
+					"last_step": 60,
+					"time_restarts": 0
+				}
+			}
+		},
+		{
+			"active_frames": {
+				"strike_a": [
+					18,
+					19,
+					20,
+					21,
+					22
+				]
+			},
+			"attack_entries": [
+				{
+					"behavior": "light_attack",
+					"execution": 2,
+					"step": 4
+				}
+			],
+			"case": "tap_again_too_early",
+			"consumed": [
+				{
+					"execution": 1,
+					"frame": 0,
+					"from": "idle",
+					"input_id": 1,
+					"rule": "start",
+					"step": 4
+				}
+			],
+			"expired_input_ids": [
+				2,
+				4,
+				3
+			],
+			"observed_inputs": [
+				{
+					"input_id": 1,
+					"pressed": true,
+					"step": 4
+				},
+				{
+					"input_id": 2,
+					"pressed": false,
+					"step": 5
+				},
+				{
+					"input_id": 3,
+					"pressed": true,
+					"step": 24
+				},
+				{
+					"input_id": 4,
+					"pressed": false,
+					"step": 25
+				}
+			],
+			"passed": true,
+			"pressed_steps": [
+				4,
+				24
+			],
+			"released_steps": [
+				5,
+				25
+			],
+			"settled_hits": [
+				{
+					"clip": "1H_Melee_Attack_Slice_Horizontal",
+					"damage": 8,
+					"execution": 2,
+					"remaining_hp": 92,
+					"segment": "strike_a",
+					"source_frame": 18,
+					"step": 22
+				}
+			],
+			"timelines": {
+				"light_attack": {
+					"clips": [
+						"1H_Melee_Attack_Slice_Horizontal"
+					],
+					"first_frame": 0,
+					"first_step": 4,
+					"frame_count": 54,
+					"last_clip_time": 1.06669998168945,
+					"last_frame": 53,
+					"last_step": 60,
+					"time_restarts": 0
+				}
+			}
+		},
+		{
+			"active_frames": {
+				"follow_cut": [
+					14,
+					15,
+					16,
+					17,
+					18,
+					19,
+					20
+				],
+				"strike_a": [
+					18,
+					19,
+					20,
+					21,
+					22
+				]
+			},
+			"attack_entries": [
+				{
+					"behavior": "light_attack",
+					"execution": 2,
+					"step": 4
+				},
+				{
+					"behavior": "light_follow",
+					"execution": 3,
+					"step": 44
+				}
+			],
+			"case": "tap_again_buffered_before_window",
+			"consumed": [
+				{
+					"execution": 1,
+					"frame": 0,
+					"from": "idle",
+					"input_id": 1,
+					"rule": "start",
+					"step": 4
+				},
+				{
+					"execution": 2,
+					"frame": 37,
+					"from": "light_attack",
+					"input_id": 3,
+					"rule": "follow",
+					"step": 44
+				}
+			],
+			"expired_input_ids": [
+				2,
+				4
+			],
+			"observed_inputs": [
+				{
+					"input_id": 1,
+					"pressed": true,
+					"step": 4
+				},
+				{
+					"input_id": 2,
+					"pressed": false,
+					"step": 5
+				},
+				{
+					"input_id": 3,
+					"pressed": true,
+					"step": 40
+				},
+				{
+					"input_id": 4,
+					"pressed": false,
+					"step": 41
+				}
+			],
+			"passed": true,
+			"pressed_steps": [
+				4,
+				40
+			],
+			"released_steps": [
+				5,
+				41
+			],
+			"settled_hits": [
+				{
+					"clip": "1H_Melee_Attack_Slice_Horizontal",
+					"damage": 8,
+					"execution": 2,
+					"remaining_hp": 92,
+					"segment": "strike_a",
+					"source_frame": 18,
+					"step": 22
+				},
+				{
+					"clip": "1H_Melee_Attack_Chop",
+					"damage": 13,
+					"execution": 3,
+					"remaining_hp": 79,
+					"segment": "follow_cut",
+					"source_frame": 14,
+					"step": 59
+				}
+			],
+			"timelines": {
+				"light_attack": {
+					"clips": [
+						"1H_Melee_Attack_Slice_Horizontal"
+					],
+					"first_frame": 0,
+					"first_step": 4,
+					"frame_count": 38,
+					"last_clip_time": 0.655688229729148,
+					"last_frame": 37,
+					"last_step": 44,
+					"time_restarts": 0
+				},
+				"light_follow": {
+					"clips": [
+						"1H_Melee_Attack_Chop"
+					],
+					"first_frame": 0,
+					"first_step": 45,
+					"frame_count": 46,
+					"last_clip_time": 1.06669998168945,
+					"last_frame": 45,
+					"last_step": 93,
+					"time_restarts": 0
+				}
+			}
+		}
+	],
+	"engine": "4.8-rc (custom_build)",
+	"engine_sha": "a98fd89c1d46bc47857fbf81b1c8a4a4ccd03e28",
+	"input": "Constructed left mouse button events through the released arena's normal input adapter",
+	"passed": true,
+	"pck_sha256": "7123b3ec90f6b4331000a8b74b8acfc2dba112c1bf4456dcd7975a167cdd829d"
+}

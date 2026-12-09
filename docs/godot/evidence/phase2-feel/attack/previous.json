@@ -1,0 +1,251 @@
+{
+	"archive": "CombatDesigner-controls-win64.zip",
+	"archive_sha256": "8e562eaab039d16e46c45387eaaa7b97ab07b1627ff8fc01bb89d7699d40cc01",
+	"cases": [
+		{
+			"active_frames": {
+				"strike_a": [
+					10,
+					11,
+					12,
+					13,
+					14
+				],
+				"strike_b": [
+					30,
+					31,
+					32,
+					33,
+					34
+				]
+			},
+			"attack_entries": [
+				{
+					"behavior": "light_attack",
+					"execution": 2,
+					"step": 4
+				}
+			],
+			"case": "tap",
+			"consumed": [
+				{
+					"input_id": 1,
+					"rule": "start",
+					"step": 4
+				}
+			],
+			"observed_inputs": [
+				{
+					"input_id": 1,
+					"pressed": true,
+					"step": 4
+				},
+				{
+					"input_id": 2,
+					"pressed": false,
+					"step": 5
+				}
+			],
+			"passed": true,
+			"pressed_steps": [
+				4
+			],
+			"released_steps": [
+				5
+			],
+			"settled_hits": [
+				{
+					"clip": "1H_Melee_Attack_Slice_Horizontal",
+					"damage": 8,
+					"execution": 2,
+					"remaining_hp": 92,
+					"segment": "strike_a",
+					"source_frame": 10,
+					"step": 14
+				},
+				{
+					"clip": "1H_Melee_Attack_Slice_Diagonal",
+					"damage": 6,
+					"execution": 2,
+					"remaining_hp": 86,
+					"segment": "strike_b",
+					"source_frame": 30,
+					"step": 37
+				}
+			]
+		},
+		{
+			"active_frames": {
+				"strike_a": [
+					10,
+					11,
+					12,
+					13,
+					14
+				],
+				"strike_b": [
+					30,
+					31,
+					32,
+					33,
+					34
+				]
+			},
+			"attack_entries": [
+				{
+					"behavior": "light_attack",
+					"execution": 2,
+					"step": 4
+				}
+			],
+			"case": "hold",
+			"consumed": [
+				{
+					"input_id": 1,
+					"rule": "start",
+					"step": 4
+				}
+			],
+			"observed_inputs": [
+				{
+					"input_id": 1,
+					"pressed": true,
+					"step": 4
+				},
+				{
+					"input_id": 2,
+					"pressed": false,
+					"step": 64
+				}
+			],
+			"passed": true,
+			"pressed_steps": [
+				4
+			],
+			"released_steps": [
+				64
+			],
+			"settled_hits": [
+				{
+					"clip": "1H_Melee_Attack_Slice_Horizontal",
+					"damage": 8,
+					"execution": 2,
+					"remaining_hp": 92,
+					"segment": "strike_a",
+					"source_frame": 10,
+					"step": 14
+				},
+				{
+					"clip": "1H_Melee_Attack_Slice_Diagonal",
+					"damage": 6,
+					"execution": 2,
+					"remaining_hp": 86,
+					"segment": "strike_b",
+					"source_frame": 30,
+					"step": 37
+				}
+			]
+		},
+		{
+			"active_frames": {
+				"follow_cut": [
+					6,
+					7,
+					8,
+					9,
+					10,
+					11,
+					12
+				],
+				"strike_a": [
+					10,
+					11,
+					12,
+					13,
+					14
+				]
+			},
+			"attack_entries": [
+				{
+					"behavior": "light_attack",
+					"execution": 2,
+					"step": 4
+				},
+				{
+					"behavior": "light_follow",
+					"execution": 3,
+					"step": 24
+				}
+			],
+			"case": "tap_again_in_combo_window",
+			"consumed": [
+				{
+					"input_id": 1,
+					"rule": "start",
+					"step": 4
+				},
+				{
+					"input_id": 3,
+					"rule": "follow",
+					"step": 24
+				}
+			],
+			"observed_inputs": [
+				{
+					"input_id": 1,
+					"pressed": true,
+					"step": 4
+				},
+				{
+					"input_id": 2,
+					"pressed": false,
+					"step": 5
+				},
+				{
+					"input_id": 3,
+					"pressed": true,
+					"step": 24
+				},
+				{
+					"input_id": 4,
+					"pressed": false,
+					"step": 25
+				}
+			],
+			"passed": true,
+			"pressed_steps": [
+				4,
+				24
+			],
+			"released_steps": [
+				5,
+				25
+			],
+			"settled_hits": [
+				{
+					"clip": "1H_Melee_Attack_Slice_Horizontal",
+					"damage": 8,
+					"execution": 2,
+					"remaining_hp": 92,
+					"segment": "strike_a",
+					"source_frame": 10,
+					"step": 14
+				},
+				{
+					"clip": "1H_Melee_Attack_Chop",
+					"damage": 13,
+					"execution": 3,
+					"remaining_hp": 79,
+					"segment": "follow_cut",
+					"source_frame": 6,
+					"step": 31
+				}
+			]
+		}
+	],
+	"engine": "4.8-rc (custom_build)",
+	"engine_sha": "a98fd89c1d46bc47857fbf81b1c8a4a4ccd03e28",
+	"input": "Constructed left mouse button events through the released arena's normal input adapter",
+	"passed": true,
+	"pck_sha256": "d607de315b40c9fe7f193ddcfe66a54b3b592cf101df8aaf0fd6d49956326710"
+}

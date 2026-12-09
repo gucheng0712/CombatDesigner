@@ -1,0 +1,22 @@
+{
+	"engine": {
+		"build": "custom_build",
+		"hash": "a98fd89c1d46bc47857fbf81b1c8a4a4ccd03e28",
+		"hex": 264192,
+		"major": 4,
+		"minor": 8,
+		"patch": 0,
+		"status": "rc",
+		"string": "4.8-rc (custom_build)",
+		"timestamp": 1796241534
+	},
+	"executable": "C:/Users/Administrator/AppData/Local/Temp/CD-controls-input-ffbd5adf712c4a0ebc4f9873e6e7c166/CombatDesigner.exe",
+	"gamepads": [],
+	"image_interval_steps": 20,
+	"pid": 64272,
+	"source": "windows_sendinput",
+	"started": "2026-12-09T22:10:56",
+	"status": "recording",
+	"steps_file": "steps.jsonl",
+	"stick_deadzone": 0.18
+}

@@ -1,0 +1,459 @@
+{
+  "archive_sha256": "8e562eaab039d16e46c45387eaaa7b97ab07b1627ff8fc01bb89d7699d40cc01",
+  "executable_sha256": "fd0e8ae544426b91e09eb66bc015c1cbf345f40e8123058f976c5d0ab20a69ce",
+  "source": "Extracted x64 release game; constructed keyboard, mouse, and gamepad events",
+  "passed": true,
+  "fixed_steps": 645,
+  "checks": {
+    "all_fixed_steps": true,
+    "presentation_uses_executed_logic_frame": true,
+    "jump_attack_fall_land_dodge_guard": true,
+    "air_height_and_recovery": true,
+    "both_light_attack_segments_hit": true,
+    "follow_attack_hits": true,
+    "conditional_finisher_hits": true,
+    "blocked_then_unguarded_impact_have_distinct_poses": true,
+    "hitstop_holds_measured_joints": true,
+    "locked_motion_has_measurable_gait": true,
+    "every_full_or_interrupted_region_has_expected_logic_frames": true,
+    "blade_overlaps_authored_sphere_on_every_active_frame": true,
+    "blade_keeps_moving_between_active_logic_frames": true,
+    "short_window_ends_at_actual_finisher_commit": true
+  },
+  "measures": {
+    "jump_peak_foot_height_m": 1.05921077728271,
+    "hit_steps_and_segments": {
+      "ground_attack": [
+        [
+          14,
+          "strike_a"
+        ],
+        [
+          37,
+          "strike_b"
+        ]
+      ],
+      "combo": [
+        [
+          14,
+          "strike_a"
+        ],
+        [
+          31,
+          "follow_cut"
+        ]
+      ],
+      "special": [
+        [
+          14,
+          "strike_a"
+        ],
+        [
+          37,
+          "strike_b"
+        ],
+        [
+          49,
+          "finisher"
+        ]
+      ]
+    },
+    "guard_then_hurt_steps": [
+      [
+        22,
+        "block"
+      ],
+      [
+        45,
+        "block"
+      ],
+      [
+        92,
+        "hit"
+      ],
+      [
+        115,
+        "hit"
+      ]
+    ],
+    "frozen_samples": 40,
+    "max_frozen_joint_drift_m": 0.0,
+    "max_frozen_body_drift_m": 0.0,
+    "locked_movement": {
+      "travel_m": 2.0053079674437844,
+      "min_facing_dot": 0.9996355655780993,
+      "relative_ankle_swing_m": 0.8672634059022034
+    },
+    "active_window_audit": {
+      "windows": [
+        {
+          "case": "ground_attack",
+          "execution": 2,
+          "region": "strike_a_edge",
+          "logic_frames": [
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "world_steps": [
+            14,
+            18,
+            19,
+            20,
+            21
+          ],
+          "blade_to_center_m": [
+            0.6088046958591489,
+            0.5188684376146677,
+            0.47639152051612726,
+            0.5149230666455845,
+            0.6077199001487147
+          ],
+          "radius_m": 0.64,
+          "overlapping_samples": 5,
+          "successive_local_tip_motion_m": [
+            0.2323051580208105,
+            0.238567391457966,
+            0.24116201896340786,
+            0.1866567053663696
+          ],
+          "total_tip_travel_m": 0.898691273808554
+        },
+        {
+          "case": "ground_attack",
+          "execution": 2,
+          "region": "strike_b_edge",
+          "logic_frames": [
+            30,
+            31,
+            32,
+            33,
+            34
+          ],
+          "world_steps": [
+            37,
+            41,
+            42,
+            43,
+            44
+          ],
+          "blade_to_center_m": [
+            0.5752041923941063,
+            0.3604156346650786,
+            0.1875091655303815,
+            0.31037143179218063,
+            0.5702322003364995
+          ],
+          "radius_m": 0.64,
+          "overlapping_samples": 5,
+          "successive_local_tip_motion_m": [
+            0.2825923110194372,
+            0.2858277572227145,
+            0.2903438588369739,
+            0.2970791011101973
+          ],
+          "total_tip_travel_m": 1.1558430281893228
+        },
+        {
+          "case": "air_guard_dodge",
+          "execution": 5,
+          "region": "air_cut_edge",
+          "logic_frames": [
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11
+          ],
+          "world_steps": [
+            51,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62
+          ],
+          "blade_to_center_m": [
+            0.5752045372767505,
+            0.4704274649261654,
+            0.3604155590047921,
+            0.25591435207672597,
+            0.1875088175841036,
+            0.20894027145222302,
+            0.3103708850586351,
+            0.43858756488156714,
+            0.5702319781375598
+          ],
+          "radius_m": 0.64,
+          "overlapping_samples": 9,
+          "successive_local_tip_motion_m": [
+            0.14110887059589228,
+            0.1420339311642143,
+            0.14284457332877293,
+            0.14354491307586217,
+            0.14414434076761892,
+            0.1466983589073649,
+            0.14867782415568304,
+            0.1489564400211325
+          ],
+          "total_tip_travel_m": 1.158009252016541
+        },
+        {
+          "case": "combo",
+          "execution": 2,
+          "region": "strike_a_edge",
+          "logic_frames": [
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "world_steps": [
+            14,
+            18,
+            19,
+            20,
+            21
+          ],
+          "blade_to_center_m": [
+            0.6088063749890477,
+            0.5188695934975536,
+            0.47639194322677997,
+            0.5149228112304858,
+            0.6077195279925002
+          ],
+          "radius_m": 0.64,
+          "overlapping_samples": 5,
+          "successive_local_tip_motion_m": [
+            0.23230387739021816,
+            0.23856605641550688,
+            0.2411607195030454,
+            0.1866556223672256
+          ],
+          "total_tip_travel_m": 0.898686275675996
+        },
+        {
+          "case": "combo",
+          "execution": 3,
+          "region": "follow_cut_edge",
+          "logic_frames": [
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "world_steps": [
+            31,
+            35,
+            36,
+            37,
+            38,
+            39,
+            40
+          ],
+          "blade_to_center_m": [
+            0.6000505363738663,
+            0.5558231240718358,
+            0.5262898284083776,
+            0.5160528155270093,
+            0.527320543766012,
+            0.5588529183178542,
+            0.6066485085758694
+          ],
+          "radius_m": 0.64,
+          "overlapping_samples": 7,
+          "successive_local_tip_motion_m": [
+            0.12084333635688989,
+            0.12152427603435756,
+            0.12210289401692997,
+            0.12258812583107968,
+            0.12298910013330983,
+            0.12331739893514122
+          ],
+          "total_tip_travel_m": 0.7333651313077082
+        },
+        {
+          "case": "special",
+          "execution": 2,
+          "region": "strike_a_edge",
+          "logic_frames": [
+            10,
+            11,
+            12,
+            13,
+            14
+          ],
+          "world_steps": [
+            14,
+            18,
+            19,
+            20,
+            21
+          ],
+          "blade_to_center_m": [
+            0.6088067726295171,
+            0.5188699017021625,
+            0.4763919314847873,
+            0.5149227052505594,
+            0.6077194250251766
+          ],
+          "radius_m": 0.64,
+          "overlapping_samples": 5,
+          "successive_local_tip_motion_m": [
+            0.23230377718218082,
+            0.2385657252895637,
+            0.2411602055456959,
+            0.18665541596595964
+          ],
+          "total_tip_travel_m": 0.8986851239834001
+        },
+        {
+          "case": "special",
+          "execution": 2,
+          "region": "strike_b_edge",
+          "logic_frames": [
+            30,
+            31
+          ],
+          "world_steps": [
+            37,
+            41
+          ],
+          "blade_to_center_m": [
+            0.5752055960309963,
+            0.36041623249079174
+          ],
+          "radius_m": 0.64,
+          "overlapping_samples": 2,
+          "successive_local_tip_motion_m": [
+            0.2825899792976786
+          ],
+          "total_tip_travel_m": 0.2825899792976786
+        },
+        {
+          "case": "special",
+          "execution": 3,
+          "region": "finisher_edge",
+          "logic_frames": [
+            7,
+            8,
+            9,
+            10,
+            11,
+            12
+          ],
+          "world_steps": [
+            49,
+            53,
+            54,
+            55,
+            56,
+            57
+          ],
+          "blade_to_center_m": [
+            0.6141339395251766,
+            0.557254841080513,
+            0.5153811418167047,
+            0.4946117663567048,
+            0.4905067198265673,
+            0.4837146082216404
+          ],
+          "radius_m": 0.64,
+          "overlapping_samples": 6,
+          "successive_local_tip_motion_m": [
+            0.09954513828892775,
+            0.16868729882528674,
+            0.16929379538975747,
+            0.10677018990795624,
+            0.09036796210759976
+          ],
+          "total_tip_travel_m": 0.634664384519528
+        }
+      ],
+      "total_samples": 44,
+      "overlapping_samples": 44,
+      "min_tip_motion_requirement_m": 0.015,
+      "minimum_tested_tip_motion_m": 0.09036796210759976
+    },
+    "clips_seen": [
+      "1H_Melee_Attack_Chop",
+      "1H_Melee_Attack_Slice_Diagonal",
+      "1H_Melee_Attack_Slice_Horizontal",
+      "1H_Melee_Attack_Stab",
+      "Block_Hit",
+      "Blocking",
+      "Dodge_Forward",
+      "Hit_A",
+      "Idle",
+      "Jump_Idle",
+      "Jump_Land",
+      "Jump_Start",
+      "Running_Strafe_Left",
+      "Walking_Backwards"
+    ]
+  },
+  "controls_movie": {
+    "width": 1152,
+    "height": 648,
+    "r_frame_rate": "60/1",
+    "nb_frames": "683"
+  },
+  "video": {
+    "file": "controls-playtest.mp4",
+    "sha256": "194bde7c38f995a58b608498ec5bc6b16b984fd1cb789395de87988fe8a15f2e",
+    "seconds": 10.133333333333333,
+    "clip_sources": [
+      {
+        "case": "dodge_top_keyboard_(0, -1)",
+        "first_frame": 1,
+        "end_frame_exclusive": 21,
+        "pixel": null
+      },
+      {
+        "case": "aim_top_head",
+        "first_frame": 24,
+        "end_frame_exclusive": 74,
+        "pixel": [
+          644.0,
+          259.0
+        ]
+      },
+      {
+        "case": "aim_top_chest",
+        "first_frame": 77,
+        "end_frame_exclusive": 127,
+        "pixel": [
+          644.0,
+          313.0
+        ]
+      },
+      {
+        "case": "aim_top_ground",
+        "first_frame": 130,
+        "end_frame_exclusive": 180,
+        "pixel": [
+          285.0,
+          483.0
+        ]
+      }
+    ],
+    "capture": "683 originally rendered consecutive frames at 60 fps; selected ranges at half speed with labeled stills. Click rings show test input pixels. No OS input used.",
+    "width": 1152,
+    "height": 744,
+    "r_frame_rate": "60/1",
+    "nb_frames": "608"
+  }
+}

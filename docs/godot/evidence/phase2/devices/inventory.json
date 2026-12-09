@@ -1,0 +1,74 @@
+{
+  "godot": {
+    "display": "Windows",
+    "engine": {
+      "build": "custom_build",
+      "hash": "a98fd89c1d46bc47857fbf81b1c8a4a4ccd03e28",
+      "hex": 264192,
+      "major": 4,
+      "minor": 8,
+      "patch": 0,
+      "status": "rc",
+      "string": "4.8-rc (custom_build)",
+      "timestamp": 1796241534
+    },
+    "executable": "D:/GitRepo/ProjectSNG/GD-SNG/bin/godot.windows.editor.x86_64.exe",
+    "gamepads": [],
+    "os": "Windows",
+    "recorded_at": "2026-12-09T20:50:13"
+  },
+  "windows": [
+    {
+      "Class": "Keyboard",
+      "FriendlyName": "HID Keyboard Device",
+      "Status": "OK"
+    },
+    {
+      "Class": "Keyboard",
+      "FriendlyName": "HID Keyboard Device",
+      "Status": "OK"
+    },
+    {
+      "Class": "Keyboard",
+      "FriendlyName": "HID Keyboard Device",
+      "Status": "OK"
+    },
+    {
+      "Class": "Mouse",
+      "FriendlyName": "HID-compliant mouse",
+      "Status": "OK"
+    }
+  ],
+  "technique": "Godot GUI input enumeration plus present Windows PnP devices",
+  "interpretation": "Presence alone does not prove physical operation.",
+  "final_release_recheck": {
+    "checked_at": "2026-12-09T21:07:59.2857941+08:00",
+    "game_session": "2026-12-09T21:07:29",
+    "game_end": "2026-12-09T21:07:34",
+    "godot_at_open": [],
+    "godot_at_close": [],
+    "windows_matching_input_devices": [
+      {
+        "Class": "Keyboard",
+        "FriendlyName": "HID Keyboard Device",
+        "Status": "OK"
+      },
+      {
+        "Class": "Keyboard",
+        "FriendlyName": "HID Keyboard Device",
+        "Status": "OK"
+      },
+      {
+        "Class": "Keyboard",
+        "FriendlyName": "HID Keyboard Device",
+        "Status": "OK"
+      },
+      {
+        "Class": "Mouse",
+        "FriendlyName": "HID-compliant mouse",
+        "Status": "OK"
+      }
+    ],
+    "source": "Present PnP Keyboard and Mouse classes and controller/gamepad model/category name filter. The release also enumerates mapped devices at open and close."
+  }
+}

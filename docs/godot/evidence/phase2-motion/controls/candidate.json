@@ -1,0 +1,637 @@
+{
+	"cases": [
+		{
+			"camera": "top",
+			"cursor_height_m": 0.0,
+			"facing_error_deg": 0.098348127312745,
+			"first_damage_ticks_after_press": 10,
+			"ground_point_offset_m": 0.00480468710884452,
+			"locked": false,
+			"pixel": [
+				644.0,
+				387.0
+			],
+			"rival_health": 86
+		},
+		{
+			"camera": "top",
+			"cursor_height_m": 0.0,
+			"facing_error_deg": 0.00000136906401219311,
+			"first_damage_ticks_after_press": 10,
+			"ground_point_offset_m": 0.00480468710884452,
+			"locked": true,
+			"pixel": [
+				644.0,
+				387.0
+			],
+			"rival_health": 86
+		},
+		{
+			"camera": "top",
+			"cursor_height_m": 0.9,
+			"facing_error_deg": 39.834513598066,
+			"first_damage_ticks_after_press": 10,
+			"ground_point_offset_m": 1.01948142051697,
+			"locked": false,
+			"pixel": [
+				644.0,
+				313.0
+			],
+			"rival_health": 86
+		},
+		{
+			"camera": "top",
+			"cursor_height_m": 0.9,
+			"facing_error_deg": 0.00000136906431752636,
+			"first_damage_ticks_after_press": 10,
+			"ground_point_offset_m": 1.01948142051697,
+			"locked": true,
+			"pixel": [
+				644.0,
+				313.0
+			],
+			"rival_health": 86
+		},
+		{
+			"camera": "top",
+			"cursor_height_m": 1.55,
+			"facing_error_deg": 55.641097884755,
+			"first_damage_ticks_after_press": -1,
+			"ground_point_offset_m": 1.76490831375122,
+			"locked": false,
+			"pixel": [
+				644.0,
+				259.0
+			],
+			"rival_health": 100
+		},
+		{
+			"camera": "top",
+			"cursor_height_m": 1.55,
+			"facing_error_deg": 0.0,
+			"first_damage_ticks_after_press": 10,
+			"ground_point_offset_m": 1.76490831375122,
+			"locked": true,
+			"pixel": [
+				644.0,
+				259.0
+			],
+			"rival_health": 86
+		},
+		{
+			"camera": "follow",
+			"cursor_height_m": 0.0,
+			"facing_error_deg": 0.145355083336253,
+			"first_damage_ticks_after_press": 10,
+			"ground_point_offset_m": 0.00337252556346357,
+			"locked": false,
+			"pixel": [
+				534.0,
+				392.0
+			],
+			"rival_health": 86
+		},
+		{
+			"camera": "follow",
+			"cursor_height_m": 0.0,
+			"facing_error_deg": 0.0,
+			"first_damage_ticks_after_press": 10,
+			"ground_point_offset_m": 0.00337252556346357,
+			"locked": true,
+			"pixel": [
+				534.0,
+				392.0
+			],
+			"rival_health": 86
+		},
+		{
+			"camera": "follow",
+			"cursor_height_m": 0.9,
+			"facing_error_deg": 22.6425688722125,
+			"first_damage_ticks_after_press": 10,
+			"ground_point_offset_m": 3.27559208869934,
+			"locked": false,
+			"pixel": [
+				532.0,
+				290.0
+			],
+			"rival_health": 86
+		},
+		{
+			"camera": "follow",
+			"cursor_height_m": 0.9,
+			"facing_error_deg": 0.00000136906533530385,
+			"first_damage_ticks_after_press": 10,
+			"ground_point_offset_m": 3.27559208869934,
+			"locked": true,
+			"pixel": [
+				532.0,
+				290.0
+			],
+			"rival_health": 86
+		},
+		{
+			"camera": "follow",
+			"cursor_height_m": 1.55,
+			"facing_error_deg": 27.7221464070051,
+			"first_damage_ticks_after_press": 10,
+			"ground_point_offset_m": 9.62013244628906,
+			"locked": false,
+			"pixel": [
+				531.0,
+				211.0
+			],
+			"rival_health": 86
+		},
+		{
+			"camera": "follow",
+			"cursor_height_m": 1.55,
+			"facing_error_deg": 0.00000136906553885935,
+			"first_damage_ticks_after_press": 10,
+			"ground_point_offset_m": 9.62013244628906,
+			"locked": true,
+			"pixel": [
+				531.0,
+				211.0
+			],
+			"rival_health": 86
+		}
+	],
+	"engine": "4.8-rc (custom_build)",
+	"errors": [],
+	"input": "constructed Godot mouse/key events",
+	"locked_back_input_dodge": {
+		"displacement_along_move_key_m": -1.09999990463257,
+		"displacement_toward_target_m": 1.09999990463257,
+		"entered_dodge": true,
+		"keys": "Q then S+Shift",
+		"steps": 16
+	},
+	"locked_movement": [
+		{
+			"distance_m": 0.586666643619537,
+			"from_initial_facing_forward_m": 0.586666703224182,
+			"from_initial_facing_right_m": -0.0000000298023223876953,
+			"key": "W",
+			"max_facing_error_vs_target_at_sampling_deg": 0.00000217984755114829,
+			"poses_in_actor_space": [
+				{
+					"clip": "Running_A",
+					"left": [
+						-0.155322685837746,
+						0.122638799250126,
+						0.0871623307466507
+					],
+					"right": [
+						0.130428999662399,
+						0.111418180167675,
+						-0.0404748544096947
+					]
+				},
+				{
+					"clip": "Running_A",
+					"left": [
+						-0.132109880447388,
+						0.198805212974548,
+						0.137368902564049
+					],
+					"right": [
+						0.123506352305412,
+						0.15695732831955,
+						-0.153003603219986
+					]
+				},
+				{
+					"clip": "Running_A",
+					"left": [
+						-0.123080402612686,
+						0.246083155274391,
+						0.161455750465393
+					],
+					"right": [
+						0.123080402612686,
+						0.194117397069931,
+						-0.21065391600132
+					]
+				},
+				{
+					"clip": "Running_A",
+					"left": [
+						-0.123080410063267,
+						0.243798986077309,
+						0.173756629228592
+					],
+					"right": [
+						0.123080380260944,
+						0.189793765544891,
+						-0.219247400760651
+					]
+				},
+				{
+					"clip": "Running_A",
+					"left": [
+						-0.123080395162106,
+						0.242200464010239,
+						0.183242246508598
+					],
+					"right": [
+						0.123080380260944,
+						0.177625387907028,
+						-0.230192124843597
+					]
+				},
+				{
+					"clip": "Running_A",
+					"left": [
+						-0.123080395162106,
+						0.241153299808502,
+						0.187401175498962
+					],
+					"right": [
+						0.123080387711525,
+						0.163668856024742,
+						-0.240383684635162
+					]
+				},
+				{
+					"clip": "Running_A",
+					"left": [
+						-0.123080402612686,
+						0.240878880023956,
+						0.18864181637764
+					],
+					"right": [
+						0.123080372810364,
+						0.159987792372704,
+						-0.242702782154083
+					]
+				},
+				{
+					"clip": "Running_A",
+					"left": [
+						-0.123080395162106,
+						0.240585699677467,
+						0.187479555606842
+					],
+					"right": [
+						0.123080380260944,
+						0.155629888176918,
+						-0.234713971614838
+					]
+				}
+			],
+			"steps": 8,
+			"travel_error_deg": 0.00000291059184632239
+		},
+		{
+			"distance_m": 0.586666643619537,
+			"from_initial_facing_forward_m": -0.586666703224182,
+			"from_initial_facing_right_m": 0.0000000149011611938477,
+			"key": "S",
+			"max_facing_error_vs_target_at_sampling_deg": 0.00000170187420072895,
+			"poses_in_actor_space": [
+				{
+					"clip": "Walking_Backwards",
+					"left": [
+						-0.155970841646194,
+						0.119730830192566,
+						0.0643204003572464
+					],
+					"right": [
+						0.13371354341507,
+						0.102098748087883,
+						0.0276809632778168
+					]
+				},
+				{
+					"clip": "Walking_Backwards",
+					"left": [
+						-0.131207600235939,
+						0.172939240932465,
+						0.0969308912754059
+					],
+					"right": [
+						0.125918090343475,
+						0.0990984514355659,
+						0.0174458473920822
+					]
+				},
+				{
+					"clip": "Walking_Backwards",
+					"left": [
+						-0.123080417513847,
+						0.194532856345177,
+						0.0907774567604065
+					],
+					"right": [
+						0.123080417513847,
+						0.103463917970657,
+						-0.039194256067276
+					]
+				},
+				{
+					"clip": "Walking_Backwards",
+					"left": [
+						-0.123080402612686,
+						0.179100915789604,
+						0.11696195602417
+					],
+					"right": [
+						0.123080402612686,
+						0.10580163449049,
+						-0.0899964869022369
+					]
+				},
+				{
+					"clip": "Walking_Backwards",
+					"left": [
+						-0.123080395162106,
+						0.143202975392342,
+						0.155062317848206
+					],
+					"right": [
+						0.123080410063267,
+						0.11532386392355,
+						-0.0955297350883484
+					]
+				},
+				{
+					"clip": "Walking_Backwards",
+					"left": [
+						-0.123080410063267,
+						0.107447430491447,
+						0.166495859622955
+					],
+					"right": [
+						0.123080410063267,
+						0.175342425704002,
+						-0.0830092132091522
+					]
+				},
+				{
+					"clip": "Walking_Backwards",
+					"left": [
+						-0.123080395162106,
+						0.0989512726664543,
+						0.147885322570801
+					],
+					"right": [
+						0.123080402612686,
+						0.226141855120659,
+						-0.10809987783432
+					]
+				},
+				{
+					"clip": "Walking_Backwards",
+					"left": [
+						-0.123080402612686,
+						0.0990633815526962,
+						0.126750230789185
+					],
+					"right": [
+						0.123080410063267,
+						0.22746068239212,
+						-0.1100854575634
+					]
+				}
+			],
+			"steps": 8,
+			"travel_error_deg": 0.00000145529592316119
+		},
+		{
+			"distance_m": 0.586666643619537,
+			"from_initial_facing_forward_m": 0.0,
+			"from_initial_facing_right_m": -0.586666703224182,
+			"key": "A",
+			"max_facing_error_vs_target_at_sampling_deg": 0.000000975527213235264,
+			"poses_in_actor_space": [
+				{
+					"clip": "Running_Strafe_Left",
+					"left": [
+						-0.122515723109245,
+						0.120483785867691,
+						0.12850883603096
+					],
+					"right": [
+						0.115876317024231,
+						0.113469742238522,
+						-0.0720812380313873
+					]
+				},
+				{
+					"clip": "Running_Strafe_Left",
+					"left": [
+						0.00687463581562042,
+						0.198181107640266,
+						0.191377177834511
+					],
+					"right": [
+						-0.0162170082330704,
+						0.158431947231293,
+						-0.194508478045464
+					]
+				},
+				{
+					"clip": "Running_Strafe_Left",
+					"left": [
+						0.0783011466264725,
+						0.246109917759895,
+						0.187305361032486
+					],
+					"right": [
+						-0.120886251330376,
+						0.194123059511185,
+						-0.211920499801636
+					]
+				},
+				{
+					"clip": "Running_Strafe_Left",
+					"left": [
+						0.0889460146427155,
+						0.243809327483177,
+						0.193462699651718
+					],
+					"right": [
+						-0.128486782312393,
+						0.189347103238106,
+						-0.216363430023193
+					]
+				},
+				{
+					"clip": "Running_Strafe_Left",
+					"left": [
+						0.0971488356590271,
+						0.242207452654839,
+						0.198208928108215
+					],
+					"right": [
+						-0.137247383594513,
+						0.178689420223236,
+						-0.221344813704491
+					]
+				},
+				{
+					"clip": "Running_Strafe_Left",
+					"left": [
+						0.100750088691711,
+						0.241160333156586,
+						0.20028817653656
+					],
+					"right": [
+						-0.142269551753998,
+						0.171647503972054,
+						-0.223891586065292
+					]
+				},
+				{
+					"clip": "Running_Strafe_Left",
+					"left": [
+						0.101801693439484,
+						0.240883022546768,
+						0.200920134782791
+					],
+					"right": [
+						-0.142622888088226,
+						0.171191692352295,
+						-0.223824828863144
+					]
+				},
+				{
+					"clip": "Running_Strafe_Left",
+					"left": [
+						0.100784301757812,
+						0.240588843822479,
+						0.200344100594521
+					],
+					"right": [
+						-0.135684907436371,
+						0.1676075309515,
+						-0.219773858785629
+					]
+				}
+			],
+			"steps": 8,
+			"travel_error_deg": 0.0
+		},
+		{
+			"distance_m": 0.586666643619537,
+			"from_initial_facing_forward_m": 0.0,
+			"from_initial_facing_right_m": 0.586666703224182,
+			"key": "D",
+			"max_facing_error_vs_target_at_sampling_deg": 0.00000194977121260096,
+			"poses_in_actor_space": [
+				{
+					"clip": "Running_Strafe_Right",
+					"left": [
+						-0.174765557050705,
+						0.125043720006943,
+						0.0395178571343422
+					],
+					"right": [
+						0.136774614453316,
+						0.109591327607632,
+						-0.00714721158146858
+					]
+				},
+				{
+					"clip": "Running_Strafe_Right",
+					"left": [
+						-0.190366491675377,
+						0.20024462044239,
+						0.00157195050269365
+					],
+					"right": [
+						0.196834519505501,
+						0.155783280730247,
+						-0.0260238088667393
+					]
+				},
+				{
+					"clip": "Running_Strafe_Right",
+					"left": [
+						-0.202434837818146,
+						0.247039288282394,
+						-0.0252719651907682
+					],
+					"right": [
+						0.243956059217453,
+						0.194454222917557,
+						0.00126649439334869
+					]
+				},
+				{
+					"clip": "Running_Strafe_Right",
+					"left": [
+						-0.213310122489929,
+						0.245053365826607,
+						-0.0189798083156347
+					],
+					"right": [
+						0.251077979803085,
+						0.191261678934097,
+						-0.00286568701267242
+					]
+				},
+				{
+					"clip": "Running_Strafe_Right",
+					"left": [
+						-0.220638647675514,
+						0.24267004430294,
+						-0.0147370807826519
+					],
+					"right": [
+						0.25998517870903,
+						0.180557161569595,
+						-0.00799809396266937
+					]
+				},
+				{
+					"clip": "Running_Strafe_Right",
+					"left": [
+						-0.223869502544403,
+						0.241189330816269,
+						-0.0128716491162777
+					],
+					"right": [
+						0.268484264612198,
+						0.166663631796837,
+						-0.0129052326083183
+					]
+				},
+				{
+					"clip": "Running_Strafe_Right",
+					"left": [
+						-0.22489607334137,
+						0.240860313177109,
+						-0.0122538655996323
+					],
+					"right": [
+						0.272898554801941,
+						0.158337041735649,
+						-0.0154815465211868
+					]
+				},
+				{
+					"clip": "Running_Strafe_Right",
+					"left": [
+						-0.223933458328247,
+						0.240620106458664,
+						-0.0127982795238495
+					],
+					"right": [
+						0.266805708408356,
+						0.151868775486946,
+						-0.0119757354259491
+					]
+				}
+			],
+			"steps": 8,
+			"travel_error_deg": 0.0
+		}
+	],
+	"pck_sha256": "435ea690aed229595b6bf57d19491b40a42f1e32267311b1ba7b7433ddc43fdd",
+	"viewport_px": [
+		1152,
+		648
+	]
+}

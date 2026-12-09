@@ -1,0 +1,17 @@
+{
+  "source": "Windows SendInput, software-generated OS input",
+  "physical_operation": "pending",
+  "executable": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-motion-preview-8559e81b48cd4de1af9be8f79a8007ab\\release\\CombatDesigner.exe",
+  "sha256": "fd0e8ae544426b91e09eb66bc015c1cbf345f40e8123058f976c5d0ab20a69ce",
+  "pck_sha256": {
+    "CombatDesigner.pck": "435ea690aed229595b6bf57d19491b40a42f1e32267311b1ba7b7433ddc43fdd"
+  },
+  "release_zip": "CombatDesigner-phase2-win64.zip",
+  "release_zip_sha256": "b2dd31459e82fd7de69789fc1ad067d0236c3e94b77a9b9c2bb186d3b6fa0396",
+  "captured_samples": 0,
+  "images": 1,
+  "pass": false,
+  "error": "Game window lost foreground ownership. Stopped all injected input.",
+  "markers": [],
+  "checks": {}
+}

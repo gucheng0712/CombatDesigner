@@ -1,0 +1,20 @@
+{
+  "engine_version": "4.8.rc.custom_build.a98fd89c1",
+  "template_version": "4.8.rc.custom_build.a98fd89c1",
+  "mode": "release",
+  "architecture": "x86_64",
+  "editor": "D:\\GitRepo\\ProjectSNG\\GD-SNG\\bin\\godot.windows.editor.x86_64.console.exe",
+  "editor_sha256": "B17FB3AB52F61F452897807F0E05B4A0C0BF2220B9BEDA11A9A5357182D0DFBC",
+  "template": "D:\\GitRepo\\ProjectSNG\\GD-SNG\\bin\\godot.windows.template_release.x86_64.exe",
+  "template_sha256": "FD0E8AE544426B91E09EB66BC015C1CBF345F40E8123058F976C5D0AB20A69CE",
+  "d3d12_core_sha256": "560F9574372A52AB66AD95EE1222F1EB4C9F6161D8F6B7B025D89F684B07246C",
+  "preset": "Phase 2 Windows x86_64",
+  "preset_sha256": "4B4D991458745459DF473C9E12AE8874EED4F29B85DDB56576FA5F88209F2EF0",
+  "project_git_head": "4091e1bc33baa7bed68a39d5108a03a9de37da86",
+  "gd_sng_git_head": "a98fd89c1d46bc47857fbf81b1c8a4a4ccd03e28",
+  "published_directory": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-export-0f9c8ed3fe834a82b47216dfad074738\\published",
+  "archive_name": "CombatDesigner-phase2-win64.zip",
+  "archive_sha256": "A42004CAEFAC8F81CD93654738558BC2B9DA089AA6BBC92E5F5CAC5163A68274",
+  "project_files_sha256": "3F18894842F063AB835AC6C505207D369D6B744F6CD4DFCD489BD2974D099A4A",
+  "project_file_count": 91
+}

@@ -1,0 +1,308 @@
+{
+	"checks": [
+		{
+			"check": "back",
+			"evidence": {
+				"actual_displacement": [
+					0.0,
+					0.0,
+					2.39999985694885
+				],
+				"distance_m": 2.39999985694885,
+				"end_facing": [
+					1.0,
+					0.0,
+					0.0000000437113882867379
+				],
+				"first_axis": [
+					0.0,
+					0.0,
+					1.0
+				],
+				"input": [
+					0.0,
+					0.0,
+					1.0
+				],
+				"post_start_controls": {
+					"aim": [
+						1.0,
+						0.0,
+						0.0
+					],
+					"move": [
+						-1.0,
+						0.0,
+						0.0
+					]
+				}
+			},
+			"passed": true
+		},
+		{
+			"check": "diagonal_partial_stick",
+			"evidence": {
+				"actual_displacement": [
+					1.697056889534,
+					0.0,
+					1.69705665111542
+				],
+				"distance_m": 2.40000057220459,
+				"end_facing": [
+					1.0,
+					0.0,
+					0.0000000437113882867379
+				],
+				"first_axis": [
+					0.707106828689575,
+					0.0,
+					0.707106828689575
+				],
+				"input": [
+					0.300000011920929,
+					0.0,
+					0.300000011920929
+				],
+				"post_start_controls": {
+					"aim": [
+						1.0,
+						0.0,
+						0.0
+					],
+					"move": [
+						-1.0,
+						0.0,
+						0.0
+					]
+				}
+			},
+			"passed": true
+		},
+		{
+			"check": "neutral",
+			"evidence": {
+				"actual_displacement": [
+					0.0,
+					0.0,
+					-2.39999985694885
+				],
+				"distance_m": 2.39999985694885,
+				"end_facing": [
+					1.0,
+					0.0,
+					0.0000000437113882867379
+				],
+				"first_axis": [
+					0.0,
+					0.0,
+					-1.0
+				],
+				"input": [
+					0.0,
+					0.0,
+					0.0
+				],
+				"post_start_controls": {
+					"aim": [
+						1.0,
+						0.0,
+						0.0
+					],
+					"move": [
+						-1.0,
+						0.0,
+						0.0
+					]
+				}
+			},
+			"passed": true
+		},
+		{
+			"check": "wall",
+			"evidence": {
+				"actual_displacement": [
+					-0.79938793182373,
+					0.0,
+					0.0000000000573118844049425
+				],
+				"distance_m": 0.79938793182373,
+				"end_facing": [
+					1.0,
+					0.0,
+					0.0000000437113882867379
+				],
+				"first_axis": [
+					-1.0,
+					0.0,
+					0.0
+				],
+				"input": [
+					-1.0,
+					0.0,
+					0.0
+				],
+				"post_start_controls": {
+					"aim": [
+						1.0,
+						0.0,
+						0.0
+					],
+					"move": [
+						-1.0,
+						0.0,
+						0.0
+					]
+				}
+			},
+			"passed": true
+		},
+		{
+			"check": "buffered_cancel",
+			"evidence": {
+				"actual_displacement": [
+					0.0,
+					0.0,
+					2.40000009536743
+				],
+				"commit_step": 22,
+				"executed_steps": 16,
+				"last_axis": [
+					0.0,
+					0.0,
+					1.0
+				],
+				"pressed_step": 20,
+				"was_frozen": false
+			},
+			"passed": true
+		},
+		{
+			"check": "freeze_buffered_cancel",
+			"evidence": {
+				"actual_displacement": [
+					0.0,
+					0.0,
+					2.40000009536743
+				],
+				"commit_step": 25,
+				"executed_steps": 16,
+				"last_axis": [
+					0.0,
+					0.0,
+					1.0
+				],
+				"pressed_step": 13,
+				"was_frozen": true
+			},
+			"passed": true
+		},
+		{
+			"check": "press_aim_free_and_buffered",
+			"evidence": {
+				"current_pointer": [
+					-1.0,
+					0.0,
+					0.0
+				],
+				"follow_facing": [
+					-0.0000000874227765734759,
+					0.0,
+					1.0
+				],
+				"initial_facing": [
+					1.0,
+					0.0,
+					0.0000000437113882867379
+				]
+			},
+			"passed": true
+		},
+		{
+			"check": "buffered_clicked_target_hero_attacks",
+			"evidence": {
+				"facing_after_second_target_move": [
+					-0.0000000874227765734759,
+					0.0,
+					1.0
+				],
+				"facing_at_start": [
+					-0.0000000874227765734759,
+					0.0,
+					1.0
+				],
+				"target_at_press": [
+					0.0,
+					0.0,
+					-1.0
+				],
+				"target_direction_at_start": [
+					0.0,
+					0.0,
+					1.0
+				],
+				"target_unavailable": false
+			},
+			"passed": true
+		},
+		{
+			"check": "buffered_clicked_target_rival_attacks",
+			"evidence": {
+				"facing_after_second_target_move": [
+					0.000000000757410245633139,
+					0.0,
+					-1.0
+				],
+				"facing_at_start": [
+					0.000000000757410245633139,
+					0.0,
+					-1.0
+				],
+				"target_at_press": [
+					0.0,
+					0.0,
+					1.0
+				],
+				"target_direction_at_start": [
+					0.000000000757410245633139,
+					0.0,
+					-1.0
+				],
+				"target_unavailable": false
+			},
+			"passed": true
+		},
+		{
+			"check": "buffered_clicked_target_unavailable",
+			"evidence": {
+				"facing_after_second_target_move": [
+					0.0,
+					0.0,
+					-1.0
+				],
+				"facing_at_start": [
+					0.0,
+					0.0,
+					-1.0
+				],
+				"target_at_press": [
+					0.0,
+					0.0,
+					-1.0
+				],
+				"target_direction_at_start": [
+					0.0,
+					0.0,
+					1.0
+				],
+				"target_unavailable": true
+			},
+			"passed": true
+		}
+	],
+	"editor_build": false,
+	"engine": "4.8-rc (custom_build)",
+	"executable": "C:/Users/Administrator/AppData/Local/Temp/CombatDesigner-P2-qyfs10rj/release/CombatDesigner.exe",
+	"passed": true,
+	"physics_hz": 60,
+	"tolerance_m": 0.001
+}

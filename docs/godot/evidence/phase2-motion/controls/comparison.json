@@ -1,0 +1,69 @@
+{
+  "passed": true,
+  "method": "Same GD-SNG editor binary loads the PCK extracted from each Windows ZIP, and runs the same external GDScript. Constructed window coordinates, no physical input.",
+  "engine_binary": "D:/GitRepo/ProjectSNG/GD-SNG/bin/godot.windows.editor.x86_64.console.exe",
+  "reproduction": "For each extracted ZIP, from the repository root pass --headless --fixed-fps 60 --main-pack <absolute CombatDesigner.pck> --script <absolute combat-designer/tests/phase2/aim_probe.gd> -- --aim-report=<absolute output.json> --source-pck=<same absolute CombatDesigner.pck>. The runner creates a 1152x648 camera viewport in headless mode, injects actual Godot input event classes and advances the playable arena in physics frames.",
+  "script": "combat-designer/tests/phase2/aim_probe.gd",
+  "physics_hz": 60,
+  "viewport_px": [
+    1152,
+    648
+  ],
+  "versions": {
+    "baseline": {
+      "archive": "a42004caefac8f81cd93654738558bc2b9da089aa6bbc92e5f5cac5163a68274",
+      "pck": "8a66424879c63586dbe3f309a88b809f3a80377f6b2aa9e406df323d26c619a1"
+    },
+    "candidate": {
+      "archive": "b2dd31459e82fd7de69789fc1ad067d0236c3e94b77a9b9c2bb186d3b6fa0396",
+      "pck": "435ea690aed229595b6bf57d19491b40a42f1e32267311b1ba7b7433ddc43fdd"
+    }
+  },
+  "equal_aim_cases": 12,
+  "equal_locked_movement_cases": 4,
+  "equal_dodge_cases": 1,
+  "input_outcome_fields": "mouse pixel, projected ground offset, facing error, first damage step and final health; movement distance and facing; dodge direction and distance",
+  "gait_measurement": "Maximum per-frame distance between corresponding foot points in actor-local space over 8 ticks. Compared within each version. Baseline uses boot centers, candidate uses ankles.",
+  "baseline_gait": {
+    "clips": {
+      "W": [
+        "legacy"
+      ],
+      "S": [
+        "legacy"
+      ],
+      "A": [
+        "legacy"
+      ],
+      "D": [
+        "legacy"
+      ]
+    },
+    "max_foot_difference_m": {
+      "WS": 4.470348332885158e-08,
+      "AD": 9.424321834285317e-08,
+      "WD": 5.960464399823451e-08
+    }
+  },
+  "candidate_gait": {
+    "clips": {
+      "W": [
+        "Running_A"
+      ],
+      "S": [
+        "Walking_Backwards"
+      ],
+      "A": [
+        "Running_Strafe_Left"
+      ],
+      "D": [
+        "Running_Strafe_Right"
+      ]
+    },
+    "max_foot_difference_m": {
+      "WS": 0.1939496539246738,
+      "AD": 0.4650056288272464,
+      "WD": 0.27217219284024435
+    }
+  }
+}

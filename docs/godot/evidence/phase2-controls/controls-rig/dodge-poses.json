@@ -1,0 +1,84 @@
+{
+	"engine": "4.8-rc (custom_build)",
+	"errors": [],
+	"frame7_max_joint_distance_m": {
+		"forward/backward": 0.228203952312469,
+		"left/right": 0.249730139970779
+	},
+	"lanes": {
+		"backward": {
+			"clip": "Dodge_Backward",
+			"frames": 16,
+			"freeze_drift_m": 0.0,
+			"local_hip_delta": [
+				0.0000000111758708953857,
+				-0.00391986966133118,
+				0.123962946236134
+			],
+			"max_joint_motion_per_frame_m": 0.0999521538615227,
+			"time_end": 0.400000005960464
+		},
+		"diagonal": {
+			"clip": "Dodge_Backward",
+			"frames": 16,
+			"freeze_drift_m": 0.0,
+			"local_hip_delta": [
+				0.0000000111758708953857,
+				-0.00391986966133118,
+				0.123962946236134
+			],
+			"max_joint_motion_per_frame_m": 0.0999520048499107,
+			"time_end": 0.400000005960464
+		},
+		"forward": {
+			"clip": "Dodge_Forward",
+			"frames": 16,
+			"freeze_drift_m": 0.0,
+			"local_hip_delta": [
+				-0.00000000558793544769287,
+				0.0,
+				-0.0596857778728008
+			],
+			"max_joint_motion_per_frame_m": 0.152267962694168,
+			"time_end": 0.400000005960464
+		},
+		"left": {
+			"clip": "Dodge_Left",
+			"frames": 16,
+			"freeze_drift_m": 0.0,
+			"local_hip_delta": [
+				-0.137959688901901,
+				-0.0279977321624756,
+				0.0000000149011611938477
+			],
+			"max_joint_motion_per_frame_m": 0.10243259370327,
+			"time_end": 0.400000005960464
+		},
+		"neutral": {
+			"clip": "Dodge_Forward",
+			"frames": 16,
+			"freeze_drift_m": 0.0,
+			"local_hip_delta": [
+				-0.00000000558793544769287,
+				0.0,
+				-0.0596857778728008
+			],
+			"max_joint_motion_per_frame_m": 0.152267724275589,
+			"time_end": 0.400000005960464
+		},
+		"right": {
+			"clip": "Dodge_Right",
+			"frames": 16,
+			"freeze_drift_m": 0.0,
+			"local_hip_delta": [
+				0.137959688901901,
+				-0.0279977321624756,
+				-0.00000000745058059692383
+			],
+			"max_joint_motion_per_frame_m": 0.0831903219223022,
+			"time_end": 0.400000005960464
+		}
+	},
+	"passed": true,
+	"test": "Headless editor, live runtime mesh; 1.27-radian actor yaw; changing direction after frame 0"
+}
