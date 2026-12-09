@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/phase2/device_probe.gd" id="script"]
+
+[node name="EquivalentDeviceIntents" type="Node"]
+script = ExtResource("script")
