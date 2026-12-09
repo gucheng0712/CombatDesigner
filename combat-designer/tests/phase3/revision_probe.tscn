@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://tests/phase3/revision_probe.gd" id="probe"]
+
+[node name="RevisionProbe" type="Node"]
+script = ExtResource("probe")
