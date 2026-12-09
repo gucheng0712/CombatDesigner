@@ -1,0 +1,67 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="behavior_def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="behavior_track"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_transition.gd" id="behavior_transition"]
+
+[sub_resource type="Resource" id="strike_a"]
+script = ExtResource("behavior_track")
+track_id = &"strike_a"
+kind = &"attack"
+start_frame = 10
+end_frame = 15
+
+[sub_resource type="Resource" id="strike_b"]
+script = ExtResource("behavior_track")
+track_id = &"strike_b"
+kind = &"attack"
+start_frame = 30
+end_frame = 35
+
+[sub_resource type="Resource" id="swing"]
+script = ExtResource("behavior_track")
+track_id = &"swing"
+kind = &"event"
+start_frame = 10
+end_frame = 11
+
+[sub_resource type="Resource" id="follow"]
+script = ExtResource("behavior_track")
+track_id = &"follow_window"
+kind = &"window"
+start_frame = 15
+end_frame = 40
+
+[sub_resource type="Resource" id="cancel_window"]
+script = ExtResource("behavior_track")
+track_id = &"cancel_window"
+kind = &"window"
+start_frame = 20
+end_frame = 40
+
+[sub_resource type="Resource" id="follow_rule"]
+script = ExtResource("behavior_transition")
+rule_id = &"follow"
+intent = &"attack"
+target = &"light_follow"
+window_id = &"follow_window"
+priority = 10
+cost = 0
+
+[sub_resource type="Resource" id="dodge"]
+script = ExtResource("behavior_transition")
+rule_id = &"dodge"
+intent = &"dodge"
+target = &"dodge"
+window_id = &"cancel_window"
+priority = 20
+cost = 8
+
+[resource]
+script = ExtResource("behavior_def")
+behavior_id = &"light_attack"
+schema_version = 1
+frame_count = 40
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("strike_a"), SubResource("strike_b"), SubResource("swing"), SubResource("follow"), SubResource("cancel_window")])
+transitions = Array[Resource]([SubResource("follow_rule"), SubResource("dodge")])

@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://samples/phase3/authoring_lab.gd" id="lab"]
+
+[node name="AuthoringCourtyard" type="Node3D"]
+script = ExtResource("lab")

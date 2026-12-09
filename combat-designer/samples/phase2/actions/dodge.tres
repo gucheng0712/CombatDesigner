@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+
+[sub_resource type="Curve" id="travel"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Resource" id="t_invulnerable"]
+script = ExtResource("track")
+track_id = &"invulnerable"
+kind = &"effect"
+start_frame = 0
+end_frame = 6
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"dodge"
+frame_count = 16
+end_behavior = &"idle"
+motion_distance = 2.4
+motion_uses_input = true
+turn_during_action = true
+motion_curve = SubResource("travel")
+tracks = Array[Resource]([SubResource("t_invulnerable")])

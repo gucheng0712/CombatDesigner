@@ -1,0 +1,39 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+
+[sub_resource type="Resource" id="area_air_cut"]
+script = ExtResource("region")
+region_id = &"air_cut_edge"
+offset = Vector3(0, 0.96, -1.15)
+radius = 0.64
+damage = 11
+interrupt = true
+attacker_freeze = 3
+target_freeze = 4
+block_cost = 6
+
+[sub_resource type="Resource" id="t_air_cut"]
+script = ExtResource("track")
+track_id = &"air_cut"
+kind = &"attack"
+start_frame = 3
+end_frame = 12
+regions = Array[Resource]([SubResource("area_air_cut")])
+
+[sub_resource type="Resource" id="t_air_swing"]
+script = ExtResource("track")
+track_id = &"air_swing"
+kind = &"event"
+start_frame = 3
+end_frame = 4
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"air_attack"
+frame_count = 18
+end_behavior = &"fall"
+landing_behavior = &"land"
+tracks = Array[Resource]([SubResource("t_air_cut"), SubResource("t_air_swing")])

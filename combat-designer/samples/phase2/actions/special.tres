@@ -1,0 +1,45 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+
+[sub_resource type="Curve" id="travel"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Resource" id="area_finisher"]
+script = ExtResource("region")
+region_id = &"finisher_edge"
+offset = Vector3(0, 0.96, -1.15)
+radius = 0.64
+damage = 20
+interrupt = true
+attacker_freeze = 3
+target_freeze = 4
+block_cost = 6
+sweep = true
+
+[sub_resource type="Resource" id="t_finisher"]
+script = ExtResource("track")
+track_id = &"finisher"
+kind = &"attack"
+start_frame = 7
+end_frame = 13
+regions = Array[Resource]([SubResource("area_finisher")])
+
+[sub_resource type="Resource" id="t_swing"]
+script = ExtResource("track")
+track_id = &"swing"
+kind = &"event"
+start_frame = 7
+end_frame = 8
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"special"
+frame_count = 33
+end_behavior = &"idle"
+motion_distance = 0.55
+motion_curve = SubResource("travel")
+tracks = Array[Resource]([SubResource("t_finisher"), SubResource("t_swing")])

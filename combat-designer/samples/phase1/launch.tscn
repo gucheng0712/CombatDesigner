@@ -1,0 +1,37 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://samples/phase1/launch.gd" id="1"]
+
+[node name="PhaseOne" type="ColorRect"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0.06, 0.083, 0.11, 1)
+script = ExtResource("1")
+behavior_path = "res://samples/phase1/light_attack.tres"
+
+[node name="Content" type="VBoxContainer" parent="."]
+layout_mode = 0
+offset_left = 54.0
+offset_top = 48.0
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Content"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.45, 0.85, 0.77, 1)
+theme_override_font_sizes/font_size = 19
+text = "CombatDesigner  /  行为资源"
+
+[node name="Heading" type="Label" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.97, 0.98, 1)
+theme_override_font_sizes/font_size = 48
+
+[node name="Details" type="Label" parent="Content"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.76, 0.81, 0.85, 1)
+theme_override_font_sizes/font_size = 22

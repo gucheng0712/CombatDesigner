@@ -1,0 +1,48 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_transition.gd" id="rule"]
+
+[sub_resource type="Resource" id="t_guard"]
+script = ExtResource("track")
+track_id = &"guard"
+kind = &"effect"
+start_frame = 0
+end_frame = 1
+on_enter = true
+
+[sub_resource type="Resource" id="t_ready"]
+script = ExtResource("track")
+track_id = &"ready"
+kind = &"window"
+start_frame = 0
+end_frame = 1
+
+[sub_resource type="Resource" id="r_lower_guard"]
+script = ExtResource("rule")
+rule_id = &"lower_guard"
+intent = &"guard"
+target = &"idle"
+window_id = &"ready"
+priority = 20
+on_release = true
+
+[sub_resource type="Resource" id="r_guard_dodge"]
+script = ExtResource("rule")
+rule_id = &"guard_dodge"
+intent = &"dodge"
+target = &"dodge"
+window_id = &"ready"
+priority = 30
+cost = 8
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"guard"
+turn_during_action = true
+frame_count = 1
+loop = true
+ground_speed = 1.6
+tracks = Array[Resource]([SubResource("t_guard"), SubResource("t_ready")])
+transitions = Array[Resource]([SubResource("r_lower_guard"), SubResource("r_guard_dodge")])

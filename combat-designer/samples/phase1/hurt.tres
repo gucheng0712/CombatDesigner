@@ -1,0 +1,10 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="behavior_def"]
+
+[resource]
+script = ExtResource("behavior_def")
+behavior_id = &"hurt"
+schema_version = 1
+frame_count = 4
+end_behavior = &"idle"

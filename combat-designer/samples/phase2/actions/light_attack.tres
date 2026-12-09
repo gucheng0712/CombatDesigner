@@ -1,0 +1,106 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_transition.gd" id="rule"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+
+[sub_resource type="Curve" id="travel"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Resource" id="area_strike_a"]
+script = ExtResource("region")
+region_id = &"strike_a_edge"
+offset = Vector3(0, 0.96, -1.15)
+radius = 0.64
+damage = 8
+interrupt = true
+attacker_freeze = 3
+target_freeze = 4
+block_cost = 6
+
+[sub_resource type="Resource" id="t_strike_a"]
+script = ExtResource("track")
+track_id = &"strike_a"
+kind = &"attack"
+start_frame = 10
+end_frame = 15
+regions = Array[Resource]([SubResource("area_strike_a")])
+
+[sub_resource type="Resource" id="area_strike_b"]
+script = ExtResource("region")
+region_id = &"strike_b_edge"
+offset = Vector3(0, 0.96, -1.15)
+radius = 0.64
+damage = 6
+interrupt = true
+attacker_freeze = 3
+target_freeze = 4
+block_cost = 6
+
+[sub_resource type="Resource" id="t_strike_b"]
+script = ExtResource("track")
+track_id = &"strike_b"
+kind = &"attack"
+start_frame = 30
+end_frame = 35
+regions = Array[Resource]([SubResource("area_strike_b")])
+
+[sub_resource type="Resource" id="t_swing"]
+script = ExtResource("track")
+track_id = &"swing"
+kind = &"event"
+start_frame = 10
+end_frame = 11
+
+[sub_resource type="Resource" id="t_follow_window"]
+script = ExtResource("track")
+track_id = &"follow_window"
+kind = &"window"
+start_frame = 15
+end_frame = 40
+
+[sub_resource type="Resource" id="t_cancel_window"]
+script = ExtResource("track")
+track_id = &"cancel_window"
+kind = &"window"
+start_frame = 20
+end_frame = 40
+
+[sub_resource type="Resource" id="r_follow"]
+script = ExtResource("rule")
+rule_id = &"follow"
+intent = &"attack"
+target = &"light_follow"
+window_id = &"follow_window"
+priority = 10
+
+[sub_resource type="Resource" id="r_finisher"]
+script = ExtResource("rule")
+rule_id = &"finisher"
+intent = &"special"
+target = &"special"
+window_id = &"follow_window"
+priority = 30
+required_hit = &"strike_b"
+cost = 4
+
+[sub_resource type="Resource" id="r_dodge"]
+script = ExtResource("rule")
+rule_id = &"dodge"
+intent = &"dodge"
+target = &"dodge"
+window_id = &"cancel_window"
+priority = 20
+cost = 8
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"light_attack"
+frame_count = 40
+end_behavior = &"idle"
+motion_distance = 0.32
+motion_curve = SubResource("travel")
+tracks = Array[Resource]([SubResource("t_strike_a"), SubResource("t_strike_b"), SubResource("t_swing"), SubResource("t_follow_window"), SubResource("t_cancel_window")])
+transitions = Array[Resource]([SubResource("r_follow"), SubResource("r_finisher"), SubResource("r_dodge")])
