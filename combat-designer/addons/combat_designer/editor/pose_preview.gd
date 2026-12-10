@@ -2,13 +2,24 @@
 extends VBoxContainer
 ## Passive presentation scene with its own World3D. A project can supply a
 ## Node3D script implementing build(is_player) and preview_pose(definition, frame).
+
 const Def = preload("res://addons/combat_designer/behavior_def.gd")
 const Track = preload("res://addons/combat_designer/behavior_track.gd")
 const Region = preload("res://addons/combat_designer/spatial/attack_region.gd")
 const Hurt = preload("res://addons/combat_designer/spatial/hurt_region.gd")
-const ATTACK_COLOR := Color("#ff985c")
-const HURT_COLOR := Color("#86b3ff")
-const PATH_COLOR := Color("#66dfcd")
+const I18n = preload("res://addons/combat_designer/editor/timeline_i18n.gd")
+
+const ATTACK_COLOR := Color("#df8554")
+const ATTACK_SELECTED_COLOR := Color("#f2bc8a")
+const ATTACK_GHOST_COLOR := Color("#df855450")
+const HURT_COLOR := Color("#6ea4e8")
+const PATH_COLOR := Color("#5eb8b4")
+const CURSOR_MARKER_COLOR := Color("#e0cb8d")
+const SWEEP_TRAIL_COLOR := Color("#e8b080a0")
+
+const DEFAULT_HEADING := 1.95
+const DEFAULT_PITCH := 0.32
+const DEFAULT_ZOOM := 1.0
 
 var viewport: SubViewport
 var view_camera: Camera3D
@@ -17,12 +28,22 @@ var status: Label
 var _lines := ImmediateMesh.new()
 var _material := StandardMaterial3D.new()
 var _floor_lines := ImmediateMesh.new()
+var _grid_mesh: MeshInstance3D
+var _sphere_root: Node3D
+var _sphere_mesh := SphereMesh.new()
+var _attack_fill_mat := StandardMaterial3D.new()
+var _attack_selected_fill_mat := StandardMaterial3D.new()
+var _hurt_fill_mat := StandardMaterial3D.new()
+
 var _definition: Def
 var _hurt: Hurt
 var _frame := 0
-var _heading := 1.95
-var _pitch := 0.32
-var _zoom := 1.0
+var _selected_track := &""
+var _selected_region := &""
+var _heading := DEFAULT_HEADING
+var _pitch := DEFAULT_PITCH
+var _zoom := DEFAULT_ZOOM
+var _pan_offset := Vector3.ZERO
 var _focus := Vector3.UP * 0.9
 var _extent := 1.2
 var _pose_state: Dictionary = {}
@@ -30,51 +51,146 @@ var _visible_areas: Array[Dictionary] = []
 var _target_area: Dictionary = {}
 var _endpoint := Vector3.ZERO
 
+var _active_preset := 0
+var _show_attack := true
+var _show_hurt := true
+var _show_path := true
+var _show_grid := true
+var _show_ghost_selected := false
+var _view_btn: Button
+var _overlay_btn: Button
+var _view_popup: PopupMenu
+var _overlay_popup: PopupMenu
+var _redraw_frames := 0
+var _connected_window: Window
+
+
 func _ready() -> void:
+	set_process(false)
+	add_theme_constant_override("separation", 3)
+
+	# Borderless compact icon toolbar + inline telemetry readout.
+	var toolbar := HBoxContainer.new()
+	toolbar.add_theme_constant_override("separation", 2)
+	add_child(toolbar)
+
+	_view_btn = Button.new()
+	_view_btn.name = "ViewMenu"
+	_view_btn.flat = true
+	_view_btn.theme_type_variation = &"FlatButton"
+	_view_btn.focus_mode = Control.FOCUS_NONE
+	_view_btn.tooltip_text = I18n.t("view_menu_tip")
+	_apply_icon_or_text(_view_btn, "Camera3D", "View")
+	_view_btn.pressed.connect(_open_view_menu)
+	toolbar.add_child(_view_btn)
+
+	_overlay_btn = Button.new()
+	_overlay_btn.name = "OverlayMenu"
+	_overlay_btn.flat = true
+	_overlay_btn.theme_type_variation = &"FlatButton"
+	_overlay_btn.focus_mode = Control.FOCUS_NONE
+	_overlay_btn.tooltip_text = I18n.t("overlay_menu_tip")
+	_apply_icon_or_text(_overlay_btn, "GuiVisibilityVisible", "Layers")
+	_overlay_btn.pressed.connect(_open_overlay_menu)
+	toolbar.add_child(_overlay_btn)
+
+	var reset_btn := Button.new()
+	reset_btn.name = "ResetCameraButton"
+	reset_btn.flat = true
+	reset_btn.theme_type_variation = &"FlatButton"
+	reset_btn.focus_mode = Control.FOCUS_NONE
+	reset_btn.tooltip_text = I18n.t("reset_cam_tip")
+	_apply_icon_or_text(reset_btn, "RotateLeft", "Reset")
+	reset_btn.pressed.connect(_reset_camera)
+	toolbar.add_child(reset_btn)
+
+	status = Label.new()
+	status.size_flags_horizontal = SIZE_EXPAND_FILL
+	status.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	status.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	if has_theme_color("font_color", "Editor"):
+		var fc := get_theme_color("font_color", "Editor")
+		status.add_theme_color_override("font_color", Color(fc.r, fc.g, fc.b, 0.72))
+	toolbar.add_child(status)
+
+	# Single crisp 1px border directly on the 3D canvas (no outer wrapper box).
+	var stage_frame := PanelContainer.new()
+	stage_frame.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	var stage_st := StyleBoxFlat.new()
+	stage_st.bg_color = Color("#232528")
+	stage_st.border_color = Color(1, 1, 1, 0.12)
+	stage_st.set_border_width_all(1)
+	stage_st.set_corner_radius_all(2)
+	stage_frame.add_theme_stylebox_override("panel", stage_st)
+	add_child(stage_frame)
+
 	var container := SubViewportContainer.new()
-	container.custom_minimum_size = Vector2(220, 170)
+	container.custom_minimum_size = Vector2(260, 200)
 	container.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	container.stretch = true
 	container.mouse_filter = Control.MOUSE_FILTER_STOP
-	container.tooltip_text = "右键拖动旋转视角，滚轮缩放。青色刻度表示每帧预期位移，橙色为有效攻击区，蓝色为目标受击区。"
+	container.tooltip_text = I18n.t("viewport_nav_tip")
 	container.gui_input.connect(_navigate)
-	add_child(container)
+	container.resized.connect(_request_render.bind(3))
+	container.visibility_changed.connect(_request_render.bind(3))
+	stage_frame.add_child(container)
+
 	viewport = SubViewport.new()
 	viewport.world_3d = World3D.new()
 	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+	viewport.size_changed.connect(_request_render.bind(3))
 	container.add_child(viewport)
+
 	var environment := Environment.new()
 	environment.background_mode = Environment.BG_COLOR
-	environment.background_color = Color("#202a32")
+	environment.background_color = Color("#232528")
 	environment.ambient_light_source = Environment.AMBIENT_SOURCE_COLOR
-	environment.ambient_light_color = Color("#e5ecfa")
-	environment.ambient_light_energy = 0.85
+	environment.ambient_light_color = Color("#e0e4eb")
+	environment.ambient_light_energy = 0.80
 	viewport.world_3d.environment = environment
+
 	var sun := DirectionalLight3D.new()
 	sun.rotation_degrees = Vector3(-42, -28, 0)
-	sun.light_energy = 1.45
+	sun.light_energy = 1.4
 	viewport.add_child(sun)
+
+	var rim := DirectionalLight3D.new()
+	rim.rotation_degrees = Vector3(-18, 148, 0)
+	rim.light_color = Color("#b8c8dc")
+	rim.light_energy = 0.40
+	viewport.add_child(rim)
+
 	view_camera = Camera3D.new()
 	view_camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	viewport.add_child(view_camera)
 	view_camera.current = true
+
 	_material.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
 	_material.vertex_color_use_as_albedo = true
-	var grid := MeshInstance3D.new()
+	_material.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+
+	_sphere_mesh.radius = 1.0
+	_sphere_mesh.height = 2.0
+	_sphere_mesh.radial_segments = 24
+	_sphere_mesh.rings = 14
+
+	_configure_fill_material(_attack_fill_mat, Color(ATTACK_COLOR.r, ATTACK_COLOR.g, ATTACK_COLOR.b, 0.16))
+	_configure_fill_material(_attack_selected_fill_mat, Color(ATTACK_SELECTED_COLOR.r, ATTACK_SELECTED_COLOR.g, ATTACK_SELECTED_COLOR.b, 0.23))
+	_configure_fill_material(_hurt_fill_mat, Color(HURT_COLOR.r, HURT_COLOR.g, HURT_COLOR.b, 0.16))
+
+	_grid_mesh = MeshInstance3D.new()
+	_grid_mesh.mesh = _floor_lines
+	viewport.add_child(_grid_mesh)
+
 	var wire := MeshInstance3D.new()
-	grid.mesh = _floor_lines
 	wire.mesh = _lines
-	viewport.add_child(grid)
 	viewport.add_child(wire)
-	_floor_lines.surface_begin(Mesh.PRIMITIVE_LINES, _material)
-	for tick in range(-8, 9):
-		var offset := tick * 0.5
-		_floor_lines.surface_set_color(Color("#46515b"))
-		_floor_lines.surface_add_vertex(Vector3(offset,0,-4))
-		_floor_lines.surface_add_vertex(Vector3(offset,0,4))
-		_floor_lines.surface_add_vertex(Vector3(-4,0,offset))
-		_floor_lines.surface_add_vertex(Vector3(4,0,offset))
-	_floor_lines.surface_end()
+
+	_sphere_root = Node3D.new()
+	viewport.add_child(_sphere_root)
+
+	_build_floor_grid()
+
 	var path := String(ProjectSettings.get_setting("combat_designer/authoring/preview_adapter", ""))
 	if not path.is_empty() and ResourceLoader.exists(path):
 		var script := load(path) as Script
@@ -82,19 +198,248 @@ func _ready() -> void:
 			model = script.new() as Node3D
 			if model != null:
 				viewport.add_child(model)
-				if model.has_method("build"): model.call("build", true)
-	status = Label.new()
-	status.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
-	add_child(status)
+				if model.has_method("build"):
+					model.call("build", true)
+
 	_update_camera()
 	_refresh()
 
-func show_frame(definition: Def, frame: int, target_hurt: Resource = null) -> void:
+
+func _enter_tree() -> void:
+	_sync_window_signal()
+	_request_render(3)
+
+
+func _exit_tree() -> void:
+	if is_instance_valid(_connected_window) and _connected_window.size_changed.is_connected(_on_window_resized):
+		_connected_window.size_changed.disconnect(_on_window_resized)
+	_connected_window = null
+
+
+func _sync_window_signal() -> void:
+	var win := get_window()
+	if win == _connected_window:
+		return
+	if is_instance_valid(_connected_window) and _connected_window.size_changed.is_connected(_on_window_resized):
+		_connected_window.size_changed.disconnect(_on_window_resized)
+	_connected_window = win
+	if is_instance_valid(_connected_window) and not _connected_window.size_changed.is_connected(_on_window_resized):
+		_connected_window.size_changed.connect(_on_window_resized)
+
+
+func _on_window_resized() -> void:
+	_request_render(4)
+
+
+func _request_render(frames: int = 2) -> void:
+	if viewport == null:
+		return
+	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+	_redraw_frames = maxi(_redraw_frames, frames)
+	set_process(true)
+
+
+func _process(_delta: float) -> void:
+	if viewport == null:
+		set_process(false)
+		return
+	if not is_visible_in_tree():
+		set_process(false)
+		return
+	if viewport.size.x <= 0 or viewport.size.y <= 0:
+		return
+	if _redraw_frames > 0:
+		viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+		_redraw_frames -= 1
+	if _redraw_frames <= 0:
+		set_process(false)
+
+
+func _notification(what: int) -> void:
+	if what in [NOTIFICATION_RESIZED, NOTIFICATION_VISIBILITY_CHANGED, NOTIFICATION_WM_WINDOW_FOCUS_IN, NOTIFICATION_APPLICATION_FOCUS_IN, NOTIFICATION_THEME_CHANGED]:
+		_sync_window_signal()
+		_request_render(3)
+
+
+func _apply_icon_or_text(button: Button, icon_name: String, fallback: String) -> void:
+	if has_theme_icon(icon_name, "EditorIcons"):
+		button.icon = get_theme_icon(icon_name, "EditorIcons")
+		button.text = ""
+	else:
+		button.text = fallback
+
+
+func _popup_below(anchor: Control, popup: PopupMenu) -> void:
+	var win := get_window()
+	var origin: Vector2 = anchor.get_global_rect().position if (win != null and win.is_embedding_subwindows()) else anchor.get_screen_position()
+	popup.reset_size()
+	popup.popup(Rect2i(Vector2i(origin + Vector2(0.0, anchor.size.y)), Vector2i(1, 1)))
+
+
+func _open_view_menu() -> void:
+	if _view_popup == null:
+		_view_popup = PopupMenu.new()
+		_view_popup.add_radio_check_item(I18n.t("view_iso"), 0)
+		_view_popup.add_radio_check_item(I18n.t("view_front"), 1)
+		_view_popup.add_radio_check_item(I18n.t("view_side"), 2)
+		_view_popup.add_radio_check_item(I18n.t("view_top"), 3)
+		_view_popup.add_separator()
+		_view_popup.add_item(I18n.t("view_reset"), 4)
+		_view_popup.id_pressed.connect(_on_view_preset)
+		add_child(_view_popup)
+	for i: int in 4:
+		_view_popup.set_item_checked(i, i == _active_preset)
+	_popup_below(_view_btn, _view_popup)
+
+
+func _open_overlay_menu() -> void:
+	if _overlay_popup == null:
+		_overlay_popup = PopupMenu.new()
+		_overlay_popup.hide_on_checkable_item_selection = false
+		_overlay_popup.add_check_item(I18n.t("ov_attack"), 0)
+		_overlay_popup.add_check_item(I18n.t("ov_hurt"), 1)
+		_overlay_popup.add_check_item(I18n.t("ov_path"), 2)
+		_overlay_popup.add_check_item(I18n.t("ov_grid"), 3)
+		_overlay_popup.add_separator()
+		_overlay_popup.add_check_item(I18n.t("ov_ghost"), 4)
+		_overlay_popup.id_pressed.connect(_on_overlay_toggle)
+		add_child(_overlay_popup)
+	_overlay_popup.set_item_checked(0, _show_attack)
+	_overlay_popup.set_item_checked(1, _show_hurt)
+	_overlay_popup.set_item_checked(2, _show_path)
+	_overlay_popup.set_item_checked(3, _show_grid)
+	_overlay_popup.set_item_checked(5, _show_ghost_selected)
+	_popup_below(_overlay_btn, _overlay_popup)
+
+
+func _on_view_preset(id: int) -> void:
+	match id:
+		0:
+			_heading = DEFAULT_HEADING
+			_pitch = DEFAULT_PITCH
+			_set_view_radio(0)
+		1:
+			_heading = PI
+			_pitch = 0.14
+			_set_view_radio(1)
+		2:
+			_heading = PI * 0.5
+			_pitch = 0.12
+			_set_view_radio(2)
+		3:
+			_heading = PI
+			_pitch = 1.38
+			_set_view_radio(3)
+		4:
+			_reset_camera()
+			return
+	_update_camera()
+	_request_render(2)
+
+
+func _set_view_radio(selected_id: int) -> void:
+	_active_preset = selected_id
+	if _view_popup != null:
+		for i: int in 4:
+			_view_popup.set_item_checked(i, i == selected_id)
+
+
+func _on_overlay_toggle(id: int) -> void:
+	if _overlay_popup == null:
+		return
+	var idx := _overlay_popup.get_item_index(id)
+	var checked := not _overlay_popup.is_item_checked(idx)
+	_overlay_popup.set_item_checked(idx, checked)
+	match id:
+		0:
+			_show_attack = checked
+			_refresh()
+		1:
+			_show_hurt = checked
+			_refresh()
+		2:
+			_show_path = checked
+			_refresh()
+		3:
+			_show_grid = checked
+			if _grid_mesh != null:
+				_grid_mesh.visible = checked
+			_request_render(2)
+		4:
+			_show_ghost_selected = checked
+			_refresh()
+
+
+func _configure_fill_material(mat: StandardMaterial3D, col: Color) -> void:
+	mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	mat.albedo_color = col
+	mat.depth_draw_mode = BaseMaterial3D.DEPTH_DRAW_DISABLED
+	mat.cull_mode = BaseMaterial3D.CULL_BACK
+
+
+func _reset_camera() -> void:
+	_heading = DEFAULT_HEADING
+	_pitch = DEFAULT_PITCH
+	_zoom = DEFAULT_ZOOM
+	_pan_offset = Vector3.ZERO
+	_set_view_radio(0)
+	_update_camera()
+	_request_render(2)
+
+
+func _build_floor_grid() -> void:
+	_floor_lines.clear_surfaces()
+	_floor_lines.surface_begin(Mesh.PRIMITIVE_LINES, _material)
+	for tick: int in range(-8, 9):
+		var offset := tick * 0.5
+		var is_major := (tick % 2 == 0)
+		var col := Color("#45484d") if is_major else Color("#33363b")
+		if tick == 0:
+			_floor_lines.surface_set_color(Color("#7c4d50"))
+			_floor_lines.surface_add_vertex(Vector3(-4, 0.002, 0))
+			_floor_lines.surface_add_vertex(Vector3(4, 0.002, 0))
+			_floor_lines.surface_set_color(Color("#4c7c79"))
+			_floor_lines.surface_add_vertex(Vector3(0, 0.002, -4))
+			_floor_lines.surface_add_vertex(Vector3(0, 0.002, 4))
+		else:
+			_floor_lines.surface_set_color(col)
+			_floor_lines.surface_add_vertex(Vector3(offset, 0, -4))
+			_floor_lines.surface_add_vertex(Vector3(offset, 0, 4))
+			_floor_lines.surface_add_vertex(Vector3(-4, 0, offset))
+			_floor_lines.surface_add_vertex(Vector3(4, 0, offset))
+	_floor_lines.surface_end()
+
+
+func _clear_spheres() -> void:
+	if _sphere_root == null:
+		return
+	for child: Node in _sphere_root.get_children():
+		_sphere_root.remove_child(child)
+		child.queue_free()
+
+
+func _add_volume_sphere(center: Vector3, radius: float, mat: Material) -> void:
+	if _sphere_root == null or radius <= 0.0:
+		return
+	var mesh_node := MeshInstance3D.new()
+	mesh_node.mesh = _sphere_mesh
+	mesh_node.material_override = mat
+	mesh_node.position = center
+	mesh_node.scale = Vector3.ONE * radius
+	_sphere_root.add_child(mesh_node)
+
+
+func show_frame(definition: Def, frame: int, target_hurt: Resource = null,
+		selected_track: StringName = &"", selected_region: StringName = &"") -> void:
 	_definition = definition
 	_hurt = target_hurt as Hurt
-	_frame = clampi(frame, 0, maxi(0, definition.frame_count-1)) if definition != null else 0
+	_selected_track = selected_track
+	_selected_region = selected_region
+	_frame = clampi(frame, 0, maxi(0, definition.frame_count - 1)) if definition != null else 0
 	if status != null:
 		_refresh()
+
 
 func _refresh() -> void:
 	_visible_areas.clear()
@@ -102,56 +447,92 @@ func _refresh() -> void:
 	_pose_state.clear()
 	_endpoint = Vector3.ZERO
 	_lines.clear_surfaces()
+	_clear_spheres()
+
 	if _definition == null and _hurt == null:
-		status.text = "选择行为或角色受击区域以预览"
-		if model != null: model.hide()
-		viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+		status.text = I18n.t("preview_empty")
+		status.tooltip_text = status.text
+		if model != null:
+			model.hide()
+		_request_render(2)
 		return
-	var bounds := AABB(Vector3(-0.5,0,-0.5), Vector3(1.0,1.85,1.0))
+
+	var bounds := AABB(Vector3(-0.5, 0, -0.5), Vector3(1.0, 1.85, 1.0))
 	_lines.surface_begin(Mesh.PRIMITIVE_LINES, _material)
-	# Draw a short forward arrow even when there are no attack or motion tracks.
-	_line(Vector3.ZERO, Vector3.FORWARD*0.55, PATH_COLOR)
-	_line(Vector3.FORWARD*0.55, Vector3(0.08,0,-0.43), PATH_COLOR)
-	_line(Vector3.FORWARD*0.55, Vector3(-0.08,0,-0.43), PATH_COLOR)
+
+	# Forward orientation arrow.
+	_line(Vector3.ZERO, Vector3.FORWARD * 0.62, PATH_COLOR)
+	_line(Vector3.FORWARD * 0.62, Vector3(0.09, 0, -0.49), PATH_COLOR)
+	_line(Vector3.FORWARD * 0.62, Vector3(-0.09, 0, -0.49), PATH_COLOR)
+
 	if _definition != null:
 		var axis := _definition.motion_local_direction.normalized()
-		_endpoint = axis*_definition.motion_at_boundary(_frame+1)
-		var stride := maxi(1, ceili(_definition.frame_count/120.0))
+		_endpoint = axis * _definition.motion_at_boundary(_frame + 1)
+		var stride := maxi(1, ceili(_definition.frame_count / 120.0))
 		var ticks := range(0, _definition.frame_count, stride)
 		ticks.append(_definition.frame_count)
-		var path_bounds := AABB(Vector3.ZERO,Vector3.ZERO)
+		var path_bounds := AABB(Vector3.ZERO, Vector3.ZERO)
 		var previous := Vector3.ZERO
-		var tick_width := axis.cross(Vector3.UP).normalized()*0.036
-		for tick in ticks:
-			var point := axis*_definition.motion_at_boundary(tick)
+		var tick_width := axis.cross(Vector3.UP).normalized() * 0.042
+		for tick_i: int in ticks:
+			var point := axis * _definition.motion_at_boundary(tick_i)
 			path_bounds = path_bounds.expand(point)
-			var raised := point+Vector3.UP*0.02
-			_line(previous+Vector3.UP*0.02, raised, PATH_COLOR)
-			_line(raised-tick_width, raised+tick_width, PATH_COLOR)
+			if _show_path:
+				var raised := point + Vector3.UP * 0.025
+				_line(previous + Vector3.UP * 0.025, raised, PATH_COLOR)
+				_line(raised - tick_width, raised + tick_width, PATH_COLOR)
 			previous = point
-		for entry in _definition.tracks:
+
+		if _show_path and not is_zero_approx(_definition.motion_distance):
+			var cur_p := _endpoint + Vector3.UP * 0.025
+			_line(cur_p, cur_p + Vector3.UP * 0.22, CURSOR_MARKER_COLOR)
+			_line(cur_p - Vector3(0.06, 0, 0), cur_p + Vector3(0.06, 0, 0), CURSOR_MARKER_COLOR)
+			_line(cur_p - Vector3(0, 0, 0.06), cur_p + Vector3(0, 0, 0.06), CURSOR_MARKER_COLOR)
+			var final_p := axis * _definition.motion_at_boundary(_definition.frame_count) + Vector3.UP * 0.025
+			_line(final_p + Vector3(-0.07, 0, 0), final_p + Vector3(0, 0, -0.07), PATH_COLOR)
+			_line(final_p + Vector3(0, 0, -0.07), final_p + Vector3(0.07, 0, 0), PATH_COLOR)
+			_line(final_p + Vector3(0.07, 0, 0), final_p + Vector3(0, 0, 0.07), PATH_COLOR)
+			_line(final_p + Vector3(0, 0, 0.07), final_p + Vector3(-0.07, 0, 0), PATH_COLOR)
+
+		for entry: Resource in _definition.tracks:
 			var track := entry as Track
 			if track == null or track.kind != &"attack":
 				continue
-			for item in track.regions:
+			for item: Resource in track.regions:
 				var region := item as Region
-				if region == null: continue
+				if region == null:
+					continue
 				bounds = bounds.merge(_region_bounds(region))
-				if _frame < track.start_frame or _frame >= track.end_frame: continue
-				var progress := float(_frame+1-track.start_frame)/(track.end_frame-track.start_frame)
+				var is_sel_region := (track.track_id == _selected_track and (region.region_id == _selected_region or _selected_region.is_empty()))
+				var active := _frame >= track.start_frame and _frame < track.end_frame
+				if not active:
+					if _show_attack and _show_ghost_selected and is_sel_region:
+						var ghost_center := _endpoint + region.local_center(0.5)
+						_wire_sphere(ghost_center, region.radius, ATTACK_GHOST_COLOR)
+					continue
+				var progress := float(_frame + 1 - track.start_frame) / float(track.end_frame - track.start_frame)
 				var center := _endpoint + region.local_center(progress)
-				_wire_sphere(center, region.radius, ATTACK_COLOR)
-				_visible_areas.append({"track":track.track_id,"region":region.region_id,"center":center,"radius":region.radius})
-		# Preserve the same composition across a move, including inactive frames.
-		bounds = AABB(bounds.position+path_bounds.position, bounds.size+path_bounds.size)
+				_visible_areas.append({"track": track.track_id, "region": region.region_id, "center": center, "radius": region.radius})
+				if _show_attack:
+					var wire_col := ATTACK_SELECTED_COLOR if is_sel_region else ATTACK_COLOR
+					_wire_sphere(center, region.radius, wire_col)
+					_add_volume_sphere(center, region.radius, _attack_selected_fill_mat if is_sel_region else _attack_fill_mat)
+					if not region.motion.is_zero_approx() or not is_zero_approx(region.yaw_travel_degrees):
+						_draw_sweep_trail(region)
+
+		bounds = AABB(bounds.position + path_bounds.position, bounds.size + path_bounds.size)
+
 	if _hurt != null:
-		# A hurt definition opened by itself is displayed on its own stationary host.
-		var target_origin := Vector3.ZERO if _definition == null else Vector3.FORWARD*1.25
-		var center := target_origin+_hurt.offset
-		_wire_sphere(center, _hurt.radius, HURT_COLOR)
-		_target_area = {"part":_hurt.part, "center":center, "radius":_hurt.radius}
-		bounds = bounds.merge(AABB(center-Vector3.ONE*_hurt.radius,Vector3.ONE*_hurt.radius*2.0))
+		var target_origin := Vector3.ZERO if _definition == null else Vector3.FORWARD * 1.25
+		var center := target_origin + _hurt.offset
+		_target_area = {"part": _hurt.part, "center": center, "radius": _hurt.radius}
+		bounds = bounds.merge(AABB(center - Vector3.ONE * _hurt.radius, Vector3.ONE * _hurt.radius * 2.0))
+		if _show_hurt:
+			_wire_sphere(center, _hurt.radius, HURT_COLOR)
+			_add_volume_sphere(center, _hurt.radius, _hurt_fill_mat)
+
 	_lines.surface_end()
+
 	if model != null:
 		model.show()
 		model.position = _endpoint
@@ -159,58 +540,98 @@ func _refresh() -> void:
 			_pose_state = model.call("preview_pose", _definition, _frame)
 		elif model.has_method("reset_pose"):
 			model.call("reset_pose", model.position)
+
 	_focus = bounds.get_center()
-	_extent = maxf(1.05,bounds.size.length()*0.55)
+	_extent = maxf(1.05, bounds.size.length() * 0.55)
 	_update_camera()
-	var clip_label := str(_pose_state.get("warning",""))
-	if clip_label.is_empty() and not _pose_state.is_empty():
-		clip_label = "%s  %.3f 秒" % [_pose_state.clip,_pose_state.time]
-	if clip_label.is_empty() and _definition != null:
-		clip_label = "仅配置几何（项目未设置姿态适配器）"
-	status.text = ("第 %d 帧  ·  %s  ·  预期位移 %.2f 米  ·  有效区域 %d" %
-			[_frame,clip_label,_endpoint.length(),_visible_areas.size()]) if _definition != null else "角色受击部位  ·  %s" % _hurt.part
-	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+
+	if _definition == null:
+		status.text = I18n.t("preview_hurt_status", [_hurt.part])
+		status.tooltip_text = status.text
+	else:
+		var warn := str(_pose_state.get("warning", ""))
+		if warn.is_empty() and not _pose_state.is_empty():
+			status.text = I18n.t("preview_status_compact", [_frame, float(_pose_state.time), _endpoint.length(), _visible_areas.size()])
+			status.tooltip_text = I18n.t("preview_status_full", [_frame, str(_pose_state.clip), float(_pose_state.time), _endpoint.length(), _visible_areas.size()])
+		else:
+			var label_info := warn if not warn.is_empty() else I18n.t("preview_no_adapter")
+			status.text = I18n.t("preview_status_no_clip", [_frame, label_info, _endpoint.length(), _visible_areas.size()])
+			status.tooltip_text = status.text
+	_request_render(2)
+
+
+func _draw_sweep_trail(region: Region) -> void:
+	var prev := _endpoint + region.local_center(0.0)
+	for step: int in range(1, 13):
+		var cur := _endpoint + region.local_center(float(step) / 12.0)
+		_line(prev, cur, SWEEP_TRAIL_COLOR)
+		prev = cur
+
 
 func _region_bounds(region: Region) -> AABB:
 	var first := region.local_center(0.0)
 	var last := region.local_center(1.0)
-	var box := AABB(first,Vector3.ZERO).expand(last)
+	var box := AABB(first, Vector3.ZERO).expand(last)
 	if not is_zero_approx(region.yaw_travel_degrees):
-		var reach := maxf(Vector2(first.x,first.z).length(), Vector2(last.x,last.z).length())
-		box = AABB(Vector3(-reach,box.position.y,-reach),Vector3(2.0*reach,box.size.y,2.0*reach))
+		var reach := maxf(Vector2(first.x, first.z).length(), Vector2(last.x, last.z).length())
+		box = AABB(Vector3(-reach, box.position.y, -reach), Vector3(2.0 * reach, box.size.y, 2.0 * reach))
 	return box.grow(region.radius)
+
 
 func _line(a: Vector3, b: Vector3, tint: Color) -> void:
 	_lines.surface_set_color(tint)
 	_lines.surface_add_vertex(a)
 	_lines.surface_add_vertex(b)
 
+
 func _wire_sphere(center: Vector3, radius: float, tint: Color) -> void:
-	for plane in [Vector3.RIGHT,Vector3.UP,Vector3.BACK]:
+	for plane: Vector3 in [Vector3.RIGHT, Vector3.UP, Vector3.BACK]:
 		var radial := Vector3.RIGHT if plane == Vector3.UP else Vector3.UP
-		var previous := center + radial*radius
-		for step in range(1,49):
-			var point := center + radial.rotated(plane,TAU*step/48.0)*radius
-			_line(previous,point,tint)
+		var previous := center + radial * radius
+		for step: int in range(1, 49):
+			var point := center + radial.rotated(plane, TAU * step / 48.0) * radius
+			_line(previous, point, tint)
 			previous = point
 
+
 func _navigate(event: InputEvent) -> void:
-	if event is InputEventMouseMotion and event.button_mask & MOUSE_BUTTON_MASK_RIGHT:
-		_heading -= event.relative.x*0.01
-		_pitch = clampf(_pitch+event.relative.y*0.01,-0.1,1.4)
-	elif event is InputEventMouseButton and event.pressed and event.button_index in [MOUSE_BUTTON_WHEEL_UP,MOUSE_BUTTON_WHEEL_DOWN]:
-		_zoom = clampf(_zoom*(0.87 if event.button_index == MOUSE_BUTTON_WHEEL_UP else 1.15),0.4,3.0)
+	if event is InputEventMouseMotion:
+		var motion := event as InputEventMouseMotion
+		var pan_drag: bool = (motion.button_mask & MOUSE_BUTTON_MASK_MIDDLE) != 0 or ((motion.button_mask & MOUSE_BUTTON_MASK_RIGHT) != 0 and motion.shift_pressed)
+		if pan_drag:
+			var scale := (2.0 * _extent * _zoom) / maxf(180.0, size.y)
+			var cam_basis := view_camera.global_basis
+			_pan_offset += (-cam_basis.x * motion.relative.x + cam_basis.y * motion.relative.y) * scale
+		elif (motion.button_mask & MOUSE_BUTTON_MASK_RIGHT) != 0:
+			_heading -= motion.relative.x * 0.01
+			_pitch = clampf(_pitch + motion.relative.y * 0.01, -0.1, 1.45)
+		else:
+			return
+	elif event is InputEventMouseButton:
+		var mb := event as InputEventMouseButton
+		if mb.pressed and mb.button_index in [MOUSE_BUTTON_WHEEL_UP, MOUSE_BUTTON_WHEEL_DOWN]:
+			_zoom = clampf(_zoom * (0.87 if mb.button_index == MOUSE_BUTTON_WHEEL_UP else 1.15), 0.35, 3.2)
+		else:
+			return
 	else:
 		return
 	_update_camera()
-	viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
+	_request_render(2)
+
 
 func _update_camera() -> void:
-	var back := Vector3(sin(_heading)*cos(_pitch),sin(_pitch),cos(_heading)*cos(_pitch))
-	view_camera.position = _focus+back*(_extent+6.0)
-	view_camera.look_at(_focus)
-	view_camera.size = 2.0*_extent*_zoom
+	var target := _focus + _pan_offset
+	var back := Vector3(sin(_heading) * cos(_pitch), sin(_pitch), cos(_heading) * cos(_pitch))
+	view_camera.position = target + back * (_extent + 6.0)
+	view_camera.look_at(target)
+	view_camera.size = 2.0 * _extent * _zoom
+
 
 func observation() -> Dictionary:
-	return {"frame":_frame,"pose":_pose_state.duplicate(true),"areas":_visible_areas.duplicate(true),
-			"target_area":_target_area.duplicate(), "expected_offset":_endpoint}
+	return {
+		"frame": _frame,
+		"pose": _pose_state.duplicate(true),
+		"areas": _visible_areas.duplicate(true),
+		"target_area": _target_area.duplicate(),
+		"expected_offset": _endpoint,
+	}
