@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+
+[sub_resource type="Resource" id="perfect_flash"]
+script = ExtResource("track")
+track_id = &"perfect_flash"
+kind = &"event"
+start_frame = 0
+end_frame = 1
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"perfect_release"
+frame_count = 14
+end_behavior = &"ready"
+tracks = Array[Resource]([SubResource("perfect_flash")])

@@ -1,0 +1,11 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/character_config.gd" id="config"]
+[ext_resource type="Resource" path="res://samples/phase4/playable_graph.tres" id="graph"]
+
+[resource]
+script = ExtResource("config")
+graph = ExtResource("graph")
+initial_node = &"idle"
+hurt_node = &"hurt"
+death_node = &"dead"

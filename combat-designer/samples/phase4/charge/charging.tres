@@ -1,0 +1,32 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+
+[sub_resource type="Resource" id="early"]
+script = ExtResource("track")
+track_id = &"early"
+kind = &"window"
+start_frame = 0
+end_frame = 31
+
+[sub_resource type="Resource" id="perfect"]
+script = ExtResource("track")
+track_id = &"perfect"
+kind = &"window"
+start_frame = 31
+end_frame = 36
+
+[sub_resource type="Resource" id="normal"]
+script = ExtResource("track")
+track_id = &"normal"
+kind = &"window"
+start_frame = 36
+end_frame = 45
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"charging"
+frame_count = 45
+end_behavior = &"ready"
+tracks = Array[Resource]([SubResource("early"), SubResource("perfect"), SubResource("normal")])

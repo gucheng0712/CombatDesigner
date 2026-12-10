@@ -6,6 +6,13 @@ const World = preload("res://addons/combat_designer/world.gd")
 const Library = preload("res://addons/combat_designer/behavior_library.gd")
 var revision := ""
 var selected_path := ""
+var graph_path := ""
+var character_path := ""
+var trace_path := "user://combat_designer_graph_trace.json"
+var charge_pending: Array[Dictionary] = []
+var opponent_config: CDCharacterConfig
+const CHARGE_CONFIG := preload("res://samples/phase4/charge/trainee.tres")
+const SPARRING_CONFIG := preload("res://samples/phase4/charge/sparring.tres")
 var trial := {}
 var playback_packets: Array[Dictionary] = []
 var playing := false
@@ -20,9 +27,15 @@ func _ready() -> void:
 	var request: Variant = JSON.parse_string(FileAccess.get_file_as_string(REQUEST)) if FileAccess.file_exists(REQUEST) else null
 	if request is Dictionary and str(request.get("project_path","")).replace("\\","/").simplify_path().trim_suffix("/") == project_root:
 		selected_path = str(request.get("resource_path",""))
+		graph_path = str(request.get("graph_path", ""))
+		character_path = str(request.get("character_path", ""))
 	for option in OS.get_cmdline_user_args():
 		if option.begins_with("--review-resource="):
 			selected_path = option.trim_prefix("--review-resource=")
+			graph_path = ""
+			character_path = ""
+		if option.begins_with("--review-graph="):
+			graph_path = option.trim_prefix("--review-graph=")
 	var error := _load_selection()
 	if not error.is_empty():
 		set_physics_process(false)
@@ -33,12 +46,53 @@ func _ready() -> void:
 		add_child(message)
 		return
 	super._ready()
-	var window := world.definition_for(&"light_attack").find_window(&"follow_window")
+	var light := world.definition_for(&"light_attack")
+	var window := light.find_window(&"follow_window") if light != null else null
 	print("时间轴试招 ", JSON.stringify({"pid":OS.get_process_id(), "resource":selected_path, "revision":revision,
 		"follow_start":window.start_frame if window != null else null}))
 	_title()
 
 func _load_selection() -> String:
+	if graph_path.is_empty():
+		for config: CDCharacterConfig in [FIGHTER_CONFIG, CHARGE_CONFIG]:
+			for node: CDBehaviorNode in config.graph.nodes:
+				if node.definition.resource_path == selected_path:
+					graph_path = config.graph.resource_path
+					break
+			if not graph_path.is_empty(): break
+	if not graph_path.is_empty():
+		if not graph_path.begins_with("res://") or not ResourceLoader.exists(graph_path):
+			return "找不到已保存的行为图：" + graph_path
+		var graph := ResourceLoader.load(graph_path) as CDBehaviorGraph
+		if graph == null:
+			return "所选文件必须是行为图：" + graph_path
+		var charge := graph.graph_id == CHARGE_CONFIG.graph.graph_id
+		var role := CHARGE_CONFIG if charge else FIGHTER_CONFIG
+		if not character_path.is_empty():
+			role = ResourceLoader.load(character_path) as CDCharacterConfig
+			if role == null: return "找不到已保存的角色配置：" + character_path
+		fighter_config = role.duplicate() as CDCharacterConfig
+		fighter_config.graph = graph
+		opponent_config = SPARRING_CONFIG.duplicate() as CDCharacterConfig if charge else fighter_config
+		opponent_config.graph = graph
+		world = World.new()
+		var extensions := {}
+		var scripts: Dictionary = ProjectSettings.get_setting("combat_designer/authoring/extensions", {})
+		for key: Variant in scripts:
+			var script := ResourceLoader.load(str(scripts[key])) as Script
+			if script != null and script.can_instantiate():
+				var implementation := script.new() as CDExtensionType
+				if world.register_extension(key, implementation):
+					extensions[key] = implementation
+		var issues := fighter_config.validation_errors(extensions)
+		issues.append_array(opponent_config.validation_errors(extensions))
+		if not issues.is_empty():
+			return "\n".join(issues)
+		world.trace_capacity = 8192
+		revision = graph.revision()
+		if selected_path.is_empty(): selected_path = graph_path
+		return ""
+	fighter_config = null
 	if not selected_path.begins_with("res://") or not ResourceLoader.exists(selected_path):
 		return "试招需要本工程中已保存的资源。请在时间轴选择资源并重置测试。"
 	var selected := ResourceLoader.load(selected_path)
@@ -76,6 +130,28 @@ func _load_selection() -> String:
 	revision = JSON.stringify(data).sha256_text()
 	return world.configuration_error()
 
+func _config_for(id: StringName) -> CDCharacterConfig:
+	return opponent_config if id == &"rival" and opponent_config != null else fighter_config
+
+func _restart() -> void:
+	charge_pending.clear()
+	super._restart()
+
+func _notification(what: int) -> void:
+	if what == NOTIFICATION_WM_CLOSE_REQUEST:
+		_save_graph_trace()
+
+func _exit_tree() -> void:
+	_save_graph_trace()
+	super._exit_tree()
+
+func _save_graph_trace() -> void:
+	if graph_path.is_empty() or world.world_step == 0: return
+	var report := world.trace_report()
+	report.merge({"schema":1, "project_path":ProjectSettings.globalize_path("res://").simplify_path().trim_suffix("/"),
+		"graph_path":graph_path, "revision":revision}, true)
+	_write(trace_path, report)
+
 ## Fingerprint authored values, including nested curves, independent of serializer-generated subresource IDs.
 func _stored(value: Variant) -> Variant:
 	if value is Resource:
@@ -98,10 +174,23 @@ func _title() -> void:
 func _draw_hud(states: Dictionary) -> void:
 	super._draw_hud(states)
 	hud.recording.text += "    ·    试招 %s    T 录制/保存    Y 重放    %s" % [revision.left(8), status]
+	if not graph_path.is_empty():
+		hud.recording.text += "    F8 保存追踪"
+		if fighter_config.initial_node == &"ready": hud.recording.text += "    按住 C 蓄力，松开释放"
 
 func _input(event: InputEvent) -> void:
 	if not is_node_ready(): return
+	if event is InputEventKey and not event.echo and event.physical_keycode == KEY_C and not playing \
+			and fighter_config != null and fighter_config.initial_node == &"ready":
+		if not world.paused or pause_input:
+			charge_pending.append({"actor":&"player", "intent":&"charge", "pressed":event.pressed})
+		return
 	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_F8 and not graph_path.is_empty():
+			_save_graph_trace()
+			status = "已导出行为图追踪"
+			_title()
+			return
 		if event.keycode == KEY_T:
 			if recording: finish_recording()
 			else: begin_recording()
@@ -179,6 +268,8 @@ func _player_packet(next: int, player: Vector3, rival: Vector3) -> Dictionary:
 		devices.target_relative_locked_movement = packet.locked_movement_axes == "target"
 		return packet
 	var packet := super._player_packet(next, player, rival)
+	packet.inputs.append_array(charge_pending)
+	charge_pending.clear()
 	if recording:
 		trial.packets.append(Marshalls.variant_to_base64(packet, false))
 	return packet

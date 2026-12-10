@@ -1,0 +1,103 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_graph.gd" id="graph"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_node.gd" id="node"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_transition.gd" id="rule"]
+[ext_resource type="Resource" path="res://samples/phase4/charge/ready.tres" id="act_ready"]
+[ext_resource type="Resource" path="res://samples/phase4/charge/charging.tres" id="act_charging"]
+[ext_resource type="Resource" path="res://samples/phase4/charge/perfect_release.tres" id="act_perfect_release"]
+[ext_resource type="Resource" path="res://samples/phase4/charge/ordinary_release.tres" id="act_ordinary_release"]
+[ext_resource type="Resource" path="res://samples/phase4/charge/stagger.tres" id="act_stagger"]
+[ext_resource type="Resource" path="res://samples/phase4/charge/down.tres" id="act_down"]
+[ext_resource type="Resource" path="res://samples/phase4/charge/spar.tres" id="act_spar"]
+
+[sub_resource type="Resource" id="start_charge"]
+script = ExtResource("rule")
+rule_id = &"start_charge"
+intent = &"charge"
+window_id = &"ready_window"
+target = &"charging"
+priority = 10
+
+[sub_resource type="Resource" id="node_ready"]
+script = ExtResource("node")
+node_id = &"ready"
+display_name = "ready"
+definition = ExtResource("act_ready")
+rules = Array[Resource]([SubResource("start_charge")])
+
+[sub_resource type="Resource" id="early_release"]
+script = ExtResource("rule")
+rule_id = &"early_release"
+intent = &"charge"
+window_id = &"early"
+target = &"ready"
+priority = 10
+on_release = true
+pair_with_entry = true
+
+[sub_resource type="Resource" id="perfect_release"]
+script = ExtResource("rule")
+rule_id = &"perfect_release"
+intent = &"charge"
+window_id = &"perfect"
+target = &"perfect_release"
+priority = 10
+on_release = true
+pair_with_entry = true
+
+[sub_resource type="Resource" id="late_release"]
+script = ExtResource("rule")
+rule_id = &"late_release"
+intent = &"charge"
+window_id = &"normal"
+target = &"ordinary_release"
+priority = 10
+on_release = true
+pair_with_entry = true
+
+[sub_resource type="Resource" id="node_charging"]
+script = ExtResource("node")
+node_id = &"charging"
+display_name = "charging"
+definition = ExtResource("act_charging")
+end_target = &"ready"
+rules = Array[Resource]([SubResource("early_release"), SubResource("perfect_release"), SubResource("late_release")])
+
+[sub_resource type="Resource" id="node_perfect_release"]
+script = ExtResource("node")
+node_id = &"perfect_release"
+display_name = "perfect_release"
+definition = ExtResource("act_perfect_release")
+end_target = &"ready"
+
+[sub_resource type="Resource" id="node_ordinary_release"]
+script = ExtResource("node")
+node_id = &"ordinary_release"
+display_name = "ordinary_release"
+definition = ExtResource("act_ordinary_release")
+end_target = &"ready"
+
+[sub_resource type="Resource" id="node_stagger"]
+script = ExtResource("node")
+node_id = &"stagger"
+display_name = "stagger"
+definition = ExtResource("act_stagger")
+end_target = &"ready"
+
+[sub_resource type="Resource" id="node_down"]
+script = ExtResource("node")
+node_id = &"down"
+display_name = "down"
+definition = ExtResource("act_down")
+
+[sub_resource type="Resource" id="node_spar"]
+script = ExtResource("node")
+node_id = &"spar"
+display_name = "spar"
+definition = ExtResource("act_spar")
+
+[resource]
+script = ExtResource("graph")
+graph_id = &"charge_graph"
+nodes = Array[Resource]([SubResource("node_ready"), SubResource("node_charging"), SubResource("node_perfect_release"), SubResource("node_ordinary_release"), SubResource("node_stagger"), SubResource("node_down"), SubResource("node_spar")])

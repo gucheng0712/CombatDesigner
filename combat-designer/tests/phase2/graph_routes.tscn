@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/phase2/graph_routes.gd" id="probe"]
+
+[node name="GraphRoutes" type="Node"]
+script = ExtResource("probe")

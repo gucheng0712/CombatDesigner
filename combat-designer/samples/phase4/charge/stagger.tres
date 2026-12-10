@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"stagger"
+frame_count = 12
+end_behavior = &"ready"

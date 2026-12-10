@@ -1,3 +1,9 @@
 # These signed sample scripts contain mixed line endings.
 phase2/devices/session_recorder.gd -text !eol
 phase2/fighter_view.gd -text !eol
+# Keep the exact sources archived in the phase 4 project and release manifests.
+phase4/fighter.tres -text !eol
+phase4/playable_graph.tres -text !eol
+phase4/charge/charge_lab.gd -text !eol
+phase4/charge/charge_lab.tscn -text !eol
+phase4/charge/README.md -text !eol

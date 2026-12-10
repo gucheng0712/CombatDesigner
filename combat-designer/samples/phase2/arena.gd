@@ -12,7 +12,9 @@ const MODES := ["待机", "举盾", "定时攻击", "横移"]
 const PLAYER_START := Vector3(-0.60, 0.008, 0.17)
 const RIVAL_START := Vector3(0.60, 0.008, -0.17)
 
-var world := Catalog.new_world()
+const FIGHTER_CONFIG := preload("res://samples/phase4/fighter.tres")
+var fighter_config: CDCharacterConfig = FIGHTER_CONFIG
+var world := Catalog.World.new()
 var space := Space.new()
 var rival_torso: CDHurtRegion = preload("actions/rival_torso.tres")
 var devices := Controls.new()
@@ -46,6 +48,7 @@ func _ready() -> void:
 	for param in OS.get_cmdline_user_args():
 		if get_parent() == get_tree().root and param.begins_with("--phase2-check="):
 			var suites := {"fight":"res://tests/phase2/fight_check.tscn",
+					"graph-routes":"res://tests/phase2/graph_routes.tscn",
 					"collision":"res://tests/phase2/collision_suite.tscn",
 					"devices":"res://tests/phase2/device_probe.tscn",
 					"motion":"res://tests/phase2/motion_check.tscn",
@@ -104,8 +107,13 @@ func _ready() -> void:
 		space.register_actor(id, body)
 		if id == &"rival":
 			space.set_hurt_region(id, rival_torso)
-		world.add_actor(id, &"idle", 100, 100)
-	hud.bind_windows(world)
+		if fighter_config != null:
+			if not world.add_graph_actor(id, _config_for(id), 100, 100):
+				set_physics_process(false)
+				return
+		else:
+			world.add_actor(id, &"idle", 100, 100)
+	hud.bind_windows(world, fighter_config.graph if fighter_config != null else null)
 	world.spatial_step = space.advance
 	world.impact_step = space.set_velocity
 	devices.bind_pointer_scene(views[&"player"], views[&"rival"], terrain)
@@ -126,6 +134,9 @@ func _ready() -> void:
 		profile_trace = FileAccess.open(profile_path.get_basename()+"-trace.jsonl",FileAccess.WRITE)
 	Input.joy_connection_changed.connect(_pad_changed)
 	_restart()
+
+func _config_for(_id: StringName) -> CDCharacterConfig:
+	return fighter_config
 
 func _restart() -> void:
 	world.reset()
@@ -273,8 +284,9 @@ func _physics_process(_delta:float) -> void:
 		if event.kind == "frame":
 			var actor_id := StringName(event.actor)
 			var motion: Dictionary = report.spatial.movement[actor_id]
+			var pose_definition := world.definition_for_node(actor_id, event.get("node", event.id))
 			views[actor_id].pose(String(event.id), int(event.frame), false,
-					space.bodies[actor_id].position, motion.get("motion_direction", Vector3.ZERO), world.definition_for(event.id))
+					space.bodies[actor_id].position, motion.get("motion_direction", Vector3.ZERO), pose_definition)
 		elif event.kind in ["hit", "block", "guard", "segment_end"]:
 			if event.kind == "segment_end" and event.get("outcome","") != "whiff": continue
 			if event.kind == "block":

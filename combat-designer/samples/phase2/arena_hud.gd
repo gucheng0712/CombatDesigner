@@ -13,16 +13,28 @@ const World = preload("res://addons/combat_designer/world.gd")
 var combo_windows: Dictionary[StringName, CDBehaviorTrack] = {}
 var next_cuts: Dictionary[StringName, String] = {}
 
-func bind_windows(world: World) -> void:
+func bind_windows(world: World, graph: CDBehaviorGraph = null) -> void:
 	combo_windows.clear()
 	next_cuts.clear()
+	if graph != null:
+		for node: CDBehaviorNode in graph.nodes:
+			for rule: CDBehaviorTransition in node.rules:
+				var target := graph.node_for(rule.target)
+				if target != null and _bind_cut(node.definition, rule, target.definition.behavior_id):
+					break
+		return
 	for id: StringName in world.behavior_ids():
 		var action := world.definition_for(id)
 		for rule: CDBehaviorTransition in action.transitions:
-			if rule.intent == &"attack" and rule.target in [&"light_follow", &"light_third"]:
-				combo_windows[id] = action.find_window(rule.window_id)
-				next_cuts[id] = "下劈" if rule.target == &"light_follow" else "斜斩"
+			if _bind_cut(action, rule, rule.target):
 				break
+
+func _bind_cut(action: CDBehaviorDef, rule: CDBehaviorTransition, target: StringName) -> bool:
+	if rule.intent != &"attack" or target not in [&"light_follow", &"light_third"]:
+		return false
+	combo_windows[action.behavior_id] = action.find_window(rule.window_id)
+	next_cuts[action.behavior_id] = "下劈" if target == &"light_follow" else "斜斩"
+	return true
 
 var play: Dictionary
 var opponent: Dictionary
