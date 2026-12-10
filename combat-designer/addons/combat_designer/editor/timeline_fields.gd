@@ -4,6 +4,7 @@ extends VBoxContainer
 
 const Def = preload("../behavior_def.gd")
 const Track = preload("../behavior_track.gd")
+const Extension = preload("../extension_ref.gd")
 const Region = preload("../spatial/attack_region.gd")
 const Hurt = preload("../spatial/hurt_region.gd")
 const CurveEditor = preload("motion_curve_editor.gd")
@@ -364,18 +365,19 @@ func _behavior(def: Def) -> void:
 		_line(I18n.t("f_end_behavior"), "end_behavior", def, [], I18n.t("ph_end_behavior"))
 
 	# Transitions placed right after Basic so combo routes are immediately visible.
+	var source_rules: Array = workspace.displayed_rules(def)
 	var broken_rules := 0
-	for rule: Resource in def.transitions:
+	for rule: Resource in source_rules:
 		if rule != null and def.find_window(StringName(rule.get("window_id"))) == null:
 			broken_rules += 1
-	var rule_sum := I18n.t("sum_rules_broken", [broken_rules]) if broken_rules > 0 else I18n.t("sum_rules_count", [def.transitions.size()])
+	var rule_sum := I18n.t("sum_rules_broken", [broken_rules]) if broken_rules > 0 else I18n.t("sum_rules_count", [source_rules.size()])
 	var rule_sum_col := _editor_color("error_color", Color("#d96b6b")) if broken_rules > 0 else Color.TRANSPARENT
-	if _begin_section("rules", I18n.t("sec_rules", [def.transitions.size()]), false, rule_sum, null, rule_sum_col, I18n.t("sec_rules_tip")):
-		if def.transitions.is_empty():
+	if _begin_section("rules", I18n.t("sec_rules", [source_rules.size()]), false, rule_sum, null, rule_sum_col, I18n.t("sec_rules_tip")):
+		if source_rules.is_empty():
 			_target.add_child(_muted_label(I18n.t("no_rules")))
 		else:
-			var intent_w := _measure_intent_column(def.transitions)
-			for rule: Resource in def.transitions:
+			var intent_w := _measure_intent_column(source_rules)
+			for rule: Resource in source_rules:
 				if rule == null:
 					continue
 				_target.add_child(_rule_item(def, rule, true, intent_w))
@@ -694,6 +696,36 @@ func _set_value(path: Array, key: String, value: Variant) -> void:
 	workspace.commit(I18n.t("act_edit_field", [key]), draft)
 
 
+func _track_extension(track: Track, index: int) -> void:
+	var descriptor := track.extension as Extension
+	if not _begin_section("track_extension", "扩展 / Extension", true,
+			str(descriptor.type_id) if descriptor != null else "—"):
+		return
+	var type := LineEdit.new()
+	type.placeholder_text = "类型标识 / Type ID"
+	type.text = str(descriptor.type_id) if descriptor != null else ""
+	_target.add_child(type)
+	var params := LineEdit.new()
+	params.placeholder_text = "JSON"
+	params.text = JSON.stringify(descriptor.parameters) if descriptor != null else "{}"
+	_target.add_child(params)
+	var apply := Button.new()
+	apply.text = "应用" if I18n.is_zh() else "Apply"
+	apply.pressed.connect(func() -> void:
+		if type.text.strip_edges().is_empty():
+			_set_value(["tracks",index],"extension",null)
+			return
+		var data: Variant = JSON.parse_string(params.text)
+		if not data is Dictionary:
+			workspace._set_status("扩展参数需要 JSON 对象 / Expected a JSON object")
+			return
+		var ref := Extension.new()
+		ref.type_id = StringName(type.text.strip_edges())
+		ref.parameters = data
+		_set_value(["tracks",index],"extension",ref))
+	_target.add_child(apply)
+
+
 func _track(def: Def) -> void:
 	var i: int = workspace.selection
 	if i < 0 or i >= def.tracks.size():
@@ -724,9 +756,11 @@ func _track(def: Def) -> void:
 	elif not t.is_built_in():
 		return
 
+	if t.kind in [&"event", &"effect"] and t.is_built_in():
+		_track_extension(t,i)
 	if t.kind == &"window":
 		var refs: Array[Resource] = []
-		for rule: Resource in def.transitions:
+		for rule: Resource in workspace.displayed_rules(def):
 			if rule != null and rule.get("window_id") == t.track_id:
 				refs.append(rule)
 		if _begin_section("win_refs", I18n.t("sec_win_refs"), false, I18n.t("sum_rules_count", [refs.size()])):

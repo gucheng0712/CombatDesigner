@@ -15,6 +15,21 @@ const TRACK_KINDS: Array[StringName] = [&"event", &"attack", &"effect", &"window
 const ZOOM_LEVELS := [1.0, 1.5, 2.0, 3.0]
 
 var history: EditorUndoRedoManager
+signal graph_requested(path: String, window: StringName)
+signal graph_issue_requested(issue: Dictionary)
+signal behavior_saved(path: String)
+var graph_validation: Callable
+var graph_issues: Callable
+var graph_context: Callable
+var graph_rules: Callable
+var graph_test_error: Callable
+
+func displayed_rules(def: Def) -> Array:
+	if doc != null and graph_rules.is_valid():
+		var rules: Variant = graph_rules.call(doc.path)
+		if rules is Array:
+			return rules
+	return def.transitions
 var doc: Doc
 var documents: Dictionary = {}
 var picker: OptionButton
@@ -95,6 +110,12 @@ func _ready() -> void:
 	fork_button = _icon_only_btn(bar, "ForkButton", "Duplicate", "Fork", I18n.t("fork_tip"), _request_id.bind(true))
 
 	bar.add_child(VSeparator.new())
+
+	_icon_only_btn(bar, "BehaviorGraph", "GraphEdit", "Graph", "行为图 / Behavior Graph", func() -> void:
+		if doc == null or not doc.draft is Def: return
+		var def := doc.draft as Def
+		var window := StringName(def.tracks[selection].track_id) if selection >= 0 and selection < def.tracks.size() else &""
+		graph_requested.emit(doc.path, window))
 
 	undo_button = _icon_only_btn(bar, "UndoButton", "UndoRedo", "Undo", I18n.t("undo_tip_empty"), _history_key.bind(false))
 	redo_button = _icon_only_btn(bar, "RedoButton", "Redo", "Redo", I18n.t("redo_tip_empty"), _history_key.bind(true))
@@ -685,6 +706,7 @@ func _reload() -> void:
 func _activate(next: Doc) -> void:
 	_stop_play()
 	doc = next
+	doc.validate_legacy_rules = not graph_rules.is_valid() or not graph_rules.call(doc.path) is Array
 	selection = 0
 	region_index = 0
 	tick = 0
@@ -748,6 +770,11 @@ func _save() -> void:
 
 
 func _write(path: String) -> void:
+	if graph_validation.is_valid() and doc.draft is Def:
+		var graph_problem := str(graph_validation.call(path, doc.draft))
+		if not graph_problem.is_empty():
+			_set_status(graph_problem, _editor_color("error_color", Color("#d96b6b")))
+			return
 	if doc.path != path and FileAccess.file_exists(path):
 		_set_status(I18n.t("st_unused_path"), _editor_color("error_color", Color("#d96b6b")))
 		return
@@ -757,6 +784,7 @@ func _write(path: String) -> void:
 	doc.set_meta("timeline_saved", doc.get_meta("timeline_version"))
 	documents[path] = doc
 	EditorInterface.get_resource_filesystem().update_file(path)
+	behavior_saved.emit(path)
 	_catalog()
 	refresh()
 	_set_status(I18n.t("st_saved", [path]), _editor_color("success_color", Color("#7ac789")))
@@ -778,6 +806,8 @@ func _retest() -> void:
 		_set_status(I18n.t("st_save_first"), _editor_color("warning_color", Color("#d9b45b")))
 		return
 	var problem: String = doc.saved_test_error()
+	if problem.is_empty() and graph_test_error.is_valid():
+		problem = str(graph_test_error.call(doc.path))
 	if not problem.is_empty():
 		_set_status(I18n.localize_issue(problem), _editor_color("error_color", Color("#d96b6b")))
 		return
@@ -789,7 +819,10 @@ func _retest() -> void:
 	if f == null:
 		_set_status(I18n.t("st_req_fail"), _editor_color("error_color", Color("#d96b6b")))
 		return
-	f.store_string(JSON.stringify({"resource_path": doc.path, "project_path": ProjectSettings.globalize_path("res://")}))
+	var request := {"resource_path": doc.path, "project_path": ProjectSettings.globalize_path("res://")}
+	if graph_context.is_valid():
+		request.merge(graph_context.call(doc.path))
+	f.store_string(JSON.stringify(request))
 	f.close()
 	if EditorInterface.is_playing_scene():
 		EditorInterface.stop_playing_scene()
@@ -988,6 +1021,8 @@ func refresh(rebuild: bool = true) -> void:
 	diagnostics.clear()
 	if doc != null:
 		issues = doc.diagnostics()
+		if dirty and def != null and graph_issues.is_valid():
+			issues.append_array(graph_issues.call(doc.path, def))
 		var err_icon := _safe_editor_icon("StatusError")
 		var warn_icon := _safe_editor_icon("StatusWarning")
 		for issue: Dictionary in issues:
@@ -1067,6 +1102,9 @@ func refresh(rebuild: bool = true) -> void:
 
 func _locate(i: int) -> void:
 	var issue := issues[i]
+	if issue.has("graph_path"):
+		graph_issue_requested.emit(issue)
+		return
 	var def := doc.draft as Def
 	var field_name := str(issue.get("field", ""))
 	var matched_track := false

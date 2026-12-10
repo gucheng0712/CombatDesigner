@@ -17,6 +17,7 @@ var _fingerprint: String = ""
 var _source_error: String = ""
 var _source_bytes := PackedByteArray()
 var _source_contents: Variant
+var validate_legacy_rules := true
 
 
 func new_behavior(id: StringName) -> void:
@@ -48,9 +49,9 @@ func open_file(file_path: String) -> bool:
 		_source_error = _missing_dependency(path, {})
 	if _source_error.is_empty():
 		var resource := ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_IGNORE)
-		if resource is Behavior and (resource as Behavior).schema_version != 1:
-			_source_error = "不支持的格式版本 %d" % (resource as Behavior).schema_version
-		elif not resource is Behavior and not resource is Hurt:
+		if resource != null and "schema_version" in resource and resource.get("schema_version") != 1:
+			_source_error = "不支持的格式版本 %d" % resource.get("schema_version")
+		elif not _accepts(resource):
 			_source_error = "资源缺失或类型不受支持"
 		else:
 			draft = resource.duplicate_deep(Resource.DEEP_DUPLICATE_INTERNAL)
@@ -85,6 +86,14 @@ static func _missing_dependency(file_path: String, visited: Dictionary) -> Strin
 
 func snapshot() -> Resource:
 	return draft.duplicate_deep(Resource.DEEP_DUPLICATE_INTERNAL) if draft != null else null
+
+
+func _accepts(value: Resource) -> bool:
+	return value is Behavior or value is Hurt
+
+
+func _issues(value: Resource) -> Array[Dictionary]:
+	return Library.diagnostics(value, validate_legacy_rules)
 
 
 func apply_snapshot(value: Resource) -> void:
@@ -144,7 +153,7 @@ func diagnostics() -> Array[Dictionary]:
 	if not _source_error.is_empty():
 		issues.append({"severity":"error","field":"resource","message":_source_error,"track_id":&"","rule_id":&""})
 	else:
-		issues = Library.diagnostics(draft)
+		issues = _issues(draft)
 	for issue: Dictionary in issues:
 		issue.resource = path
 		issue.behavior_id = (draft as Behavior).behavior_id if draft is Behavior else &""
@@ -178,6 +187,11 @@ static func _contents(value: Variant, root: bool = false) -> Variant:
 		var items: Array = []
 		for item: Variant in value:
 			items.append(_contents(item))
+		return items
+	if value is Dictionary:
+		var items: Dictionary = {}
+		for key: Variant in value:
+			items[key] = _contents(value[key])
 		return items
 	return value
 
@@ -220,7 +234,7 @@ func save_file(destination: String = "") -> bool:
 		DirAccess.remove_absolute(staging)
 		return _failure(missing)
 	var staged := ResourceLoader.load(staging, "", ResourceLoader.CACHE_MODE_IGNORE)
-	for issue: Dictionary in Library.diagnostics(staged):
+	for issue: Dictionary in _issues(staged):
 		if issue.severity == "error":
 			DirAccess.remove_absolute(staging)
 			return _failure("临时资源复核失败 · %s" % issue.message)
