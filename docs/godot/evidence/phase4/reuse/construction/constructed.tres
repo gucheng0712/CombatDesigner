@@ -1,0 +1,101 @@
+[gd_resource type="Resource" script_class="CDBehaviorGraph" format=3 uid="uid://cqn0y7llt3hvt"]
+
+[ext_resource type="Resource" path="res://actions/standby.tres" id="1_eonds"]
+[ext_resource type="Script" uid="uid://c7l35bnxmltey" path="res://addons/combat_designer/extension_ref.gd" id="2_0xrsd"]
+[ext_resource type="Script" uid="uid://bv203mvglo1fk" path="res://addons/combat_designer/behavior_transition.gd" id="3_2l8no"]
+[ext_resource type="Script" uid="uid://cldih3mq8ifrd" path="res://addons/combat_designer/behavior_node.gd" id="4_18yo5"]
+[ext_resource type="Resource" path="res://actions/scan.tres" id="5_txry0"]
+[ext_resource type="Resource" path="res://actions/transmit.tres" id="6_81qxl"]
+[ext_resource type="Resource" path="res://actions/ack.tres" id="7_aevnn"]
+[ext_resource type="Resource" path="res://actions/recoil.tres" id="8_bylpn"]
+[ext_resource type="Resource" path="res://actions/shutdown.tres" id="9_lnjgj"]
+[ext_resource type="Resource" path="res://actions/emitter.tres" id="10_247pd"]
+[ext_resource type="Script" uid="uid://bj3kk72hccw7k" path="res://addons/combat_designer/behavior_graph.gd" id="11_14jmb"]
+
+[sub_resource type="Resource" id="Resource_3lnn7"]
+script = ExtResource("2_0xrsd")
+type_id = &"target_distance"
+parameters = {
+"maximum": 3.0,
+"target_actor": "beacon"
+}
+
+[sub_resource type="Resource" id="Resource_g7xbt"]
+script = ExtResource("3_2l8no")
+rule_id = &"scan_link"
+intent = &"signal"
+target = &"scan"
+window_id = &"use"
+priority = 10
+extensions = Array[Resource]([SubResource("Resource_3lnn7")])
+
+[sub_resource type="Resource" id="Resource_cmuad"]
+script = ExtResource("4_18yo5")
+node_id = &"standby"
+display_name = "standby"
+definition = ExtResource("1_eonds")
+rules = Array[Resource]([SubResource("Resource_g7xbt")])
+
+[sub_resource type="Resource" id="Resource_wj8a5"]
+script = ExtResource("2_0xrsd")
+type_id = &"target_distance"
+parameters = {
+"maximum": 1.0,
+"target_actor": "beacon"
+}
+
+[sub_resource type="Resource" id="Resource_x0h21"]
+script = ExtResource("3_2l8no")
+rule_id = &"send_link"
+intent = &"confirm"
+target = &"transmit"
+window_id = &"reach"
+priority = 10
+extensions = Array[Resource]([SubResource("Resource_wj8a5")])
+
+[sub_resource type="Resource" id="Resource_a05an"]
+script = ExtResource("4_18yo5")
+node_id = &"scan"
+display_name = "scan"
+definition = ExtResource("5_txry0")
+rules = Array[Resource]([SubResource("Resource_x0h21")])
+end_target = &"standby"
+
+[sub_resource type="Resource" id="Resource_ba5gi"]
+script = ExtResource("4_18yo5")
+node_id = &"transmit"
+display_name = "transmit"
+definition = ExtResource("6_81qxl")
+end_target = &"standby"
+
+[sub_resource type="Resource" id="Resource_os3wg"]
+script = ExtResource("4_18yo5")
+node_id = &"ack"
+display_name = "ack"
+definition = ExtResource("7_aevnn")
+end_target = &"standby"
+
+[sub_resource type="Resource" id="Resource_t02en"]
+script = ExtResource("4_18yo5")
+node_id = &"recoil"
+display_name = "recoil"
+definition = ExtResource("8_bylpn")
+end_target = &"standby"
+
+[sub_resource type="Resource" id="Resource_u7hw3"]
+script = ExtResource("4_18yo5")
+node_id = &"shutdown"
+display_name = "shutdown"
+definition = ExtResource("9_lnjgj")
+
+[sub_resource type="Resource" id="Resource_wv6l1"]
+script = ExtResource("4_18yo5")
+node_id = &"emitter"
+display_name = "emitter"
+definition = ExtResource("10_247pd")
+end_target = &"emitter"
+
+[resource]
+script = ExtResource("11_14jmb")
+graph_id = &"behavior_graph"
+nodes = Array[Resource]([SubResource("Resource_cmuad"), SubResource("Resource_a05an"), SubResource("Resource_ba5gi"), SubResource("Resource_os3wg"), SubResource("Resource_t02en"), SubResource("Resource_u7hw3"), SubResource("Resource_wv6l1")])

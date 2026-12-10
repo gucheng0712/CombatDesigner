@@ -1,0 +1,21 @@
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5070 Ti
+
+GRAPH_GUI Graph workspace loaded true / true
+GRAPH_GUI Host graph open res://samples/phase4/playable_graph.tres / res://samples/phase4/playable_graph.tres
+GRAPH_GUI Graph validated 0 / 0
+GRAPH_GUI Control offers light_attack true / true
+GRAPH_GUI Native menu is open true / true
+GRAPH_GUI Control offers follow true / true
+GRAPH_GUI Native menu is open true / true
+GRAPH_GUI Window resolves follow_window / follow_window
+GRAPH_GUI Original gate  / 
+GRAPH_GUI Control offers strike_a true / true
+GRAPH_GUI Native menu is open true / true
+GRAPH_GUI Applied normal hit gate strike_a / strike_a
+GRAPH_GUI Undo  / 
+GRAPH_GUI Redo strike_a / strike_a
+GRAPH_GUI Saved valid edit false / false
+GRAPH_GUI Same session restore  / 
+GRAPH_GUI Restore original bytes 5aa97c46e77d3b5d3275a61b8ebfde69ddcb0f06f75905702020137b64357d27 / 5aa97c46e77d3b5d3275a61b8ebfde69ddcb0f06f75905702020137b64357d27
+GRAPH_GUI Authored revision changed true / true

@@ -1,0 +1,49 @@
+{
+  "checks": [
+    {
+      "actual": true,
+      "check": "Graph workspace loaded",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "res://samples/phase4/playable_graph.tres",
+      "check": "Host graph open",
+      "expected": "res://samples/phase4/playable_graph.tres",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "check": "Graph validated",
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "actual": 4,
+      "check": "Cold saved four nodes",
+      "expected": 4,
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "check": "Cold saved three release edges",
+      "expected": 3,
+      "pass": true
+    },
+    {
+      "actual": "(395.0, 130.0)",
+      "check": "Saved layout position",
+      "expected": "(395.0, 130.0)",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "check": "Same graph charge windows",
+      "expected": 0,
+      "pass": true
+    }
+  ],
+  "frames": 3,
+  "mode": "author_cold",
+  "pid": 54444
+}

@@ -1,0 +1,12 @@
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 591.86 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5070 Ti
+
+GRAPH_GUI Graph workspace loaded true / true
+GRAPH_GUI Host graph open res://actions/relay_graph.tres / res://actions/relay_graph.tres
+GRAPH_GUI Graph validated 0 / 0
+GRAPH_GUI Actual combat trace loaded true / true
+GRAPH_GUI Filtered real recorded reason send_link true / true
+GRAPH_GUI Integer step / execution / input filters true / true
+GRAPH_GUI Exact recorded rule send_link / send_link
+GRAPH_GUI Exact recorded source scan / scan
+GRAPH_GUI Exact recorded window reach / reach

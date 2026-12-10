@@ -1,0 +1,91 @@
+{
+  "checks": [
+    {
+      "actual": true,
+      "check": "Graph workspace loaded",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "res://samples/phase4/playable_graph.tres",
+      "check": "Host graph open",
+      "expected": "res://samples/phase4/playable_graph.tres",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "check": "Graph validated",
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "actual": [
+        true,
+        true
+      ],
+      "check": "Both referencing edges diagnosed",
+      "expected": [
+        true,
+        true
+      ],
+      "pass": true
+    },
+    {
+      "actual": false,
+      "check": "Injected second write refused",
+      "expected": false,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "First valid then second target collision",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "53443ca68c7090bec0e169f964ed6f1edf5bd624512bf8826c74b1af64a3662e",
+      "check": "Timeline original restored",
+      "expected": "53443ca68c7090bec0e169f964ed6f1edf5bd624512bf8826c74b1af64a3662e",
+      "pass": true
+    },
+    {
+      "actual": "5aa97c46e77d3b5d3275a61b8ebfde69ddcb0f06f75905702020137b64357d27",
+      "check": "Graph original restored",
+      "expected": "5aa97c46e77d3b5d3275a61b8ebfde69ddcb0f06f75905702020137b64357d27",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "check": "Second staged file cannot be created",
+      "expected": false,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Staging I/O error diagnostic",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "53443ca68c7090bec0e169f964ed6f1edf5bd624512bf8826c74b1af64a3662e",
+      "check": "Action survives second I/O failure",
+      "expected": "53443ca68c7090bec0e169f964ed6f1edf5bd624512bf8826c74b1af64a3662e",
+      "pass": true
+    },
+    {
+      "actual": "5aa97c46e77d3b5d3275a61b8ebfde69ddcb0f06f75905702020137b64357d27",
+      "check": "Graph survives second I/O failure",
+      "expected": "5aa97c46e77d3b5d3275a61b8ebfde69ddcb0f06f75905702020137b64357d27",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "check": "Externally modified graph refused",
+      "expected": false,
+      "pass": true
+    }
+  ],
+  "frames": 1,
+  "mode": "linked",
+  "pid": 55456
+}

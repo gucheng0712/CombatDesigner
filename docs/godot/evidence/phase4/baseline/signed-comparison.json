@@ -1,0 +1,70 @@
+{
+  "passed": true,
+  "reports": {
+    "fight/fight.json": {
+      "tolerance_m": 0.025,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "collision/collision.json": {
+      "tolerance_m": 0.01,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "gameplay/controls.json": {
+      "tolerance_m": 0.001,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "spatial/directional-motion.json": {
+      "tolerance_m": 0.001,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "ground/ground-chain.json": {
+      "tolerance_m": 0.001,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "air/air-rhythm.json": {
+      "tolerance_m": 0.001,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "pointer/pointer.json": {
+      "tolerance_m": 0.001,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "devices/equivalence/results.json": {
+      "tolerance_m": 0.001,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "devices/equivalence/intent-pairs.jsonl": {
+      "tolerance_m": 0.001,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "presentation/observations.json": {
+      "tolerance_m": 0.001,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "presentation/profile-trace.jsonl": {
+      "tolerance_m": 0.001,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "presentation/profile.json": {
+      "tolerance_m": 0.001,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "motion/pose-steps.jsonl.gz": {
+      "tolerance_m": 0.001,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    }
+  }
+}

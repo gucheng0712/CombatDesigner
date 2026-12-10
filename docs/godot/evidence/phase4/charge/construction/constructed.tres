@@ -1,0 +1,31 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3 uid="uid://cquxw4tqipgu1"]
+
+[ext_resource type="Script" uid="uid://d0sicqgd3fyb1" path="res://addons/combat_designer/behavior_def.gd" id="1_ieixs"]
+[ext_resource type="Script" uid="uid://bsjt2n43yw1po" path="res://addons/combat_designer/behavior_track.gd" id="2_ck25l"]
+
+[sub_resource type="Resource" id="Resource_6wovi"]
+script = ExtResource("2_ck25l")
+track_id = &"early"
+kind = &"window"
+end_frame = 31
+
+[sub_resource type="Resource" id="Resource_dggkw"]
+script = ExtResource("2_ck25l")
+track_id = &"perfect"
+kind = &"window"
+start_frame = 31
+end_frame = 36
+
+[sub_resource type="Resource" id="Resource_dx7wb"]
+script = ExtResource("2_ck25l")
+track_id = &"normal"
+kind = &"window"
+start_frame = 36
+end_frame = 45
+
+[resource]
+script = ExtResource("1_ieixs")
+behavior_id = &"charging"
+frame_count = 45
+end_behavior = &"ready"
+tracks = Array[Resource]([SubResource("Resource_6wovi"), SubResource("Resource_dggkw"), SubResource("Resource_dx7wb")])

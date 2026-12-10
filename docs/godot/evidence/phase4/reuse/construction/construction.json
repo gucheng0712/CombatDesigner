@@ -1,0 +1,118 @@
+{
+	"actions": [
+		{
+			"action": "New graph begins with a single blank node",
+			"actual": 1,
+			"expected": 1,
+			"passed": true
+		},
+		{
+			"action": "Reference host action standby",
+			"actual": "standby",
+			"expected": "standby",
+			"passed": true
+		},
+		{
+			"action": "Reference host action scan",
+			"actual": "scan",
+			"expected": "scan",
+			"passed": true
+		},
+		{
+			"action": "Reference host action transmit",
+			"actual": "transmit",
+			"expected": "transmit",
+			"passed": true
+		},
+		{
+			"action": "Reference host action ack",
+			"actual": "ack",
+			"expected": "ack",
+			"passed": true
+		},
+		{
+			"action": "Reference host action recoil",
+			"actual": "recoil",
+			"expected": "recoil",
+			"passed": true
+		},
+		{
+			"action": "Reference host action shutdown",
+			"actual": "shutdown",
+			"expected": "shutdown",
+			"passed": true
+		},
+		{
+			"action": "Reference host action emitter",
+			"actual": "emitter",
+			"expected": "emitter",
+			"passed": true
+		},
+		{
+			"action": "Choose end of scan",
+			"actual": true,
+			"expected": true,
+			"passed": true
+		},
+		{
+			"action": "Choose end of transmit",
+			"actual": true,
+			"expected": true,
+			"passed": true
+		},
+		{
+			"action": "Choose end of ack",
+			"actual": true,
+			"expected": true,
+			"passed": true
+		},
+		{
+			"action": "Choose end of recoil",
+			"actual": true,
+			"expected": true,
+			"passed": true
+		},
+		{
+			"action": "Choose end of emitter",
+			"actual": true,
+			"expected": true,
+			"passed": true
+		},
+		{
+			"action": "Construct edge scan_link",
+			"actual": [
+				"scan_link",
+				"scan",
+				3.0
+			],
+			"expected": [
+				"scan_link",
+				"scan",
+				3.0
+			],
+			"passed": true
+		},
+		{
+			"action": "Construct edge send_link",
+			"actual": [
+				"send_link",
+				"transmit",
+				1.0
+			],
+			"expected": [
+				"send_link",
+				"transmit",
+				1.0
+			],
+			"passed": true
+		},
+		{
+			"action": "Save constructed graph",
+			"actual": "res://actions/constructed.tres",
+			"expected": "res://actions/constructed.tres",
+			"passed": true
+		}
+	],
+	"editor_pid": 58636,
+	"errors": []
+}

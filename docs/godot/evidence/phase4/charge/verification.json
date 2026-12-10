@@ -1,0 +1,70 @@
+{
+  "engine_sha256": "91b5f57233c7ddbf10ad2bb7a68179e689cc6bc83e9dc5f5ae6a4ab0e40a9bd1",
+  "fixture_revision": "fb1ac29fa2ccc43534756892bf32e9536c3aef0035359d8f65c9ec90cb4212df",
+  "input_source": "fixed-step synthetic keyboard intents; clean processes for edit and reload",
+  "commands": [
+    {
+      "args": [
+        "--headless",
+        "--path",
+        "D:\\GitRepo\\CombatDesigner\\build\\phase4\\release-independent\\charge",
+        "--import"
+      ],
+      "exit_code": 0,
+      "log": "cold-import.log"
+    },
+    {
+      "args": [
+        "--headless",
+        "--path",
+        "D:\\GitRepo\\CombatDesigner\\build\\phase4\\release-independent\\charge",
+        "--script",
+        "res://tests/phase4/charge_check.gd",
+        "--",
+        "D:\\GitRepo\\CombatDesigner\\docs\\godot\\evidence\\phase4\\charge\\boundaries.json",
+        "base"
+      ],
+      "exit_code": 0,
+      "log": "boundaries.log"
+    },
+    {
+      "args": [
+        "--headless",
+        "--path",
+        "D:\\GitRepo\\CombatDesigner\\build\\phase4\\release-independent\\charge",
+        "--script",
+        "res://tests/phase4/charge_check.gd",
+        "--",
+        "D:\\GitRepo\\CombatDesigner\\docs\\godot\\evidence\\phase4\\charge\\timeline-edit.json",
+        "edit"
+      ],
+      "exit_code": 0,
+      "log": "timeline-edit.log"
+    },
+    {
+      "args": [
+        "--headless",
+        "--path",
+        "D:\\GitRepo\\CombatDesigner\\build\\phase4\\release-independent\\charge",
+        "--script",
+        "res://tests/phase4/charge_check.gd",
+        "--",
+        "D:\\GitRepo\\CombatDesigner\\docs\\godot\\evidence\\phase4\\charge\\edited-boundaries.json",
+        "edited"
+      ],
+      "exit_code": 0,
+      "log": "edited-boundaries.log"
+    },
+    {
+      "args": [
+        "--headless",
+        "--path",
+        "D:\\GitRepo\\CombatDesigner\\build\\phase4\\release-independent\\charge",
+        "--quit-after",
+        "4"
+      ],
+      "exit_code": 0,
+      "log": "sample-startup.log"
+    }
+  ]
+}

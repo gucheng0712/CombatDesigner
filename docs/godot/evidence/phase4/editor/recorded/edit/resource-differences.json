@@ -1,0 +1,21 @@
+{
+  "edited": [
+    {
+      "after": "strike_a",
+      "before": "",
+      "field": "graph.nodes[light_attack].rules[follow].required_hit"
+    }
+  ],
+  "pass": true,
+  "restored": [],
+  "revision": {
+    "before": "583d4937104d081283ce263c60c3e1647355801102d681cb442bcc5ff0b8a31c",
+    "edited": "8eefae46bdd3e5fca79b317f072955ca0b0cc9782e2140f38a1468fb34dfae3c",
+    "restored": "583d4937104d081283ce263c60c3e1647355801102d681cb442bcc5ff0b8a31c"
+  },
+  "sha256": {
+    "before": "5aa97c46e77d3b5d3275a61b8ebfde69ddcb0f06f75905702020137b64357d27",
+    "edited": "62ba2c664fd1996deea68e1deed6a568e7d54fa2b3df8ea39e358a41b3f33074",
+    "restored": "5aa97c46e77d3b5d3275a61b8ebfde69ddcb0f06f75905702020137b64357d27"
+  }
+}

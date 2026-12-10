@@ -1,0 +1,103 @@
+{
+  "checks": [
+    {
+      "actual": "res://samples/phase2/actions/playable/light_attack.tres",
+      "check": "opened playable first attack",
+      "expected": "res://samples/phase2/actions/playable/light_attack.tres",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "identity dialog visible for horizontal_copy",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "save dialog for horizontal_copy",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "res://samples/phase2/actions/playable/horizontal_copy.tres",
+      "check": "saved new document horizontal_copy",
+      "expected": "res://samples/phase2/actions/playable/horizontal_copy.tres",
+      "pass": true
+    },
+    {
+      "actual": "horizontal_copy",
+      "check": "fork ID",
+      "expected": "horizontal_copy",
+      "pass": true
+    },
+    {
+      "actual": [
+        "horizontal_copy_follow_window",
+        "horizontal_copy_follow_window"
+      ],
+      "check": "fork binds both consumers to its window",
+      "expected": [
+        "horizontal_copy_follow_window",
+        "horizontal_copy_follow_window"
+      ],
+      "pass": true
+    },
+    {
+      "actual": "light_follow",
+      "check": "external target kept",
+      "expected": "light_follow",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "identity dialog visible for calibration",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "save dialog for calibration",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "res://samples/phase2/actions/playable/calibration.tres",
+      "check": "saved new document calibration",
+      "expected": "res://samples/phase2/actions/playable/calibration.tres",
+      "pass": true
+    },
+    {
+      "actual": 40,
+      "check": "blank start length",
+      "expected": 40,
+      "pass": true
+    },
+    {
+      "actual": "effect",
+      "check": "new behavior can author effects",
+      "expected": "effect",
+      "pass": true
+    },
+    {
+      "actual": "effect",
+      "check": "reload from saved file",
+      "expected": "effect",
+      "pass": true
+    },
+    {
+      "actual": "light_attack",
+      "check": "original resource retains own ID",
+      "expected": "light_attack",
+      "pass": true
+    },
+    {
+      "actual": "follow_window",
+      "check": "original references retained",
+      "expected": "follow_window",
+      "pass": true
+    }
+  ],
+  "mode": "files",
+  "pid": 55884,
+  "video_frames": 0
+}

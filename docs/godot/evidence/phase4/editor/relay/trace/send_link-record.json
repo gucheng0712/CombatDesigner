@@ -1,0 +1,20 @@
+{
+  "actor": "courier",
+  "execution": 2.0,
+  "frame": 1.0,
+  "input_order": 1.0,
+  "input_sequence": 3.0,
+  "input_state": "buffered",
+  "intent": "confirm",
+  "phase": "candidate",
+  "reason": "extension_condition",
+  "revision": "8a7fa1dffa631774fa63aadbedd2c25c0e58982ab3aab6bf1ecaec6c35c46c19",
+  "rule": "send_link",
+  "sampled_step": 3.0,
+  "segment": "",
+  "source": "scan",
+  "stage": "end_arbitration",
+  "target": "transmit",
+  "window": "reach",
+  "world_step": 3.0
+}

@@ -1,0 +1,61 @@
+{
+  "checks": [
+    {
+      "actual": true,
+      "check": "Graph workspace loaded",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "res://actions/relay_graph.tres",
+      "check": "Host graph open",
+      "expected": "res://actions/relay_graph.tres",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "check": "Graph validated",
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Actual combat trace loaded",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Filtered real recorded reason send_link",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Integer step / execution / input filters",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "send_link",
+      "check": "Exact recorded rule",
+      "expected": "send_link",
+      "pass": true
+    },
+    {
+      "actual": "scan",
+      "check": "Exact recorded source",
+      "expected": "scan",
+      "pass": true
+    },
+    {
+      "actual": "reach",
+      "check": "Exact recorded window",
+      "expected": "reach",
+      "pass": true
+    }
+  ],
+  "frames": 11,
+  "mode": "trace",
+  "pid": 55660
+}

@@ -1,0 +1,27 @@
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5070 Ti
+
+GRAPH_GUI Graph workspace loaded true / true
+GRAPH_GUI Host graph open res://samples/phase4/playable_graph.tres / res://samples/phase4/playable_graph.tres
+GRAPH_GUI Graph validated 0 / 0
+GRAPH_GUI Referenced node ready ready / ready
+GRAPH_GUI Referenced node charging charging / charging
+GRAPH_GUI Referenced node perfect_release perfect_release / perfect_release
+GRAPH_GUI Referenced node ordinary_release ordinary_release / ordinary_release
+GRAPH_GUI Connected rule begin charging / charging
+GRAPH_GUI Connected rule early_release ready / ready
+GRAPH_GUI Connected rule perfect_release perfect_release / perfect_release
+GRAPH_GUI Connected rule ordinary_release ordinary_release / ordinary_release
+GRAPH_GUI Three disjoint release windows 0 / 0
+GRAPH_GUI All branches pair release with entry true / true
+GRAPH_GUI New graph saved res://samples/phase4/charge/gui_charge.tres / res://samples/phase4/charge/gui_charge.tres
+GRAPH_GUI Layout saved separately true / true
+GRAPH_GUI Three nodes reference one behavior 3 / 3
+GRAPH_GUI Undo both copies preserves authored revision 62a62a1dacc0a3b55764f65a00db516e053b787debe4f5b82307dc56413c9625 / 62a62a1dacc0a3b55764f65a00db516e053b787debe4f5b82307dc56413c9625
+GRAPH_GUI Timeline names both graph edges ["follow", "finisher"] / ["follow", "finisher"]
+GRAPH_GUI Diagnostic opens graph rule follow follow / follow
+GRAPH_GUI Diagnostic opens graph rule finisher finisher / finisher
+GRAPH_GUI Undo delete / reorder / display name retains stable window follow_window / follow_window
+GRAPH_GUI All graph diagnostics repaired 0 / 0
+GRAPH_GUI Fork window is independent 37 / 37
+GRAPH_GUI Copy has its own window 34 / 34

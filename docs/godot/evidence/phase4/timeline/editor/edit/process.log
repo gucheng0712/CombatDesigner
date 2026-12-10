@@ -1,0 +1,23 @@
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5070 Ti
+
+TIMELINE_GUI opened playable first attack = res://samples/phase2/actions/playable/light_attack.tres / res://samples/phase2/actions/playable/light_attack.tres
+TIMELINE_GUI original window = 37 / 37
+TIMELINE_GUI ruler follows integer = 18 / 18
+TIMELINE_GUI original test started = true / true
+TIMELINE_GUI drag left endpoint = 41 / 41
+TIMELINE_GUI one editor action = 1 / 1
+TIMELINE_GUI undo drag = 37 / 37
+TIMELINE_GUI redo drag = 41 / 41
+TIMELINE_GUI saved via toolbar = true / true
+TIMELINE_GUI old process still runs after save = true / true
+TIMELINE_GUI undo after save = 37 / 37
+TIMELINE_GUI deleted selected window = -1 / -1
+TIMELINE_GUI both consumers diagnosed = 2 / 2
+TIMELINE_GUI error prevents save = true / true
+TIMELINE_GUI error prevents play = false / false
+TIMELINE_GUI undo deletion keeps id = 41 / 41
+TIMELINE_GUI redo deletion = -1 / -1
+TIMELINE_GUI target-owned body selection = res://samples/phase2/actions/rival_torso.tres / res://samples/phase2/actions/rival_torso.tres
+TIMELINE_GUI other document unchanged = 41 / 41
+TIMELINE_GUI_EXIT 0

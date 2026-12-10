@@ -1,0 +1,96 @@
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5070 Ti
+
+GRAPH_GUI Graph editor loaded true / true
+GRAPH_GUI Task navigation and relations present true / true
+GRAPH_GUI Chinese editor labels loaded true / true
+GRAPH_GUI Visible directory row: 空中动作 (5) true / true
+GRAPH_GUI Visible directory row: jump true / true
+GRAPH_GUI Jump card is in the canvas viewport true / true
+GRAPH_GUI Directory navigation keeps jump clear of the graph toolbar true / true
+GRAPH_GUI Directory navigation brings the selected node to readable scale true / true
+GRAPH_GUI Selected jump jump / jump
+GRAPH_GUI Selecting a node presents relations true / true
+GRAPH_GUI incoming: idle → jump (input/jump) true / true
+GRAPH_GUI incoming: idle → jump (input/jump) has visible trigger true / true
+GRAPH_GUI outgoing: jump → fall (end/) true / true
+GRAPH_GUI outgoing: jump → fall (end/) has visible trigger true / true
+GRAPH_GUI outgoing: jump → land (landing/) true / true
+GRAPH_GUI outgoing: jump → land (landing/) has visible trigger true / true
+GRAPH_GUI outgoing: jump → air_attack (input/air) true / true
+GRAPH_GUI outgoing: jump → air_attack (input/air) has visible trigger true / true
+GRAPH_GUI Natural exit explains the final zero-based frame of the 21-frame action true / true
+GRAPH_GUI Aerial attack requires attack, airborne footing and the full window true / true
+GRAPH_GUI Air task filters canvas ["air_attack", "air_land", "fall", "jump", "land"] / ["air_attack", "air_land", "fall", "jump", "land"]
+GRAPH_GUI Link available: NodeLink true / true
+GRAPH_GUI Native link received the click: NodeLink true / true
+GRAPH_GUI Natural exit opens fall fall / fall
+GRAPH_GUI incoming: jump → fall (end/) true / true
+GRAPH_GUI incoming: jump → fall (end/) has visible trigger true / true
+GRAPH_GUI Visible directory row: 地面连段 (4) true / true
+GRAPH_GUI Visible directory row: light_attack true / true
+GRAPH_GUI Ground task filters canvas ["light_attack", "light_follow", "light_third", "special"] / ["light_attack", "light_follow", "light_third", "special"]
+GRAPH_GUI outgoing: light_attack → light_follow (input/follow) true / true
+GRAPH_GUI outgoing: light_attack → light_follow (input/follow) has visible trigger true / true
+GRAPH_GUI outgoing: light_attack → special (input/finisher) true / true
+GRAPH_GUI outgoing: light_attack → special (input/finisher) has visible trigger true / true
+GRAPH_GUI outgoing: light_attack → dodge (input/dodge) true / true
+GRAPH_GUI outgoing: light_attack → dodge (input/dodge) has visible trigger true / true
+GRAPH_GUI Special gate includes hit segment and cost true / true
+GRAPH_GUI Link available: NodeLink true / true
+GRAPH_GUI Native link received the click: NodeLink true / true
+GRAPH_GUI Second attack opens light_follow / light_follow
+GRAPH_GUI incoming: light_attack → light_follow (input/follow) true / true
+GRAPH_GUI incoming: light_attack → light_follow (input/follow) has visible trigger true / true
+GRAPH_GUI outgoing: light_follow → light_third (input/third_cut) true / true
+GRAPH_GUI outgoing: light_follow → light_third (input/third_cut) has visible trigger true / true
+GRAPH_GUI Link available: NodeLink true / true
+GRAPH_GUI Native link received the click: NodeLink true / true
+GRAPH_GUI Third attack opens light_third / light_third
+GRAPH_GUI outgoing: light_third → idle (end/) true / true
+GRAPH_GUI outgoing: light_third → idle (end/) has visible trigger true / true
+GRAPH_GUI Visible directory row: light_attack true / true
+GRAPH_GUI Link available: NodeLink true / true
+GRAPH_GUI Native link received the click: NodeLink true / true
+GRAPH_GUI Cross-group jump selects dodge dodge / dodge
+GRAPH_GUI Cross-group target visible on focused canvas true / true
+GRAPH_GUI Visible directory row: 全部节点 (14) true / true
+GRAPH_GUI All graph nodes available 14 / 14
+GRAPH_GUI Task disclosure arrow toggles: 地面连段 true / true
+GRAPH_GUI Fold hides only the four ground nodes from the overview ["air_attack", "air_land", "dead", "dodge", "fall", "guard", "hurt", "idle", "jump", "land"] / ["air_attack", "air_land", "dead", "dodge", "fall", "guard", "hurt", "idle", "jump", "land"]
+GRAPH_GUI Task disclosure arrow toggles: 地面连段 false / false
+GRAPH_GUI Expanding restores all four ground nodes ["air_attack", "air_land", "dead", "dodge", "fall", "guard", "hurt", "idle", "jump", "land", "light_attack", "light_follow", "light_third", "special"] / ["air_attack", "air_land", "dead", "dodge", "fall", "guard", "hurt", "idle", "jump", "land", "light_attack", "light_follow", "light_third", "special"]
+GRAPH_GUI Task disclosure arrow toggles: 基础移动 true / true
+GRAPH_GUI Task disclosure arrow toggles: 地面连段 true / true
+GRAPH_GUI Task disclosure arrow toggles: 空中动作 true / true
+GRAPH_GUI Task disclosure arrow toggles: 防御与闪避 true / true
+GRAPH_GUI Task disclosure arrow toggles: 受击与死亡 true / true
+GRAPH_GUI Folding every group clears the overview canvas 0 / 0
+GRAPH_GUI Task disclosure arrow toggles: 基础移动 false / false
+GRAPH_GUI Task disclosure arrow toggles: 地面连段 false / false
+GRAPH_GUI Task disclosure arrow toggles: 空中动作 false / false
+GRAPH_GUI Task disclosure arrow toggles: 防御与闪避 false / false
+GRAPH_GUI Task disclosure arrow toggles: 受击与死亡 false / false
+GRAPH_GUI Expanding every group restores the full graph ["air_attack", "air_land", "dead", "dodge", "fall", "guard", "hurt", "idle", "jump", "land", "light_attack", "light_follow", "light_third", "special"] / ["air_attack", "air_land", "dead", "dodge", "fall", "guard", "hurt", "idle", "jump", "land", "light_attack", "light_follow", "light_third", "special"]
+GRAPH_GUI Layout navigation preserved graph revision 583d4937104d081283ce263c60c3e1647355801102d681cb442bcc5ff0b8a31c / 583d4937104d081283ce263c60c3e1647355801102d681cb442bcc5ff0b8a31c
+GRAPH_GUI Layout navigation preserved graph source 5aa97c46e77d3b5d3275a61b8ebfde69ddcb0f06f75905702020137b64357d27 / 5aa97c46e77d3b5d3275a61b8ebfde69ddcb0f06f75905702020137b64357d27
+GRAPH_GUI Navigation left graph clean false / false
+GRAPH_GUI Visible directory row: 空中动作 (5) true / true
+GRAPH_GUI Visible directory row: 地面连段 (4) true / true
+GRAPH_GUI Visible directory row: light_attack true / true
+GRAPH_GUI Link available: WindowLink true / true
+GRAPH_GUI Native link received the click: WindowLink true / true
+GRAPH_GUI Window link requests the exact source action and window ["res://samples/phase2/actions/playable/light_attack.tres", "follow_window"] / ["res://samples/phase2/actions/playable/light_attack.tres", "follow_window"]
+GRAPH_GUI Window link locates the actual timeline track follow_window / follow_window
+GRAPH_GUI Transition window opens its timeline true / true
+GRAPH_GUI Link available: RuleLink true / true
+GRAPH_GUI Native link received the click: RuleLink true / true
+GRAPH_GUI Rule navigation selects existing authored rule follow / follow
+GRAPH_GUI Property form for selected edge is visible true / true
+GRAPH_GUI Visible directory row: light_attack true / true
+GRAPH_GUI Native graph resolves the displayed combo edge N10 / N10
+GRAPH_GUI Clicking the edge opens its property form true / true
+GRAPH_GUI Control offers strike_a true / true
+GRAPH_GUI Native menu is open true / true
+GRAPH_GUI Existing rule form still applies changes strike_a / strike_a
+GRAPH_GUI Undo restored the initial rule  / 

@@ -1,0 +1,12 @@
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+OpenGL API 3.3.0 NVIDIA 591.86 - Compatibility - Using Device: NVIDIA - NVIDIA GeForce RTX 5070 Ti
+
+Movie Maker mode enabled, recording movie in 820×460 @ 15 FPS...
+Relay capture frames 165 final node recoil health 82
+--------------------------------------------------------------------------------
+Done recording movie at path: D:\GitRepo\CombatDesigner\build\phase4\release-independent\relay-play.avi
+165 frames at 15 FPS (movie length: 00:00:11:00), recorded in 00:00:01 (1100% of real-time speed).
+CPU render time: 0.04 seconds (average: 0.24 ms/frame)
+GPU render time: 0.01 seconds (average: 0.07 ms/frame)
+Encoding time: 0.38 seconds (average: 2.33 ms/frame)
+--------------------------------------------------------------------------------

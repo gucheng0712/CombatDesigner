@@ -1,0 +1,6297 @@
+{
+	"hint": "同修订重放",
+	"hud_window": 37,
+	"mode": "restore",
+	"recorded_revision": "aeeb99c7792c8b848696d37fd0d6e65e85f969bbbb9802dc508f770506b0caa3",
+	"revision": "aeeb99c7792c8b848696d37fd0d6e65e85f969bbbb9802dc508f770506b0caa3",
+	"rules_window": 37,
+	"steps": [
+		{
+			"actors": {
+				"player": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.600000023841858,
+						0.00272222235798836,
+						0.170000001788139
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.00272222235798836,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 1
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.600000023841858,
+						0.0000833333469927311,
+						0.170000001788139
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000833333469927311,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 2
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.600000023841858,
+						0.000056592863984406,
+						0.170000001788139
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.000056545133702457,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 3
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 1,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [
+						{
+							"device": "keyboard_mouse",
+							"device_id": -1,
+							"id": 2,
+							"intent": "attack",
+							"order": 1,
+							"pressed": false,
+							"remaining": 8,
+							"sampled_step": 4,
+							"source_execution": 1,
+							"strength": 0.0,
+							"target_direction": [
+								0.962126731872559,
+								0.0,
+								-0.272602558135986
+							],
+							"target_id": "rival",
+							"world_direction": [
+								0.0,
+								0.0,
+								0.0
+							]
+						}
+					],
+					"position": [
+						-0.599687159061432,
+						0.0000500406604260206,
+						0.169911369681358
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000530504039488733,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "attack",
+					"input_id": 1,
+					"kind": "input",
+					"order": 0,
+					"pressed": true
+				},
+				{
+					"actor": "player",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "attack",
+					"input_id": 2,
+					"kind": "input",
+					"order": 1,
+					"pressed": false
+				},
+				{
+					"actor": "player",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "attack",
+					"input_id": 1,
+					"kind": "input_consume",
+					"rule": "start"
+				},
+				{
+					"actor": "player",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "start",
+					"kind": "transition",
+					"reason": "free",
+					"target": "light_attack"
+				},
+				{
+					"actor": "player",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "exit",
+					"reason": "free"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 0,
+					"id": "light_attack",
+					"kind": "enter"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 0,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 4
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 2,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [
+						{
+							"device": "keyboard_mouse",
+							"device_id": -1,
+							"id": 2,
+							"intent": "attack",
+							"order": 1,
+							"pressed": false,
+							"remaining": 7,
+							"sampled_step": 4,
+							"source_execution": 1,
+							"strength": 0.0,
+							"target_direction": [
+								0.962126731872559,
+								0.0,
+								-0.272602558135986
+							],
+							"target_id": "rival",
+							"world_direction": [
+								0.0,
+								0.0,
+								0.0
+							]
+						}
+					],
+					"position": [
+						-0.598764300346375,
+						0.0000258056716120336,
+						0.169649884104729
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525835203006864,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 1,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 5
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 3,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [
+						{
+							"device": "keyboard_mouse",
+							"device_id": -1,
+							"id": 2,
+							"intent": "attack",
+							"order": 1,
+							"pressed": false,
+							"remaining": 6,
+							"sampled_step": 4,
+							"source_execution": 1,
+							"strength": 0.0,
+							"target_direction": [
+								0.962126731872559,
+								0.0,
+								-0.272602558135986
+							],
+							"target_id": "rival",
+							"world_direction": [
+								0.0,
+								0.0,
+								0.0
+							]
+						}
+					],
+					"position": [
+						-0.597254812717438,
+						-0.0000197791596292518,
+						0.169222205877304
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525935902260244,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 2,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 6
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 4,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [
+						{
+							"device": "keyboard_mouse",
+							"device_id": -1,
+							"id": 2,
+							"intent": "attack",
+							"order": 1,
+							"pressed": false,
+							"remaining": 5,
+							"sampled_step": 4,
+							"source_execution": 1,
+							"strength": 0.0,
+							"target_direction": [
+								0.962126731872559,
+								0.0,
+								-0.272602558135986
+							],
+							"target_id": "rival",
+							"world_direction": [
+								0.0,
+								0.0,
+								0.0
+							]
+						}
+					],
+					"position": [
+						-0.595182240009308,
+						-0.0000836177132441662,
+						0.168634980916977
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526036601513624,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 3,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 7
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 5,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [
+						{
+							"device": "keyboard_mouse",
+							"device_id": -1,
+							"id": 2,
+							"intent": "attack",
+							"order": 1,
+							"pressed": false,
+							"remaining": 4,
+							"sampled_step": 4,
+							"source_execution": 1,
+							"strength": 0.0,
+							"target_direction": [
+								0.962126731872559,
+								0.0,
+								-0.272602558135986
+							],
+							"target_id": "rival",
+							"world_direction": [
+								0.0,
+								0.0,
+								0.0
+							]
+						}
+					],
+					"position": [
+						-0.592570006847382,
+						-0.000162476935656741,
+						0.16789485514164
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525660580024123,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 4,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 8
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 6,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [
+						{
+							"device": "keyboard_mouse",
+							"device_id": -1,
+							"id": 2,
+							"intent": "attack",
+							"order": 1,
+							"pressed": false,
+							"remaining": 3,
+							"sampled_step": 4,
+							"source_execution": 1,
+							"strength": 0.0,
+							"target_direction": [
+								0.962126731872559,
+								0.0,
+								-0.272602558135986
+							],
+							"target_id": "rival",
+							"world_direction": [
+								0.0,
+								0.0,
+								0.0
+							]
+						}
+					],
+					"position": [
+						-0.5894415974617,
+						-0.000253654958214611,
+						0.167008474469185
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525761279277503,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 5,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 9
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 7,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [
+						{
+							"device": "keyboard_mouse",
+							"device_id": -1,
+							"id": 2,
+							"intent": "attack",
+							"order": 1,
+							"pressed": false,
+							"remaining": 2,
+							"sampled_step": 4,
+							"source_execution": 1,
+							"strength": 0.0,
+							"target_direction": [
+								0.962126731872559,
+								0.0,
+								-0.272602558135986
+							],
+							"target_id": "rival",
+							"world_direction": [
+								0.0,
+								0.0,
+								0.0
+							]
+						}
+					],
+					"position": [
+						-0.585820496082306,
+						-0.000354960822733119,
+						0.165982484817505
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525861978530884,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 6,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 10
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 8,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [
+						{
+							"device": "keyboard_mouse",
+							"device_id": -1,
+							"id": 2,
+							"intent": "attack",
+							"order": 1,
+							"pressed": false,
+							"remaining": 1,
+							"sampled_step": 4,
+							"source_execution": 1,
+							"strength": 0.0,
+							"target_direction": [
+								0.962126731872559,
+								0.0,
+								-0.272602558135986
+							],
+							"target_id": "rival",
+							"world_direction": [
+								0.0,
+								0.0,
+								0.0
+							]
+						}
+					],
+					"position": [
+						-0.581730127334595,
+						0.0000304300629068166,
+						0.164823547005653
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525962677784264,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 7,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 11
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 9,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.577193975448608,
+						-0.000324870197800919,
+						0.163538306951523
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526063377037644,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 8,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 9,
+					"id": "attack",
+					"input_id": 2,
+					"kind": "input_expire"
+				}
+			],
+			"step": 12
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 10,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.572235465049744,
+						-0.000559241161681712,
+						0.162133395671844
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525687355548143,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 9,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 13
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 11,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.566878080368042,
+						-0.000246827345108613,
+						0.160615473985672
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525788054801524,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 10,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 14
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 12,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.561145305633545,
+						-0.000594354816712439,
+						0.158991187810898
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525888754054904,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 11,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 15
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 13,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.555060565471649,
+						-0.000354516494553536,
+						0.157267197966576
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525989453308284,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 12,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 16
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 14,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.548647344112396,
+						-0.000230056306463666,
+						0.155450135469437
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526090152561665,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 13,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 17
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 15,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.541929125785828,
+						-0.00066543638240546,
+						0.153546631336212
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525714131072164,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 14,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 18
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 16,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.53492933511734,
+						-0.000495461223181337,
+						0.151563361287117
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525814830325544,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 15,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 19
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 17,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.527671456336975,
+						-0.000397576135583222,
+						0.149506956338882
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525915529578924,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 16,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 20
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 18,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.520178973674774,
+						-0.000344567059073597,
+						0.147384077310562
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526016228832304,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 17,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 21
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 19,
+					"freeze": 3,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.512475311756134,
+						-0.000814747763797641,
+						0.145201370120049
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 0,
+					"freeze": 4,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525640207342803,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 18,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 18,
+					"id": "strike_a",
+					"kind": "attack"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 18,
+					"id": "swing",
+					"kind": "event"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"block_cost": 0,
+					"damage": 8,
+					"execution": 1,
+					"frame": 0,
+					"id": "strike_a",
+					"kind": "hit",
+					"part": "torso",
+					"region": "strike_a_edge",
+					"source": "player",
+					"source_execution": 2,
+					"time": 1.0
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "forced_hit",
+					"kind": "transition",
+					"reason": "forced_hit",
+					"target": "hurt"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "idle",
+					"kind": "exit",
+					"reason": "forced_hit"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 0,
+					"id": "hurt",
+					"kind": "enter"
+				}
+			],
+			"step": 22
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 19,
+					"freeze": 2,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.512475311756134,
+						-0.000814747763797641,
+						0.145201370120049
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 0,
+					"freeze": 3,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525640207342803,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 19,
+					"id": "light_attack",
+					"kind": "frozen"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 0,
+					"id": "hurt",
+					"kind": "frozen"
+				}
+			],
+			"step": 23
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 19,
+					"freeze": 1,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.512475311756134,
+						-0.000814747763797641,
+						0.145201370120049
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 0,
+					"freeze": 2,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525640207342803,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 19,
+					"id": "light_attack",
+					"kind": "frozen"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 0,
+					"id": "hurt",
+					"kind": "frozen"
+				}
+			],
+			"step": 24
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 19,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.512475311756134,
+						-0.000814747763797641,
+						0.145201370120049
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 0,
+					"freeze": 1,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525640207342803,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 19,
+					"id": "light_attack",
+					"kind": "frozen"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 0,
+					"id": "hurt",
+					"kind": "frozen"
+				}
+			],
+			"step": 25
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 20,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.504583954811096,
+						-0.000682092155329883,
+						0.142965480685234
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525640207342803,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 19,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 19,
+					"id": "strike_a",
+					"kind": "attack"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 0,
+					"id": "hurt",
+					"kind": "frozen"
+				}
+			],
+			"step": 26
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 21,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.496528327465057,
+						-0.000595617573708296,
+						0.140683054924011
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 1,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525740906596184,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 20,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 20,
+					"id": "strike_a",
+					"kind": "attack"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 0,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 27
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 22,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.488331943750381,
+						-0.000540258130058646,
+						0.138360753655434
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 2,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525841605849564,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 21,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 21,
+					"id": "strike_a",
+					"kind": "attack"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 1,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 28
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 23,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.480018258094788,
+						-0.000505852629430592,
+						0.136005207896233
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 3,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525942305102944,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 22,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 22,
+					"id": "strike_a",
+					"kind": "attack"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 2,
+					"id": "hurt",
+					"kind": "frame"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 22,
+					"id": "strike_a",
+					"kind": "segment_end",
+					"outcome": "hit"
+				}
+			],
+			"step": 29
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 24,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.47161066532135,
+						-0.000485397031297907,
+						0.133623063564301
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 4,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526043004356325,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 23,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 3,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 30
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 25,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.463132739067078,
+						-0.000473879568744451,
+						0.131220996379852
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 5,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525666982866824,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 24,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 4,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 31
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 26,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.454607874155045,
+						-0.00046777114039287,
+						0.128805622458458
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 6,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525767682120204,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 25,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 5,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 32
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 27,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.446059554815292,
+						-0.000464410288259387,
+						0.126383602619171
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 7,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525868381373584,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 26,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 6,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 33
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 28,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.43751123547554,
+						-0.000461801362689584,
+						0.123961575329304
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 8,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525969080626965,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 27,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 7,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 34
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 29,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.428986340761185,
+						-0.00045845951535739,
+						0.121546193957329
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 9,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526069779880345,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 28,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 8,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 35
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 30,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.42050838470459,
+						-0.000453149958048016,
+						0.119144111871719
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 10,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525693758390844,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 29,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 9,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 36
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 31,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.412100821733475,
+						-0.000444947916548699,
+						0.116761967539787
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 11,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525794457644224,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 30,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 10,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 37
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 32,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.403787165880203,
+						-0.000433090608566999,
+						0.114406421780586
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 12,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525895156897604,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 31,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 11,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 38
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 33,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.395590782165527,
+						-0.000416984665207565,
+						0.112084113061428
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 13,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525995856150985,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 32,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 12,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 39
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 34,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.387535184621811,
+						-0.000396129587898031,
+						0.109801694750786
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 14,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526096555404365,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 33,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 13,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 40
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 35,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.379643797874451,
+						-0.000370169698726386,
+						0.107565805315971
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 15,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525720533914864,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 34,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 14,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 41
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 36,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.371940135955811,
+						-0.000338815239956602,
+						0.105383090674877
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525821233168244,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 35,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 15,
+					"id": "hurt",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 15,
+					"id": "natural_end",
+					"kind": "transition",
+					"reason": "natural_end",
+					"target": "idle"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 15,
+					"id": "hurt",
+					"kind": "exit",
+					"reason": "natural_end"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "enter"
+				}
+			],
+			"step": 42
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 37,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.364447623491287,
+						-0.00079668709076941,
+						0.103260211646557
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525921932421625,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 36,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 43
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 38,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.357189744710922,
+						-0.000612607400398701,
+						0.101203821599483
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526022631675005,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 37,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 44
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 39,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.350190013647079,
+						-0.000458503141999245,
+						0.0992205590009689
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525646610185504,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 38,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 45
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_attack",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 2,
+					"frame": 40,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.343471795320511,
+						-0.000326814770232886,
+						0.097317062318325
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525747309438884,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 39,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 46
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [
+						{
+							"device": "keyboard_mouse",
+							"device_id": -1,
+							"id": 4,
+							"intent": "attack",
+							"order": 1,
+							"pressed": false,
+							"remaining": 8,
+							"sampled_step": 47,
+							"source_execution": 2,
+							"strength": 0.0,
+							"target_direction": [
+								0.962126731872559,
+								0.0,
+								-0.272602617740631
+							],
+							"target_id": "rival",
+							"world_direction": [
+								0.0,
+								0.0,
+								0.0
+							]
+						}
+					],
+					"position": [
+						-0.337058573961258,
+						-0.000706463761162013,
+						0.0954999849200249
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525848008692265,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 40,
+					"id": "attack",
+					"input_id": 3,
+					"kind": "input",
+					"order": 0,
+					"pressed": true
+				},
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 40,
+					"id": "attack",
+					"input_id": 4,
+					"kind": "input",
+					"order": 1,
+					"pressed": false
+				},
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 40,
+					"id": "light_attack",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 40,
+					"id": "attack",
+					"input_id": 3,
+					"kind": "input_consume",
+					"rule": "follow"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 40,
+					"id": "follow",
+					"kind": "transition",
+					"reason": "active",
+					"target": "light_follow"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 40,
+					"id": "light_attack",
+					"kind": "exit",
+					"reason": "active"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 0,
+					"id": "light_follow",
+					"kind": "enter"
+				}
+			],
+			"step": 47
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 1,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [
+						{
+							"device": "keyboard_mouse",
+							"device_id": -1,
+							"id": 4,
+							"intent": "attack",
+							"order": 1,
+							"pressed": false,
+							"remaining": 7,
+							"sampled_step": 47,
+							"source_execution": 2,
+							"strength": 0.0,
+							"target_direction": [
+								0.962126731872559,
+								0.0,
+								-0.272602617740631
+							],
+							"target_id": "rival",
+							"world_direction": [
+								0.0,
+								0.0,
+								0.0
+							]
+						}
+					],
+					"position": [
+						-0.336762815713882,
+						0.000443950819317251,
+						0.0954161882400513
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525948707945645,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 0,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 48
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 2,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [
+						{
+							"device": "keyboard_mouse",
+							"device_id": -1,
+							"id": 4,
+							"intent": "attack",
+							"order": 1,
+							"pressed": false,
+							"remaining": 6,
+							"sampled_step": 47,
+							"source_execution": 2,
+							"strength": 0.0,
+							"target_direction": [
+								0.962126731872559,
+								0.0,
+								-0.272602617740631
+							],
+							"target_id": "rival",
+							"world_direction": [
+								0.0,
+								0.0,
+								0.0
+							]
+						}
+					],
+					"position": [
+						-0.335892975330353,
+						0.0000895568809937686,
+						0.0951697304844856
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526049407199025,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 1,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 49
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 3,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [
+						{
+							"device": "keyboard_mouse",
+							"device_id": -1,
+							"id": 4,
+							"intent": "attack",
+							"order": 1,
+							"pressed": false,
+							"remaining": 5,
+							"sampled_step": 47,
+							"source_execution": 2,
+							"strength": 0.0,
+							"target_direction": [
+								0.962126731872559,
+								0.0,
+								-0.272602617740631
+							],
+							"target_id": "rival",
+							"world_direction": [
+								0.0,
+								0.0,
+								0.0
+							]
+						}
+					],
+					"position": [
+						-0.334475129842758,
+						0.000000042564352042973,
+						0.0947680100798607
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525673385709524,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 2,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 50
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 4,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [
+						{
+							"device": "keyboard_mouse",
+							"device_id": -1,
+							"id": 4,
+							"intent": "attack",
+							"order": 1,
+							"pressed": false,
+							"remaining": 4,
+							"sampled_step": 47,
+							"source_execution": 2,
+							"strength": 0.0,
+							"target_direction": [
+								0.962126731872559,
+								0.0,
+								-0.272602617740631
+							],
+							"target_id": "rival",
+							"world_direction": [
+								0.0,
+								0.0,
+								0.0
+							]
+						}
+					],
+					"position": [
+						-0.33253538608551,
+						-0.000065076572354883,
+						0.0942184180021286
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525774084962904,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 3,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 51
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 5,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [
+						{
+							"device": "keyboard_mouse",
+							"device_id": -1,
+							"id": 4,
+							"intent": "attack",
+							"order": 1,
+							"pressed": false,
+							"remaining": 3,
+							"sampled_step": 47,
+							"source_execution": 2,
+							"strength": 0.0,
+							"target_direction": [
+								0.962126731872559,
+								0.0,
+								-0.272602617740631
+							],
+							"target_id": "rival",
+							"world_direction": [
+								0.0,
+								0.0,
+								0.0
+							]
+						}
+					],
+					"position": [
+						-0.330099821090698,
+						-0.000136091781314462,
+						0.0935283452272415
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525874784216285,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 4,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 52
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 6,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [
+						{
+							"device": "keyboard_mouse",
+							"device_id": -1,
+							"id": 4,
+							"intent": "attack",
+							"order": 1,
+							"pressed": false,
+							"remaining": 2,
+							"sampled_step": 47,
+							"source_execution": 2,
+							"strength": 0.0,
+							"target_direction": [
+								0.962126731872559,
+								0.0,
+								-0.272602617740631
+							],
+							"target_id": "rival",
+							"world_direction": [
+								0.0,
+								0.0,
+								0.0
+							]
+						}
+					],
+					"position": [
+						-0.327194541692734,
+						-0.000215789666981436,
+						0.0927051827311516
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525975483469665,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 5,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 53
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 7,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [
+						{
+							"device": "keyboard_mouse",
+							"device_id": -1,
+							"id": 4,
+							"intent": "attack",
+							"order": 1,
+							"pressed": false,
+							"remaining": 1,
+							"sampled_step": 47,
+							"source_execution": 2,
+							"strength": 0.0,
+							"target_direction": [
+								0.962126731872559,
+								0.0,
+								-0.272602617740631
+							],
+							"target_id": "rival",
+							"world_direction": [
+								0.0,
+								0.0,
+								0.0
+							]
+						}
+					],
+					"position": [
+						-0.323845654726028,
+						-0.000302965170703828,
+						0.0917563214898109
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526076182723045,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 6,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 54
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 8,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.320079207420349,
+						-0.000395998562453315,
+						0.0906891673803329
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525700161233544,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 7,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 8,
+					"id": "attack",
+					"input_id": 4,
+					"kind": "input_expire"
+				}
+			],
+			"step": 55
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 9,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.31592133641243,
+						0.00000152975553646684,
+						0.0895111113786697
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525800860486925,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 8,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 56
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 10,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.311398148536682,
+						-0.000338525656843558,
+						0.0882295370101929
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525901559740305,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 9,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 57
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 11,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.306535720825195,
+						-0.000555411446839571,
+						0.0868518427014351
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526002258993685,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 10,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 58
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 12,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.301360160112381,
+						-0.000221274851355702,
+						0.0853854343295097
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526102958247066,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 11,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 59
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 13,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.295897543430328,
+						-0.000553182559087873,
+						0.0838376879692078
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525726936757565,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 12,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 60
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 14,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.290173977613449,
+						-0.000287617673166096,
+						0.0822160094976425
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525827636010945,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 13,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 61
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 15,
+					"freeze": 3,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.28421550989151,
+						-0.000640758720692247,
+						0.0805277824401855
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 4,
+					"frame": 0,
+					"freeze": 4,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525928335264325,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 14,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 14,
+					"id": "follow_cut",
+					"kind": "attack"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 14,
+					"id": "swing",
+					"kind": "event"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"block_cost": 0,
+					"damage": 13,
+					"execution": 3,
+					"frame": 0,
+					"id": "follow_cut",
+					"kind": "hit",
+					"part": "torso",
+					"region": "follow_cut_edge",
+					"source": "player",
+					"source_execution": 3,
+					"time": 1.0
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "forced_hit",
+					"kind": "transition",
+					"reason": "forced_hit",
+					"target": "hurt"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "idle",
+					"kind": "exit",
+					"reason": "forced_hit"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 0,
+					"id": "hurt",
+					"kind": "enter"
+				}
+			],
+			"step": 62
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 15,
+					"freeze": 2,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.28421550989151,
+						-0.000640758720692247,
+						0.0805277824401855
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 4,
+					"frame": 0,
+					"freeze": 3,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525928335264325,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 15,
+					"id": "light_follow",
+					"kind": "frozen"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 0,
+					"id": "hurt",
+					"kind": "frozen"
+				}
+			],
+			"step": 63
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 15,
+					"freeze": 1,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.28421550989151,
+						-0.000640758720692247,
+						0.0805277824401855
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 4,
+					"frame": 0,
+					"freeze": 2,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525928335264325,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 15,
+					"id": "light_follow",
+					"kind": "frozen"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 0,
+					"id": "hurt",
+					"kind": "frozen"
+				}
+			],
+			"step": 64
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 15,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.28421550989151,
+						-0.000640758720692247,
+						0.0805277824401855
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 4,
+					"frame": 0,
+					"freeze": 1,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525928335264325,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 15,
+					"id": "light_follow",
+					"kind": "frozen"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 0,
+					"id": "hurt",
+					"kind": "frozen"
+				}
+			],
+			"step": 65
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 16,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.278048306703568,
+						-0.000393592956243083,
+						0.0787804126739502
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 4,
+					"frame": 0,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525928335264325,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 15,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 15,
+					"id": "follow_cut",
+					"kind": "attack"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 0,
+					"id": "hurt",
+					"kind": "frozen"
+				}
+			],
+			"step": 66
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 17,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.271698445081711,
+						-0.00025032545090653,
+						0.076981283724308
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 4,
+					"frame": 1,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526029034517705,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 16,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 16,
+					"id": "follow_cut",
+					"kind": "attack"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 0,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 67
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 18,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.265192002058029,
+						-0.000662984966766089,
+						0.0751377940177917
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 4,
+					"frame": 2,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525653013028204,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 17,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 17,
+					"id": "follow_cut",
+					"kind": "attack"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 1,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 68
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 19,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.258555084466934,
+						-0.000458402850199491,
+						0.0732573345303535
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 4,
+					"frame": 3,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525753712281585,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 18,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 18,
+					"id": "follow_cut",
+					"kind": "attack"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 2,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 69
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 20,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.251813799142838,
+						-0.00032875090255402,
+						0.0713473036885262
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 4,
+					"frame": 4,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525854411534965,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 19,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 19,
+					"id": "follow_cut",
+					"kind": "attack"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 3,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 70
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 21,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.244994208216667,
+						-0.000740872579626739,
+						0.0694150850176811
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 4,
+					"frame": 5,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525955110788345,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 20,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 20,
+					"id": "follow_cut",
+					"kind": "attack"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 4,
+					"id": "hurt",
+					"kind": "frame"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 20,
+					"id": "follow_cut",
+					"kind": "segment_end",
+					"outcome": "hit"
+				}
+			],
+			"step": 71
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 22,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.238122448325157,
+						-0.000535558385308832,
+						0.0674680843949318
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 4,
+					"frame": 6,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526055810041726,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 21,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 5,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 72
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 23,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.231224581599236,
+						-0.000395685579860583,
+						0.0655136927962303
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 4,
+					"frame": 7,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525679788552225,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 22,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 6,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 73
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 24,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.224326729774475,
+						-0.000298573111649603,
+						0.0635593011975288
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 4,
+					"frame": 8,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525780487805605,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 23,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 7,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 74
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 25,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.217454969882965,
+						-0.000724010926205665,
+						0.0616123005747795
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 4,
+					"frame": 9,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525881187058985,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 24,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 8,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 75
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 26,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.210635393857956,
+						-0.000518653425388038,
+						0.0596800893545151
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 4,
+					"frame": 10,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525981886312366,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 25,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 9,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 76
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 27,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.203894078731537,
+						-0.000370032910723239,
+						0.0577700510621071
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 4,
+					"frame": 11,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526082585565746,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 26,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 10,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 77
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 28,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.197257176041603,
+						-0.000259591441135854,
+						0.0558895952999592
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 4,
+					"frame": 12,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525706564076245,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 27,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 11,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 78
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 29,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.19075071811676,
+						-0.000669274246320128,
+						0.0540461018681526
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 4,
+					"frame": 13,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525807263329625,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 28,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 12,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 79
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 30,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.184400841593742,
+						-0.00043237762292847,
+						0.0522469729185104
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 4,
+					"frame": 14,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525907962583005,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 29,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 13,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 80
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 31,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.178233653306961,
+						-0.000258498155744746,
+						0.0504996031522751
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 4,
+					"frame": 15,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526008661836386,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 30,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 14,
+					"id": "hurt",
+					"kind": "frame"
+				}
+			],
+			"step": 81
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 32,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.172275200486183,
+						-0.000622281688265502,
+						0.0488113760948181
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 5,
+					"frame": 0,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526109361089766,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 31,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 15,
+					"id": "hurt",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 15,
+					"id": "natural_end",
+					"kind": "transition",
+					"reason": "natural_end",
+					"target": "idle"
+				},
+				{
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 15,
+					"id": "hurt",
+					"kind": "exit",
+					"reason": "natural_end"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 5,
+					"frame": 0,
+					"id": "idle",
+					"kind": "enter"
+				}
+			],
+			"step": 82
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 33,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.166551619768143,
+						-0.000330224051140249,
+						0.0471896938979626
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 5,
+					"frame": 0,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525733339600265,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 32,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 5,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 83
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 34,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.161088988184929,
+						-0.000618155754636973,
+						0.0456419512629509
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 5,
+					"frame": 0,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525834038853645,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 33,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 5,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 84
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 35,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.155913427472115,
+						-0.000257240957580507,
+						0.0441755354404449
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 5,
+					"frame": 0,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525934738107026,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 34,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 5,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 85
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 36,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.151051014661789,
+						-0.000511026766616851,
+						0.0427978485822678
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 5,
+					"frame": 0,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526035437360406,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 35,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 5,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 86
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 37,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.146527826786041,
+						-0.000107496860437095,
+						0.0415162779390812
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 5,
+					"frame": 0,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525659415870905,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 36,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 5,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 87
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 38,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.142369955778122,
+						-0.000355110300006345,
+						0.0403382107615471
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 5,
+					"frame": 0,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525760115124285,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 37,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 5,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 88
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 39,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.138603538274765,
+						0.0000759345130063593,
+						0.0392710603773594
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 5,
+					"frame": 0,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525860814377666,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 38,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 5,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 89
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 40,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.135254636406898,
+						-0.00018819302204065,
+						0.0383222028613091
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 5,
+					"frame": 0,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525961513631046,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 39,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 5,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 90
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 41,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.132349357008934,
+						-0.000233726779697463,
+						0.0374990403652191
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 5,
+					"frame": 0,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526062212884426,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 40,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 5,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 91
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 42,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.129913777112961,
+						-0.00018534493574407,
+						0.0368089601397514
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 5,
+					"frame": 0,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525686191394925,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 41,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 5,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 92
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 43,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.127974018454552,
+						-0.000109630156657659,
+						0.0362593606114388
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 5,
+					"frame": 0,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525786890648305,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 42,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 5,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 93
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 44,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.126556172966957,
+						-0.0000382834987249225,
+						0.0358576402068138
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 5,
+					"frame": 0,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525887589901686,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 43,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 5,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 94
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "light_follow",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 45,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.125686332583427,
+						0.0000150232190208044,
+						0.0356111824512482
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 5,
+					"frame": 0,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525988289155066,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 44,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 5,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				}
+			],
+			"step": 95
+		},
+		{
+			"actors": {
+				"player": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 4,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.125390589237213,
+						0.0000447509082732722,
+						0.0355273894965649
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 5,
+					"frame": 0,
+					"freeze": 0,
+					"health": 79,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526088988408446,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"events": [
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 45,
+					"id": "light_follow",
+					"kind": "frame"
+				},
+				{
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 5,
+					"frame": 0,
+					"id": "idle",
+					"kind": "frame"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 45,
+					"id": "natural_end",
+					"kind": "transition",
+					"reason": "natural_end",
+					"target": "idle"
+				},
+				{
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 45,
+					"id": "light_follow",
+					"kind": "exit",
+					"reason": "natural_end"
+				},
+				{
+					"actor": "player",
+					"behavior": "idle",
+					"execution": 4,
+					"frame": 0,
+					"id": "idle",
+					"kind": "enter"
+				}
+			],
+			"step": 96
+		}
+	]
+}

@@ -1,0 +1,24 @@
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5070 Ti
+
+GRAPH_GUI Graph workspace loaded true / true
+GRAPH_GUI Host graph open res://samples/phase4/playable_graph.tres / res://samples/phase4/playable_graph.tres
+GRAPH_GUI Graph validated 0 / 0
+GRAPH_GUI Both referencing edges diagnosed [true, true] / [true, true]
+GRAPH_GUI Injected second write refused false / false
+GRAPH_GUI First valid then second target collision true / true
+GRAPH_GUI Timeline original restored 53443ca68c7090bec0e169f964ed6f1edf5bd624512bf8826c74b1af64a3662e / 53443ca68c7090bec0e169f964ed6f1edf5bd624512bf8826c74b1af64a3662e
+GRAPH_GUI Graph original restored 5aa97c46e77d3b5d3275a61b8ebfde69ddcb0f06f75905702020137b64357d27 / 5aa97c46e77d3b5d3275a61b8ebfde69ddcb0f06f75905702020137b64357d27
+ERROR: Cannot save file 'res://samples/phase4/absent_directory/.cd-55456-5062324.tres'.
+   at: ResourceFormatSaverTextInstance::save (scene\resources\resource_format_text.cpp:1712)
+   GDScript backtrace (most recent call first):
+       [0] save_file (res://addons/combat_designer/editor/timeline_document.gd:226)
+       [1] save_pair (res://addons/combat_designer/editor/graph_document.gd:119)
+       [2] linked_session (res://addons/graph_acceptance/driver.gd:205)
+       [3] run (res://addons/graph_acceptance/driver.gd:135)
+       [4] step (res://addons/graph_acceptance/driver.gd:40)
+GRAPH_GUI Second staged file cannot be created false / false
+GRAPH_GUI Staging I/O error diagnostic true / true
+GRAPH_GUI Action survives second I/O failure 53443ca68c7090bec0e169f964ed6f1edf5bd624512bf8826c74b1af64a3662e / 53443ca68c7090bec0e169f964ed6f1edf5bd624512bf8826c74b1af64a3662e
+GRAPH_GUI Graph survives second I/O failure 5aa97c46e77d3b5d3275a61b8ebfde69ddcb0f06f75905702020137b64357d27 / 5aa97c46e77d3b5d3275a61b8ebfde69ddcb0f06f75905702020137b64357d27
+GRAPH_GUI Externally modified graph refused false / false

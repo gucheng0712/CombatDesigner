@@ -1,0 +1,590 @@
+[
+	{
+		"actors": {
+			"player": {
+				"behavior": "light_attack",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 2,
+				"frame": 3,
+				"freeze": 0,
+				"health": 100,
+				"inputs": [],
+				"position": [
+					-0.597254812717438,
+					-0.0000196167038666317,
+					0.169222190976143
+				],
+				"stamina": 100
+			},
+			"rival": {
+				"behavior": "idle",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 1,
+				"frame": 0,
+				"freeze": 0,
+				"health": 100,
+				"inputs": [],
+				"position": [
+					0.600000023841858,
+					0.0000525835203006864,
+					-0.170000001788139
+				],
+				"stamina": 100
+			}
+		},
+		"camera": "top",
+		"overlay": false,
+		"sample": 5,
+		"step": 5
+	},
+	{
+		"actors": {
+			"player": {
+				"behavior": "light_attack",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 2,
+				"frame": 17,
+				"freeze": 0,
+				"health": 100,
+				"inputs": [],
+				"position": [
+					-0.52767151594162,
+					-0.000397576193790883,
+					0.149506956338882
+				],
+				"stamina": 100
+			},
+			"rival": {
+				"behavior": "idle",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 1,
+				"frame": 0,
+				"freeze": 0,
+				"health": 100,
+				"inputs": [],
+				"position": [
+					0.600000023841858,
+					0.0000525814830325544,
+					-0.170000001788139
+				],
+				"stamina": 100
+			}
+		},
+		"camera": "top",
+		"overlay": true,
+		"sample": 19,
+		"step": 19
+	},
+	{
+		"actors": {
+			"player": {
+				"behavior": "light_attack",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 2,
+				"frame": 20,
+				"freeze": 0,
+				"health": 100,
+				"inputs": [],
+				"position": [
+					-0.504584014415741,
+					-0.000682099431287497,
+					0.142965480685234
+				],
+				"stamina": 100
+			},
+			"rival": {
+				"behavior": "hurt",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 2,
+				"frame": 0,
+				"freeze": 0,
+				"health": 92,
+				"inputs": [],
+				"position": [
+					0.600000023841858,
+					0.0000526016228832304,
+					-0.170000001788139
+				],
+				"stamina": 100
+			}
+		},
+		"camera": "top",
+		"overlay": true,
+		"sample": 25,
+		"step": 25
+	},
+	{
+		"actors": {
+			"player": {
+				"behavior": "light_attack",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 2,
+				"frame": 33,
+				"freeze": 0,
+				"health": 100,
+				"inputs": [],
+				"position": [
+					-0.395590841770172,
+					-0.000416991941165179,
+					0.112084120512009
+				],
+				"stamina": 100
+			},
+			"rival": {
+				"behavior": "hurt",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 2,
+				"frame": 13,
+				"freeze": 0,
+				"health": 92,
+				"inputs": [],
+				"position": [
+					0.600000023841858,
+					0.0000525895156897604,
+					-0.170000001788139
+				],
+				"stamina": 100
+			}
+		},
+		"camera": "top",
+		"overlay": false,
+		"sample": 38,
+		"step": 38
+	},
+	{
+		"actors": {
+			"player": {
+				"behavior": "light_follow",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 3,
+				"frame": 15,
+				"freeze": 1,
+				"health": 100,
+				"inputs": [],
+				"position": [
+					-0.304346740245819,
+					-0.000640737474896014,
+					0.0862316191196442
+				],
+				"stamina": 100
+			},
+			"rival": {
+				"behavior": "hurt",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 4,
+				"frame": 0,
+				"freeze": 2,
+				"health": 79,
+				"inputs": [],
+				"position": [
+					0.600000023841858,
+					0.0000526002258993685,
+					-0.170000001788139
+				],
+				"stamina": 100
+			}
+		},
+		"camera": "top",
+		"overlay": true,
+		"sample": 60,
+		"step": 60
+	},
+	{
+		"actors": {
+			"player": {
+				"behavior": "jump",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 5,
+				"frame": 4,
+				"freeze": 0,
+				"health": 100,
+				"inputs": [],
+				"position": [
+					-0.145521908998489,
+					0.381432831287384,
+					0.0412312522530556
+				],
+				"stamina": 100
+			},
+			"rival": {
+				"behavior": "idle",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 5,
+				"frame": 0,
+				"freeze": 0,
+				"health": 79,
+				"inputs": [],
+				"position": [
+					0.600000023841858,
+					0.0000525914365425706,
+					-0.170000001788139
+				],
+				"stamina": 100
+			}
+		},
+		"camera": "top",
+		"overlay": false,
+		"sample": 99,
+		"step": 99
+	},
+	{
+		"actors": {
+			"player": {
+				"behavior": "air_attack",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 6,
+				"frame": 6,
+				"freeze": 0,
+				"health": 100,
+				"inputs": [],
+				"position": [
+					-0.145521908998489,
+					1.03504407405853,
+					0.0412312522530556
+				],
+				"stamina": 100
+			},
+			"rival": {
+				"behavior": "idle",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 5,
+				"frame": 0,
+				"freeze": 0,
+				"health": 79,
+				"inputs": [],
+				"position": [
+					0.600000023841858,
+					0.0000525793293491006,
+					-0.170000001788139
+				],
+				"stamina": 100
+			}
+		},
+		"camera": "top",
+		"overlay": false,
+		"sample": 112,
+		"step": 112
+	},
+	{
+		"actors": {
+			"player": {
+				"behavior": "light_attack",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 2,
+				"frame": 3,
+				"freeze": 0,
+				"health": 100,
+				"inputs": [],
+				"position": [
+					-0.597254812717438,
+					-0.0000196167038666317,
+					0.169222190976143
+				],
+				"stamina": 100
+			},
+			"rival": {
+				"behavior": "idle",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 1,
+				"frame": 0,
+				"freeze": 0,
+				"health": 100,
+				"inputs": [],
+				"position": [
+					0.600000023841858,
+					0.0000525835203006864,
+					-0.170000001788139
+				],
+				"stamina": 100
+			}
+		},
+		"camera": "follow",
+		"overlay": false,
+		"sample": 155,
+		"step": 5
+	},
+	{
+		"actors": {
+			"player": {
+				"behavior": "light_attack",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 2,
+				"frame": 17,
+				"freeze": 0,
+				"health": 100,
+				"inputs": [],
+				"position": [
+					-0.527671813964844,
+					-0.000312285381369293,
+					0.149506941437721
+				],
+				"stamina": 100
+			},
+			"rival": {
+				"behavior": "idle",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 1,
+				"frame": 0,
+				"freeze": 0,
+				"health": 100,
+				"inputs": [],
+				"position": [
+					0.600000023841858,
+					0.0000525814830325544,
+					-0.170000001788139
+				],
+				"stamina": 100
+			}
+		},
+		"camera": "follow",
+		"overlay": true,
+		"sample": 169,
+		"step": 19
+	},
+	{
+		"actors": {
+			"player": {
+				"behavior": "light_attack",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 2,
+				"frame": 20,
+				"freeze": 0,
+				"health": 100,
+				"inputs": [],
+				"position": [
+					-0.504584312438965,
+					-0.000550912751350552,
+					0.142965465784073
+				],
+				"stamina": 100
+			},
+			"rival": {
+				"behavior": "hurt",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 2,
+				"frame": 0,
+				"freeze": 0,
+				"health": 92,
+				"inputs": [],
+				"position": [
+					0.600000023841858,
+					0.0000526016228832304,
+					-0.170000001788139
+				],
+				"stamina": 100
+			}
+		},
+		"camera": "follow",
+		"overlay": true,
+		"sample": 175,
+		"step": 25
+	},
+	{
+		"actors": {
+			"player": {
+				"behavior": "light_attack",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 2,
+				"frame": 33,
+				"freeze": 0,
+				"health": 100,
+				"inputs": [],
+				"position": [
+					-0.395591199398041,
+					-0.000412858003983274,
+					0.112084098160267
+				],
+				"stamina": 100
+			},
+			"rival": {
+				"behavior": "hurt",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 2,
+				"frame": 13,
+				"freeze": 0,
+				"health": 92,
+				"inputs": [],
+				"position": [
+					0.600000023841858,
+					0.0000525895156897604,
+					-0.170000001788139
+				],
+				"stamina": 100
+			}
+		},
+		"camera": "follow",
+		"overlay": false,
+		"sample": 188,
+		"step": 38
+	},
+	{
+		"actors": {
+			"player": {
+				"behavior": "light_follow",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 3,
+				"frame": 15,
+				"freeze": 1,
+				"health": 100,
+				"inputs": [],
+				"position": [
+					-0.304347157478333,
+					-0.000640719023067504,
+					0.0862316191196442
+				],
+				"stamina": 100
+			},
+			"rival": {
+				"behavior": "hurt",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 4,
+				"frame": 0,
+				"freeze": 2,
+				"health": 79,
+				"inputs": [],
+				"position": [
+					0.600000023841858,
+					0.0000526002258993685,
+					-0.170000001788139
+				],
+				"stamina": 100
+			}
+		},
+		"camera": "follow",
+		"overlay": true,
+		"sample": 210,
+		"step": 60
+	},
+	{
+		"actors": {
+			"player": {
+				"behavior": "jump",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 5,
+				"frame": 4,
+				"freeze": 0,
+				"health": 100,
+				"inputs": [],
+				"position": [
+					-0.145522326231003,
+					0.381432712078094,
+					0.0412312634289265
+				],
+				"stamina": 100
+			},
+			"rival": {
+				"behavior": "idle",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 5,
+				"frame": 0,
+				"freeze": 0,
+				"health": 79,
+				"inputs": [],
+				"position": [
+					0.600000023841858,
+					0.0000525914365425706,
+					-0.170000001788139
+				],
+				"stamina": 100
+			}
+		},
+		"camera": "follow",
+		"overlay": false,
+		"sample": 249,
+		"step": 99
+	},
+	{
+		"actors": {
+			"player": {
+				"behavior": "air_attack",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 6,
+				"frame": 6,
+				"freeze": 0,
+				"health": 100,
+				"inputs": [],
+				"position": [
+					-0.145522326231003,
+					1.03504395484924,
+					0.0412312634289265
+				],
+				"stamina": 100
+			},
+			"rival": {
+				"behavior": "idle",
+				"cooldowns": {},
+				"defeated": false,
+				"effects": [],
+				"execution": 5,
+				"frame": 0,
+				"freeze": 0,
+				"health": 79,
+				"inputs": [],
+				"position": [
+					0.600000023841858,
+					0.0000525793293491006,
+					-0.170000001788139
+				],
+				"stamina": 100
+			}
+		},
+		"camera": "follow",
+		"overlay": false,
+		"sample": 262,
+		"step": 112
+	}
+]

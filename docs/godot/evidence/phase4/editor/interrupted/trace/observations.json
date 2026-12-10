@@ -1,0 +1,61 @@
+{
+  "checks": [
+    {
+      "actual": true,
+      "check": "Graph workspace loaded",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "res://samples/phase4/playable_graph.tres",
+      "check": "Host graph open",
+      "expected": "res://samples/phase4/playable_graph.tres",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "check": "Graph validated",
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Actual combat trace loaded",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Filtered real recorded reason dodge",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Integer step / execution / input filters",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "dodge",
+      "check": "Exact recorded rule",
+      "expected": "dodge",
+      "pass": true
+    },
+    {
+      "actual": "light_attack",
+      "check": "Exact recorded source",
+      "expected": "light_attack",
+      "pass": true
+    },
+    {
+      "actual": "cancel_window",
+      "check": "Exact recorded window",
+      "expected": "cancel_window",
+      "pass": true
+    }
+  ],
+  "frames": 11,
+  "mode": "trace",
+  "pid": 41544
+}

@@ -1,0 +1,67 @@
+{
+  "checks": [
+    {
+      "actual": true,
+      "check": "Graph workspace loaded",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "res://samples/phase4/playable_graph.tres",
+      "check": "Host graph open",
+      "expected": "res://samples/phase4/playable_graph.tres",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "check": "Graph validated",
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Control offers light_attack",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Native menu is open",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Control offers follow",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Native menu is open",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "follow_window",
+      "check": "Window resolves",
+      "expected": "follow_window",
+      "pass": true
+    },
+    {
+      "actual": "strike_a",
+      "check": "Cold gate",
+      "expected": "strike_a",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Saved graph test running",
+      "expected": true,
+      "pass": true
+    }
+  ],
+  "frames": 23,
+  "mode": "reopen",
+  "pid": 54348
+}

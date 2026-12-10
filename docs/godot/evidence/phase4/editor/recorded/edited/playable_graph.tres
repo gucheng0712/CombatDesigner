@@ -1,0 +1,221 @@
+[gd_resource type="Resource" script_class="CDBehaviorGraph" format=3 uid="uid://q7pd01ikitp5"]
+
+[ext_resource type="Resource" path="res://samples/phase2/actions/idle.tres" id="1_1u6uy"]
+[ext_resource type="Script" uid="uid://bv203mvglo1fk" path="res://addons/combat_designer/behavior_transition.gd" id="2_5pe4d"]
+[ext_resource type="Script" uid="uid://cldih3mq8ifrd" path="res://addons/combat_designer/behavior_node.gd" id="3_6rsry"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/special.tres" id="4_670ok"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/guard.tres" id="5_jx15s"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/dodge.tres" id="6_gfjsp"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/jump.tres" id="7_b4jf5"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/fall.tres" id="8_b1gyl"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/land.tres" id="9_ooiuf"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/hurt.tres" id="10_2ym3m"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/dead.tres" id="11_sjynh"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/playable/light_attack.tres" id="12_5mabk"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/playable/light_follow.tres" id="13_uwmk1"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/playable/light_third.tres" id="14_wfj1o"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/playable/air_attack.tres" id="15_u3ubh"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/playable/air_land.tres" id="16_2482o"]
+[ext_resource type="Script" uid="uid://bj3kk72hccw7k" path="res://addons/combat_designer/behavior_graph.gd" id="17_nbrg5"]
+
+[sub_resource type="Resource" id="Resource_5r532"]
+script = ExtResource("2_5pe4d")
+rule_id = &"start"
+intent = &"attack"
+target = &"light_attack"
+window_id = &"ready"
+priority = 10
+footing = 1
+
+[sub_resource type="Resource" id="Resource_4e46o"]
+script = ExtResource("2_5pe4d")
+rule_id = &"guard"
+intent = &"guard"
+target = &"guard"
+window_id = &"ready"
+priority = 20
+footing = 1
+
+[sub_resource type="Resource" id="Resource_qlo0h"]
+script = ExtResource("2_5pe4d")
+rule_id = &"jump"
+intent = &"jump"
+target = &"jump"
+window_id = &"ready"
+priority = 30
+footing = 1
+
+[sub_resource type="Resource" id="Resource_b13gs"]
+script = ExtResource("2_5pe4d")
+rule_id = &"dodge"
+intent = &"dodge"
+target = &"dodge"
+window_id = &"ready"
+priority = 40
+cost = 8
+
+[sub_resource type="Resource" id="Resource_ks1f6"]
+script = ExtResource("3_6rsry")
+node_id = &"idle"
+definition = ExtResource("1_1u6uy")
+rules = Array[Resource]([SubResource("Resource_5r532"), SubResource("Resource_4e46o"), SubResource("Resource_qlo0h"), SubResource("Resource_b13gs")])
+
+[sub_resource type="Resource" id="Resource_ug00x"]
+script = ExtResource("3_6rsry")
+node_id = &"special"
+definition = ExtResource("4_670ok")
+end_target = &"idle"
+
+[sub_resource type="Resource" id="Resource_ds741"]
+script = ExtResource("2_5pe4d")
+rule_id = &"lower_guard"
+intent = &"guard"
+target = &"idle"
+window_id = &"ready"
+priority = 20
+on_release = true
+
+[sub_resource type="Resource" id="Resource_wokwu"]
+script = ExtResource("2_5pe4d")
+rule_id = &"guard_dodge"
+intent = &"dodge"
+target = &"dodge"
+window_id = &"ready"
+priority = 30
+cost = 8
+
+[sub_resource type="Resource" id="Resource_a5t3k"]
+script = ExtResource("3_6rsry")
+node_id = &"guard"
+definition = ExtResource("5_jx15s")
+rules = Array[Resource]([SubResource("Resource_ds741"), SubResource("Resource_wokwu")])
+
+[sub_resource type="Resource" id="Resource_hsya7"]
+script = ExtResource("3_6rsry")
+node_id = &"dodge"
+definition = ExtResource("6_gfjsp")
+end_target = &"idle"
+
+[sub_resource type="Resource" id="Resource_0uidi"]
+script = ExtResource("2_5pe4d")
+rule_id = &"air"
+intent = &"attack"
+target = &"air_attack"
+window_id = &"air_window"
+priority = 10
+footing = 2
+
+[sub_resource type="Resource" id="Resource_vv2dg"]
+script = ExtResource("3_6rsry")
+node_id = &"jump"
+definition = ExtResource("7_b4jf5")
+rules = Array[Resource]([SubResource("Resource_0uidi")])
+end_target = &"fall"
+landing_target = &"land"
+
+[sub_resource type="Resource" id="Resource_jx82j"]
+script = ExtResource("2_5pe4d")
+rule_id = &"air"
+intent = &"attack"
+target = &"air_attack"
+window_id = &"air_window"
+priority = 10
+footing = 2
+
+[sub_resource type="Resource" id="Resource_j8005"]
+script = ExtResource("3_6rsry")
+node_id = &"fall"
+definition = ExtResource("8_b1gyl")
+rules = Array[Resource]([SubResource("Resource_jx82j")])
+landing_target = &"land"
+
+[sub_resource type="Resource" id="Resource_obq1j"]
+script = ExtResource("3_6rsry")
+node_id = &"land"
+definition = ExtResource("9_ooiuf")
+end_target = &"idle"
+
+[sub_resource type="Resource" id="Resource_j70i5"]
+script = ExtResource("3_6rsry")
+node_id = &"hurt"
+definition = ExtResource("10_2ym3m")
+end_target = &"idle"
+
+[sub_resource type="Resource" id="Resource_by5by"]
+script = ExtResource("3_6rsry")
+node_id = &"dead"
+definition = ExtResource("11_sjynh")
+
+[sub_resource type="Resource" id="Resource_fwg54"]
+script = ExtResource("2_5pe4d")
+rule_id = &"follow"
+intent = &"attack"
+target = &"light_follow"
+window_id = &"follow_window"
+priority = 10
+required_hit = &"strike_a"
+
+[sub_resource type="Resource" id="Resource_jctlo"]
+script = ExtResource("2_5pe4d")
+rule_id = &"finisher"
+intent = &"special"
+target = &"special"
+window_id = &"follow_window"
+priority = 30
+cost = 4
+required_hit = &"strike_a"
+
+[sub_resource type="Resource" id="Resource_jw270"]
+script = ExtResource("2_5pe4d")
+rule_id = &"dodge"
+intent = &"dodge"
+target = &"dodge"
+window_id = &"cancel_window"
+priority = 20
+cost = 8
+
+[sub_resource type="Resource" id="Resource_by7g4"]
+script = ExtResource("3_6rsry")
+node_id = &"light_attack"
+definition = ExtResource("12_5mabk")
+rules = Array[Resource]([SubResource("Resource_fwg54"), SubResource("Resource_jctlo"), SubResource("Resource_jw270")])
+end_target = &"idle"
+
+[sub_resource type="Resource" id="Resource_sg2uh"]
+script = ExtResource("2_5pe4d")
+rule_id = &"third_cut"
+intent = &"attack"
+target = &"light_third"
+window_id = &"third_window"
+priority = 10
+
+[sub_resource type="Resource" id="Resource_b8fpw"]
+script = ExtResource("3_6rsry")
+node_id = &"light_follow"
+definition = ExtResource("13_uwmk1")
+rules = Array[Resource]([SubResource("Resource_sg2uh")])
+end_target = &"idle"
+
+[sub_resource type="Resource" id="Resource_y35ma"]
+script = ExtResource("3_6rsry")
+node_id = &"light_third"
+definition = ExtResource("14_wfj1o")
+end_target = &"idle"
+
+[sub_resource type="Resource" id="Resource_eb3b7"]
+script = ExtResource("3_6rsry")
+node_id = &"air_attack"
+definition = ExtResource("15_u3ubh")
+end_target = &"fall"
+landing_target = &"air_land"
+
+[sub_resource type="Resource" id="Resource_58y1r"]
+script = ExtResource("3_6rsry")
+node_id = &"air_land"
+definition = ExtResource("16_2482o")
+end_target = &"idle"
+
+[resource]
+script = ExtResource("17_nbrg5")
+graph_id = &"courtyard"
+nodes = Array[Resource]([SubResource("Resource_ks1f6"), SubResource("Resource_ug00x"), SubResource("Resource_a5t3k"), SubResource("Resource_hsya7"), SubResource("Resource_vv2dg"), SubResource("Resource_j8005"), SubResource("Resource_obq1j"), SubResource("Resource_j70i5"), SubResource("Resource_by5by"), SubResource("Resource_by7g4"), SubResource("Resource_b8fpw"), SubResource("Resource_y35ma"), SubResource("Resource_eb3b7"), SubResource("Resource_58y1r")])

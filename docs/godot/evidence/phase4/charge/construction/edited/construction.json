@@ -1,0 +1,18 @@
+{
+	"actions": [
+		{
+			"action": "Change shared release boundary in timeline",
+			"actual": [
+				35,
+				35
+			],
+			"expected": [
+				35,
+				35
+			],
+			"passed": true
+		}
+	],
+	"editor_pid": 27900,
+	"errors": []
+}

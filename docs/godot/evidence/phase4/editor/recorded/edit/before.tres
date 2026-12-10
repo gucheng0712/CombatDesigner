@@ -1,0 +1,220 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_graph.gd" id="graph"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_node.gd" id="node"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_transition.gd" id="rule"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/idle.tres" id="def_idle"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/special.tres" id="def_special"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/guard.tres" id="def_guard"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/dodge.tres" id="def_dodge"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/jump.tres" id="def_jump"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/fall.tres" id="def_fall"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/land.tres" id="def_land"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/hurt.tres" id="def_hurt"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/dead.tres" id="def_dead"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/playable/light_attack.tres" id="def_light_attack"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/playable/light_follow.tres" id="def_light_follow"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/playable/light_third.tres" id="def_light_third"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/playable/air_attack.tres" id="def_air_attack"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/playable/air_land.tres" id="def_air_land"]
+
+[sub_resource type="Resource" id="idle_r_start"]
+script = ExtResource("rule")
+rule_id = &"start"
+intent = &"attack"
+target = &"light_attack"
+window_id = &"ready"
+priority = 10
+footing = 1
+
+[sub_resource type="Resource" id="idle_r_guard"]
+script = ExtResource("rule")
+rule_id = &"guard"
+intent = &"guard"
+target = &"guard"
+window_id = &"ready"
+priority = 20
+footing = 1
+
+[sub_resource type="Resource" id="idle_r_jump"]
+script = ExtResource("rule")
+rule_id = &"jump"
+intent = &"jump"
+target = &"jump"
+window_id = &"ready"
+priority = 30
+footing = 1
+
+[sub_resource type="Resource" id="idle_r_dodge"]
+script = ExtResource("rule")
+rule_id = &"dodge"
+intent = &"dodge"
+target = &"dodge"
+window_id = &"ready"
+priority = 40
+cost = 8
+
+[sub_resource type="Resource" id="node_idle"]
+script = ExtResource("node")
+node_id = &"idle"
+definition = ExtResource("def_idle")
+rules = Array[Resource]([SubResource("idle_r_start"), SubResource("idle_r_guard"), SubResource("idle_r_jump"), SubResource("idle_r_dodge")])
+
+[sub_resource type="Resource" id="node_special"]
+script = ExtResource("node")
+node_id = &"special"
+definition = ExtResource("def_special")
+end_target = &"idle"
+
+[sub_resource type="Resource" id="guard_r_lower_guard"]
+script = ExtResource("rule")
+rule_id = &"lower_guard"
+intent = &"guard"
+target = &"idle"
+window_id = &"ready"
+priority = 20
+on_release = true
+
+[sub_resource type="Resource" id="guard_r_guard_dodge"]
+script = ExtResource("rule")
+rule_id = &"guard_dodge"
+intent = &"dodge"
+target = &"dodge"
+window_id = &"ready"
+priority = 30
+cost = 8
+
+[sub_resource type="Resource" id="node_guard"]
+script = ExtResource("node")
+node_id = &"guard"
+definition = ExtResource("def_guard")
+rules = Array[Resource]([SubResource("guard_r_lower_guard"), SubResource("guard_r_guard_dodge")])
+
+[sub_resource type="Resource" id="node_dodge"]
+script = ExtResource("node")
+node_id = &"dodge"
+definition = ExtResource("def_dodge")
+end_target = &"idle"
+
+[sub_resource type="Resource" id="jump_r_air"]
+script = ExtResource("rule")
+rule_id = &"air"
+intent = &"attack"
+target = &"air_attack"
+window_id = &"air_window"
+priority = 10
+footing = 2
+
+[sub_resource type="Resource" id="node_jump"]
+script = ExtResource("node")
+node_id = &"jump"
+definition = ExtResource("def_jump")
+rules = Array[Resource]([SubResource("jump_r_air")])
+end_target = &"fall"
+landing_target = &"land"
+
+[sub_resource type="Resource" id="fall_r_air"]
+script = ExtResource("rule")
+rule_id = &"air"
+intent = &"attack"
+target = &"air_attack"
+window_id = &"air_window"
+priority = 10
+footing = 2
+
+[sub_resource type="Resource" id="node_fall"]
+script = ExtResource("node")
+node_id = &"fall"
+definition = ExtResource("def_fall")
+rules = Array[Resource]([SubResource("fall_r_air")])
+landing_target = &"land"
+
+[sub_resource type="Resource" id="node_land"]
+script = ExtResource("node")
+node_id = &"land"
+definition = ExtResource("def_land")
+end_target = &"idle"
+
+[sub_resource type="Resource" id="node_hurt"]
+script = ExtResource("node")
+node_id = &"hurt"
+definition = ExtResource("def_hurt")
+end_target = &"idle"
+
+[sub_resource type="Resource" id="node_dead"]
+script = ExtResource("node")
+node_id = &"dead"
+definition = ExtResource("def_dead")
+
+[sub_resource type="Resource" id="light_attack_r_follow"]
+script = ExtResource("rule")
+rule_id = &"follow"
+intent = &"attack"
+target = &"light_follow"
+window_id = &"follow_window"
+priority = 10
+
+[sub_resource type="Resource" id="light_attack_r_finisher"]
+script = ExtResource("rule")
+rule_id = &"finisher"
+intent = &"special"
+target = &"special"
+window_id = &"follow_window"
+priority = 30
+required_hit = &"strike_a"
+cost = 4
+
+[sub_resource type="Resource" id="light_attack_r_dodge"]
+script = ExtResource("rule")
+rule_id = &"dodge"
+intent = &"dodge"
+target = &"dodge"
+window_id = &"cancel_window"
+priority = 20
+cost = 8
+
+[sub_resource type="Resource" id="node_light_attack"]
+script = ExtResource("node")
+node_id = &"light_attack"
+definition = ExtResource("def_light_attack")
+rules = Array[Resource]([SubResource("light_attack_r_follow"), SubResource("light_attack_r_finisher"), SubResource("light_attack_r_dodge")])
+end_target = &"idle"
+
+[sub_resource type="Resource" id="light_follow_r_third"]
+script = ExtResource("rule")
+rule_id = &"third_cut"
+intent = &"attack"
+target = &"light_third"
+window_id = &"third_window"
+priority = 10
+
+[sub_resource type="Resource" id="node_light_follow"]
+script = ExtResource("node")
+node_id = &"light_follow"
+definition = ExtResource("def_light_follow")
+rules = Array[Resource]([SubResource("light_follow_r_third")])
+end_target = &"idle"
+
+[sub_resource type="Resource" id="node_light_third"]
+script = ExtResource("node")
+node_id = &"light_third"
+definition = ExtResource("def_light_third")
+end_target = &"idle"
+
+[sub_resource type="Resource" id="node_air_attack"]
+script = ExtResource("node")
+node_id = &"air_attack"
+definition = ExtResource("def_air_attack")
+end_target = &"fall"
+landing_target = &"air_land"
+
+[sub_resource type="Resource" id="node_air_land"]
+script = ExtResource("node")
+node_id = &"air_land"
+definition = ExtResource("def_air_land")
+end_target = &"idle"
+
+[resource]
+script = ExtResource("graph")
+graph_id = &"courtyard"
+nodes = Array[Resource]([SubResource("node_idle"), SubResource("node_special"), SubResource("node_guard"), SubResource("node_dodge"), SubResource("node_jump"), SubResource("node_fall"), SubResource("node_land"), SubResource("node_hurt"), SubResource("node_dead"), SubResource("node_light_attack"), SubResource("node_light_follow"), SubResource("node_light_third"), SubResource("node_air_attack"), SubResource("node_air_land")])

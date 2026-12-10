@@ -1,0 +1,273 @@
+{
+	"death": {
+		"behavior": "shutdown",
+		"cooldowns": {},
+		"defeated": true,
+		"effects": [],
+		"execution": 7,
+		"frame": 0,
+		"freeze": 0,
+		"health": 0,
+		"inputs": [],
+		"position": [
+			0.0,
+			0.0,
+			0.0
+		],
+		"stamina": 10
+	},
+	"disputed_event": [
+		{
+			"actor": "courier",
+			"execution": 3,
+			"frame": 2,
+			"input_order": -1,
+			"input_sequence": 0,
+			"intent": "",
+			"order": 1,
+			"phase": "script",
+			"priority": 15,
+			"reason": "requested",
+			"revision": "de3c06dd4ece48130af834061326ca6aaa1576471fa6390ebc6c667ad01478be",
+			"rule": "",
+			"sampled_step": 0,
+			"segment": "",
+			"source": "transmit",
+			"stage": "run_frame",
+			"target": "ack",
+			"track": "notify",
+			"window": "",
+			"world_step": 24
+		},
+		{
+			"actor": "courier",
+			"execution": 3,
+			"frame": 2,
+			"input_order": -1,
+			"input_sequence": 0,
+			"intent": "",
+			"order": 1,
+			"phase": "script",
+			"priority": 15,
+			"reason": "forced_hit",
+			"revision": "de3c06dd4ece48130af834061326ca6aaa1576471fa6390ebc6c667ad01478be",
+			"rule": "",
+			"sampled_step": 0,
+			"segment": "",
+			"source": "transmit",
+			"stage": "end_arbitration",
+			"target": "ack",
+			"track": "notify",
+			"window": "",
+			"world_step": 24
+		}
+	],
+	"distance_queries": [
+		{
+			"actor": "courier",
+			"execution": 1,
+			"frame": 0,
+			"input_order": 0,
+			"input_sequence": 1,
+			"intent": "signal",
+			"phase": "condition",
+			"reason": "target_distance",
+			"result": {
+				"distance": 2.0,
+				"maximum": 3.0,
+				"passed": true,
+				"target_actor": "beacon"
+			},
+			"revision": "de3c06dd4ece48130af834061326ca6aaa1576471fa6390ebc6c667ad01478be",
+			"rule": "scan_link",
+			"sampled_step": 2,
+			"segment": "",
+			"source": "standby",
+			"stage": "free_start",
+			"target": "scan",
+			"window": "use",
+			"world_step": 2
+		},
+		{
+			"actor": "courier",
+			"execution": 2,
+			"frame": 1,
+			"input_order": 1,
+			"input_sequence": 3,
+			"intent": "confirm",
+			"phase": "condition",
+			"reason": "target_distance",
+			"result": {
+				"distance": 2.0,
+				"maximum": 1.0,
+				"passed": false,
+				"target_actor": "beacon"
+			},
+			"revision": "de3c06dd4ece48130af834061326ca6aaa1576471fa6390ebc6c667ad01478be",
+			"rule": "send_link",
+			"sampled_step": 3,
+			"segment": "",
+			"source": "scan",
+			"stage": "end_arbitration",
+			"target": "transmit",
+			"window": "reach",
+			"world_step": 3
+		}
+	],
+	"effect_interrupted": [
+		{
+			"kind": "begin",
+			"source": {
+				"actor": "courier",
+				"execution": 2,
+				"label": "pulse",
+				"track": "carry"
+			},
+			"step": 2,
+			"token": 9
+		},
+		{
+			"kind": "begin",
+			"source": {
+				"actor": "courier",
+				"execution": 2,
+				"label": "pulse",
+				"track": "backup"
+			},
+			"step": 2,
+			"token": 10
+		},
+		{
+			"kind": "end",
+			"owned": true,
+			"step": 3,
+			"token": 9
+		},
+		{
+			"kind": "end",
+			"owned": true,
+			"step": 3,
+			"token": 10
+		}
+	],
+	"effect_natural": [
+		{
+			"kind": "begin",
+			"source": {
+				"actor": "courier",
+				"execution": 2,
+				"label": "pulse",
+				"track": "carry"
+			},
+			"step": 2,
+			"token": 7
+		},
+		{
+			"kind": "begin",
+			"source": {
+				"actor": "courier",
+				"execution": 2,
+				"label": "pulse",
+				"track": "backup"
+			},
+			"step": 2,
+			"token": 8
+		},
+		{
+			"kind": "end",
+			"owned": true,
+			"step": 10,
+			"token": 8
+		},
+		{
+			"kind": "end",
+			"owned": true,
+			"step": 11,
+			"token": 7
+		}
+	],
+	"effect_reset": [
+		{
+			"kind": "begin",
+			"source": {
+				"actor": "courier",
+				"execution": 2,
+				"label": "pulse",
+				"track": "carry"
+			},
+			"step": 2,
+			"token": 11
+		},
+		{
+			"kind": "begin",
+			"source": {
+				"actor": "courier",
+				"execution": 2,
+				"label": "pulse",
+				"track": "backup"
+			},
+			"step": 2,
+			"token": 12
+		},
+		{
+			"kind": "end",
+			"owned": true,
+			"step": 2,
+			"token": 11
+		},
+		{
+			"kind": "end",
+			"owned": true,
+			"step": 2,
+			"token": 12
+		}
+	],
+	"errors": [],
+	"issues": [],
+	"mode": "baseline",
+	"references": [
+		{
+			"node": "standby",
+			"parameters": {
+				"maximum": 3.0,
+				"target_actor": "beacon"
+			},
+			"rule": "scan_link",
+			"type": "target_distance"
+		},
+		{
+			"node": "scan",
+			"parameters": {
+				"maximum": 1.0,
+				"target_actor": "beacon"
+			},
+			"rule": "send_link",
+			"type": "target_distance"
+		}
+	],
+	"saved_window_end": 10,
+	"script_request": [
+		{
+			"actor": "courier",
+			"execution": 3,
+			"frame": 2,
+			"input_order": -1,
+			"input_sequence": 0,
+			"intent": "",
+			"order": 1,
+			"phase": "script",
+			"priority": 15,
+			"reason": "requested",
+			"revision": "de3c06dd4ece48130af834061326ca6aaa1576471fa6390ebc6c667ad01478be",
+			"rule": "",
+			"sampled_step": 0,
+			"segment": "",
+			"source": "transmit",
+			"stage": "run_frame",
+			"target": "ack",
+			"track": "notify",
+			"window": "",
+			"world_step": 24
+		}
+	]
+}

@@ -1,0 +1,2518 @@
+{
+	"cases": [
+		{
+			"assertions": [
+				{
+					"actual": 40,
+					"check": "frame numbers 0 through 39",
+					"expected": 40,
+					"pass": true,
+					"through_step": 40,
+					"variant": "basic_asset"
+				},
+				{
+					"actual": [
+						10,
+						11,
+						12,
+						13,
+						14
+					],
+					"check": "first attack window",
+					"expected": [
+						10,
+						11,
+						12,
+						13,
+						14
+					],
+					"pass": true,
+					"through_step": 40,
+					"variant": "basic_asset"
+				},
+				{
+					"actual": [
+						30,
+						31,
+						32,
+						33,
+						34
+					],
+					"check": "second attack window",
+					"expected": [
+						30,
+						31,
+						32,
+						33,
+						34
+					],
+					"pass": true,
+					"through_step": 40,
+					"variant": "basic_asset"
+				},
+				{
+					"actual": [
+						10
+					],
+					"check": "single frame event",
+					"expected": [
+						10
+					],
+					"pass": true,
+					"through_step": 40,
+					"variant": "basic_asset"
+				},
+				{
+					"actual": [
+						40
+					],
+					"check": "natural exit only at last frame",
+					"expected": [
+						40
+					],
+					"pass": true,
+					"through_step": 40,
+					"variant": "basic_asset"
+				},
+				{
+					"actual": 1,
+					"check": "source exits only once",
+					"expected": 1,
+					"pass": true,
+					"through_step": 40,
+					"variant": "basic_asset"
+				},
+				{
+					"actual": [
+						"idle",
+						0
+					],
+					"check": "target selected without another frame",
+					"expected": [
+						"idle",
+						0
+					],
+					"pass": true,
+					"through_step": 40,
+					"variant": "basic_asset"
+				}
+			],
+			"id": "T1",
+			"passed": true
+		},
+		{
+			"assertions": [
+				{
+					"actual": [
+						0
+					],
+					"check": "single active frame at input step",
+					"expected": [
+						0
+					],
+					"pass": true,
+					"through_step": 1,
+					"variant": "free_to_active"
+				},
+				{
+					"actual": 0,
+					"check": "free frame skipped",
+					"expected": 0,
+					"pass": true,
+					"through_step": 1,
+					"variant": "free_to_active"
+				},
+				{
+					"actual": [
+						1,
+						1
+					],
+					"check": "frame zero instant and attack",
+					"expected": [
+						1,
+						1
+					],
+					"pass": true,
+					"through_step": 1,
+					"variant": "free_to_active"
+				},
+				{
+					"actual": [
+						[
+							1
+						],
+						1
+					],
+					"check": "press charged to exactly one winner",
+					"expected": [
+						[
+							1
+						],
+						1
+					],
+					"pass": true,
+					"through_step": 1,
+					"variant": "free_to_active"
+				}
+			],
+			"id": "T2",
+			"passed": true
+		},
+		{
+			"assertions": [
+				{
+					"actual": [
+						[
+							21
+						],
+						[
+							21
+						]
+					],
+					"check": "old event and normal hit in N",
+					"expected": [
+						[
+							21
+						],
+						[
+							21
+						]
+					],
+					"pass": true,
+					"through_step": 22,
+					"variant": "frame_twenty"
+				},
+				{
+					"actual": [
+						20
+					],
+					"check": "old actor frame issued before cancel",
+					"expected": [
+						20
+					],
+					"pass": true,
+					"through_step": 21,
+					"variant": "frame_twenty"
+				},
+				{
+					"actual": [
+						98,
+						97
+					],
+					"check": "opposing established hit still landed",
+					"expected": [
+						98,
+						97
+					],
+					"pass": true,
+					"through_step": 21,
+					"variant": "frame_twenty"
+				},
+				{
+					"actual": [
+						[
+							21
+						],
+						[
+							21
+						],
+						[
+							21
+						]
+					],
+					"check": "cancel submitted and charged at N",
+					"expected": [
+						[
+							21
+						],
+						[
+							21
+						],
+						[
+							21
+						]
+					],
+					"pass": true,
+					"through_step": 22,
+					"variant": "frame_twenty"
+				},
+				{
+					"actual": [
+						"dodge",
+						2,
+						[
+							0
+						]
+					],
+					"check": "entered at N, frame zero at N+1",
+					"expected": [
+						"dodge",
+						2,
+						[
+							0
+						]
+					],
+					"pass": true,
+					"through_step": 22,
+					"variant": "frame_twenty"
+				}
+			],
+			"id": "T3",
+			"passed": true
+		},
+		{
+			"assertions": [
+				{
+					"actual": [
+						[
+							1
+						],
+						[
+							2
+						]
+					],
+					"check": "applied effect exited with its owner",
+					"expected": [
+						[
+							1
+						],
+						[
+							2
+						]
+					],
+					"pass": true,
+					"through_step": 10,
+					"variant": "forced_before_follow"
+				},
+				{
+					"actual": [
+						0,
+						0,
+						0
+					],
+					"check": "unopened effect and future event skipped",
+					"expected": [
+						0,
+						0,
+						0
+					],
+					"pass": true,
+					"through_step": 10,
+					"variant": "forced_before_follow"
+				},
+				{
+					"actual": [
+						2
+					],
+					"check": "forced hit won",
+					"expected": [
+						2
+					],
+					"pass": true,
+					"through_step": 10,
+					"variant": "forced_before_follow"
+				},
+				{
+					"actual": [
+						0,
+						0,
+						0,
+						10
+					],
+					"check": "losing action had no cost or consumption",
+					"expected": [
+						0,
+						0,
+						0,
+						10
+					],
+					"pass": true,
+					"through_step": 10,
+					"variant": "forced_before_follow"
+				},
+				{
+					"actual": [
+						[
+							1
+						],
+						[]
+					],
+					"check": "D21 invalidated input with original id",
+					"expected": [
+						[
+							1
+						],
+						[]
+					],
+					"pass": true,
+					"through_step": 10,
+					"variant": "forced_before_follow"
+				},
+				{
+					"actual": "interrupted",
+					"check": "input invalidation cause",
+					"expected": "interrupted",
+					"pass": true,
+					"through_step": 10,
+					"variant": "forced_before_follow"
+				},
+				{
+					"actual": [
+						"forced_hit",
+						[
+							1
+						]
+					],
+					"check": "qualified branch records the forcing reason and original input",
+					"expected": [
+						"forced_hit",
+						[
+							1
+						]
+					],
+					"pass": true,
+					"through_step": 10,
+					"variant": "forced_before_follow"
+				}
+			],
+			"id": "T4",
+			"passed": true
+		},
+		{
+			"assertions": [
+				{
+					"actual": [
+						"fee_case",
+						1,
+						5
+					],
+					"check": "insufficient leaves behavior running",
+					"expected": [
+						"fee_case",
+						1,
+						5
+					],
+					"pass": true,
+					"through_step": 1,
+					"variant": "insufficient"
+				},
+				{
+					"actual": [
+						0,
+						0,
+						{},
+						1
+					],
+					"check": "no cost cooldown or consumption",
+					"expected": [
+						0,
+						0,
+						{},
+						1
+					],
+					"pass": true,
+					"through_step": 1,
+					"variant": "insufficient"
+				},
+				{
+					"actual": [
+						1
+					],
+					"check": "insufficient funds trace references the press",
+					"expected": [
+						1
+					],
+					"pass": true,
+					"through_step": 1,
+					"variant": "insufficient"
+				},
+				{
+					"actual": [
+						1,
+						0,
+						[
+							1
+						]
+					],
+					"check": "higher priority only, same input id",
+					"expected": [
+						1,
+						0,
+						[
+							1
+						]
+					],
+					"pass": true,
+					"through_step": 1,
+					"variant": "two_eligible"
+				},
+				{
+					"actual": [
+						1,
+						2
+					],
+					"check": "one charge of eight",
+					"expected": [
+						1,
+						2
+					],
+					"pass": true,
+					"through_step": 1,
+					"variant": "two_eligible"
+				},
+				{
+					"actual": [
+						1
+					],
+					"check": "winner charge references the same press",
+					"expected": [
+						1
+					],
+					"pass": true,
+					"through_step": 1,
+					"variant": "two_eligible"
+				},
+				{
+					"actual": [
+						"lower_priority",
+						[
+							1
+						]
+					],
+					"check": "other payable candidate traced to its original press",
+					"expected": [
+						"lower_priority",
+						[
+							1
+						]
+					],
+					"pass": true,
+					"through_step": 1,
+					"variant": "two_eligible"
+				},
+				{
+					"actual": [
+						true,
+						false
+					],
+					"check": "only winner cooldown active",
+					"expected": [
+						true,
+						false
+					],
+					"pass": true,
+					"through_step": 1,
+					"variant": "two_eligible"
+				},
+				{
+					"actual": [
+						1,
+						4,
+						"fee_case"
+					],
+					"check": "guard transaction leaves four",
+					"expected": [
+						1,
+						4,
+						"fee_case"
+					],
+					"pass": true,
+					"through_step": 1,
+					"variant": "projected_balance"
+				},
+				{
+					"actual": [
+						0,
+						0,
+						1,
+						{}
+					],
+					"check": "no payment or consumption for dodge",
+					"expected": [
+						0,
+						0,
+						1,
+						{}
+					],
+					"pass": true,
+					"through_step": 1,
+					"variant": "projected_balance"
+				},
+				{
+					"actual": [
+						1
+					],
+					"check": "post-guard rejection references the press",
+					"expected": [
+						1
+					],
+					"pass": true,
+					"through_step": 1,
+					"variant": "projected_balance"
+				}
+			],
+			"id": "T5",
+			"passed": true
+		},
+		{
+			"assertions": [
+				{
+					"actual": [
+						[
+							40
+						],
+						[
+							40
+						]
+					],
+					"check": "last hit and source exit once at N",
+					"expected": [
+						[
+							40
+						],
+						[
+							40
+						]
+					],
+					"pass": true,
+					"through_step": 45,
+					"variant": "on_time"
+				},
+				{
+					"actual": [
+						[
+							41,
+							42,
+							43,
+							44
+						],
+						4,
+						0
+					],
+					"check": "exact frozen span",
+					"expected": [
+						[
+							41,
+							42,
+							43,
+							44
+						],
+						4,
+						0
+					],
+					"pass": true,
+					"through_step": 45,
+					"variant": "on_time"
+				},
+				{
+					"actual": 0,
+					"check": "four frozen steps issue no behavior frames",
+					"expected": 0,
+					"pass": true,
+					"through_step": 45,
+					"variant": "on_time"
+				},
+				{
+					"actual": [
+						8,
+						8,
+						8
+					],
+					"check": "new frozen input keeps TTL",
+					"expected": [
+						8,
+						8,
+						8
+					],
+					"pass": true,
+					"through_step": 45,
+					"variant": "on_time"
+				},
+				{
+					"actual": [
+						[
+							40
+						],
+						[
+							40
+						]
+					],
+					"check": "chain and single consumption at N",
+					"expected": [
+						[
+							40
+						],
+						[
+							40
+						]
+					],
+					"pass": true,
+					"through_step": 45,
+					"variant": "on_time"
+				},
+				{
+					"actual": [
+						"light_follow",
+						[
+							0
+						]
+					],
+					"check": "successor entered then frame zero on N+5",
+					"expected": [
+						"light_follow",
+						[
+							0
+						]
+					],
+					"pass": true,
+					"through_step": 45,
+					"variant": "on_time"
+				},
+				{
+					"actual": [
+						[
+							40
+						],
+						[
+							40
+						]
+					],
+					"check": "last hit and source exit once at N",
+					"expected": [
+						[
+							40
+						],
+						[
+							40
+						]
+					],
+					"pass": true,
+					"through_step": 45,
+					"variant": "late"
+				},
+				{
+					"actual": [
+						[
+							41,
+							42,
+							43,
+							44
+						],
+						4,
+						0
+					],
+					"check": "exact frozen span",
+					"expected": [
+						[
+							41,
+							42,
+							43,
+							44
+						],
+						4,
+						0
+					],
+					"pass": true,
+					"through_step": 45,
+					"variant": "late"
+				},
+				{
+					"actual": 0,
+					"check": "four frozen steps issue no behavior frames",
+					"expected": 0,
+					"pass": true,
+					"through_step": 45,
+					"variant": "late"
+				},
+				{
+					"actual": [
+						8,
+						8,
+						8
+					],
+					"check": "new frozen input keeps TTL",
+					"expected": [
+						8,
+						8,
+						8
+					],
+					"pass": true,
+					"through_step": 45,
+					"variant": "late"
+				},
+				{
+					"actual": [
+						[
+							40
+						],
+						0
+					],
+					"check": "expired window stays closed",
+					"expected": [
+						[
+							40
+						],
+						0
+					],
+					"pass": true,
+					"through_step": 45,
+					"variant": "late"
+				},
+				{
+					"actual": [
+						"idle",
+						[
+							45
+						],
+						[
+							0
+						]
+					],
+					"check": "restart from free at N+5",
+					"expected": [
+						"idle",
+						[
+							45
+						],
+						[
+							0
+						]
+					],
+					"pass": true,
+					"through_step": 45,
+					"variant": "late"
+				}
+			],
+			"id": "T6",
+			"passed": true
+		},
+		{
+			"assertions": [
+				{
+					"actual": [
+						[
+							1,
+							2
+						],
+						92,
+						3
+					],
+					"check": "frozen new hit booked immediately",
+					"expected": [
+						[
+							1,
+							2
+						],
+						92,
+						3
+					],
+					"pass": true,
+					"through_step": 2,
+					"variant": "renew_2"
+				},
+				{
+					"actual": [
+						1,
+						6
+					],
+					"check": "first recovery tick after max",
+					"expected": [
+						1,
+						6
+					],
+					"pass": true,
+					"through_step": 6,
+					"variant": "renew_2"
+				},
+				{
+					"actual": 6,
+					"check": "world continued through freezes",
+					"expected": 6,
+					"pass": true,
+					"through_step": 6,
+					"variant": "renew_2"
+				},
+				{
+					"actual": [
+						[
+							1,
+							2
+						],
+						92,
+						6
+					],
+					"check": "frozen new hit booked immediately",
+					"expected": [
+						[
+							1,
+							2
+						],
+						92,
+						6
+					],
+					"pass": true,
+					"through_step": 2,
+					"variant": "renew_6"
+				},
+				{
+					"actual": [
+						1,
+						9
+					],
+					"check": "first recovery tick after max",
+					"expected": [
+						1,
+						9
+					],
+					"pass": true,
+					"through_step": 9,
+					"variant": "renew_6"
+				},
+				{
+					"actual": 9,
+					"check": "world continued through freezes",
+					"expected": 9,
+					"pass": true,
+					"through_step": 9,
+					"variant": "renew_6"
+				},
+				{
+					"actual": [
+						1,
+						4,
+						5,
+						6,
+						7
+					],
+					"check": "attacker resumes on N+3",
+					"expected": [
+						1,
+						4,
+						5,
+						6,
+						7
+					],
+					"pass": true,
+					"through_step": 7,
+					"variant": "separate_attacker_and_target"
+				},
+				{
+					"actual": [
+						1,
+						7
+					],
+					"check": "target resumes on N+6",
+					"expected": [
+						1,
+						7
+					],
+					"pass": true,
+					"through_step": 7,
+					"variant": "separate_attacker_and_target"
+				}
+			],
+			"id": "T7",
+			"passed": true
+		},
+		{
+			"assertions": [
+				{
+					"actual": true,
+					"check": "two resource lookups share a definition",
+					"expected": true,
+					"pass": true,
+					"through_step": -1,
+					"variant": "asset_identity"
+				},
+				{
+					"actual": [
+						"hurt",
+						"light_attack",
+						3,
+						0,
+						1
+					],
+					"check": "separate actor progress and input",
+					"expected": [
+						"hurt",
+						"light_attack",
+						3,
+						0,
+						1
+					],
+					"pass": true,
+					"through_step": 5,
+					"variant": "basic_forward"
+				},
+				{
+					"actual": "jump",
+					"check": "ally retains own buffered intent",
+					"expected": "jump",
+					"pass": true,
+					"through_step": 5,
+					"variant": "basic_forward"
+				},
+				{
+					"actual": [
+						13
+					],
+					"check": "ally reaches first segment on schedule",
+					"expected": [
+						13
+					],
+					"pass": true,
+					"through_step": 13,
+					"variant": "basic_forward"
+				},
+				{
+					"actual": {
+						"end": "idle",
+						"free": false,
+						"id": "light_attack",
+						"length": 40,
+						"loop": false,
+						"rules": [
+							[
+								"follow",
+								"attack",
+								"light_follow",
+								"follow_window",
+								0,
+								10,
+								0,
+								true
+							],
+							[
+								"dodge",
+								"dodge",
+								"dodge",
+								"cancel_window",
+								8,
+								20,
+								0,
+								true
+							]
+						],
+						"schema_version": 1,
+						"tracks": [
+							[
+								"strike_a",
+								"attack",
+								10,
+								15,
+								false
+							],
+							[
+								"strike_b",
+								"attack",
+								30,
+								35,
+								false
+							],
+							[
+								"swing",
+								"event",
+								10,
+								11,
+								false
+							],
+							[
+								"follow_window",
+								"window",
+								15,
+								40,
+								false
+							],
+							[
+								"cancel_window",
+								"window",
+								20,
+								40,
+								false
+							]
+						]
+					},
+					"check": "template content preserved",
+					"expected": {
+						"end": "idle",
+						"free": false,
+						"id": "light_attack",
+						"length": 40,
+						"loop": false,
+						"rules": [
+							[
+								"follow",
+								"attack",
+								"light_follow",
+								"follow_window",
+								0,
+								10,
+								0,
+								true
+							],
+							[
+								"dodge",
+								"dodge",
+								"dodge",
+								"cancel_window",
+								8,
+								20,
+								0,
+								true
+							]
+						],
+						"schema_version": 1,
+						"tracks": [
+							[
+								"strike_a",
+								"attack",
+								10,
+								15,
+								false
+							],
+							[
+								"strike_b",
+								"attack",
+								30,
+								35,
+								false
+							],
+							[
+								"swing",
+								"event",
+								10,
+								11,
+								false
+							],
+							[
+								"follow_window",
+								"window",
+								15,
+								40,
+								false
+							],
+							[
+								"cancel_window",
+								"window",
+								20,
+								40,
+								false
+							]
+						]
+					},
+					"pass": true,
+					"through_step": 13,
+					"variant": "basic_forward"
+				},
+				{
+					"actual": {
+						"end": "idle",
+						"free": false,
+						"id": "shared_effect_light",
+						"length": 40,
+						"loop": false,
+						"rules": [
+							[
+								"follow",
+								"attack",
+								"light_follow",
+								"follow_window",
+								0,
+								10,
+								0,
+								true
+							],
+							[
+								"dodge",
+								"dodge",
+								"dodge",
+								"cancel_window",
+								8,
+								20,
+								0,
+								true
+							]
+						],
+						"schema_version": 1,
+						"tracks": [
+							[
+								"strike_a",
+								"attack",
+								10,
+								15,
+								false
+							],
+							[
+								"strike_b",
+								"attack",
+								30,
+								35,
+								false
+							],
+							[
+								"swing",
+								"event",
+								10,
+								11,
+								false
+							],
+							[
+								"follow_window",
+								"window",
+								15,
+								40,
+								false
+							],
+							[
+								"cancel_window",
+								"window",
+								20,
+								40,
+								false
+							],
+							[
+								"trail",
+								"effect",
+								0,
+								15,
+								false
+							]
+						]
+					},
+					"check": "derived definition preserved",
+					"expected": {
+						"end": "idle",
+						"free": false,
+						"id": "shared_effect_light",
+						"length": 40,
+						"loop": false,
+						"rules": [
+							[
+								"follow",
+								"attack",
+								"light_follow",
+								"follow_window",
+								0,
+								10,
+								0,
+								true
+							],
+							[
+								"dodge",
+								"dodge",
+								"dodge",
+								"cancel_window",
+								8,
+								20,
+								0,
+								true
+							]
+						],
+						"schema_version": 1,
+						"tracks": [
+							[
+								"strike_a",
+								"attack",
+								10,
+								15,
+								false
+							],
+							[
+								"strike_b",
+								"attack",
+								30,
+								35,
+								false
+							],
+							[
+								"swing",
+								"event",
+								10,
+								11,
+								false
+							],
+							[
+								"follow_window",
+								"window",
+								15,
+								40,
+								false
+							],
+							[
+								"cancel_window",
+								"window",
+								20,
+								40,
+								false
+							],
+							[
+								"trail",
+								"effect",
+								0,
+								15,
+								false
+							]
+						]
+					},
+					"pass": true,
+					"through_step": 13,
+					"variant": "basic_forward"
+				},
+				{
+					"actual": [
+						"hurt",
+						"light_attack",
+						3,
+						0,
+						1
+					],
+					"check": "separate actor progress and input",
+					"expected": [
+						"hurt",
+						"light_attack",
+						3,
+						0,
+						1
+					],
+					"pass": true,
+					"through_step": 5,
+					"variant": "basic_reverse"
+				},
+				{
+					"actual": "jump",
+					"check": "ally retains own buffered intent",
+					"expected": "jump",
+					"pass": true,
+					"through_step": 5,
+					"variant": "basic_reverse"
+				},
+				{
+					"actual": [
+						13
+					],
+					"check": "ally reaches first segment on schedule",
+					"expected": [
+						13
+					],
+					"pass": true,
+					"through_step": 13,
+					"variant": "basic_reverse"
+				},
+				{
+					"actual": {
+						"end": "idle",
+						"free": false,
+						"id": "light_attack",
+						"length": 40,
+						"loop": false,
+						"rules": [
+							[
+								"follow",
+								"attack",
+								"light_follow",
+								"follow_window",
+								0,
+								10,
+								0,
+								true
+							],
+							[
+								"dodge",
+								"dodge",
+								"dodge",
+								"cancel_window",
+								8,
+								20,
+								0,
+								true
+							]
+						],
+						"schema_version": 1,
+						"tracks": [
+							[
+								"strike_a",
+								"attack",
+								10,
+								15,
+								false
+							],
+							[
+								"strike_b",
+								"attack",
+								30,
+								35,
+								false
+							],
+							[
+								"swing",
+								"event",
+								10,
+								11,
+								false
+							],
+							[
+								"follow_window",
+								"window",
+								15,
+								40,
+								false
+							],
+							[
+								"cancel_window",
+								"window",
+								20,
+								40,
+								false
+							]
+						]
+					},
+					"check": "template content preserved",
+					"expected": {
+						"end": "idle",
+						"free": false,
+						"id": "light_attack",
+						"length": 40,
+						"loop": false,
+						"rules": [
+							[
+								"follow",
+								"attack",
+								"light_follow",
+								"follow_window",
+								0,
+								10,
+								0,
+								true
+							],
+							[
+								"dodge",
+								"dodge",
+								"dodge",
+								"cancel_window",
+								8,
+								20,
+								0,
+								true
+							]
+						],
+						"schema_version": 1,
+						"tracks": [
+							[
+								"strike_a",
+								"attack",
+								10,
+								15,
+								false
+							],
+							[
+								"strike_b",
+								"attack",
+								30,
+								35,
+								false
+							],
+							[
+								"swing",
+								"event",
+								10,
+								11,
+								false
+							],
+							[
+								"follow_window",
+								"window",
+								15,
+								40,
+								false
+							],
+							[
+								"cancel_window",
+								"window",
+								20,
+								40,
+								false
+							]
+						]
+					},
+					"pass": true,
+					"through_step": 13,
+					"variant": "basic_reverse"
+				},
+				{
+					"actual": {
+						"end": "idle",
+						"free": false,
+						"id": "shared_effect_light",
+						"length": 40,
+						"loop": false,
+						"rules": [
+							[
+								"follow",
+								"attack",
+								"light_follow",
+								"follow_window",
+								0,
+								10,
+								0,
+								true
+							],
+							[
+								"dodge",
+								"dodge",
+								"dodge",
+								"cancel_window",
+								8,
+								20,
+								0,
+								true
+							]
+						],
+						"schema_version": 1,
+						"tracks": [
+							[
+								"strike_a",
+								"attack",
+								10,
+								15,
+								false
+							],
+							[
+								"strike_b",
+								"attack",
+								30,
+								35,
+								false
+							],
+							[
+								"swing",
+								"event",
+								10,
+								11,
+								false
+							],
+							[
+								"follow_window",
+								"window",
+								15,
+								40,
+								false
+							],
+							[
+								"cancel_window",
+								"window",
+								20,
+								40,
+								false
+							],
+							[
+								"trail",
+								"effect",
+								0,
+								15,
+								false
+							]
+						]
+					},
+					"check": "derived definition preserved",
+					"expected": {
+						"end": "idle",
+						"free": false,
+						"id": "shared_effect_light",
+						"length": 40,
+						"loop": false,
+						"rules": [
+							[
+								"follow",
+								"attack",
+								"light_follow",
+								"follow_window",
+								0,
+								10,
+								0,
+								true
+							],
+							[
+								"dodge",
+								"dodge",
+								"dodge",
+								"cancel_window",
+								8,
+								20,
+								0,
+								true
+							]
+						],
+						"schema_version": 1,
+						"tracks": [
+							[
+								"strike_a",
+								"attack",
+								10,
+								15,
+								false
+							],
+							[
+								"strike_b",
+								"attack",
+								30,
+								35,
+								false
+							],
+							[
+								"swing",
+								"event",
+								10,
+								11,
+								false
+							],
+							[
+								"follow_window",
+								"window",
+								15,
+								40,
+								false
+							],
+							[
+								"cancel_window",
+								"window",
+								20,
+								40,
+								false
+							],
+							[
+								"trail",
+								"effect",
+								0,
+								15,
+								false
+							]
+						]
+					},
+					"pass": true,
+					"through_step": 13,
+					"variant": "basic_reverse"
+				},
+				{
+					"actual": 13,
+					"check": "registration order yields identical trace",
+					"expected": 13,
+					"pass": true,
+					"through_step": 13,
+					"variant": "basic_reverse"
+				},
+				{
+					"actual": [
+						"hurt",
+						"shared_effect_light",
+						3,
+						0,
+						1
+					],
+					"check": "separate actor progress and input",
+					"expected": [
+						"hurt",
+						"shared_effect_light",
+						3,
+						0,
+						1
+					],
+					"pass": true,
+					"through_step": 5,
+					"variant": "trail_forward"
+				},
+				{
+					"actual": "jump",
+					"check": "ally retains own buffered intent",
+					"expected": "jump",
+					"pass": true,
+					"through_step": 5,
+					"variant": "trail_forward"
+				},
+				{
+					"actual": [
+						13
+					],
+					"check": "ally reaches first segment on schedule",
+					"expected": [
+						13
+					],
+					"pass": true,
+					"through_step": 13,
+					"variant": "trail_forward"
+				},
+				{
+					"actual": [
+						false,
+						true,
+						1,
+						0
+					],
+					"check": "interrupt closes only hero trail",
+					"expected": [
+						false,
+						true,
+						1,
+						0
+					],
+					"pass": true,
+					"through_step": 5,
+					"variant": "trail_forward"
+				},
+				{
+					"actual": {
+						"end": "idle",
+						"free": false,
+						"id": "light_attack",
+						"length": 40,
+						"loop": false,
+						"rules": [
+							[
+								"follow",
+								"attack",
+								"light_follow",
+								"follow_window",
+								0,
+								10,
+								0,
+								true
+							],
+							[
+								"dodge",
+								"dodge",
+								"dodge",
+								"cancel_window",
+								8,
+								20,
+								0,
+								true
+							]
+						],
+						"schema_version": 1,
+						"tracks": [
+							[
+								"strike_a",
+								"attack",
+								10,
+								15,
+								false
+							],
+							[
+								"strike_b",
+								"attack",
+								30,
+								35,
+								false
+							],
+							[
+								"swing",
+								"event",
+								10,
+								11,
+								false
+							],
+							[
+								"follow_window",
+								"window",
+								15,
+								40,
+								false
+							],
+							[
+								"cancel_window",
+								"window",
+								20,
+								40,
+								false
+							]
+						]
+					},
+					"check": "template content preserved",
+					"expected": {
+						"end": "idle",
+						"free": false,
+						"id": "light_attack",
+						"length": 40,
+						"loop": false,
+						"rules": [
+							[
+								"follow",
+								"attack",
+								"light_follow",
+								"follow_window",
+								0,
+								10,
+								0,
+								true
+							],
+							[
+								"dodge",
+								"dodge",
+								"dodge",
+								"cancel_window",
+								8,
+								20,
+								0,
+								true
+							]
+						],
+						"schema_version": 1,
+						"tracks": [
+							[
+								"strike_a",
+								"attack",
+								10,
+								15,
+								false
+							],
+							[
+								"strike_b",
+								"attack",
+								30,
+								35,
+								false
+							],
+							[
+								"swing",
+								"event",
+								10,
+								11,
+								false
+							],
+							[
+								"follow_window",
+								"window",
+								15,
+								40,
+								false
+							],
+							[
+								"cancel_window",
+								"window",
+								20,
+								40,
+								false
+							]
+						]
+					},
+					"pass": true,
+					"through_step": 13,
+					"variant": "trail_forward"
+				},
+				{
+					"actual": {
+						"end": "idle",
+						"free": false,
+						"id": "shared_effect_light",
+						"length": 40,
+						"loop": false,
+						"rules": [
+							[
+								"follow",
+								"attack",
+								"light_follow",
+								"follow_window",
+								0,
+								10,
+								0,
+								true
+							],
+							[
+								"dodge",
+								"dodge",
+								"dodge",
+								"cancel_window",
+								8,
+								20,
+								0,
+								true
+							]
+						],
+						"schema_version": 1,
+						"tracks": [
+							[
+								"strike_a",
+								"attack",
+								10,
+								15,
+								false
+							],
+							[
+								"strike_b",
+								"attack",
+								30,
+								35,
+								false
+							],
+							[
+								"swing",
+								"event",
+								10,
+								11,
+								false
+							],
+							[
+								"follow_window",
+								"window",
+								15,
+								40,
+								false
+							],
+							[
+								"cancel_window",
+								"window",
+								20,
+								40,
+								false
+							],
+							[
+								"trail",
+								"effect",
+								0,
+								15,
+								false
+							]
+						]
+					},
+					"check": "derived definition preserved",
+					"expected": {
+						"end": "idle",
+						"free": false,
+						"id": "shared_effect_light",
+						"length": 40,
+						"loop": false,
+						"rules": [
+							[
+								"follow",
+								"attack",
+								"light_follow",
+								"follow_window",
+								0,
+								10,
+								0,
+								true
+							],
+							[
+								"dodge",
+								"dodge",
+								"dodge",
+								"cancel_window",
+								8,
+								20,
+								0,
+								true
+							]
+						],
+						"schema_version": 1,
+						"tracks": [
+							[
+								"strike_a",
+								"attack",
+								10,
+								15,
+								false
+							],
+							[
+								"strike_b",
+								"attack",
+								30,
+								35,
+								false
+							],
+							[
+								"swing",
+								"event",
+								10,
+								11,
+								false
+							],
+							[
+								"follow_window",
+								"window",
+								15,
+								40,
+								false
+							],
+							[
+								"cancel_window",
+								"window",
+								20,
+								40,
+								false
+							],
+							[
+								"trail",
+								"effect",
+								0,
+								15,
+								false
+							]
+						]
+					},
+					"pass": true,
+					"through_step": 13,
+					"variant": "trail_forward"
+				},
+				{
+					"actual": [
+						"hurt",
+						"shared_effect_light",
+						3,
+						0,
+						1
+					],
+					"check": "separate actor progress and input",
+					"expected": [
+						"hurt",
+						"shared_effect_light",
+						3,
+						0,
+						1
+					],
+					"pass": true,
+					"through_step": 5,
+					"variant": "trail_reverse"
+				},
+				{
+					"actual": "jump",
+					"check": "ally retains own buffered intent",
+					"expected": "jump",
+					"pass": true,
+					"through_step": 5,
+					"variant": "trail_reverse"
+				},
+				{
+					"actual": [
+						13
+					],
+					"check": "ally reaches first segment on schedule",
+					"expected": [
+						13
+					],
+					"pass": true,
+					"through_step": 13,
+					"variant": "trail_reverse"
+				},
+				{
+					"actual": [
+						false,
+						true,
+						1,
+						0
+					],
+					"check": "interrupt closes only hero trail",
+					"expected": [
+						false,
+						true,
+						1,
+						0
+					],
+					"pass": true,
+					"through_step": 5,
+					"variant": "trail_reverse"
+				},
+				{
+					"actual": {
+						"end": "idle",
+						"free": false,
+						"id": "light_attack",
+						"length": 40,
+						"loop": false,
+						"rules": [
+							[
+								"follow",
+								"attack",
+								"light_follow",
+								"follow_window",
+								0,
+								10,
+								0,
+								true
+							],
+							[
+								"dodge",
+								"dodge",
+								"dodge",
+								"cancel_window",
+								8,
+								20,
+								0,
+								true
+							]
+						],
+						"schema_version": 1,
+						"tracks": [
+							[
+								"strike_a",
+								"attack",
+								10,
+								15,
+								false
+							],
+							[
+								"strike_b",
+								"attack",
+								30,
+								35,
+								false
+							],
+							[
+								"swing",
+								"event",
+								10,
+								11,
+								false
+							],
+							[
+								"follow_window",
+								"window",
+								15,
+								40,
+								false
+							],
+							[
+								"cancel_window",
+								"window",
+								20,
+								40,
+								false
+							]
+						]
+					},
+					"check": "template content preserved",
+					"expected": {
+						"end": "idle",
+						"free": false,
+						"id": "light_attack",
+						"length": 40,
+						"loop": false,
+						"rules": [
+							[
+								"follow",
+								"attack",
+								"light_follow",
+								"follow_window",
+								0,
+								10,
+								0,
+								true
+							],
+							[
+								"dodge",
+								"dodge",
+								"dodge",
+								"cancel_window",
+								8,
+								20,
+								0,
+								true
+							]
+						],
+						"schema_version": 1,
+						"tracks": [
+							[
+								"strike_a",
+								"attack",
+								10,
+								15,
+								false
+							],
+							[
+								"strike_b",
+								"attack",
+								30,
+								35,
+								false
+							],
+							[
+								"swing",
+								"event",
+								10,
+								11,
+								false
+							],
+							[
+								"follow_window",
+								"window",
+								15,
+								40,
+								false
+							],
+							[
+								"cancel_window",
+								"window",
+								20,
+								40,
+								false
+							]
+						]
+					},
+					"pass": true,
+					"through_step": 13,
+					"variant": "trail_reverse"
+				},
+				{
+					"actual": {
+						"end": "idle",
+						"free": false,
+						"id": "shared_effect_light",
+						"length": 40,
+						"loop": false,
+						"rules": [
+							[
+								"follow",
+								"attack",
+								"light_follow",
+								"follow_window",
+								0,
+								10,
+								0,
+								true
+							],
+							[
+								"dodge",
+								"dodge",
+								"dodge",
+								"cancel_window",
+								8,
+								20,
+								0,
+								true
+							]
+						],
+						"schema_version": 1,
+						"tracks": [
+							[
+								"strike_a",
+								"attack",
+								10,
+								15,
+								false
+							],
+							[
+								"strike_b",
+								"attack",
+								30,
+								35,
+								false
+							],
+							[
+								"swing",
+								"event",
+								10,
+								11,
+								false
+							],
+							[
+								"follow_window",
+								"window",
+								15,
+								40,
+								false
+							],
+							[
+								"cancel_window",
+								"window",
+								20,
+								40,
+								false
+							],
+							[
+								"trail",
+								"effect",
+								0,
+								15,
+								false
+							]
+						]
+					},
+					"check": "derived definition preserved",
+					"expected": {
+						"end": "idle",
+						"free": false,
+						"id": "shared_effect_light",
+						"length": 40,
+						"loop": false,
+						"rules": [
+							[
+								"follow",
+								"attack",
+								"light_follow",
+								"follow_window",
+								0,
+								10,
+								0,
+								true
+							],
+							[
+								"dodge",
+								"dodge",
+								"dodge",
+								"cancel_window",
+								8,
+								20,
+								0,
+								true
+							]
+						],
+						"schema_version": 1,
+						"tracks": [
+							[
+								"strike_a",
+								"attack",
+								10,
+								15,
+								false
+							],
+							[
+								"strike_b",
+								"attack",
+								30,
+								35,
+								false
+							],
+							[
+								"swing",
+								"event",
+								10,
+								11,
+								false
+							],
+							[
+								"follow_window",
+								"window",
+								15,
+								40,
+								false
+							],
+							[
+								"cancel_window",
+								"window",
+								20,
+								40,
+								false
+							],
+							[
+								"trail",
+								"effect",
+								0,
+								15,
+								false
+							]
+						]
+					},
+					"pass": true,
+					"through_step": 13,
+					"variant": "trail_reverse"
+				},
+				{
+					"actual": 13,
+					"check": "registration order yields identical trace",
+					"expected": 13,
+					"pass": true,
+					"through_step": 13,
+					"variant": "trail_reverse"
+				}
+			],
+			"id": "T8",
+			"passed": true
+		},
+		{
+			"assertions": [
+				{
+					"actual": [
+						{},
+						{}
+					],
+					"check": "wall-time calls rejected during pause",
+					"expected": [
+						{},
+						{}
+					],
+					"pass": true,
+					"through_step": 1,
+					"variant": "manual"
+				},
+				{
+					"actual": {
+						"actors": {
+							"dummy": {
+								"behavior": "idle",
+								"cooldowns": {},
+								"defeated": false,
+								"effects": [],
+								"execution": 1,
+								"frame": 0,
+								"freeze": 0,
+								"health": 100,
+								"inputs": [],
+								"position": [
+									0.0,
+									0.0,
+									0.0
+								],
+								"stamina": 10
+							},
+							"hero": {
+								"behavior": "pause_ready",
+								"cooldowns": {},
+								"defeated": false,
+								"effects": [],
+								"execution": 1,
+								"frame": 1,
+								"freeze": 0,
+								"health": 100,
+								"inputs": [
+									{
+										"id": 1,
+										"intent": "jump",
+										"order": 0,
+										"pressed": true,
+										"remaining": 7,
+										"sampled_step": 1,
+										"source_execution": 1
+									}
+								],
+								"position": [
+									0.0,
+									0.0,
+									0.0
+								],
+								"stamina": 10
+							}
+						},
+						"step": 1
+					},
+					"check": "paused world step, frame and cache lifetime preserved",
+					"expected": {
+						"actors": {
+							"dummy": {
+								"behavior": "idle",
+								"cooldowns": {},
+								"defeated": false,
+								"effects": [],
+								"execution": 1,
+								"frame": 0,
+								"freeze": 0,
+								"health": 100,
+								"inputs": [],
+								"position": [
+									0.0,
+									0.0,
+									0.0
+								],
+								"stamina": 10
+							},
+							"hero": {
+								"behavior": "pause_ready",
+								"cooldowns": {},
+								"defeated": false,
+								"effects": [],
+								"execution": 1,
+								"frame": 1,
+								"freeze": 0,
+								"health": 100,
+								"inputs": [
+									{
+										"id": 1,
+										"intent": "jump",
+										"order": 0,
+										"pressed": true,
+										"remaining": 7,
+										"sampled_step": 1,
+										"source_execution": 1
+									}
+								],
+								"position": [
+									0.0,
+									0.0,
+									0.0
+								],
+								"stamina": 10
+							}
+						},
+						"step": 1
+					},
+					"pass": true,
+					"through_step": 1,
+					"variant": "manual"
+				},
+				{
+					"actual": [
+						2,
+						1,
+						6
+					],
+					"check": "single empty step uses original cache",
+					"expected": [
+						2,
+						1,
+						6
+					],
+					"pass": true,
+					"through_step": 2,
+					"variant": "manual"
+				},
+				{
+					"actual": [
+						1,
+						1,
+						8
+					],
+					"check": "single injection and single payment",
+					"expected": [
+						1,
+						1,
+						8
+					],
+					"pass": true,
+					"through_step": 4,
+					"variant": "manual"
+				},
+				{
+					"actual": [
+						1,
+						97,
+						true
+					],
+					"check": "dedup and effects populated before reset",
+					"expected": [
+						1,
+						97,
+						true
+					],
+					"pass": true,
+					"through_step": 4,
+					"variant": "manual"
+				},
+				{
+					"actual": 4,
+					"check": "continuous replay equals every pre-reset single step",
+					"expected": 4,
+					"pass": true,
+					"through_step": 4,
+					"variant": "reset_continuous"
+				}
+			],
+			"id": "T9",
+			"passed": true
+		}
+	],
+	"engine": {
+		"build": "custom_build",
+		"hash": "a98fd89c1d46bc47857fbf81b1c8a4a4ccd03e28",
+		"hex": 264192,
+		"major": 4,
+		"minor": 8,
+		"patch": 0,
+		"status": "rc",
+		"string": "4.8-rc (custom_build)",
+		"timestamp": 1796241534
+	},
+	"failed_checks": 0,
+	"fixed_physics_ticks_per_second": 60,
+	"pass": true,
+	"replay": "<GD-SNG-console> --headless --path combat-designer --script res://tests/phase1/run_rules.gd -- --evidence-dir=<absolute output directory>",
+	"sample_format": 1,
+	"sample_resource": "res://samples/phase1/light_attack.tres",
+	"trace": "steps.jsonl"
+}

@@ -1,0 +1,89 @@
+{
+  "checks": [
+    {
+      "actual": true,
+      "check": "Two linked edits published",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "user://graph-file-test-48540-130196/cut.tres",
+      "check": "Cold graph points at the changed file",
+      "expected": "user://graph-file-test-48540-130196/cut.tres",
+      "pass": true
+    },
+    {
+      "actual": "strike_a",
+      "check": "Cold graph condition",
+      "expected": "strike_a",
+      "pass": true
+    },
+    {
+      "actual": 38,
+      "check": "Cold action start",
+      "expected": 38,
+      "pass": true
+    },
+    {
+      "actual": "e0a0a96b5dc854afae298e6063c99b24d819598b59af67b6dcf765e2b8413afb",
+      "check": "Cold revision matches publish",
+      "expected": "e0a0a96b5dc854afae298e6063c99b24d819598b59af67b6dcf765e2b8413afb",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Missing required type diagnosed at both edges",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": false,
+      "check": "Missing type cannot overwrite",
+      "expected": false,
+      "pass": true
+    },
+    {
+      "actual": "2528749bd19d9e00a6cbe066806b7f0b39a757f6c295ffc881e4279bca9f5301",
+      "check": "Last valid disk graph survives",
+      "expected": "2528749bd19d9e00a6cbe066806b7f0b39a757f6c295ffc881e4279bca9f5301",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "check": "Unknown schema is rejected",
+      "expected": false,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Unknown version identified",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "ae1aaad252dc507b9120dcb57c5515c9815e19ad07ef385c6e291d737650e14d",
+      "check": "Unknown version left intact",
+      "expected": "ae1aaad252dc507b9120dcb57c5515c9815e19ad07ef385c6e291d737650e14d",
+      "pass": true
+    },
+    {
+      "actual": 14,
+      "check": "Compatibility import yields one node per action",
+      "expected": 14,
+      "pass": true
+    },
+    {
+      "actual": "5aa97c46e77d3b5d3275a61b8ebfde69ddcb0f06f75905702020137b64357d27",
+      "check": "Compatibility import did not edit graph",
+      "expected": "5aa97c46e77d3b5d3275a61b8ebfde69ddcb0f06f75905702020137b64357d27",
+      "pass": true
+    },
+    {
+      "actual": "53443ca68c7090bec0e169f964ed6f1edf5bd624512bf8826c74b1af64a3662e",
+      "check": "Compatibility import did not edit legacy action",
+      "expected": "53443ca68c7090bec0e169f964ed6f1edf5bd624512bf8826c74b1af64a3662e",
+      "pass": true
+    }
+  ],
+  "passed": true
+}

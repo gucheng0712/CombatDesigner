@@ -1,0 +1,414 @@
+{
+  "passed": true,
+  "started_at_utc": "2026-12-10T17:06:37.331418+00:00",
+  "windows": "Windows-11-10.0.26300-SP0",
+  "archive": "D:\\GitRepo\\CombatDesigner\\docs\\godot\\evidence\\phase3\\candidate\\windows\\CombatDesigner-phase3-win64.zip",
+  "cases": {
+    "F": {
+      "passed": true,
+      "arguments": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\release\\CombatDesigner.exe",
+        "--headless",
+        "--fixed-fps",
+        "60",
+        "--log-file",
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\F\\runtime.log",
+        "--",
+        "--phase2-check=fight",
+        "--evidence-dir=C:/Users/Administrator/AppData/Local/Temp/CombatDesigner-P2-lxrm97zu/F"
+      ],
+      "working_directory": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\release",
+      "report": "fight/fight.json",
+      "errors": [],
+      "exit_code": 0,
+      "godot_errors": [],
+      "checks": {
+        "groups": {
+          "F1": {
+            "checks": 55,
+            "failures": [],
+            "passed": true
+          },
+          "F2": {
+            "checks": 30,
+            "failures": [],
+            "passed": true
+          },
+          "F3": {
+            "checks": 44,
+            "failures": [],
+            "passed": true
+          },
+          "F4": {
+            "checks": 73,
+            "failures": [],
+            "passed": true
+          },
+          "F5": {
+            "checks": 72,
+            "failures": [],
+            "passed": true
+          },
+          "F6": {
+            "checks": 19,
+            "failures": [],
+            "passed": true
+          }
+        },
+        "scenarios": 35,
+        "world_steps": 1365
+      },
+      "output_files": [
+        {
+          "path": "fight/fight.json",
+          "bytes": 419622,
+          "sha256": "895986a276f4b7f5f2aa25cd1d80d2e0ec5f908d55959e2b11472950351c4ada"
+        },
+        {
+          "path": "fight/process.log",
+          "bytes": 477,
+          "sha256": "b718b79d7de75962e5c7e000f5444b7d56b89edca301963b2bd9f1310e280aa1"
+        },
+        {
+          "path": "fight/runtime.log",
+          "bytes": 474,
+          "sha256": "dda24db29101564bded62b844f1ead67ca3099ab9131ce9ada89dfcbc0dceeb0"
+        }
+      ]
+    },
+    "C": {
+      "passed": true,
+      "arguments": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\release\\CombatDesigner.exe",
+        "--headless",
+        "--fixed-fps",
+        "60",
+        "--log-file",
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\C\\runtime.log",
+        "--",
+        "--phase2-check=collision",
+        "--evidence-dir=C:/Users/Administrator/AppData/Local/Temp/CombatDesigner-P2-lxrm97zu/C"
+      ],
+      "working_directory": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\release",
+      "report": "collision/collision.json",
+      "errors": [],
+      "exit_code": 0,
+      "godot_errors": [],
+      "checks": {
+        "groups": [
+          "C1",
+          "C2",
+          "C3",
+          "C4",
+          "C5"
+        ],
+        "checks": 31,
+        "failures": 0
+      },
+      "output_files": [
+        {
+          "path": "collision/collision.json",
+          "bytes": 85751,
+          "sha256": "b645edf29ed5996226f1a965b8b83190eb0f4bad72d2163808f53c8f81af4a75"
+        },
+        {
+          "path": "collision/process.log",
+          "bytes": 220,
+          "sha256": "b1a66382527a692db5cccdf215c25af67fdc089640c93ba17f048fc04bf34b02"
+        },
+        {
+          "path": "collision/runtime.log",
+          "bytes": 217,
+          "sha256": "5edf2e33cd5703cc7f660bd2d958f03153e92c0914e7ae66ae2b9e3220715f3c"
+        }
+      ]
+    },
+    "I": {
+      "passed": true,
+      "arguments": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\release\\CombatDesigner.exe",
+        "--headless",
+        "--fixed-fps",
+        "60",
+        "--log-file",
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\I\\runtime.log",
+        "--",
+        "--phase2-check=devices",
+        "--device-test-out=C:/Users/Administrator/AppData/Local/Temp/CombatDesigner-P2-lxrm97zu/I"
+      ],
+      "working_directory": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\release",
+      "report": "devices/equivalence/results.json",
+      "errors": [],
+      "exit_code": 0,
+      "godot_errors": [],
+      "checks": {
+        "checks": 26,
+        "equal_step_pairs": 326,
+        "cases": {
+          "combat": 204,
+          "decision_bearing": 26,
+          "interrupt": 70,
+          "press_bearing": 26
+        },
+        "type": "Device adapter equivalence using constructed events"
+      },
+      "output_files": [
+        {
+          "path": "devices/equivalence/intent-pairs.jsonl",
+          "bytes": 725669,
+          "sha256": "3b9cc65fb4a807e8612e59e9e6e008e37631445ea876ee861cf11d37a02bdbe2"
+        },
+        {
+          "path": "devices/equivalence/process.log",
+          "bytes": 220,
+          "sha256": "73e15a02f3ff2894d6c720c97f342b3760fddf6180ac0896bdc191d434d68308"
+        },
+        {
+          "path": "devices/equivalence/results.json",
+          "bytes": 17592,
+          "sha256": "c0a4ba9ed464ef30ae2c6098931acc013ca6d209236cbbdec11d7df943a8e5a7"
+        },
+        {
+          "path": "devices/equivalence/runtime.log",
+          "bytes": 217,
+          "sha256": "28e342c97182ffc5c2c1a84f13b90a82a061001cb153417ea826a10b6cfe6bbf"
+        }
+      ]
+    },
+    "controls": {
+      "passed": true,
+      "arguments": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\release\\CombatDesigner.exe",
+        "--headless",
+        "--fixed-fps",
+        "60",
+        "--log-file",
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\controls\\runtime.log",
+        "--",
+        "--phase2-check=controls",
+        "--evidence-dir=C:/Users/Administrator/AppData/Local/Temp/CombatDesigner-P2-lxrm97zu/controls"
+      ],
+      "working_directory": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\release",
+      "report": "gameplay/controls.json",
+      "errors": [],
+      "exit_code": 0,
+      "godot_errors": [],
+      "checks": {
+        "checks": 66,
+        "passed": 66
+      },
+      "output_files": [
+        {
+          "path": "gameplay/controls.json",
+          "bytes": 30620,
+          "sha256": "6df4401da0b0fc8a3282e16b19e99b63f552332c9a1bfcdb6257196237e7fd15"
+        },
+        {
+          "path": "gameplay/process.log",
+          "bytes": 134,
+          "sha256": "e71b07d4929b42ca863b5b7d5e9b0fc33f8ce28f76c27826f17b78696deecd67"
+        },
+        {
+          "path": "gameplay/runtime.log",
+          "bytes": 131,
+          "sha256": "b7716561f87bda448291e399c09b6ce0d538b028e803279c70db122bd0f857f1"
+        }
+      ]
+    },
+    "pointer": {
+      "passed": true,
+      "arguments": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\release\\CombatDesigner.exe",
+        "--headless",
+        "--fixed-fps",
+        "60",
+        "--log-file",
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\pointer\\runtime.log",
+        "--",
+        "--phase2-check=pointer",
+        "--evidence-dir=C:/Users/Administrator/AppData/Local/Temp/CombatDesigner-P2-lxrm97zu/pointer"
+      ],
+      "working_directory": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\release",
+      "report": "pointer/pointer.json",
+      "errors": [],
+      "exit_code": 0,
+      "godot_errors": [],
+      "checks": {
+        "checks": 14,
+        "passed": 14
+      },
+      "output_files": [
+        {
+          "path": "pointer/pointer.json",
+          "bytes": 1548,
+          "sha256": "4d27d76abc41c4647d890147e761170f6c3f967249f93bbe8a3d5000a5e18943"
+        },
+        {
+          "path": "pointer/process.log",
+          "bytes": 1356,
+          "sha256": "3e5a4175abf27837132441d520920c0564c6581d80076425886bccd5bc8d4210"
+        },
+        {
+          "path": "pointer/runtime.log",
+          "bytes": 1353,
+          "sha256": "b737685385fd1fc4136f112ba268730e26825a601c06b6a47d69e472d936be97"
+        }
+      ]
+    },
+    "input-motion": {
+      "passed": true,
+      "arguments": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\release\\CombatDesigner.exe",
+        "--headless",
+        "--fixed-fps",
+        "60",
+        "--log-file",
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\input-motion\\runtime.log",
+        "--",
+        "--phase2-check=input-motion",
+        "--evidence-dir=C:/Users/Administrator/AppData/Local/Temp/CombatDesigner-P2-lxrm97zu/input-motion"
+      ],
+      "working_directory": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\release",
+      "report": "spatial/directional-motion.json",
+      "errors": [],
+      "exit_code": 0,
+      "godot_errors": [],
+      "checks": {
+        "checks": 10,
+        "passed": 10
+      },
+      "output_files": [
+        {
+          "path": "spatial/directional-motion.json",
+          "bytes": 4692,
+          "sha256": "8c962055221b5da2d7b6f4ad105aa29b1f20b6d7ade11b7f8ac392ac93b523cf"
+        },
+        {
+          "path": "spatial/process.log",
+          "bytes": 249,
+          "sha256": "c3a35887f13422078755769f18aedd8e4bdaa4d6eed9381e66b381a56a9ca726"
+        },
+        {
+          "path": "spatial/runtime.log",
+          "bytes": 246,
+          "sha256": "50af66b2bb165b3eb6112ef51d8d8256e6cb3e594bbebe7b038915f5d238fe3e"
+        }
+      ]
+    },
+    "ground-chain": {
+      "passed": true,
+      "arguments": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\release\\CombatDesigner.exe",
+        "--headless",
+        "--fixed-fps",
+        "60",
+        "--log-file",
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\ground-chain\\runtime.log",
+        "--",
+        "--phase2-check=ground-chain",
+        "--evidence-dir=C:/Users/Administrator/AppData/Local/Temp/CombatDesigner-P2-lxrm97zu/ground-chain"
+      ],
+      "working_directory": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\release",
+      "report": "ground/ground-chain.json",
+      "errors": [],
+      "exit_code": 0,
+      "godot_errors": [],
+      "checks": {
+        "checks": 11,
+        "passed": 11
+      },
+      "output_files": [
+        {
+          "path": "ground/ground-chain.json",
+          "bytes": 8041,
+          "sha256": "a61e7223382659ca0d9bd78633e6051cd4da8b7048cd88ca26ea48052ec4a199"
+        },
+        {
+          "path": "ground/process.log",
+          "bytes": 137,
+          "sha256": "f3ef932fef45a5923b6217362e7e0957b0e64f2c69454af2c3d7996211505e75"
+        },
+        {
+          "path": "ground/runtime.log",
+          "bytes": 134,
+          "sha256": "ab897a15d132c3ef0005ee802870c376d24d2fa54ad419d22c769241c3853d02"
+        }
+      ]
+    },
+    "air-rhythm": {
+      "passed": true,
+      "arguments": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\release\\CombatDesigner.exe",
+        "--headless",
+        "--fixed-fps",
+        "60",
+        "--log-file",
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\air-rhythm\\runtime.log",
+        "--",
+        "--phase2-check=air-rhythm",
+        "--evidence-dir=C:/Users/Administrator/AppData/Local/Temp/CombatDesigner-P2-lxrm97zu/air-rhythm"
+      ],
+      "working_directory": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\release",
+      "report": "air/air-rhythm.json",
+      "errors": [],
+      "exit_code": 0,
+      "godot_errors": [],
+      "checks": {
+        "checks": 8,
+        "passed": 8
+      },
+      "output_files": [
+        {
+          "path": "air/air-rhythm.json",
+          "bytes": 10324,
+          "sha256": "257def7bb5c81a23b9a138bec0b43fd57cf4d94cf957dc972e6ed241f215a4d7"
+        },
+        {
+          "path": "air/process.log",
+          "bytes": 124,
+          "sha256": "45be379864138d081c69aada9fd474983ef6b5e7543ceab0f7ceb7042203fbbb"
+        },
+        {
+          "path": "air/runtime.log",
+          "bytes": 121,
+          "sha256": "d39288b6d33d3330429552f60989658641c0b4f876d9f7f7d0458d08ed90181b"
+        }
+      ]
+    }
+  },
+  "reproduce": [
+    "python",
+    "tools/verify_phase2_windows.py",
+    "--archive",
+    "D:\\GitRepo\\CombatDesigner\\docs\\godot\\evidence\\phase3\\candidate\\windows\\CombatDesigner-phase3-win64.zip",
+    "--evidence-dir",
+    "D:\\GitRepo\\CombatDesigner\\docs\\godot\\evidence\\phase4\\baseline",
+    "--timeout",
+    "60",
+    "--combat-redesign"
+  ],
+  "archive_sha256": "73c6d4cf1e52ec5d4f295ffce048a25a8974aca1db53ce24680b680fff660403",
+  "archive_bytes": 30415296,
+  "files": [
+    {
+      "path": "CombatDesigner.exe",
+      "bytes": 74424320,
+      "sha256": "fd0e8ae544426b91e09eb66bc015c1cbf345f40e8123058f976c5d0ab20a69ce"
+    },
+    {
+      "path": "CombatDesigner.pck",
+      "bytes": 647256,
+      "sha256": "84f6e2d2665feafa5824635d2f4ef3e5f9258e160b591e09c57df756c53fd1c3"
+    },
+    {
+      "path": "D3D12Core.dll",
+      "bytes": 4821064,
+      "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c"
+    }
+  ],
+  "architecture": "PE AMD64",
+  "extracted_to": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\release",
+  "game_executable": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\release\\CombatDesigner.exe",
+  "main_pack": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-P2-lxrm97zu\\release\\CombatDesigner.pck",
+  "finished_at_utc": "2026-12-10T17:06:48.561174+00:00"
+}

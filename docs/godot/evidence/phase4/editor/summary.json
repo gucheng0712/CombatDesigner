@@ -1,0 +1,62 @@
+{
+  "checks": 109.0,
+  "passed": true,
+  "suites": [
+    {
+      "suite": "recorded/edit",
+      "checks": 18,
+      "passed": true,
+      "report": "recorded/edit/observations.json"
+    },
+    {
+      "suite": "recorded/reopen",
+      "checks": 10,
+      "passed": true,
+      "report": "recorded/reopen/observations.json"
+    },
+    {
+      "suite": "recorded/restored",
+      "checks": 10,
+      "passed": true,
+      "report": "recorded/restored/observations.json"
+    },
+    {
+      "suite": "recorded/linked",
+      "checks": 13,
+      "passed": true,
+      "report": "recorded/linked/observations.json"
+    },
+    {
+      "suite": "authoring/author",
+      "checks": 24,
+      "passed": true,
+      "report": "authoring/author/observations.json"
+    },
+    {
+      "suite": "authoring/author_cold",
+      "checks": 7,
+      "passed": true,
+      "report": "authoring/author_cold/observations.json"
+    },
+    {
+      "suite": "miss/trace",
+      "checks": 9,
+      "passed": true,
+      "report": "miss/trace/observations.json"
+    },
+    {
+      "suite": "interrupted/trace",
+      "checks": 9,
+      "passed": true,
+      "report": "interrupted/trace/observations.json"
+    },
+    {
+      "suite": "relay/trace",
+      "checks": 9,
+      "passed": true,
+      "report": "relay/trace/observations.json"
+    }
+  ],
+  "published_resources": "edit/resource-differences.json",
+  "recorded_reproduction": "recorded/edit/resource-differences.json"
+}

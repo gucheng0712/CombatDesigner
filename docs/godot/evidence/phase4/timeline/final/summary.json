@@ -1,0 +1,48 @@
+{
+  "passed": true,
+  "checks": 94.0,
+  "suites": [
+    {
+      "mode": "cancel",
+      "report": "cancel/observations.json",
+      "checks": 29,
+      "failures": 0
+    },
+    {
+      "mode": "files",
+      "report": "forms\\files/observations.json",
+      "checks": 15,
+      "failures": 0
+    },
+    {
+      "mode": "forms",
+      "report": "forms\\forms/observations.json",
+      "checks": 16,
+      "failures": 0
+    },
+    {
+      "mode": "cold",
+      "report": "graphical\\cold/observations.json",
+      "checks": 3,
+      "failures": 0
+    },
+    {
+      "mode": "edit",
+      "report": "graphical\\edit/observations.json",
+      "checks": 19,
+      "failures": 0
+    },
+    {
+      "mode": "reopen",
+      "report": "graphical\\reopen/observations.json",
+      "checks": 3,
+      "failures": 0
+    },
+    {
+      "mode": "restore",
+      "report": "graphical\\restore/observations.json",
+      "checks": 9,
+      "failures": 0
+    }
+  ]
+}

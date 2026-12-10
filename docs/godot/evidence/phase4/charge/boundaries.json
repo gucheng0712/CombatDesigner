@@ -1,0 +1,1611 @@
+{
+	"cases": [
+		{
+			"case": "boundary",
+			"paused_single_step": false,
+			"result": {
+				"commit_step": 31,
+				"frame": 30,
+				"next_frame": [
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 3,
+						"frame": 0,
+						"id": "ready",
+						"kind": "frame",
+						"world_step": 32
+					}
+				],
+				"next_frame_zero_step": 32,
+				"press": [
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "charge",
+						"input_id": 1,
+						"kind": "input",
+						"order": 0,
+						"pressed": true,
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "charge",
+						"input_id": 1,
+						"kind": "input_consume",
+						"rule": "start_charge",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "start_charge",
+						"kind": "transition",
+						"reason": "free",
+						"target": "charging",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "ready",
+						"kind": "exit",
+						"reason": "free",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 0,
+						"id": "charging",
+						"kind": "enter",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 0,
+						"id": "charging",
+						"kind": "frame",
+						"world_step": 1
+					}
+				],
+				"press_step": 1,
+				"release": [
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 30,
+						"id": "charge",
+						"input_id": 2,
+						"kind": "input",
+						"order": 0,
+						"pressed": false,
+						"world_step": 31
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 30,
+						"id": "charging",
+						"kind": "frame",
+						"world_step": 31
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 30,
+						"id": "charge",
+						"input_id": 2,
+						"kind": "input_consume",
+						"rule": "early_release",
+						"world_step": 31
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 30,
+						"id": "early_release",
+						"kind": "transition",
+						"reason": "active",
+						"target": "ready",
+						"world_step": 31
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 30,
+						"id": "charging",
+						"kind": "exit",
+						"reason": "active",
+						"world_step": 31
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 3,
+						"frame": 0,
+						"id": "ready",
+						"kind": "enter",
+						"world_step": 31
+					}
+				],
+				"release_step": 31,
+				"target": "ready"
+			}
+		},
+		{
+			"case": "boundary",
+			"paused_single_step": false,
+			"result": {
+				"commit_step": 32,
+				"frame": 31,
+				"next_frame": [
+					{
+						"actor": "trainee",
+						"behavior": "perfect_release",
+						"execution": 3,
+						"frame": 0,
+						"id": "perfect_release",
+						"kind": "frame",
+						"world_step": 33
+					}
+				],
+				"next_frame_zero_step": 33,
+				"press": [
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "charge",
+						"input_id": 1,
+						"kind": "input",
+						"order": 0,
+						"pressed": true,
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "charge",
+						"input_id": 1,
+						"kind": "input_consume",
+						"rule": "start_charge",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "start_charge",
+						"kind": "transition",
+						"reason": "free",
+						"target": "charging",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "ready",
+						"kind": "exit",
+						"reason": "free",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 0,
+						"id": "charging",
+						"kind": "enter",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 0,
+						"id": "charging",
+						"kind": "frame",
+						"world_step": 1
+					}
+				],
+				"press_step": 1,
+				"release": [
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 31,
+						"id": "charge",
+						"input_id": 2,
+						"kind": "input",
+						"order": 0,
+						"pressed": false,
+						"world_step": 32
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 31,
+						"id": "charging",
+						"kind": "frame",
+						"world_step": 32
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 31,
+						"id": "charge",
+						"input_id": 2,
+						"kind": "input_consume",
+						"rule": "perfect_release",
+						"world_step": 32
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 31,
+						"id": "perfect_release",
+						"kind": "transition",
+						"reason": "active",
+						"target": "perfect_release",
+						"world_step": 32
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 31,
+						"id": "charging",
+						"kind": "exit",
+						"reason": "active",
+						"world_step": 32
+					},
+					{
+						"actor": "trainee",
+						"behavior": "perfect_release",
+						"execution": 3,
+						"frame": 0,
+						"id": "perfect_release",
+						"kind": "enter",
+						"world_step": 32
+					}
+				],
+				"release_step": 32,
+				"target": "perfect_release"
+			}
+		},
+		{
+			"case": "boundary",
+			"paused_single_step": false,
+			"result": {
+				"commit_step": 36,
+				"frame": 35,
+				"next_frame": [
+					{
+						"actor": "trainee",
+						"behavior": "perfect_release",
+						"execution": 3,
+						"frame": 0,
+						"id": "perfect_release",
+						"kind": "frame",
+						"world_step": 37
+					}
+				],
+				"next_frame_zero_step": 37,
+				"press": [
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "charge",
+						"input_id": 1,
+						"kind": "input",
+						"order": 0,
+						"pressed": true,
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "charge",
+						"input_id": 1,
+						"kind": "input_consume",
+						"rule": "start_charge",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "start_charge",
+						"kind": "transition",
+						"reason": "free",
+						"target": "charging",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "ready",
+						"kind": "exit",
+						"reason": "free",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 0,
+						"id": "charging",
+						"kind": "enter",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 0,
+						"id": "charging",
+						"kind": "frame",
+						"world_step": 1
+					}
+				],
+				"press_step": 1,
+				"release": [
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 35,
+						"id": "charge",
+						"input_id": 2,
+						"kind": "input",
+						"order": 0,
+						"pressed": false,
+						"world_step": 36
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 35,
+						"id": "charging",
+						"kind": "frame",
+						"world_step": 36
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 35,
+						"id": "charge",
+						"input_id": 2,
+						"kind": "input_consume",
+						"rule": "perfect_release",
+						"world_step": 36
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 35,
+						"id": "perfect_release",
+						"kind": "transition",
+						"reason": "active",
+						"target": "perfect_release",
+						"world_step": 36
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 35,
+						"id": "charging",
+						"kind": "exit",
+						"reason": "active",
+						"world_step": 36
+					},
+					{
+						"actor": "trainee",
+						"behavior": "perfect_release",
+						"execution": 3,
+						"frame": 0,
+						"id": "perfect_release",
+						"kind": "enter",
+						"world_step": 36
+					}
+				],
+				"release_step": 36,
+				"target": "perfect_release"
+			}
+		},
+		{
+			"case": "boundary",
+			"paused_single_step": false,
+			"result": {
+				"commit_step": 37,
+				"frame": 36,
+				"next_frame": [
+					{
+						"actor": "trainee",
+						"behavior": "ordinary_release",
+						"execution": 3,
+						"frame": 0,
+						"id": "ordinary_release",
+						"kind": "frame",
+						"world_step": 38
+					}
+				],
+				"next_frame_zero_step": 38,
+				"press": [
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "charge",
+						"input_id": 1,
+						"kind": "input",
+						"order": 0,
+						"pressed": true,
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "charge",
+						"input_id": 1,
+						"kind": "input_consume",
+						"rule": "start_charge",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "start_charge",
+						"kind": "transition",
+						"reason": "free",
+						"target": "charging",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "ready",
+						"kind": "exit",
+						"reason": "free",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 0,
+						"id": "charging",
+						"kind": "enter",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 0,
+						"id": "charging",
+						"kind": "frame",
+						"world_step": 1
+					}
+				],
+				"press_step": 1,
+				"release": [
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 36,
+						"id": "charge",
+						"input_id": 2,
+						"kind": "input",
+						"order": 0,
+						"pressed": false,
+						"world_step": 37
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 36,
+						"id": "charging",
+						"kind": "frame",
+						"world_step": 37
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 36,
+						"id": "charge",
+						"input_id": 2,
+						"kind": "input_consume",
+						"rule": "late_release",
+						"world_step": 37
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 36,
+						"id": "late_release",
+						"kind": "transition",
+						"reason": "active",
+						"target": "ordinary_release",
+						"world_step": 37
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 36,
+						"id": "charging",
+						"kind": "exit",
+						"reason": "active",
+						"world_step": 37
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ordinary_release",
+						"execution": 3,
+						"frame": 0,
+						"id": "ordinary_release",
+						"kind": "enter",
+						"world_step": 37
+					}
+				],
+				"release_step": 37,
+				"target": "ordinary_release"
+			}
+		},
+		{
+			"case": "boundary",
+			"paused_single_step": true,
+			"result": {
+				"commit_step": 31,
+				"frame": 30,
+				"next_frame": [
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 3,
+						"frame": 0,
+						"id": "ready",
+						"kind": "frame",
+						"world_step": 32
+					}
+				],
+				"next_frame_zero_step": 32,
+				"press": [
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "charge",
+						"input_id": 1,
+						"kind": "input",
+						"order": 0,
+						"pressed": true,
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "charge",
+						"input_id": 1,
+						"kind": "input_consume",
+						"rule": "start_charge",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "start_charge",
+						"kind": "transition",
+						"reason": "free",
+						"target": "charging",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "ready",
+						"kind": "exit",
+						"reason": "free",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 0,
+						"id": "charging",
+						"kind": "enter",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 0,
+						"id": "charging",
+						"kind": "frame",
+						"world_step": 1
+					}
+				],
+				"press_step": 1,
+				"release": [
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 30,
+						"id": "charge",
+						"input_id": 2,
+						"kind": "input",
+						"order": 0,
+						"pressed": false,
+						"world_step": 31
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 30,
+						"id": "charging",
+						"kind": "frame",
+						"world_step": 31
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 30,
+						"id": "charge",
+						"input_id": 2,
+						"kind": "input_consume",
+						"rule": "early_release",
+						"world_step": 31
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 30,
+						"id": "early_release",
+						"kind": "transition",
+						"reason": "active",
+						"target": "ready",
+						"world_step": 31
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 30,
+						"id": "charging",
+						"kind": "exit",
+						"reason": "active",
+						"world_step": 31
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 3,
+						"frame": 0,
+						"id": "ready",
+						"kind": "enter",
+						"world_step": 31
+					}
+				],
+				"release_step": 31,
+				"target": "ready"
+			}
+		},
+		{
+			"case": "boundary",
+			"paused_single_step": true,
+			"result": {
+				"commit_step": 32,
+				"frame": 31,
+				"next_frame": [
+					{
+						"actor": "trainee",
+						"behavior": "perfect_release",
+						"execution": 3,
+						"frame": 0,
+						"id": "perfect_release",
+						"kind": "frame",
+						"world_step": 33
+					}
+				],
+				"next_frame_zero_step": 33,
+				"press": [
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "charge",
+						"input_id": 1,
+						"kind": "input",
+						"order": 0,
+						"pressed": true,
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "charge",
+						"input_id": 1,
+						"kind": "input_consume",
+						"rule": "start_charge",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "start_charge",
+						"kind": "transition",
+						"reason": "free",
+						"target": "charging",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "ready",
+						"kind": "exit",
+						"reason": "free",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 0,
+						"id": "charging",
+						"kind": "enter",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 0,
+						"id": "charging",
+						"kind": "frame",
+						"world_step": 1
+					}
+				],
+				"press_step": 1,
+				"release": [
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 31,
+						"id": "charge",
+						"input_id": 2,
+						"kind": "input",
+						"order": 0,
+						"pressed": false,
+						"world_step": 32
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 31,
+						"id": "charging",
+						"kind": "frame",
+						"world_step": 32
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 31,
+						"id": "charge",
+						"input_id": 2,
+						"kind": "input_consume",
+						"rule": "perfect_release",
+						"world_step": 32
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 31,
+						"id": "perfect_release",
+						"kind": "transition",
+						"reason": "active",
+						"target": "perfect_release",
+						"world_step": 32
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 31,
+						"id": "charging",
+						"kind": "exit",
+						"reason": "active",
+						"world_step": 32
+					},
+					{
+						"actor": "trainee",
+						"behavior": "perfect_release",
+						"execution": 3,
+						"frame": 0,
+						"id": "perfect_release",
+						"kind": "enter",
+						"world_step": 32
+					}
+				],
+				"release_step": 32,
+				"target": "perfect_release"
+			}
+		},
+		{
+			"case": "boundary",
+			"paused_single_step": true,
+			"result": {
+				"commit_step": 36,
+				"frame": 35,
+				"next_frame": [
+					{
+						"actor": "trainee",
+						"behavior": "perfect_release",
+						"execution": 3,
+						"frame": 0,
+						"id": "perfect_release",
+						"kind": "frame",
+						"world_step": 37
+					}
+				],
+				"next_frame_zero_step": 37,
+				"press": [
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "charge",
+						"input_id": 1,
+						"kind": "input",
+						"order": 0,
+						"pressed": true,
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "charge",
+						"input_id": 1,
+						"kind": "input_consume",
+						"rule": "start_charge",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "start_charge",
+						"kind": "transition",
+						"reason": "free",
+						"target": "charging",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "ready",
+						"kind": "exit",
+						"reason": "free",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 0,
+						"id": "charging",
+						"kind": "enter",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 0,
+						"id": "charging",
+						"kind": "frame",
+						"world_step": 1
+					}
+				],
+				"press_step": 1,
+				"release": [
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 35,
+						"id": "charge",
+						"input_id": 2,
+						"kind": "input",
+						"order": 0,
+						"pressed": false,
+						"world_step": 36
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 35,
+						"id": "charging",
+						"kind": "frame",
+						"world_step": 36
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 35,
+						"id": "charge",
+						"input_id": 2,
+						"kind": "input_consume",
+						"rule": "perfect_release",
+						"world_step": 36
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 35,
+						"id": "perfect_release",
+						"kind": "transition",
+						"reason": "active",
+						"target": "perfect_release",
+						"world_step": 36
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 35,
+						"id": "charging",
+						"kind": "exit",
+						"reason": "active",
+						"world_step": 36
+					},
+					{
+						"actor": "trainee",
+						"behavior": "perfect_release",
+						"execution": 3,
+						"frame": 0,
+						"id": "perfect_release",
+						"kind": "enter",
+						"world_step": 36
+					}
+				],
+				"release_step": 36,
+				"target": "perfect_release"
+			}
+		},
+		{
+			"case": "boundary",
+			"paused_single_step": true,
+			"result": {
+				"commit_step": 37,
+				"frame": 36,
+				"next_frame": [
+					{
+						"actor": "trainee",
+						"behavior": "ordinary_release",
+						"execution": 3,
+						"frame": 0,
+						"id": "ordinary_release",
+						"kind": "frame",
+						"world_step": 38
+					}
+				],
+				"next_frame_zero_step": 38,
+				"press": [
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "charge",
+						"input_id": 1,
+						"kind": "input",
+						"order": 0,
+						"pressed": true,
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "charge",
+						"input_id": 1,
+						"kind": "input_consume",
+						"rule": "start_charge",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "start_charge",
+						"kind": "transition",
+						"reason": "free",
+						"target": "charging",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ready",
+						"execution": 1,
+						"frame": 0,
+						"id": "ready",
+						"kind": "exit",
+						"reason": "free",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 0,
+						"id": "charging",
+						"kind": "enter",
+						"world_step": 1
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 0,
+						"id": "charging",
+						"kind": "frame",
+						"world_step": 1
+					}
+				],
+				"press_step": 1,
+				"release": [
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 36,
+						"id": "charge",
+						"input_id": 2,
+						"kind": "input",
+						"order": 0,
+						"pressed": false,
+						"world_step": 37
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 36,
+						"id": "charging",
+						"kind": "frame",
+						"world_step": 37
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 36,
+						"id": "charge",
+						"input_id": 2,
+						"kind": "input_consume",
+						"rule": "late_release",
+						"world_step": 37
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 36,
+						"id": "late_release",
+						"kind": "transition",
+						"reason": "active",
+						"target": "ordinary_release",
+						"world_step": 37
+					},
+					{
+						"actor": "trainee",
+						"behavior": "charging",
+						"execution": 2,
+						"frame": 36,
+						"id": "charging",
+						"kind": "exit",
+						"reason": "active",
+						"world_step": 37
+					},
+					{
+						"actor": "trainee",
+						"behavior": "ordinary_release",
+						"execution": 3,
+						"frame": 0,
+						"id": "ordinary_release",
+						"kind": "enter",
+						"world_step": 37
+					}
+				],
+				"release_step": 37,
+				"target": "ordinary_release"
+			}
+		},
+		{
+			"case": "freeze",
+			"commit": [
+				{
+					"actor": "trainee",
+					"behavior": "charging",
+					"execution": 2,
+					"frame": 31,
+					"id": "charging",
+					"kind": "frame",
+					"world_step": 34
+				},
+				{
+					"actor": "trainee",
+					"behavior": "charging",
+					"execution": 2,
+					"frame": 31,
+					"id": "charge",
+					"input_id": 2,
+					"kind": "input_consume",
+					"rule": "perfect_release",
+					"world_step": 34
+				},
+				{
+					"actor": "trainee",
+					"behavior": "charging",
+					"execution": 2,
+					"frame": 31,
+					"id": "perfect_release",
+					"kind": "transition",
+					"reason": "active",
+					"target": "perfect_release",
+					"world_step": 34
+				},
+				{
+					"actor": "trainee",
+					"behavior": "charging",
+					"execution": 2,
+					"frame": 31,
+					"id": "charging",
+					"kind": "exit",
+					"reason": "active",
+					"world_step": 34
+				},
+				{
+					"actor": "trainee",
+					"behavior": "perfect_release",
+					"execution": 3,
+					"frame": 0,
+					"id": "perfect_release",
+					"kind": "enter",
+					"world_step": 34
+				}
+			],
+			"contact": [
+				{
+					"actor": "trainee",
+					"behavior": "charging",
+					"execution": 2,
+					"frame": 30,
+					"id": "charging",
+					"kind": "frame",
+					"world_step": 31
+				},
+				{
+					"actor": "trainee",
+					"behavior": "charging",
+					"block_cost": 0,
+					"damage": 0,
+					"execution": 2,
+					"frame": 30,
+					"id": "tap",
+					"kind": "hit",
+					"part": "",
+					"source": "sparring",
+					"source_execution": 1,
+					"world_step": 31
+				}
+			],
+			"frozen": [
+				{
+					"actor": "trainee",
+					"behavior": "charging",
+					"execution": 2,
+					"frame": 31,
+					"id": "charging",
+					"kind": "frozen",
+					"world_step": 33
+				}
+			],
+			"release": [
+				{
+					"actor": "trainee",
+					"behavior": "charging",
+					"execution": 2,
+					"frame": 31,
+					"id": "charge",
+					"input_id": 2,
+					"kind": "input",
+					"order": 0,
+					"pressed": false,
+					"world_step": 32
+				},
+				{
+					"actor": "trainee",
+					"behavior": "charging",
+					"execution": 2,
+					"frame": 31,
+					"id": "charging",
+					"kind": "frozen",
+					"world_step": 32
+				}
+			]
+		},
+		{
+			"case": "interrupt_and_old_release",
+			"interrupted": [
+				{
+					"actor": "trainee",
+					"behavior": "charging",
+					"execution": 2,
+					"frame": 1,
+					"id": "charging",
+					"kind": "frame",
+					"world_step": 2
+				},
+				{
+					"actor": "trainee",
+					"behavior": "charging",
+					"block_cost": 0,
+					"damage": 1,
+					"execution": 2,
+					"frame": 1,
+					"id": "tap",
+					"kind": "hit",
+					"part": "",
+					"source": "sparring",
+					"source_execution": 1,
+					"world_step": 2
+				},
+				{
+					"actor": "trainee",
+					"behavior": "charging",
+					"execution": 2,
+					"frame": 1,
+					"id": "forced_hit",
+					"kind": "transition",
+					"reason": "forced_hit",
+					"target": "stagger",
+					"world_step": 2
+				},
+				{
+					"actor": "trainee",
+					"behavior": "charging",
+					"execution": 2,
+					"frame": 1,
+					"id": "charging",
+					"kind": "exit",
+					"reason": "forced_hit",
+					"world_step": 2
+				},
+				{
+					"actor": "trainee",
+					"behavior": "stagger",
+					"execution": 3,
+					"frame": 0,
+					"id": "stagger",
+					"kind": "enter",
+					"world_step": 2
+				}
+			],
+			"new_press": [
+				{
+					"actor": "trainee",
+					"behavior": "ready",
+					"execution": 4,
+					"frame": 0,
+					"id": "charge",
+					"input_id": 3,
+					"kind": "input",
+					"order": 0,
+					"pressed": true,
+					"world_step": 15
+				},
+				{
+					"actor": "trainee",
+					"behavior": "ready",
+					"execution": 4,
+					"frame": 0,
+					"id": "charge",
+					"input_id": 3,
+					"kind": "input_consume",
+					"rule": "start_charge",
+					"world_step": 15
+				},
+				{
+					"actor": "trainee",
+					"behavior": "ready",
+					"execution": 4,
+					"frame": 0,
+					"id": "start_charge",
+					"kind": "transition",
+					"reason": "free",
+					"target": "charging",
+					"world_step": 15
+				},
+				{
+					"actor": "trainee",
+					"behavior": "ready",
+					"execution": 4,
+					"frame": 0,
+					"id": "ready",
+					"kind": "exit",
+					"reason": "free",
+					"world_step": 15
+				},
+				{
+					"actor": "trainee",
+					"behavior": "charging",
+					"execution": 5,
+					"frame": 0,
+					"id": "charging",
+					"kind": "enter",
+					"world_step": 15
+				},
+				{
+					"actor": "trainee",
+					"behavior": "charging",
+					"execution": 5,
+					"frame": 0,
+					"id": "charging",
+					"kind": "frame",
+					"world_step": 15
+				}
+			],
+			"old_rejected": [
+				{
+					"actor": "trainee",
+					"behavior": "charging",
+					"execution": 5,
+					"frame": 1,
+					"id": "charging",
+					"kind": "frame",
+					"world_step": 16
+				},
+				{
+					"actor": "trainee",
+					"behavior": "charging",
+					"execution": 5,
+					"frame": 1,
+					"id": "early_release",
+					"input_id": 2,
+					"kind": "request_rejected",
+					"reason": "different_press",
+					"world_step": 16
+				}
+			],
+			"old_release": [
+				{
+					"actor": "trainee",
+					"behavior": "stagger",
+					"execution": 3,
+					"frame": 0,
+					"id": "charge",
+					"input_id": 2,
+					"kind": "input",
+					"order": 0,
+					"pressed": false,
+					"world_step": 3
+				},
+				{
+					"actor": "trainee",
+					"behavior": "stagger",
+					"execution": 3,
+					"frame": 0,
+					"id": "stagger",
+					"kind": "frame",
+					"world_step": 3
+				}
+			]
+		},
+		{
+			"case": "hold_and_timeout",
+			"final_node": "ready",
+			"sampled_inputs": [
+				{
+					"actor": "trainee",
+					"execution": 1,
+					"frame": 0,
+					"input_order": 0,
+					"input_sequence": 1,
+					"intent": "charge",
+					"paired_press": 0,
+					"phase": "input",
+					"reason": "sampled",
+					"revision": "305e3f4f7ee716cd1082e3465dc4184bd1018c3e9ddb059b81581a434b60da1f",
+					"rule": "",
+					"sampled_step": 1,
+					"segment": "",
+					"source": "ready",
+					"stage": "sample_inputs",
+					"target": "",
+					"window": "",
+					"world_step": 1
+				},
+				{
+					"actor": "trainee",
+					"execution": 1,
+					"frame": 0,
+					"input_order": 0,
+					"input_sequence": 2,
+					"intent": "charge",
+					"paired_press": 0,
+					"phase": "input",
+					"reason": "sampled",
+					"revision": "305e3f4f7ee716cd1082e3465dc4184bd1018c3e9ddb059b81581a434b60da1f",
+					"rule": "",
+					"sampled_step": 2,
+					"segment": "",
+					"source": "ready",
+					"stage": "sample_inputs",
+					"target": "",
+					"window": "",
+					"world_step": 2
+				}
+			],
+			"stale_release": [
+				{
+					"actor": "trainee",
+					"behavior": "charging",
+					"execution": 2,
+					"frame": 1,
+					"id": "charging",
+					"kind": "frame",
+					"world_step": 3
+				},
+				{
+					"actor": "trainee",
+					"behavior": "charging",
+					"execution": 2,
+					"frame": 1,
+					"id": "early_release",
+					"input_id": 1,
+					"kind": "request_rejected",
+					"reason": "different_press",
+					"world_step": 3
+				}
+			]
+		},
+		{
+			"case": "viewport_key_repeat",
+			"delivered_key_downs": 32,
+			"delivered_key_ups": 1,
+			"sampled": [
+				{
+					"actor": "trainee",
+					"execution": 1,
+					"frame": 0,
+					"input_order": 0,
+					"input_sequence": 1,
+					"intent": "charge",
+					"paired_press": 0,
+					"phase": "input",
+					"reason": "sampled",
+					"revision": "305e3f4f7ee716cd1082e3465dc4184bd1018c3e9ddb059b81581a434b60da1f",
+					"rule": "",
+					"sampled_step": 1,
+					"segment": "",
+					"source": "ready",
+					"stage": "sample_inputs",
+					"target": "",
+					"window": "",
+					"world_step": 1
+				},
+				{
+					"actor": "trainee",
+					"execution": 2,
+					"frame": 32,
+					"input_order": 0,
+					"input_sequence": 2,
+					"intent": "charge",
+					"paired_press": 1,
+					"phase": "input",
+					"reason": "sampled",
+					"revision": "305e3f4f7ee716cd1082e3465dc4184bd1018c3e9ddb059b81581a434b60da1f",
+					"rule": "",
+					"sampled_step": 33,
+					"segment": "",
+					"source": "charging",
+					"stage": "sample_inputs",
+					"target": "",
+					"window": "",
+					"world_step": 33
+				}
+			],
+			"target": "perfect_release"
+		}
+	],
+	"errors": [],
+	"mode": "base"
+}

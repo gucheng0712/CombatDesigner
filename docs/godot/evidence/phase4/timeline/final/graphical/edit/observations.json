@@ -1,0 +1,121 @@
+{
+  "checks": [
+    {
+      "actual": "res://samples/phase2/actions/playable/light_attack.tres",
+      "check": "opened playable first attack",
+      "expected": "res://samples/phase2/actions/playable/light_attack.tres",
+      "pass": true
+    },
+    {
+      "actual": 37,
+      "check": "original window",
+      "expected": 37,
+      "pass": true
+    },
+    {
+      "actual": 18,
+      "check": "ruler follows integer",
+      "expected": 18,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "original test started",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": 41,
+      "check": "drag left endpoint",
+      "expected": 41,
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "check": "one editor action",
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "actual": 37,
+      "check": "undo drag",
+      "expected": 37,
+      "pass": true
+    },
+    {
+      "actual": 41,
+      "check": "redo drag",
+      "expected": 41,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "saved via toolbar",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "old process still runs after save",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": 37,
+      "check": "undo after save",
+      "expected": 37,
+      "pass": true
+    },
+    {
+      "actual": -1,
+      "check": "deleted selected window",
+      "expected": -1,
+      "pass": true
+    },
+    {
+      "actual": 2,
+      "check": "both consumers diagnosed",
+      "expected": 2,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "error prevents save",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": false,
+      "check": "error prevents play",
+      "expected": false,
+      "pass": true
+    },
+    {
+      "actual": 41,
+      "check": "undo deletion keeps id",
+      "expected": 41,
+      "pass": true
+    },
+    {
+      "actual": -1,
+      "check": "redo deletion",
+      "expected": -1,
+      "pass": true
+    },
+    {
+      "actual": "res://samples/phase2/actions/rival_torso.tres",
+      "check": "target-owned body selection",
+      "expected": "res://samples/phase2/actions/rival_torso.tres",
+      "pass": true
+    },
+    {
+      "actual": 41,
+      "check": "other document unchanged",
+      "expected": 41,
+      "pass": true
+    }
+  ],
+  "mode": "edit",
+  "pid": 57252,
+  "video_frames": 88
+}

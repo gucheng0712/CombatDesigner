@@ -1,0 +1,60 @@
+{
+	"actions": [
+		{
+			"action": "New action starts empty",
+			"actual": 0,
+			"expected": 0,
+			"passed": true
+		},
+		{
+			"action": "Author window early",
+			"actual": [
+				"early",
+				0,
+				31
+			],
+			"expected": [
+				"early",
+				0,
+				31
+			],
+			"passed": true
+		},
+		{
+			"action": "Author window perfect",
+			"actual": [
+				"perfect",
+				31,
+				36
+			],
+			"expected": [
+				"perfect",
+				31,
+				36
+			],
+			"passed": true
+		},
+		{
+			"action": "Author window normal",
+			"actual": [
+				"normal",
+				36,
+				45
+			],
+			"expected": [
+				"normal",
+				36,
+				45
+			],
+			"passed": true
+		},
+		{
+			"action": "Save authored action",
+			"actual": "res://constructed.tres",
+			"expected": "res://constructed.tres",
+			"passed": true
+		}
+	],
+	"editor_pid": 44704,
+	"errors": []
+}

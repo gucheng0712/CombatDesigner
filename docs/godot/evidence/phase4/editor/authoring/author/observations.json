@@ -1,0 +1,157 @@
+{
+  "checks": [
+    {
+      "actual": true,
+      "check": "Graph workspace loaded",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "res://samples/phase4/playable_graph.tres",
+      "check": "Host graph open",
+      "expected": "res://samples/phase4/playable_graph.tres",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "check": "Graph validated",
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "actual": "ready",
+      "check": "Referenced node ready",
+      "expected": "ready",
+      "pass": true
+    },
+    {
+      "actual": "charging",
+      "check": "Referenced node charging",
+      "expected": "charging",
+      "pass": true
+    },
+    {
+      "actual": "perfect_release",
+      "check": "Referenced node perfect_release",
+      "expected": "perfect_release",
+      "pass": true
+    },
+    {
+      "actual": "ordinary_release",
+      "check": "Referenced node ordinary_release",
+      "expected": "ordinary_release",
+      "pass": true
+    },
+    {
+      "actual": "charging",
+      "check": "Connected rule begin",
+      "expected": "charging",
+      "pass": true
+    },
+    {
+      "actual": "ready",
+      "check": "Connected rule early_release",
+      "expected": "ready",
+      "pass": true
+    },
+    {
+      "actual": "perfect_release",
+      "check": "Connected rule perfect_release",
+      "expected": "perfect_release",
+      "pass": true
+    },
+    {
+      "actual": "ordinary_release",
+      "check": "Connected rule ordinary_release",
+      "expected": "ordinary_release",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "check": "Three disjoint release windows",
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "All branches pair release with entry",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "res://samples/phase4/charge/gui_charge.tres",
+      "check": "New graph saved",
+      "expected": "res://samples/phase4/charge/gui_charge.tres",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Layout saved separately",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": 3,
+      "check": "Three nodes reference one behavior",
+      "expected": 3,
+      "pass": true
+    },
+    {
+      "actual": "62a62a1dacc0a3b55764f65a00db516e053b787debe4f5b82307dc56413c9625",
+      "check": "Undo both copies preserves authored revision",
+      "expected": "62a62a1dacc0a3b55764f65a00db516e053b787debe4f5b82307dc56413c9625",
+      "pass": true
+    },
+    {
+      "actual": [
+        "follow",
+        "finisher"
+      ],
+      "check": "Timeline names both graph edges",
+      "expected": [
+        "follow",
+        "finisher"
+      ],
+      "pass": true
+    },
+    {
+      "actual": "follow",
+      "check": "Diagnostic opens graph rule follow",
+      "expected": "follow",
+      "pass": true
+    },
+    {
+      "actual": "finisher",
+      "check": "Diagnostic opens graph rule finisher",
+      "expected": "finisher",
+      "pass": true
+    },
+    {
+      "actual": "follow_window",
+      "check": "Undo delete / reorder / display name retains stable window",
+      "expected": "follow_window",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "check": "All graph diagnostics repaired",
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "actual": 37,
+      "check": "Fork window is independent",
+      "expected": 37,
+      "pass": true
+    },
+    {
+      "actual": 34,
+      "check": "Copy has its own window",
+      "expected": 34,
+      "pass": true
+    }
+  ],
+  "frames": 25,
+  "mode": "author",
+  "pid": 42184
+}

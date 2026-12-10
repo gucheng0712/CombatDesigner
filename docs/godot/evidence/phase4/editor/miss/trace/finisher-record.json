@@ -1,0 +1,22 @@
+{
+  "actor": "player",
+  "execution": 2.0,
+  "frame": 43.0,
+  "input_order": 0.0,
+  "input_sequence": 3.0,
+  "input_state": "buffered",
+  "intent": "special",
+  "outcome": {
+    "outcome": "whiff"
+  },
+  "phase": "candidate",
+  "reason": "required_hit",
+  "revision": "583d4937104d081283ce263c60c3e1647355801102d681cb442bcc5ff0b8a31c",
+  "rule": "finisher",
+  "sampled_step": 47.0,
+  "segment": "strike_a",
+  "source": "light_attack",
+  "target": "special",
+  "window": "follow_window",
+  "world_step": 47.0
+}

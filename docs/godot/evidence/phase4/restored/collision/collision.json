@@ -1,0 +1,5486 @@
+{
+	"arc_error_m": 0.002,
+	"candidate_budget": 65536,
+	"checks": [
+		{
+			"actual": {
+				"contacts": [],
+				"faults": [],
+				"health": 100,
+				"paths": {
+					"source": {
+						"actual": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"expected": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"points": [
+							[
+								0.0,
+								1.0,
+								0.0
+							],
+							[
+								0.0,
+								1.0,
+								0.0
+							]
+						],
+						"times": [
+							0.0,
+							1.0
+						],
+						"yaw0": 0.0,
+						"yaw1": 0.0
+					},
+					"target": {
+						"actual": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"expected": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"points": [
+							[
+								0.0,
+								1.0,
+								0.0
+							],
+							[
+								2.0,
+								1.0,
+								0.0
+							],
+							[
+								2.0,
+								1.0,
+								0.0
+							]
+						],
+						"times": [
+							0.0,
+							1.0,
+							1.0
+						],
+						"yaw0": 0.0,
+						"yaw1": 0.0
+					}
+				},
+				"poses": {
+					"source": {
+						"facing": [
+							0.0,
+							0.0,
+							-1.0
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"velocity": [
+							0.0,
+							0.0,
+							0.0
+						]
+					},
+					"target": {
+						"facing": [
+							0.0,
+							0.0,
+							-1.0
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"velocity": [
+							120.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"shapes": [
+					{
+						"actor": "target",
+						"from": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"kind": "break",
+						"pos": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"to": [
+							0.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "target",
+						"from": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"kind": "requested",
+						"to": [
+							2.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "target",
+						"from": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"kind": "movement",
+						"to": [
+							2.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "target",
+						"from": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"kind": "movement",
+						"to": [
+							2.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"kind": "break",
+						"pos": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"to": [
+							0.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"kind": "requested",
+						"to": [
+							0.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"kind": "movement",
+						"to": [
+							0.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"kind": "attack",
+						"pos": [
+							0.0,
+							1.89999997615814,
+							0.0
+						],
+						"radius": 0.13,
+						"region": "weapon"
+					},
+					{
+						"actor": "source",
+						"from": [
+							0.0,
+							1.89999997615814,
+							0.0
+						],
+						"kind": "break",
+						"pos": [
+							0.0,
+							1.89999997615814,
+							0.0
+						],
+						"region": "weapon",
+						"to": [
+							0.0,
+							1.89999997615814,
+							0.0
+						]
+					},
+					{
+						"actor": "target",
+						"kind": "hurt",
+						"pos": [
+							2.0,
+							1.89999997615814,
+							0.0
+						],
+						"radius": 0.16,
+						"region": "torso"
+					},
+					{
+						"actor": "source",
+						"kind": "hurt",
+						"pos": [
+							0.0,
+							1.89999997615814,
+							0.0
+						],
+						"radius": 0.16,
+						"region": "torso"
+					}
+				],
+				"step": 1
+			},
+			"case": "C1",
+			"description": "终点已离开",
+			"passed": true
+		},
+		{
+			"actual": {
+				"contacts": [
+					{
+						"attack_instance": "source/1",
+						"attacker_freeze": 0,
+						"block_cost": 3,
+						"damage": 10,
+						"execution": 1,
+						"guard_front": true,
+						"impact_velocity": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"interrupt": false,
+						"part": "torso",
+						"priority": 0,
+						"region": "weapon",
+						"segment": "edge",
+						"source": "source",
+						"step": 1,
+						"target": "target",
+						"target_freeze": 0,
+						"time": 0.0
+					}
+				],
+				"faults": [],
+				"health": 90,
+				"paths": {
+					"source": {
+						"actual": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"expected": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"points": [
+							[
+								0.0,
+								1.0,
+								0.0
+							],
+							[
+								0.0,
+								1.0,
+								0.0
+							]
+						],
+						"times": [
+							0.0,
+							1.0
+						],
+						"yaw0": 0.0,
+						"yaw1": 0.0
+					},
+					"target": {
+						"actual": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"expected": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"points": [
+							[
+								0.0,
+								1.0,
+								0.0
+							],
+							[
+								2.0,
+								1.0,
+								0.0
+							],
+							[
+								2.0,
+								1.0,
+								0.0
+							]
+						],
+						"times": [
+							0.0,
+							1.0,
+							1.0
+						],
+						"yaw0": 0.0,
+						"yaw1": 0.0
+					}
+				},
+				"poses": {
+					"source": {
+						"facing": [
+							0.0,
+							0.0,
+							-1.0
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"velocity": [
+							0.0,
+							0.0,
+							0.0
+						]
+					},
+					"target": {
+						"facing": [
+							0.0,
+							0.0,
+							-1.0
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"velocity": [
+							120.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"shapes": [
+					{
+						"actor": "target",
+						"from": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"kind": "break",
+						"pos": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"to": [
+							0.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "target",
+						"from": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"kind": "requested",
+						"to": [
+							2.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "target",
+						"from": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"kind": "movement",
+						"to": [
+							2.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "target",
+						"from": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"kind": "movement",
+						"to": [
+							2.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"kind": "break",
+						"pos": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"to": [
+							0.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"kind": "requested",
+						"to": [
+							0.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"kind": "movement",
+						"to": [
+							0.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"kind": "attack",
+						"pos": [
+							0.0,
+							1.89999997615814,
+							0.0
+						],
+						"radius": 0.13,
+						"region": "weapon"
+					},
+					{
+						"actor": "source",
+						"from": [
+							0.0,
+							1.89999997615814,
+							0.0
+						],
+						"kind": "sweep",
+						"region": "weapon",
+						"to": [
+							0.0,
+							1.89999997615814,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							0.0,
+							1.89999997615814,
+							0.0
+						],
+						"kind": "break",
+						"pos": [
+							0.0,
+							1.89999997615814,
+							0.0
+						],
+						"region": "weapon",
+						"to": [
+							0.0,
+							1.89999997615814,
+							0.0
+						]
+					},
+					{
+						"actor": "target",
+						"kind": "hurt",
+						"pos": [
+							2.0,
+							1.89999997615814,
+							0.0
+						],
+						"radius": 0.16,
+						"region": "torso"
+					},
+					{
+						"actor": "source",
+						"kind": "hurt",
+						"pos": [
+							0.0,
+							1.89999997615814,
+							0.0
+						],
+						"radius": 0.16,
+						"region": "torso"
+					}
+				],
+				"step": 1
+			},
+			"case": "C1",
+			"description": "路径起点重叠",
+			"passed": true
+		},
+		{
+			"actual": {
+				"contacts": [
+					{
+						"attack_instance": "source/1",
+						"attacker_freeze": 0,
+						"block_cost": 3,
+						"damage": 10,
+						"execution": 1,
+						"guard_front": true,
+						"impact_velocity": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"interrupt": false,
+						"part": "torso",
+						"priority": 0,
+						"region": "weapon",
+						"segment": "edge",
+						"source": "source",
+						"step": 1,
+						"target": "target",
+						"target_freeze": 0,
+						"time": 1.0
+					}
+				],
+				"faults": [],
+				"health": 90,
+				"paths": {
+					"source": {
+						"actual": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"expected": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"points": [
+							[
+								0.0,
+								1.0,
+								0.0
+							],
+							[
+								0.0,
+								1.0,
+								0.0
+							]
+						],
+						"times": [
+							0.0,
+							1.0
+						],
+						"yaw0": 0.0,
+						"yaw1": 0.0
+					},
+					"target": {
+						"actual": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"expected": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"points": [
+							[
+								2.0,
+								1.0,
+								0.0
+							],
+							[
+								0.0,
+								1.0,
+								0.0
+							],
+							[
+								0.0,
+								1.0,
+								0.0
+							]
+						],
+						"times": [
+							0.0,
+							1.0,
+							1.0
+						],
+						"yaw0": 0.0,
+						"yaw1": 0.0
+					}
+				},
+				"poses": {
+					"source": {
+						"facing": [
+							0.0,
+							0.0,
+							-1.0
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"velocity": [
+							0.0,
+							0.0,
+							0.0
+						]
+					},
+					"target": {
+						"facing": [
+							0.0,
+							0.0,
+							-1.0
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"velocity": [
+							-120.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"shapes": [
+					{
+						"actor": "target",
+						"from": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"kind": "break",
+						"pos": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"to": [
+							2.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "target",
+						"from": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"kind": "requested",
+						"to": [
+							0.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "target",
+						"from": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"kind": "movement",
+						"to": [
+							0.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "target",
+						"from": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"kind": "movement",
+						"to": [
+							0.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"kind": "break",
+						"pos": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"to": [
+							0.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"kind": "requested",
+						"to": [
+							0.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"kind": "movement",
+						"to": [
+							0.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"kind": "attack",
+						"pos": [
+							0.0,
+							1.89999997615814,
+							0.0
+						],
+						"radius": 0.13,
+						"region": "weapon"
+					},
+					{
+						"actor": "source",
+						"from": [
+							0.0,
+							1.89999997615814,
+							0.0
+						],
+						"kind": "break",
+						"pos": [
+							0.0,
+							1.89999997615814,
+							0.0
+						],
+						"region": "weapon",
+						"to": [
+							0.0,
+							1.89999997615814,
+							0.0
+						]
+					},
+					{
+						"actor": "target",
+						"kind": "hurt",
+						"pos": [
+							0.0,
+							1.89999997615814,
+							0.0
+						],
+						"radius": 0.16,
+						"region": "torso"
+					},
+					{
+						"actor": "source",
+						"kind": "hurt",
+						"pos": [
+							0.0,
+							1.89999997615814,
+							0.0
+						],
+						"radius": 0.16,
+						"region": "torso"
+					}
+				],
+				"step": 1
+			},
+			"case": "C1",
+			"description": "受击区同一步移入终点",
+			"passed": true
+		},
+		{
+			"actual": {
+				"contacts": [],
+				"faults": [],
+				"health": 100,
+				"paths": {
+					"source": {
+						"actual": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"expected": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"points": [
+							[
+								0.0,
+								1.0,
+								0.0
+							],
+							[
+								0.0,
+								1.0,
+								0.0
+							]
+						],
+						"times": [
+							0.0,
+							1.0
+						],
+						"yaw0": 0.0,
+						"yaw1": 0.0
+					},
+					"target": {
+						"actual": [
+							0.0,
+							4.0,
+							0.0
+						],
+						"expected": [
+							0.0,
+							4.0,
+							0.0
+						],
+						"points": [
+							[
+								2.0,
+								4.0,
+								0.0
+							],
+							[
+								0.0,
+								4.0,
+								0.0
+							],
+							[
+								0.0,
+								4.0,
+								0.0
+							]
+						],
+						"times": [
+							0.0,
+							1.0,
+							1.0
+						],
+						"yaw0": 0.0,
+						"yaw1": 0.0
+					}
+				},
+				"poses": {
+					"source": {
+						"facing": [
+							0.0,
+							0.0,
+							-1.0
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"velocity": [
+							0.0,
+							0.0,
+							0.0
+						]
+					},
+					"target": {
+						"facing": [
+							0.0,
+							0.0,
+							-1.0
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							0.0,
+							4.0,
+							0.0
+						],
+						"velocity": [
+							-120.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"shapes": [
+					{
+						"actor": "target",
+						"from": [
+							2.0,
+							4.0,
+							0.0
+						],
+						"kind": "break",
+						"pos": [
+							2.0,
+							4.0,
+							0.0
+						],
+						"to": [
+							2.0,
+							4.0,
+							0.0
+						]
+					},
+					{
+						"actor": "target",
+						"from": [
+							2.0,
+							4.0,
+							0.0
+						],
+						"kind": "requested",
+						"to": [
+							0.0,
+							4.0,
+							0.0
+						]
+					},
+					{
+						"actor": "target",
+						"from": [
+							2.0,
+							4.0,
+							0.0
+						],
+						"kind": "movement",
+						"to": [
+							0.0,
+							4.0,
+							0.0
+						]
+					},
+					{
+						"actor": "target",
+						"from": [
+							0.0,
+							4.0,
+							0.0
+						],
+						"kind": "movement",
+						"to": [
+							0.0,
+							4.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"kind": "break",
+						"pos": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"to": [
+							0.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"kind": "requested",
+						"to": [
+							0.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"kind": "movement",
+						"to": [
+							0.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"kind": "attack",
+						"pos": [
+							0.0,
+							1.89999997615814,
+							0.0
+						],
+						"radius": 0.13,
+						"region": "weapon"
+					},
+					{
+						"actor": "source",
+						"from": [
+							0.0,
+							1.89999997615814,
+							0.0
+						],
+						"kind": "break",
+						"pos": [
+							0.0,
+							1.89999997615814,
+							0.0
+						],
+						"region": "weapon",
+						"to": [
+							0.0,
+							1.89999997615814,
+							0.0
+						]
+					},
+					{
+						"actor": "target",
+						"kind": "hurt",
+						"pos": [
+							0.0,
+							4.90000009536743,
+							0.0
+						],
+						"radius": 0.16,
+						"region": "torso"
+					},
+					{
+						"actor": "source",
+						"kind": "hurt",
+						"pos": [
+							0.0,
+							1.89999997615814,
+							0.0
+						],
+						"radius": 0.16,
+						"region": "torso"
+					}
+				],
+				"step": 1
+			},
+			"case": "C1",
+			"description": "平面相交但高度分离",
+			"passed": true
+		},
+		{
+			"actual": {
+				"masked": [],
+				"matched": [
+					{
+						"attack_instance": "source/1",
+						"attacker_freeze": 0,
+						"block_cost": 3,
+						"damage": 10,
+						"execution": 1,
+						"guard_front": true,
+						"impact_velocity": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"interrupt": false,
+						"part": "torso",
+						"priority": 0,
+						"region": "weapon",
+						"segment": "edge",
+						"source": "source",
+						"step": 2,
+						"target": "target",
+						"target_freeze": 0,
+						"time": 1.0
+					}
+				]
+			},
+			"case": "C1",
+			"description": "攻受区域按层与掩码过滤",
+			"passed": true
+		},
+		{
+			"actual": {
+				"contacts": [],
+				"movement": {
+					"source": {
+						"facing": [
+							1.0,
+							0.0,
+							0.0000000437113882867379
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							2.0,
+							1.0,
+							0.000000174845553146952
+						],
+						"velocity": [
+							0.0,
+							0.0,
+							0.0
+						]
+					},
+					"target": {
+						"facing": [
+							0.0,
+							0.0,
+							-1.0
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"velocity": [
+							0.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"queries": 1,
+				"step": 1
+			},
+			"case": "C2",
+			"description": "高速仅终点",
+			"passed": true
+		},
+		{
+			"actual": {
+				"contacts": [
+					{
+						"attack_instance": "source/1",
+						"attacker_freeze": 0,
+						"block_cost": 3,
+						"damage": 10,
+						"execution": 1,
+						"guard_front": false,
+						"impact_velocity": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"interrupt": false,
+						"part": "torso",
+						"priority": 0,
+						"region": "weapon",
+						"segment": "edge",
+						"source": "source",
+						"step": 1,
+						"target": "target",
+						"target_freeze": 0,
+						"time": 0.4275
+					}
+				],
+				"movement": {
+					"source": {
+						"facing": [
+							1.0,
+							0.0,
+							0.0000000437113882867379
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							2.0,
+							1.0,
+							0.000000174845553146952
+						],
+						"velocity": [
+							0.0,
+							0.0,
+							0.0
+						]
+					},
+					"target": {
+						"facing": [
+							0.0,
+							0.0,
+							-1.0
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"velocity": [
+							0.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"queries": 1,
+				"step": 1
+			},
+			"case": "C2",
+			"description": "高速开启路径",
+			"passed": true
+		},
+		{
+			"actual": {
+				"contacts": [
+					{
+						"attack_instance": "source/1",
+						"attacker_freeze": 0,
+						"block_cost": 3,
+						"damage": 10,
+						"execution": 1,
+						"guard_front": false,
+						"impact_velocity": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"interrupt": false,
+						"part": "torso",
+						"priority": 0,
+						"region": "weapon",
+						"segment": "edge",
+						"source": "source",
+						"step": 1,
+						"target": "target",
+						"target_freeze": 0,
+						"time": 0.420208688708173
+					}
+				],
+				"movement": {
+					"source": {
+						"facing": [
+							0.0,
+							0.0,
+							-1.0
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"velocity": [
+							0.0,
+							0.0,
+							0.0
+						]
+					},
+					"target": {
+						"facing": [
+							0.0,
+							0.0,
+							-1.0
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							0.0,
+							1.0,
+							-1.5
+						],
+						"velocity": [
+							0.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"queries": 11,
+				"step": 1
+			},
+			"case": "C2",
+			"description": "纯旋转弧线",
+			"passed": true
+		},
+		{
+			"actual": {
+				"contacts": [
+					{
+						"attack_instance": "source/1",
+						"attacker_freeze": 0,
+						"block_cost": 3,
+						"damage": 10,
+						"execution": 1,
+						"guard_front": true,
+						"impact_velocity": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"interrupt": false,
+						"part": "torso",
+						"priority": 0,
+						"region": "weapon",
+						"segment": "edge",
+						"source": "source",
+						"step": 1,
+						"target": "target",
+						"target_freeze": 0,
+						"time": 0.4275
+					}
+				],
+				"movement": {
+					"source": {
+						"facing": [
+							0.0,
+							0.0,
+							-1.0
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"velocity": [
+							0.0,
+							0.0,
+							0.0
+						]
+					},
+					"target": {
+						"facing": [
+							0.0,
+							0.0,
+							-1.0
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"velocity": [
+							240.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"queries": 1,
+				"step": 1
+			},
+			"case": "C2",
+			"description": "目标横穿静止攻击区",
+			"passed": true
+		},
+		{
+			"actual": {
+				"contacts": [
+					{
+						"attack_instance": "source/1",
+						"attacker_freeze": 0,
+						"block_cost": 3,
+						"damage": 10,
+						"execution": 1,
+						"guard_front": true,
+						"impact_velocity": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"interrupt": false,
+						"part": "torso",
+						"priority": 0,
+						"region": "weapon",
+						"segment": "edge",
+						"source": "source",
+						"step": 1,
+						"target": "target",
+						"target_freeze": 0,
+						"time": 0.265000025486126
+					},
+					{
+						"attack_instance": "source/1",
+						"attacker_freeze": 0,
+						"block_cost": 3,
+						"damage": 10,
+						"execution": 1,
+						"guard_front": true,
+						"impact_velocity": [
+							0.0,
+							0.0,
+							0.0
+						],
+						"interrupt": false,
+						"part": "torso",
+						"priority": 0,
+						"region": "weapon",
+						"segment": "edge",
+						"source": "source",
+						"step": 1,
+						"target": "second",
+						"target_freeze": 0,
+						"time": 0.590000027952519
+					}
+				],
+				"movement": {
+					"second": {
+						"facing": [
+							0.0,
+							0.0,
+							-1.0
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							0.649999976158142,
+							1.0,
+							0.0
+						],
+						"velocity": [
+							0.0,
+							0.0,
+							0.0
+						]
+					},
+					"source": {
+						"facing": [
+							0.0,
+							0.0,
+							-1.0
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"velocity": [
+							240.0,
+							0.0,
+							0.0
+						]
+					},
+					"target": {
+						"facing": [
+							0.0,
+							0.0,
+							-1.0
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							-0.649999976158142,
+							1.0,
+							0.0
+						],
+						"velocity": [
+							0.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"queries": 2,
+				"step": 1
+			},
+			"case": "C2",
+			"description": "穿过两靶后同段返回",
+			"passed": true
+		},
+		{
+			"actual": {
+				"capsule": {
+					"center": [
+						-0.41015625,
+						1.82500004768372,
+						0.0
+					],
+					"height": 1.64999997615814,
+					"radius": 0.319999992847443
+				},
+				"contacts": [],
+				"faults": [],
+				"health": 100,
+				"paths": {
+					"source": {
+						"actual": [
+							-0.41015625,
+							1.0,
+							0.0
+						],
+						"expected": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"points": [
+							[
+								-2.0,
+								1.0,
+								0.0
+							],
+							[
+								-0.41015625,
+								1.0,
+								0.0
+							],
+							[
+								-0.41015625,
+								1.0,
+								0.0
+							]
+						],
+						"times": [
+							0.0,
+							0.3974609375,
+							1.0
+						],
+						"yaw0": 0.0,
+						"yaw1": 0.0
+					},
+					"target": {
+						"actual": [
+							1.0,
+							1.0,
+							0.0
+						],
+						"expected": [
+							1.0,
+							1.0,
+							0.0
+						],
+						"points": [
+							[
+								1.0,
+								1.0,
+								0.0
+							],
+							[
+								1.0,
+								1.0,
+								0.0
+							]
+						],
+						"times": [
+							0.0,
+							1.0
+						],
+						"yaw0": 0.0,
+						"yaw1": 0.0
+					}
+				},
+				"poses": {
+					"source": {
+						"facing": [
+							0.0,
+							0.0,
+							-1.0
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							-0.41015625,
+							1.0,
+							0.0
+						],
+						"velocity": [
+							0.0,
+							0.0,
+							0.0
+						]
+					},
+					"target": {
+						"facing": [
+							0.0,
+							0.0,
+							-1.0
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							1.0,
+							1.0,
+							0.0
+						],
+						"velocity": [
+							0.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"shapes": [
+					{
+						"actor": "target",
+						"from": [
+							1.0,
+							1.0,
+							0.0
+						],
+						"kind": "break",
+						"pos": [
+							1.0,
+							1.0,
+							0.0
+						],
+						"to": [
+							1.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "target",
+						"from": [
+							1.0,
+							1.0,
+							0.0
+						],
+						"kind": "requested",
+						"to": [
+							1.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "target",
+						"from": [
+							1.0,
+							1.0,
+							0.0
+						],
+						"kind": "movement",
+						"to": [
+							1.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							-2.0,
+							1.0,
+							0.0
+						],
+						"kind": "break",
+						"pos": [
+							-2.0,
+							1.0,
+							0.0
+						],
+						"to": [
+							-2.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							-2.0,
+							1.0,
+							0.0
+						],
+						"kind": "requested",
+						"to": [
+							2.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							-2.0,
+							1.0,
+							0.0
+						],
+						"kind": "movement",
+						"to": [
+							-0.41015625,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							-0.41015625,
+							1.0,
+							0.0
+						],
+						"kind": "movement",
+						"to": [
+							-0.41015625,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"kind": "attack",
+						"pos": [
+							-0.41015625,
+							1.89999997615814,
+							0.0
+						],
+						"radius": 0.13,
+						"region": "weapon"
+					},
+					{
+						"actor": "source",
+						"from": [
+							-2.0,
+							1.89999997615814,
+							0.0
+						],
+						"kind": "sweep",
+						"region": "weapon",
+						"to": [
+							-0.41015625,
+							1.89999997615814,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							-0.41015625,
+							1.89999997615814,
+							0.0
+						],
+						"kind": "sweep",
+						"region": "weapon",
+						"to": [
+							-0.41015625,
+							1.89999997615814,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							-2.0,
+							1.89999997615814,
+							0.0
+						],
+						"kind": "break",
+						"pos": [
+							-2.0,
+							1.89999997615814,
+							0.0
+						],
+						"region": "weapon",
+						"to": [
+							-2.0,
+							1.89999997615814,
+							0.0
+						]
+					},
+					{
+						"actor": "target",
+						"kind": "hurt",
+						"pos": [
+							1.0,
+							1.89999997615814,
+							0.0
+						],
+						"radius": 0.16,
+						"region": "torso"
+					},
+					{
+						"actor": "source",
+						"kind": "hurt",
+						"pos": [
+							-0.41015625,
+							1.89999997615814,
+							0.0
+						],
+						"radius": 0.16,
+						"region": "torso"
+					}
+				],
+				"step": 1,
+				"wall": {
+					"center": [
+						0.0,
+						2.0,
+						0.0
+					],
+					"size": [
+						0.180000007152557,
+						4.0,
+						5.0
+					]
+				}
+			},
+			"case": "C3",
+			"description": "实际运动受墙截断",
+			"passed": true
+		},
+		{
+			"actual": [
+				{
+					"contacts": [],
+					"faults": [],
+					"health": 100,
+					"paths": {
+						"source": {
+							"actual": [
+								2.0,
+								1.0,
+								0.0
+							],
+							"expected": [
+								2.0,
+								1.0,
+								0.0
+							],
+							"points": [
+								[
+									-2.0,
+									1.0,
+									0.0
+								],
+								[
+									2.0,
+									1.0,
+									0.0
+								],
+								[
+									2.0,
+									1.0,
+									0.0
+								]
+							],
+							"times": [
+								0.0,
+								1.0,
+								1.0
+							],
+							"yaw0": 0.0,
+							"yaw1": 0.0
+						},
+						"target": {
+							"actual": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"expected": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"points": [
+								[
+									0.0,
+									1.0,
+									0.0
+								],
+								[
+									0.0,
+									1.0,
+									0.0
+								]
+							],
+							"times": [
+								0.0,
+								1.0
+							],
+							"yaw0": 0.0,
+							"yaw1": 0.0
+						}
+					},
+					"poses": {
+						"source": {
+							"facing": [
+								0.0,
+								0.0,
+								-1.0
+							],
+							"grounded": false,
+							"landed": false,
+							"position": [
+								2.0,
+								1.0,
+								0.0
+							],
+							"velocity": [
+								240.0,
+								0.0,
+								0.0
+							]
+						},
+						"target": {
+							"facing": [
+								0.0,
+								0.0,
+								-1.0
+							],
+							"grounded": false,
+							"landed": false,
+							"position": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"velocity": [
+								0.0,
+								0.0,
+								0.0
+							]
+						}
+					},
+					"shapes": [
+						{
+							"actor": "target",
+							"from": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"kind": "break",
+							"pos": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"to": [
+								0.0,
+								1.0,
+								0.0
+							]
+						},
+						{
+							"actor": "target",
+							"from": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"kind": "requested",
+							"to": [
+								0.0,
+								1.0,
+								0.0
+							]
+						},
+						{
+							"actor": "target",
+							"from": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"kind": "movement",
+							"to": [
+								0.0,
+								1.0,
+								0.0
+							]
+						},
+						{
+							"actor": "source",
+							"from": [
+								-2.0,
+								1.0,
+								0.0
+							],
+							"kind": "break",
+							"pos": [
+								-2.0,
+								1.0,
+								0.0
+							],
+							"to": [
+								-2.0,
+								1.0,
+								0.0
+							]
+						},
+						{
+							"actor": "source",
+							"from": [
+								-2.0,
+								1.0,
+								0.0
+							],
+							"kind": "requested",
+							"to": [
+								2.0,
+								1.0,
+								0.0
+							]
+						},
+						{
+							"actor": "source",
+							"from": [
+								-2.0,
+								1.0,
+								0.0
+							],
+							"kind": "movement",
+							"to": [
+								2.0,
+								1.0,
+								0.0
+							]
+						},
+						{
+							"actor": "source",
+							"from": [
+								2.0,
+								1.0,
+								0.0
+							],
+							"kind": "movement",
+							"to": [
+								2.0,
+								1.0,
+								0.0
+							]
+						},
+						{
+							"actor": "target",
+							"kind": "hurt",
+							"pos": [
+								0.0,
+								1.89999997615814,
+								0.0
+							],
+							"radius": 0.16,
+							"region": "torso"
+						},
+						{
+							"actor": "source",
+							"kind": "hurt",
+							"pos": [
+								2.0,
+								1.89999997615814,
+								0.0
+							],
+							"radius": 0.16,
+							"region": "torso"
+						}
+					],
+					"step": 1
+				},
+				{
+					"contacts": [],
+					"faults": [],
+					"health": 100,
+					"paths": {
+						"source": {
+							"actual": [
+								2.0,
+								1.0,
+								0.0
+							],
+							"expected": [
+								2.0,
+								1.0,
+								0.0
+							],
+							"points": [
+								[
+									2.0,
+									1.0,
+									0.0
+								],
+								[
+									2.0,
+									1.0,
+									0.0
+								]
+							],
+							"times": [
+								0.0,
+								1.0
+							],
+							"yaw0": 0.0,
+							"yaw1": 0.0
+						},
+						"target": {
+							"actual": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"expected": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"points": [
+								[
+									0.0,
+									1.0,
+									0.0
+								],
+								[
+									0.0,
+									1.0,
+									0.0
+								]
+							],
+							"times": [
+								0.0,
+								1.0
+							],
+							"yaw0": 0.0,
+							"yaw1": 0.0
+						}
+					},
+					"poses": {
+						"source": {
+							"facing": [
+								0.0,
+								0.0,
+								-1.0
+							],
+							"grounded": false,
+							"landed": false,
+							"position": [
+								2.0,
+								1.0,
+								0.0
+							],
+							"velocity": [
+								0.0,
+								0.0,
+								0.0
+							]
+						},
+						"target": {
+							"facing": [
+								0.0,
+								0.0,
+								-1.0
+							],
+							"grounded": false,
+							"landed": false,
+							"position": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"velocity": [
+								0.0,
+								0.0,
+								0.0
+							]
+						}
+					},
+					"shapes": [
+						{
+							"actor": "target",
+							"from": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"kind": "requested",
+							"to": [
+								0.0,
+								1.0,
+								0.0
+							]
+						},
+						{
+							"actor": "target",
+							"from": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"kind": "movement",
+							"to": [
+								0.0,
+								1.0,
+								0.0
+							]
+						},
+						{
+							"actor": "source",
+							"from": [
+								2.0,
+								1.0,
+								0.0
+							],
+							"kind": "requested",
+							"to": [
+								2.0,
+								1.0,
+								0.0
+							]
+						},
+						{
+							"actor": "source",
+							"from": [
+								2.0,
+								1.0,
+								0.0
+							],
+							"kind": "movement",
+							"to": [
+								2.0,
+								1.0,
+								0.0
+							]
+						},
+						{
+							"actor": "source",
+							"kind": "attack",
+							"pos": [
+								2.0,
+								1.89999997615814,
+								0.0
+							],
+							"radius": 0.13,
+							"region": "weapon"
+						},
+						{
+							"actor": "source",
+							"from": [
+								2.0,
+								1.89999997615814,
+								0.0
+							],
+							"kind": "sweep",
+							"region": "weapon",
+							"to": [
+								2.0,
+								1.89999997615814,
+								0.0
+							]
+						},
+						{
+							"actor": "source",
+							"from": [
+								2.0,
+								1.89999997615814,
+								0.0
+							],
+							"kind": "break",
+							"pos": [
+								2.0,
+								1.89999997615814,
+								0.0
+							],
+							"region": "weapon",
+							"to": [
+								2.0,
+								1.89999997615814,
+								0.0
+							]
+						},
+						{
+							"actor": "target",
+							"kind": "hurt",
+							"pos": [
+								0.0,
+								1.89999997615814,
+								0.0
+							],
+							"radius": 0.16,
+							"region": "torso"
+						},
+						{
+							"actor": "source",
+							"kind": "hurt",
+							"pos": [
+								2.0,
+								1.89999997615814,
+								0.0
+							],
+							"radius": 0.16,
+							"region": "torso"
+						}
+					],
+					"step": 2
+				},
+				{
+					"contacts": [],
+					"faults": [],
+					"health": 100,
+					"paths": {
+						"source": {
+							"actual": [
+								-2.0,
+								1.0,
+								0.0
+							],
+							"expected": [
+								-2.0,
+								1.0,
+								0.0
+							],
+							"points": [
+								[
+									2.0,
+									1.0,
+									0.0
+								],
+								[
+									-2.0,
+									1.0,
+									0.0
+								],
+								[
+									-2.0,
+									1.0,
+									0.0
+								]
+							],
+							"times": [
+								0.0,
+								1.0,
+								1.0
+							],
+							"yaw0": 0.0,
+							"yaw1": 0.0
+						},
+						"target": {
+							"actual": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"expected": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"points": [
+								[
+									0.0,
+									1.0,
+									0.0
+								],
+								[
+									0.0,
+									1.0,
+									0.0
+								]
+							],
+							"times": [
+								0.0,
+								1.0
+							],
+							"yaw0": 0.0,
+							"yaw1": 0.0
+						}
+					},
+					"poses": {
+						"source": {
+							"facing": [
+								0.0,
+								0.0,
+								-1.0
+							],
+							"grounded": false,
+							"landed": false,
+							"position": [
+								-2.0,
+								1.0,
+								0.0
+							],
+							"velocity": [
+								-240.0,
+								0.0,
+								0.0
+							]
+						},
+						"target": {
+							"facing": [
+								0.0,
+								0.0,
+								-1.0
+							],
+							"grounded": false,
+							"landed": false,
+							"position": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"velocity": [
+								0.0,
+								0.0,
+								0.0
+							]
+						}
+					},
+					"shapes": [
+						{
+							"actor": "target",
+							"from": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"kind": "requested",
+							"to": [
+								0.0,
+								1.0,
+								0.0
+							]
+						},
+						{
+							"actor": "target",
+							"from": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"kind": "movement",
+							"to": [
+								0.0,
+								1.0,
+								0.0
+							]
+						},
+						{
+							"actor": "source",
+							"from": [
+								2.0,
+								1.0,
+								0.0
+							],
+							"kind": "requested",
+							"to": [
+								-2.0,
+								1.0,
+								0.0
+							]
+						},
+						{
+							"actor": "source",
+							"from": [
+								2.0,
+								1.0,
+								0.0
+							],
+							"kind": "movement",
+							"to": [
+								-2.0,
+								1.0,
+								0.0
+							]
+						},
+						{
+							"actor": "source",
+							"from": [
+								-2.0,
+								1.0,
+								0.0
+							],
+							"kind": "movement",
+							"to": [
+								-2.0,
+								1.0,
+								0.0
+							]
+						},
+						{
+							"actor": "target",
+							"kind": "hurt",
+							"pos": [
+								0.0,
+								1.89999997615814,
+								0.0
+							],
+							"radius": 0.16,
+							"region": "torso"
+						},
+						{
+							"actor": "source",
+							"kind": "hurt",
+							"pos": [
+								-2.0,
+								1.89999997615814,
+								0.0
+							],
+							"radius": 0.16,
+							"region": "torso"
+						}
+					],
+					"step": 3
+				},
+				{
+					"contacts": [],
+					"faults": [],
+					"health": 100,
+					"paths": {
+						"source": {
+							"actual": [
+								-2.0,
+								1.0,
+								0.0
+							],
+							"expected": [
+								-2.0,
+								1.0,
+								0.0
+							],
+							"points": [
+								[
+									-2.0,
+									1.0,
+									0.0
+								],
+								[
+									-2.0,
+									1.0,
+									0.0
+								]
+							],
+							"times": [
+								0.0,
+								1.0
+							],
+							"yaw0": 0.0,
+							"yaw1": 0.0
+						},
+						"target": {
+							"actual": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"expected": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"points": [
+								[
+									0.0,
+									1.0,
+									0.0
+								],
+								[
+									0.0,
+									1.0,
+									0.0
+								]
+							],
+							"times": [
+								0.0,
+								1.0
+							],
+							"yaw0": 0.0,
+							"yaw1": 0.0
+						}
+					},
+					"poses": {
+						"source": {
+							"facing": [
+								0.0,
+								0.0,
+								-1.0
+							],
+							"grounded": false,
+							"landed": false,
+							"position": [
+								-2.0,
+								1.0,
+								0.0
+							],
+							"velocity": [
+								0.0,
+								0.0,
+								0.0
+							]
+						},
+						"target": {
+							"facing": [
+								0.0,
+								0.0,
+								-1.0
+							],
+							"grounded": false,
+							"landed": false,
+							"position": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"velocity": [
+								0.0,
+								0.0,
+								0.0
+							]
+						}
+					},
+					"shapes": [
+						{
+							"actor": "target",
+							"from": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"kind": "requested",
+							"to": [
+								0.0,
+								1.0,
+								0.0
+							]
+						},
+						{
+							"actor": "target",
+							"from": [
+								0.0,
+								1.0,
+								0.0
+							],
+							"kind": "movement",
+							"to": [
+								0.0,
+								1.0,
+								0.0
+							]
+						},
+						{
+							"actor": "source",
+							"from": [
+								-2.0,
+								1.0,
+								0.0
+							],
+							"kind": "requested",
+							"to": [
+								-2.0,
+								1.0,
+								0.0
+							]
+						},
+						{
+							"actor": "source",
+							"from": [
+								-2.0,
+								1.0,
+								0.0
+							],
+							"kind": "movement",
+							"to": [
+								-2.0,
+								1.0,
+								0.0
+							]
+						},
+						{
+							"actor": "source",
+							"kind": "attack",
+							"pos": [
+								-2.0,
+								1.89999997615814,
+								0.0
+							],
+							"radius": 0.13,
+							"region": "weapon"
+						},
+						{
+							"actor": "source",
+							"from": [
+								-2.0,
+								1.89999997615814,
+								0.0
+							],
+							"kind": "sweep",
+							"region": "weapon",
+							"to": [
+								-2.0,
+								1.89999997615814,
+								0.0
+							]
+						},
+						{
+							"actor": "source",
+							"from": [
+								-2.0,
+								1.89999997615814,
+								0.0
+							],
+							"kind": "break",
+							"pos": [
+								-2.0,
+								1.89999997615814,
+								0.0
+							],
+							"region": "weapon",
+							"to": [
+								-2.0,
+								1.89999997615814,
+								0.0
+							]
+						},
+						{
+							"actor": "target",
+							"kind": "hurt",
+							"pos": [
+								0.0,
+								1.89999997615814,
+								0.0
+							],
+							"radius": 0.16,
+							"region": "torso"
+						},
+						{
+							"actor": "source",
+							"kind": "hurt",
+							"pos": [
+								-2.0,
+								1.89999997615814,
+								0.0
+							],
+							"radius": 0.16,
+							"region": "torso"
+						}
+					],
+					"step": 4
+				}
+			],
+			"case": "C3",
+			"description": "开启前、关闭期间、重新开启均不回接轨迹",
+			"passed": true
+		},
+		{
+			"actual": {
+				"contacts": [],
+				"faults": [],
+				"health": 100,
+				"paths": {
+					"source": {
+						"actual": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"expected": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"points": [
+							[
+								2.0,
+								1.0,
+								0.0
+							],
+							[
+								2.0,
+								1.0,
+								0.0
+							]
+						],
+						"times": [
+							0.0,
+							1.0
+						],
+						"yaw0": 0.0,
+						"yaw1": 0.0
+					},
+					"target": {
+						"actual": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"expected": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"points": [
+							[
+								0.0,
+								1.0,
+								0.0
+							],
+							[
+								0.0,
+								1.0,
+								0.0
+							]
+						],
+						"times": [
+							0.0,
+							1.0
+						],
+						"yaw0": 0.0,
+						"yaw1": 0.0
+					}
+				},
+				"poses": {
+					"source": {
+						"facing": [
+							0.0,
+							0.0,
+							-1.0
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"velocity": [
+							0.0,
+							0.0,
+							0.0
+						]
+					},
+					"target": {
+						"facing": [
+							0.0,
+							0.0,
+							-1.0
+						],
+						"grounded": false,
+						"landed": false,
+						"position": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"velocity": [
+							0.0,
+							0.0,
+							0.0
+						]
+					}
+				},
+				"previous_source_position": [
+					-2.0,
+					1.0,
+					0.0
+				],
+				"previous_step": 1,
+				"shapes": [
+					{
+						"actor": "target",
+						"from": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"kind": "requested",
+						"to": [
+							0.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "target",
+						"from": [
+							0.0,
+							1.0,
+							0.0
+						],
+						"kind": "movement",
+						"to": [
+							0.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"kind": "break",
+						"pos": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"to": [
+							2.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"kind": "requested",
+						"to": [
+							2.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"from": [
+							2.0,
+							1.0,
+							0.0
+						],
+						"kind": "movement",
+						"to": [
+							2.0,
+							1.0,
+							0.0
+						]
+					},
+					{
+						"actor": "source",
+						"kind": "attack",
+						"pos": [
+							2.0,
+							1.89999997615814,
+							0.0
+						],
+						"radius": 0.13,
+						"region": "weapon"
+					},
+					{
+						"actor": "source",
+						"from": [
+							2.0,
+							1.89999997615814,
+							0.0
+						],
+						"kind": "sweep",
+						"region": "weapon",
+						"to": [
+							2.0,
+							1.89999997615814,
+							0.0
+						]
+					},
+					{
+						"actor": "target",
+						"kind": "hurt",
+						"pos": [
+							0.0,
+							1.89999997615814,
+							0.0
+						],
+						"radius": 0.16,
+						"region": "torso"
+					},
+					{
+						"actor": "source",
+						"kind": "hurt",
+						"pos": [
+							2.0,
+							1.89999997615814,
+							0.0
+						],
+						"radius": 0.16,
+						"region": "torso"
+					}
+				],
+				"step": 2
+			},
+			"case": "C3",
+			"description": "瞬移后从新起点取样并标记断点",
+			"passed": true
+		},
+		{
+			"actual": [
+				{
+					"batches": 4,
+					"candidates": 4,
+					"health": 93,
+					"outcomes": [
+						{
+							"actor": "target",
+							"behavior": "idle",
+							"block_cost": 0,
+							"damage": 7,
+							"execution": 1,
+							"frame": 0,
+							"id": "edge",
+							"kind": "hit",
+							"part": "arm",
+							"region": "a",
+							"source": "source",
+							"source_execution": 1,
+							"time": 1.0
+						}
+					],
+					"peak_batch": 1,
+					"stamina": 20,
+					"step": 1
+				},
+				{
+					"batches": 4,
+					"candidates": 4,
+					"health": 93,
+					"outcomes": [],
+					"peak_batch": 1,
+					"stamina": 20,
+					"step": 2
+				},
+				{
+					"batches": 4,
+					"candidates": 4,
+					"health": 93,
+					"outcomes": [],
+					"peak_batch": 1,
+					"stamina": 20,
+					"step": 3
+				}
+			],
+			"case": "C4",
+			"description": "多区域多部位同段去重",
+			"passed": true
+		},
+		{
+			"actual": [
+				{
+					"batches": 4,
+					"candidates": 4,
+					"health": 93,
+					"outcomes": [
+						{
+							"actor": "target",
+							"behavior": "idle",
+							"block_cost": 0,
+							"damage": 7,
+							"execution": 1,
+							"frame": 0,
+							"id": "edge",
+							"kind": "hit",
+							"part": "arm",
+							"region": "a",
+							"source": "source",
+							"source_execution": 1,
+							"time": 1.0
+						}
+					],
+					"peak_batch": 1,
+					"stamina": 20,
+					"step": 1
+				},
+				{
+					"batches": 4,
+					"candidates": 4,
+					"health": 93,
+					"outcomes": [],
+					"peak_batch": 1,
+					"stamina": 20,
+					"step": 2
+				},
+				{
+					"batches": 4,
+					"candidates": 4,
+					"health": 93,
+					"outcomes": [],
+					"peak_batch": 1,
+					"stamina": 20,
+					"step": 3
+				}
+			],
+			"case": "C4",
+			"description": "反转候选次序",
+			"passed": true
+		},
+		{
+			"actual": [
+				{
+					"batches": 4,
+					"candidates": 4,
+					"health": 100,
+					"outcomes": [
+						{
+							"actor": "target",
+							"behavior": "idle",
+							"block_cost": 0,
+							"damage": 0,
+							"execution": 1,
+							"frame": 0,
+							"id": "edge",
+							"kind": "immune",
+							"part": "arm",
+							"region": "a",
+							"source": "source",
+							"source_execution": 1,
+							"time": 1.0
+						},
+						{
+							"actor": "target",
+							"behavior": "idle",
+							"block_cost": 0,
+							"damage": 0,
+							"execution": 1,
+							"frame": 0,
+							"id": "edge",
+							"kind": "immune",
+							"part": "arm",
+							"region": "b",
+							"source": "source",
+							"source_execution": 1,
+							"time": 1.0
+						},
+						{
+							"actor": "target",
+							"behavior": "idle",
+							"block_cost": 0,
+							"damage": 0,
+							"execution": 1,
+							"frame": 0,
+							"id": "edge",
+							"kind": "immune",
+							"part": "leg",
+							"region": "a",
+							"source": "source",
+							"source_execution": 1,
+							"time": 1.0
+						},
+						{
+							"actor": "target",
+							"behavior": "idle",
+							"block_cost": 0,
+							"damage": 0,
+							"execution": 1,
+							"frame": 0,
+							"id": "edge",
+							"kind": "immune",
+							"part": "leg",
+							"region": "b",
+							"source": "source",
+							"source_execution": 1,
+							"time": 1.0
+						}
+					],
+					"peak_batch": 1,
+					"stamina": 20,
+					"step": 1
+				},
+				{
+					"batches": 4,
+					"candidates": 4,
+					"health": 93,
+					"outcomes": [
+						{
+							"actor": "target",
+							"behavior": "idle",
+							"block_cost": 0,
+							"damage": 7,
+							"execution": 1,
+							"frame": 1,
+							"id": "edge",
+							"kind": "hit",
+							"part": "arm",
+							"region": "a",
+							"source": "source",
+							"source_execution": 1,
+							"time": 1.0
+						}
+					],
+					"peak_batch": 1,
+					"stamina": 20,
+					"step": 2
+				},
+				{
+					"batches": 4,
+					"candidates": 4,
+					"health": 93,
+					"outcomes": [],
+					"peak_batch": 1,
+					"stamina": 20,
+					"step": 3
+				}
+			],
+			"case": "C4",
+			"description": "先无敌再解除",
+			"passed": true
+		},
+		{
+			"actual": [
+				{
+					"batches": 4,
+					"candidates": 4,
+					"health": 100,
+					"outcomes": [
+						{
+							"actor": "target",
+							"behavior": "idle",
+							"block_cost": 2,
+							"damage": 0,
+							"execution": 1,
+							"frame": 0,
+							"id": "edge",
+							"kind": "block",
+							"part": "arm",
+							"region": "a",
+							"source": "source",
+							"source_execution": 1,
+							"time": 1.0
+						}
+					],
+					"peak_batch": 1,
+					"stamina": 18,
+					"step": 1
+				},
+				{
+					"batches": 4,
+					"candidates": 4,
+					"health": 100,
+					"outcomes": [],
+					"peak_batch": 1,
+					"stamina": 18,
+					"step": 2
+				},
+				{
+					"batches": 4,
+					"candidates": 4,
+					"health": 100,
+					"outcomes": [],
+					"peak_batch": 1,
+					"stamina": 18,
+					"step": 3
+				}
+			],
+			"case": "C4",
+			"description": "格挡后不重复结算",
+			"passed": true
+		},
+		{
+			"actual": {
+				"first": {
+					"contacts": 0,
+					"health": 100,
+					"landed": false,
+					"requested": [
+						-1.13666677474976,
+						0.694722235202789,
+						0.0
+					],
+					"source": [
+						-1.13666665554047,
+						0.694722235202789,
+						0.0
+					],
+					"step": 1,
+					"target": [
+						0.100000001490116,
+						0.0,
+						0.0
+					]
+				},
+				"landing_steps": [
+					16
+				],
+				"last": {
+					"contacts": 0,
+					"health": 100,
+					"landed": false,
+					"requested": [
+						0.763333439826965,
+						-0.00624651601538062,
+						0.0
+					],
+					"source": [
+						0.763333439826965,
+						0.000671597314067185,
+						0.0
+					],
+					"step": 31,
+					"target": [
+						0.100000001490116,
+						0.0,
+						0.0
+					]
+				},
+				"pause_preserved_both": true,
+				"snapshot_matches": true,
+				"trajectory": [
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-1.13666677474976,
+							0.694722235202789,
+							0.0
+						],
+						"source": [
+							-1.13666665554047,
+							0.694722235202789,
+							0.0
+						],
+						"step": 1,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-1.07333326339722,
+							0.684166669845581,
+							0.0
+						],
+						"source": [
+							-1.07333326339722,
+							0.684166669845581,
+							0.0
+						],
+						"step": 2,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-1.00999999046326,
+							0.668333351612091,
+							0.0
+						],
+						"source": [
+							-1.00999987125397,
+							0.668333351612091,
+							0.0
+						],
+						"step": 3,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.946666538715363,
+							0.647222220897675,
+							0.0
+						],
+						"source": [
+							-0.946666538715363,
+							0.647222220897675,
+							0.0
+						],
+						"step": 4,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.883333206176758,
+							0.620833337306976,
+							0.0
+						],
+						"source": [
+							-0.883333206176758,
+							0.620833337306976,
+							0.0
+						],
+						"step": 5,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.819999873638153,
+							0.589166641235352,
+							0.0
+						],
+						"source": [
+							-0.819999873638153,
+							0.589166641235352,
+							0.0
+						],
+						"step": 6,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.756666541099548,
+							0.552222192287445,
+							0.0
+						],
+						"source": [
+							-0.756666541099548,
+							0.552222192287445,
+							0.0
+						],
+						"step": 7,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.693333208560944,
+							0.509999990463257,
+							0.0
+						],
+						"source": [
+							-0.693333208560944,
+							0.509999990463257,
+							0.0
+						],
+						"step": 8,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.629999876022339,
+							0.462499976158142,
+							0.0
+						],
+						"source": [
+							-0.629999876022339,
+							0.462499976158142,
+							0.0
+						],
+						"step": 9,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.566666543483734,
+							0.409722208976746,
+							0.0
+						],
+						"source": [
+							-0.566666543483734,
+							0.409722208976746,
+							0.0
+						],
+						"step": 10,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.503333210945129,
+							0.351666659116745,
+							0.0
+						],
+						"source": [
+							-0.503333210945129,
+							0.351666659116745,
+							0.0
+						],
+						"step": 11,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.439999878406525,
+							0.28833332657814,
+							0.0
+						],
+						"source": [
+							-0.439999878406525,
+							0.28833332657814,
+							0.0
+						],
+						"step": 12,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.37666654586792,
+							0.219722211360931,
+							0.0
+						],
+						"source": [
+							-0.37666654586792,
+							0.219722211360931,
+							0.0
+						],
+						"step": 13,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.313333213329315,
+							0.14583332836628,
+							0.0
+						],
+						"source": [
+							-0.313333213329315,
+							0.145833313465118,
+							0.0
+						],
+						"step": 14,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.24999988079071,
+							0.0666666477918625,
+							0.0
+						],
+						"source": [
+							-0.24999988079071,
+							0.0666666403412819,
+							0.0
+						],
+						"step": 15,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": true,
+						"requested": [
+							-0.186666548252106,
+							-0.0177778005599976,
+							0.0
+						],
+						"source": [
+							-0.186666548252106,
+							0.00135414302349091,
+							0.0
+						],
+						"step": 16,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.123333215713501,
+							-0.00392363499850035,
+							0.0
+						],
+						"source": [
+							-0.123333215713501,
+							0.0000346982851624489,
+							0.0
+						],
+						"step": 17,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.0599998831748962,
+							-0.0052430797368288,
+							0.0
+						],
+						"source": [
+							-0.0599998794496059,
+							-0.00078416004544124,
+							0.0
+						],
+						"step": 18,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							0.00333345308899879,
+							-0.00606193812564015,
+							0.0
+						],
+						"source": [
+							0.00333345308899879,
+							0.000695398077368736,
+							0.0
+						],
+						"step": 19,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							0.0666667819023132,
+							-0.00458237994462252,
+							0.0
+						],
+						"source": [
+							0.0666667893528938,
+							-0.000127425591927022,
+							0.0
+						],
+						"step": 20,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							0.130000114440918,
+							-0.00540520343929529,
+							0.0
+						],
+						"source": [
+							0.130000114440918,
+							-0.000945310050155967,
+							0.0
+						],
+						"step": 21,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							0.193333446979523,
+							-0.00622308813035488,
+							0.0
+						],
+						"source": [
+							0.193333446979523,
+							0.000674642622470856,
+							0.0
+						],
+						"step": 22,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							0.256666779518127,
+							-0.0046031353995204,
+							0.0
+						],
+						"source": [
+							0.256666779518127,
+							-0.000148057239130139,
+							0.0
+						],
+						"step": 23,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							0.320000112056732,
+							-0.00542583502829075,
+							0.0
+						],
+						"source": [
+							0.320000112056732,
+							-0.000965818588156253,
+							0.0
+						],
+						"step": 24,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							0.383333444595337,
+							-0.00624359678477049,
+							0.0
+						],
+						"source": [
+							0.383333444595337,
+							0.000671948189847171,
+							0.0
+						],
+						"step": 25,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							0.446666777133942,
+							-0.00460582971572876,
+							0.0
+						],
+						"source": [
+							0.446666777133942,
+							-0.000150735198985785,
+							0.0
+						],
+						"step": 26,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							0.510000109672546,
+							-0.00542851304635406,
+							0.0
+						],
+						"source": [
+							0.510000109672546,
+							-0.000968480366282165,
+							0.0
+						],
+						"step": 27,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							0.573333442211151,
+							-0.00624625850468874,
+							0.0
+						],
+						"source": [
+							0.573333442211151,
+							0.000671686022542417,
+							0.0
+						],
+						"step": 28,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							0.636666774749756,
+							-0.00460609188303351,
+							0.0
+						],
+						"source": [
+							0.636666774749756,
+							-0.000150995096191764,
+							0.0
+						],
+						"step": 29,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							0.700000107288361,
+							-0.00542877335101366,
+							0.0
+						],
+						"source": [
+							0.700000107288361,
+							-0.000968738168012351,
+							0.0
+						],
+						"step": 30,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							0.763333439826965,
+							-0.00624651601538062,
+							0.0
+						],
+						"source": [
+							0.763333439826965,
+							0.000671597314067185,
+							0.0
+						],
+						"step": 31,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					}
+				]
+			},
+			"case": "C5",
+			"description": "solid=false reverse=false single_step=false",
+			"passed": true
+		},
+		{
+			"actual": {
+				"first": {
+					"contacts": 0,
+					"health": 100,
+					"landed": false,
+					"requested": [
+						-1.13666677474976,
+						0.694722235202789,
+						0.0
+					],
+					"source": [
+						-1.13666665554047,
+						0.694722235202789,
+						0.0
+					],
+					"step": 1,
+					"target": [
+						0.100000001490116,
+						0.0,
+						0.0
+					]
+				},
+				"landing_steps": [
+					16
+				],
+				"last": {
+					"contacts": 0,
+					"health": 100,
+					"landed": false,
+					"requested": [
+						0.763333439826965,
+						-0.00624651601538062,
+						0.0
+					],
+					"source": [
+						0.763333439826965,
+						0.000671597314067185,
+						0.0
+					],
+					"step": 31,
+					"target": [
+						0.100000001490116,
+						0.0,
+						0.0
+					]
+				},
+				"pause_preserved_both": true,
+				"snapshot_matches": true,
+				"trajectory": []
+			},
+			"case": "C5",
+			"description": "solid=false reverse=true single_step=false",
+			"passed": true
+		},
+		{
+			"actual": {
+				"first": {
+					"contacts": 0,
+					"health": 100,
+					"landed": false,
+					"requested": [
+						-1.13666677474976,
+						0.694722235202789,
+						0.0
+					],
+					"source": [
+						-1.13666665554047,
+						0.694722235202789,
+						0.0
+					],
+					"step": 1,
+					"target": [
+						0.100000001490116,
+						0.0,
+						0.0
+					]
+				},
+				"landing_steps": [
+					16
+				],
+				"last": {
+					"contacts": 0,
+					"health": 100,
+					"landed": false,
+					"requested": [
+						0.763333439826965,
+						-0.00624651601538062,
+						0.0
+					],
+					"source": [
+						0.763333439826965,
+						0.000671597314067185,
+						0.0
+					],
+					"step": 31,
+					"target": [
+						0.100000001490116,
+						0.0,
+						0.0
+					]
+				},
+				"pause_preserved_both": true,
+				"snapshot_matches": true,
+				"trajectory": []
+			},
+			"case": "C5",
+			"description": "solid=false reverse=false single_step=true",
+			"passed": true
+		},
+		{
+			"actual": {
+				"first": {
+					"contacts": 0,
+					"health": 100,
+					"landed": false,
+					"requested": [
+						-1.13666677474976,
+						0.694722235202789,
+						0.0
+					],
+					"source": [
+						-1.13666665554047,
+						0.694722235202789,
+						0.0
+					],
+					"step": 1,
+					"target": [
+						0.100000001490116,
+						0.0,
+						0.0
+					]
+				},
+				"landing_steps": [
+					16
+				],
+				"last": {
+					"contacts": 0,
+					"health": 100,
+					"landed": false,
+					"requested": [
+						0.763333439826965,
+						-0.00624651601538062,
+						0.0
+					],
+					"source": [
+						0.763333439826965,
+						0.000671597314067185,
+						0.0
+					],
+					"step": 31,
+					"target": [
+						0.100000001490116,
+						0.0,
+						0.0
+					]
+				},
+				"pause_preserved_both": true,
+				"snapshot_matches": true,
+				"trajectory": []
+			},
+			"case": "C5",
+			"description": "solid=false reverse=true single_step=true",
+			"passed": true
+		},
+		{
+			"actual": {
+				"first": {
+					"contacts": 0,
+					"health": 100,
+					"landed": false,
+					"requested": [
+						-1.13666677474976,
+						0.694722235202789,
+						0.0
+					],
+					"source": [
+						-1.13666665554047,
+						0.694722235202789,
+						0.0
+					],
+					"step": 1,
+					"target": [
+						0.100000001490116,
+						0.0,
+						0.0
+					]
+				},
+				"landing_steps": [
+					16
+				],
+				"last": {
+					"contacts": 1,
+					"health": 90,
+					"landed": false,
+					"requested": [
+						-0.54093736410141,
+						-0.00522524118423462,
+						0.0
+					],
+					"source": [
+						-0.54093736410141,
+						0.0000525708492205013,
+						0.0
+					],
+					"step": 31,
+					"target": [
+						0.100000001490116,
+						0.0,
+						0.0
+					]
+				},
+				"pause_preserved_both": true,
+				"snapshot_matches": true,
+				"trajectory": [
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-1.13666677474976,
+							0.694722235202789,
+							0.0
+						],
+						"source": [
+							-1.13666665554047,
+							0.694722235202789,
+							0.0
+						],
+						"step": 1,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-1.07333326339722,
+							0.684166669845581,
+							0.0
+						],
+						"source": [
+							-1.07333326339722,
+							0.684166669845581,
+							0.0
+						],
+						"step": 2,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-1.00999999046326,
+							0.668333351612091,
+							0.0
+						],
+						"source": [
+							-1.00999987125397,
+							0.668333351612091,
+							0.0
+						],
+						"step": 3,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.946666538715363,
+							0.647222220897675,
+							0.0
+						],
+						"source": [
+							-0.946666538715363,
+							0.647222220897675,
+							0.0
+						],
+						"step": 4,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.883333206176758,
+							0.620833337306976,
+							0.0
+						],
+						"source": [
+							-0.883333206176758,
+							0.620833337306976,
+							0.0
+						],
+						"step": 5,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.819999873638153,
+							0.589166641235352,
+							0.0
+						],
+						"source": [
+							-0.819999873638153,
+							0.589166641235352,
+							0.0
+						],
+						"step": 6,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.756666541099548,
+							0.552222192287445,
+							0.0
+						],
+						"source": [
+							-0.756666541099548,
+							0.552222192287445,
+							0.0
+						],
+						"step": 7,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.693333208560944,
+							0.509999990463257,
+							0.0
+						],
+						"source": [
+							-0.693333208560944,
+							0.509999990463257,
+							0.0
+						],
+						"step": 8,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.629999876022339,
+							0.462499976158142,
+							0.0
+						],
+						"source": [
+							-0.629999876022339,
+							0.462499976158142,
+							0.0
+						],
+						"step": 9,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.566666543483734,
+							0.409722208976746,
+							0.0
+						],
+						"source": [
+							-0.566666543483734,
+							0.409722208976746,
+							0.0
+						],
+						"step": 10,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.503333210945129,
+							0.351666659116745,
+							0.0
+						],
+						"source": [
+							-0.54093736410141,
+							0.351666629314423,
+							0.0
+						],
+						"step": 11,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 0,
+						"health": 100,
+						"landed": false,
+						"requested": [
+							-0.54093736410141,
+							0.288333296775818,
+							0.0
+						],
+						"source": [
+							-0.54093736410141,
+							0.288333296775818,
+							0.0
+						],
+						"step": 12,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 1,
+						"health": 90,
+						"landed": false,
+						"requested": [
+							-0.54093736410141,
+							0.219722181558609,
+							0.0
+						],
+						"source": [
+							-0.54093736410141,
+							0.219722181558609,
+							0.0
+						],
+						"step": 13,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 1,
+						"health": 90,
+						"landed": false,
+						"requested": [
+							-0.54093736410141,
+							0.145833298563957,
+							0.0
+						],
+						"source": [
+							-0.54093736410141,
+							0.145833298563957,
+							0.0
+						],
+						"step": 14,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 1,
+						"health": 90,
+						"landed": false,
+						"requested": [
+							-0.54093736410141,
+							0.0666666328907013,
+							0.0
+						],
+						"source": [
+							-0.54093736410141,
+							0.0666666328907013,
+							0.0
+						],
+						"step": 15,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 1,
+						"health": 90,
+						"landed": true,
+						"requested": [
+							-0.54093736410141,
+							-0.0177778080105782,
+							0.0
+						],
+						"source": [
+							-0.54093736410141,
+							0.00135413557291031,
+							0.0
+						],
+						"step": 16,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 1,
+						"health": 90,
+						"landed": false,
+						"requested": [
+							-0.54093736410141,
+							-0.00392364244908094,
+							0.0
+						],
+						"source": [
+							-0.54093736410141,
+							0.0000346910674124956,
+							0.0
+						],
+						"step": 17,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 1,
+						"health": 90,
+						"landed": false,
+						"requested": [
+							-0.54093736410141,
+							-0.0052430871874094,
+							0.0
+						],
+						"source": [
+							-0.54093736410141,
+							0.0000502459151903167,
+							0.0
+						],
+						"step": 18,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 1,
+						"health": 90,
+						"landed": false,
+						"requested": [
+							-0.54093736410141,
+							-0.00522753223776817,
+							0.0
+						],
+						"source": [
+							-0.54093736410141,
+							0.0000523082308063749,
+							0.0
+						],
+						"step": 19,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 1,
+						"health": 90,
+						"landed": false,
+						"requested": [
+							-0.54093736410141,
+							-0.00522546982392669,
+							0.0
+						],
+						"source": [
+							-0.54093736410141,
+							0.0000525804862263612,
+							0.0
+						],
+						"step": 20,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 1,
+						"health": 90,
+						"landed": false,
+						"requested": [
+							-0.54093736410141,
+							-0.00522519741207361,
+							0.0
+						],
+						"source": [
+							-0.54093736410141,
+							0.000052566592785297,
+							0.0
+						],
+						"step": 21,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 1,
+						"health": 90,
+						"landed": false,
+						"requested": [
+							-0.54093736410141,
+							-0.00522521138191223,
+							0.0
+						],
+						"source": [
+							-0.54093736410141,
+							0.0000525526993442327,
+							0.0
+						],
+						"step": 22,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 1,
+						"health": 90,
+						"landed": false,
+						"requested": [
+							-0.54093736410141,
+							-0.00522522535175085,
+							0.0
+						],
+						"source": [
+							-0.54093736410141,
+							0.0000525388059031684,
+							0.0
+						],
+						"step": 23,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 1,
+						"health": 90,
+						"landed": false,
+						"requested": [
+							-0.54093736410141,
+							-0.00522523932158947,
+							0.0
+						],
+						"source": [
+							-0.54093736410141,
+							0.0000525726427440532,
+							0.0
+						],
+						"step": 24,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 1,
+						"health": 90,
+						"landed": false,
+						"requested": [
+							-0.54093736410141,
+							-0.0052252053283155,
+							0.0
+						],
+						"source": [
+							-0.54093736410141,
+							0.0000525587493029889,
+							0.0
+						],
+						"step": 25,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 1,
+						"health": 90,
+						"landed": false,
+						"requested": [
+							-0.54093736410141,
+							-0.00522521929815412,
+							0.0
+						],
+						"source": [
+							-0.54093736410141,
+							0.0000525448558619246,
+							0.0
+						],
+						"step": 26,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 1,
+						"health": 90,
+						"landed": false,
+						"requested": [
+							-0.54093736410141,
+							-0.00522523326799273,
+							0.0
+						],
+						"source": [
+							-0.54093736410141,
+							0.0000525309624208603,
+							0.0
+						],
+						"step": 27,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 1,
+						"health": 90,
+						"landed": false,
+						"requested": [
+							-0.54093736410141,
+							-0.00522524723783135,
+							0.0
+						],
+						"source": [
+							-0.54093736410141,
+							0.0000525647992617451,
+							0.0
+						],
+						"step": 28,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 1,
+						"health": 90,
+						"landed": false,
+						"requested": [
+							-0.54093736410141,
+							-0.00522521324455738,
+							0.0
+						],
+						"source": [
+							-0.54093736410141,
+							0.0000525509058206808,
+							0.0
+						],
+						"step": 29,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 1,
+						"health": 90,
+						"landed": false,
+						"requested": [
+							-0.54093736410141,
+							-0.005225227214396,
+							0.0
+						],
+						"source": [
+							-0.54093736410141,
+							0.0000525370123796165,
+							0.0
+						],
+						"step": 30,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					},
+					{
+						"contacts": 1,
+						"health": 90,
+						"landed": false,
+						"requested": [
+							-0.54093736410141,
+							-0.00522524118423462,
+							0.0
+						],
+						"source": [
+							-0.54093736410141,
+							0.0000525708492205013,
+							0.0
+						],
+						"step": 31,
+						"target": [
+							0.100000001490116,
+							0.0,
+							0.0
+						]
+					}
+				]
+			},
+			"case": "C5",
+			"description": "solid=true reverse=false single_step=false",
+			"passed": true
+		},
+		{
+			"actual": {
+				"first": {
+					"contacts": 0,
+					"health": 100,
+					"landed": false,
+					"requested": [
+						-1.13666677474976,
+						0.694722235202789,
+						0.0
+					],
+					"source": [
+						-1.13666665554047,
+						0.694722235202789,
+						0.0
+					],
+					"step": 1,
+					"target": [
+						0.100000001490116,
+						0.0,
+						0.0
+					]
+				},
+				"landing_steps": [
+					16
+				],
+				"last": {
+					"contacts": 1,
+					"health": 90,
+					"landed": false,
+					"requested": [
+						-0.54093736410141,
+						-0.00522524118423462,
+						0.0
+					],
+					"source": [
+						-0.54093736410141,
+						0.0000525708492205013,
+						0.0
+					],
+					"step": 31,
+					"target": [
+						0.100000001490116,
+						0.0,
+						0.0
+					]
+				},
+				"pause_preserved_both": true,
+				"snapshot_matches": true,
+				"trajectory": []
+			},
+			"case": "C5",
+			"description": "solid=true reverse=true single_step=false",
+			"passed": true
+		},
+		{
+			"actual": {
+				"first": {
+					"contacts": 0,
+					"health": 100,
+					"landed": false,
+					"requested": [
+						-1.13666677474976,
+						0.694722235202789,
+						0.0
+					],
+					"source": [
+						-1.13666665554047,
+						0.694722235202789,
+						0.0
+					],
+					"step": 1,
+					"target": [
+						0.100000001490116,
+						0.0,
+						0.0
+					]
+				},
+				"landing_steps": [
+					16
+				],
+				"last": {
+					"contacts": 1,
+					"health": 90,
+					"landed": false,
+					"requested": [
+						-0.54093736410141,
+						-0.00522524118423462,
+						0.0
+					],
+					"source": [
+						-0.54093736410141,
+						0.0000525708492205013,
+						0.0
+					],
+					"step": 31,
+					"target": [
+						0.100000001490116,
+						0.0,
+						0.0
+					]
+				},
+				"pause_preserved_both": true,
+				"snapshot_matches": true,
+				"trajectory": []
+			},
+			"case": "C5",
+			"description": "solid=true reverse=false single_step=true",
+			"passed": true
+		},
+		{
+			"actual": {
+				"first": {
+					"contacts": 0,
+					"health": 100,
+					"landed": false,
+					"requested": [
+						-1.13666677474976,
+						0.694722235202789,
+						0.0
+					],
+					"source": [
+						-1.13666665554047,
+						0.694722235202789,
+						0.0
+					],
+					"step": 1,
+					"target": [
+						0.100000001490116,
+						0.0,
+						0.0
+					]
+				},
+				"landing_steps": [
+					16
+				],
+				"last": {
+					"contacts": 1,
+					"health": 90,
+					"landed": false,
+					"requested": [
+						-0.54093736410141,
+						-0.00522524118423462,
+						0.0
+					],
+					"source": [
+						-0.54093736410141,
+						0.0000525708492205013,
+						0.0
+					],
+					"step": 31,
+					"target": [
+						0.100000001490116,
+						0.0,
+						0.0
+					]
+				},
+				"pause_preserved_both": true,
+				"snapshot_matches": true,
+				"trajectory": []
+			},
+			"case": "C5",
+			"description": "solid=true reverse=true single_step=true",
+			"passed": true
+		},
+		{
+			"actual": [
+				"step=1 actor=source region=weapon candidate budget"
+			],
+			"case": "C5",
+			"description": "容量超限指出世界步和区域",
+			"passed": true
+		},
+		{
+			"actual": [
+				"step=1 actor=source region=weapon subdivision budget"
+			],
+			"case": "C5",
+			"description": "旋转细分预算超限可复现",
+			"passed": true
+		},
+		{
+			"actual": {
+				"actors": 2,
+				"candidates": {
+					"max": 1,
+					"median": 1,
+					"p95": 1
+				},
+				"detail": false,
+				"movement_us": {
+					"max": 44,
+					"median": 17,
+					"p95": 35
+				},
+				"path": false,
+				"queries": {
+					"max": 1,
+					"median": 1,
+					"p95": 1
+				},
+				"query_us": {
+					"max": 54,
+					"median": 11,
+					"p95": 21
+				},
+				"rule_and_record_us": {
+					"max": 63,
+					"median": 22,
+					"p95": 46
+				},
+				"samples": 120,
+				"shapes": 3,
+				"total_us": {
+					"max": 131,
+					"median": 50,
+					"p95": 102
+				},
+				"warmup": 20
+			},
+			"case": "C5",
+			"description": "实测路径=false 详细记录=false",
+			"passed": true
+		},
+		{
+			"actual": {
+				"actors": 2,
+				"candidates": {
+					"max": 1,
+					"median": 1,
+					"p95": 1
+				},
+				"detail": true,
+				"movement_us": {
+					"max": 48,
+					"median": 19,
+					"p95": 36
+				},
+				"path": false,
+				"queries": {
+					"max": 1,
+					"median": 1,
+					"p95": 1
+				},
+				"query_us": {
+					"max": 32,
+					"median": 13,
+					"p95": 23
+				},
+				"rule_and_record_us": {
+					"max": 108,
+					"median": 34,
+					"p95": 71
+				},
+				"samples": 120,
+				"shapes": 3,
+				"total_us": {
+					"max": 184,
+					"median": 65,
+					"p95": 126
+				},
+				"warmup": 20
+			},
+			"case": "C5",
+			"description": "实测路径=false 详细记录=true",
+			"passed": true
+		},
+		{
+			"actual": {
+				"actors": 2,
+				"candidates": {
+					"max": 1,
+					"median": 1,
+					"p95": 1
+				},
+				"detail": false,
+				"movement_us": {
+					"max": 33,
+					"median": 17,
+					"p95": 26
+				},
+				"path": true,
+				"queries": {
+					"max": 1,
+					"median": 1,
+					"p95": 1
+				},
+				"query_us": {
+					"max": 26,
+					"median": 14,
+					"p95": 22
+				},
+				"rule_and_record_us": {
+					"max": 52,
+					"median": 22,
+					"p95": 43
+				},
+				"samples": 120,
+				"shapes": 3,
+				"total_us": {
+					"max": 105,
+					"median": 53,
+					"p95": 93
+				},
+				"warmup": 20
+			},
+			"case": "C5",
+			"description": "实测路径=true 详细记录=false",
+			"passed": true
+		},
+		{
+			"actual": {
+				"actors": 2,
+				"candidates": {
+					"max": 1,
+					"median": 1,
+					"p95": 1
+				},
+				"detail": true,
+				"movement_us": {
+					"max": 50,
+					"median": 19,
+					"p95": 35
+				},
+				"path": true,
+				"queries": {
+					"max": 1,
+					"median": 1,
+					"p95": 1
+				},
+				"query_us": {
+					"max": 54,
+					"median": 20,
+					"p95": 31
+				},
+				"rule_and_record_us": {
+					"max": 93,
+					"median": 35,
+					"p95": 59
+				},
+				"samples": 120,
+				"shapes": 3,
+				"total_us": {
+					"max": 184,
+					"median": 74,
+					"p95": 125
+				},
+				"warmup": 20
+			},
+			"case": "C5",
+			"description": "实测路径=true 详细记录=true",
+			"passed": true
+		}
+	],
+	"configuration": {
+		"architecture": "x86_64",
+		"display": "headless",
+		"editor_build": false,
+		"engine": "4.8-rc (custom_build)",
+		"fixed_dt": 0.0166666666666667,
+		"os": "Windows 10.0.26300",
+		"processor": "AMD Ryzen 9 9950X3D 16-Core Processor",
+		"renderer": "",
+		"ticks_per_second": 60
+	},
+	"failed": 0,
+	"position_tolerance_m": 0.01,
+	"subdivision_budget": 128,
+	"suite": "C1–C5",
+	"timings": [
+		{
+			"actors": 2,
+			"candidates": {
+				"max": 1,
+				"median": 1,
+				"p95": 1
+			},
+			"detail": false,
+			"movement_us": {
+				"max": 44,
+				"median": 17,
+				"p95": 35
+			},
+			"path": false,
+			"queries": {
+				"max": 1,
+				"median": 1,
+				"p95": 1
+			},
+			"query_us": {
+				"max": 54,
+				"median": 11,
+				"p95": 21
+			},
+			"rule_and_record_us": {
+				"max": 63,
+				"median": 22,
+				"p95": 46
+			},
+			"samples": 120,
+			"shapes": 3,
+			"total_us": {
+				"max": 131,
+				"median": 50,
+				"p95": 102
+			},
+			"warmup": 20
+		},
+		{
+			"actors": 2,
+			"candidates": {
+				"max": 1,
+				"median": 1,
+				"p95": 1
+			},
+			"detail": true,
+			"movement_us": {
+				"max": 48,
+				"median": 19,
+				"p95": 36
+			},
+			"path": false,
+			"queries": {
+				"max": 1,
+				"median": 1,
+				"p95": 1
+			},
+			"query_us": {
+				"max": 32,
+				"median": 13,
+				"p95": 23
+			},
+			"rule_and_record_us": {
+				"max": 108,
+				"median": 34,
+				"p95": 71
+			},
+			"samples": 120,
+			"shapes": 3,
+			"total_us": {
+				"max": 184,
+				"median": 65,
+				"p95": 126
+			},
+			"warmup": 20
+		},
+		{
+			"actors": 2,
+			"candidates": {
+				"max": 1,
+				"median": 1,
+				"p95": 1
+			},
+			"detail": false,
+			"movement_us": {
+				"max": 33,
+				"median": 17,
+				"p95": 26
+			},
+			"path": true,
+			"queries": {
+				"max": 1,
+				"median": 1,
+				"p95": 1
+			},
+			"query_us": {
+				"max": 26,
+				"median": 14,
+				"p95": 22
+			},
+			"rule_and_record_us": {
+				"max": 52,
+				"median": 22,
+				"p95": 43
+			},
+			"samples": 120,
+			"shapes": 3,
+			"total_us": {
+				"max": 105,
+				"median": 53,
+				"p95": 93
+			},
+			"warmup": 20
+		},
+		{
+			"actors": 2,
+			"candidates": {
+				"max": 1,
+				"median": 1,
+				"p95": 1
+			},
+			"detail": true,
+			"movement_us": {
+				"max": 50,
+				"median": 19,
+				"p95": 35
+			},
+			"path": true,
+			"queries": {
+				"max": 1,
+				"median": 1,
+				"p95": 1
+			},
+			"query_us": {
+				"max": 54,
+				"median": 20,
+				"p95": 31
+			},
+			"rule_and_record_us": {
+				"max": 93,
+				"median": 35,
+				"p95": 59
+			},
+			"samples": 120,
+			"shapes": 3,
+			"total_us": {
+				"max": 184,
+				"median": 74,
+				"p95": 125
+			},
+			"warmup": 20
+		}
+	]
+}

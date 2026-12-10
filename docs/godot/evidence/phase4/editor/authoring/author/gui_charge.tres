@@ -1,0 +1,77 @@
+[gd_resource type="Resource" script_class="CDBehaviorGraph" format=3 uid="uid://btjdg0a0sddv2"]
+
+[ext_resource type="Resource" path="res://samples/phase4/charge/ready.tres" id="1_mtmac"]
+[ext_resource type="Script" uid="uid://bv203mvglo1fk" path="res://addons/combat_designer/behavior_transition.gd" id="2_ndm7v"]
+[ext_resource type="Script" uid="uid://cldih3mq8ifrd" path="res://addons/combat_designer/behavior_node.gd" id="3_yud7y"]
+[ext_resource type="Resource" path="res://samples/phase4/charge/charging.tres" id="4_amfg8"]
+[ext_resource type="Resource" path="res://samples/phase4/charge/perfect_release.tres" id="5_xs40n"]
+[ext_resource type="Resource" path="res://samples/phase4/charge/ordinary_release.tres" id="6_c2fc2"]
+[ext_resource type="Script" uid="uid://bj3kk72hccw7k" path="res://addons/combat_designer/behavior_graph.gd" id="7_1gaa1"]
+
+[sub_resource type="Resource" id="Resource_hiym8"]
+script = ExtResource("2_ndm7v")
+rule_id = &"begin"
+intent = &"charge"
+target = &"charging"
+window_id = &"ready_window"
+
+[sub_resource type="Resource" id="Resource_h8s0f"]
+script = ExtResource("3_yud7y")
+node_id = &"ready"
+display_name = "ready"
+definition = ExtResource("1_mtmac")
+rules = Array[Resource]([SubResource("Resource_hiym8")])
+
+[sub_resource type="Resource" id="Resource_3knif"]
+script = ExtResource("2_ndm7v")
+rule_id = &"early_release"
+intent = &"charge"
+target = &"ready"
+window_id = &"early"
+on_release = true
+pair_with_entry = true
+
+[sub_resource type="Resource" id="Resource_2f4oe"]
+script = ExtResource("2_ndm7v")
+rule_id = &"perfect_release"
+intent = &"charge"
+target = &"perfect_release"
+window_id = &"perfect"
+on_release = true
+pair_with_entry = true
+
+[sub_resource type="Resource" id="Resource_jn1rb"]
+script = ExtResource("2_ndm7v")
+rule_id = &"ordinary_release"
+intent = &"charge"
+target = &"ordinary_release"
+window_id = &"normal"
+on_release = true
+pair_with_entry = true
+
+[sub_resource type="Resource" id="Resource_ov1vc"]
+script = ExtResource("3_yud7y")
+node_id = &"charging"
+display_name = "charging"
+definition = ExtResource("4_amfg8")
+rules = Array[Resource]([SubResource("Resource_3knif"), SubResource("Resource_2f4oe"), SubResource("Resource_jn1rb")])
+end_target = &"ready"
+
+[sub_resource type="Resource" id="Resource_dp7du"]
+script = ExtResource("3_yud7y")
+node_id = &"perfect_release"
+display_name = "perfect_release"
+definition = ExtResource("5_xs40n")
+end_target = &"ready"
+
+[sub_resource type="Resource" id="Resource_eph8b"]
+script = ExtResource("3_yud7y")
+node_id = &"ordinary_release"
+display_name = "ordinary_release"
+definition = ExtResource("6_c2fc2")
+end_target = &"ready"
+
+[resource]
+script = ExtResource("7_1gaa1")
+graph_id = &"gui_charge"
+nodes = Array[Resource]([SubResource("Resource_h8s0f"), SubResource("Resource_ov1vc"), SubResource("Resource_dp7du"), SubResource("Resource_eph8b")])

@@ -1,0 +1,36 @@
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[  33% ] [90m[1mloading_editor_layout[22m | Reopening scenes...[39m[0m
+[  50% ] [90m[1mloading_editor_layout[22m | Loading central editor layout...[39m[0m
+[  66% ] [90m[1mloading_editor_layout[22m | Loading plugin window layout...[39m[0m
+[  83% ] [90m[1mloading_editor_layout[22m | Editor layout ready.[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+TIMELINE_GUI opened playable first attack = res://samples/phase2/actions/playable/light_attack.tres / res://samples/phase2/actions/playable/light_attack.tres
+TIMELINE_GUI identity dialog visible for horizontal_copy = true / true
+TIMELINE_GUI save dialog for horizontal_copy = true / true
+TIMELINE_GUI saved new document horizontal_copy = res://samples/phase2/actions/playable/horizontal_copy.tres / res://samples/phase2/actions/playable/horizontal_copy.tres
+TIMELINE_GUI fork ID = horizontal_copy / horizontal_copy
+TIMELINE_GUI fork binds both consumers to its window = ["horizontal_copy_follow_window", "horizontal_copy_follow_window"] / ["horizontal_copy_follow_window", "horizontal_copy_follow_window"]
+TIMELINE_GUI external target kept = light_follow / light_follow
+TIMELINE_GUI identity dialog visible for calibration = true / true
+TIMELINE_GUI save dialog for calibration = true / true
+TIMELINE_GUI saved new document calibration = res://samples/phase2/actions/playable/calibration.tres / res://samples/phase2/actions/playable/calibration.tres
+TIMELINE_GUI blank start length = 40 / 40
+TIMELINE_GUI new behavior can author effects = effect / effect
+TIMELINE_GUI reload from saved file = effect / effect
+TIMELINE_GUI original resource retains own ID = light_attack / light_attack
+TIMELINE_GUI original references retained = follow_window / follow_window
+TIMELINE_GUI_EXIT 0

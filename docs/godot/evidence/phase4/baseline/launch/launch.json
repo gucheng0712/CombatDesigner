@@ -1,0 +1,57 @@
+{
+  "passed": true,
+  "archive": "CombatDesigner-phase3-win64.zip",
+  "archive_sha256": "73C6D4CF1E52EC5D4F295FFCE048A25A8974ACA1DB53CE24680B680FFF660403",
+  "os": "Windows-11-10.0.26300-SP0",
+  "method": "CreateProcess executable only, fresh extraction as working directory, no command-line arguments or input events",
+  "arguments": [],
+  "fresh_working_directory": "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CombatDesigner-no-arguments-uehc5poj",
+  "release_files": [
+    {
+      "path": "CombatDesigner.exe",
+      "bytes": 74424320,
+      "sha256": "fd0e8ae544426b91e09eb66bc015c1cbf345f40e8123058f976c5d0ab20a69ce"
+    },
+    {
+      "path": "CombatDesigner.pck",
+      "bytes": 647256,
+      "sha256": "84f6e2d2665feafa5824635d2f4ef3e5f9258e160b591e09c57df756c53fd1c3"
+    },
+    {
+      "path": "D3D12Core.dll",
+      "bytes": 4821064,
+      "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c"
+    }
+  ],
+  "executable": "CombatDesigner.exe",
+  "exe_sha256": "FD0E8AE544426B91E09EB66BC015C1CBF345F40E8123058F976C5D0AB20A69CE",
+  "started_at": "2026-12-11T01:07:39.517+08:00",
+  "pid": 45692,
+  "hwnd": "0x7088c",
+  "window_title": "CombatDesigner",
+  "window_visible": true,
+  "screenshot": {
+    "method": "Windows composed desktop, launched topmost HWND client rectangle",
+    "foreground_at_capture": true,
+    "screen_client_origin": [
+      1984,
+      360
+    ],
+    "client_size_px": [
+      1152,
+      648
+    ],
+    "capture_size_px": [
+      1152,
+      648
+    ],
+    "file": "arena.png",
+    "sha256": "59370E0B7CE44D8E6D3DFCAC9D83C334FC81B0A7D6AC60D20E5D50C3012615F9",
+    "captured_at": "2026-12-11T01:07:46.072+08:00"
+  },
+  "close_requested_at": "2026-12-11T01:07:46.072+08:00",
+  "close_message": "WM_CLOSE",
+  "close_message_sent": true,
+  "exit_code": 0,
+  "exited_at": "2026-12-11T01:07:46.206+08:00"
+}

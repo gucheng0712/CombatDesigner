@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3 uid="uid://b0d0d4tahngff"]
+
+[ext_resource type="Script" uid="uid://d0sicqgd3fyb1" path="res://addons/combat_designer/behavior_def.gd" id="1_elg0i"]
+[ext_resource type="Script" uid="uid://bsjt2n43yw1po" path="res://addons/combat_designer/behavior_track.gd" id="2_xn5wr"]
+
+[sub_resource type="Curve" id="Curve_h0m8y"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(0.5, 0.25), 0.5, 1.5, 1, 1, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 3
+
+[sub_resource type="Resource" id="Resource_726e2"]
+script = ExtResource("2_xn5wr")
+track_id = &"invulnerable"
+kind = &"effect"
+end_frame = 6
+
+[resource]
+script = ExtResource("1_elg0i")
+behavior_id = &"dodge"
+frame_count = 16
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("Resource_726e2")])
+turn_during_action = true
+motion_curve = SubResource("Curve_h0m8y")
+motion_distance = 2.4
+motion_uses_input = true

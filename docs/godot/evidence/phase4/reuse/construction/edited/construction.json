@@ -1,0 +1,24 @@
+{
+	"actions": [
+		{
+			"action": "Jump from selected edge to its source behavior",
+			"actual": "res://actions/scan.tres",
+			"expected": "res://actions/scan.tres",
+			"passed": true
+		},
+		{
+			"action": "Persist linked host window",
+			"actual": 9,
+			"expected": 9,
+			"passed": true
+		},
+		{
+			"action": "Persist per-edge parameter",
+			"actual": 2.5,
+			"expected": 2.5,
+			"passed": true
+		}
+	],
+	"editor_pid": 50136,
+	"errors": []
+}

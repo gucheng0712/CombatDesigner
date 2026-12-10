@@ -1,0 +1,20 @@
+{
+  "archive_sha256": "ca223fb3bd080b4cce6a20a1cfcc99369d201be2e6bfb636d6c4c86297ed8d53",
+  "file_sha256": "43711117b8297530198b845dd17bfa519e8b39a4f649f8bc44c988d1374915fc",
+  "route": "whiff_can_chain",
+  "click_steps": [
+    4,
+    46,
+    84
+  ],
+  "capture_frame_range": [
+    660,
+    825
+  ],
+  "encoded": {
+    "width": 1152,
+    "height": 648,
+    "r_frame_rate": "60/1",
+    "nb_frames": "165"
+  }
+}
