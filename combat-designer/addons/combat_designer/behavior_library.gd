@@ -32,7 +32,7 @@ static func _issue(field: String, message: String, track: StringName = &"", rule
 	return {"severity":severity, "field":field, "message":message, "track_id":track, "rule_id":rule}
 
 
-static func diagnostics(value: Resource) -> Array[Dictionary]:
+static func diagnostics(value: Resource, legacy_rules: bool = true) -> Array[Dictionary]:
 	var issues: Array[Dictionary] = []
 	if value is Hurt:
 		var hurt := value as Hurt
@@ -51,7 +51,7 @@ static func diagnostics(value: Resource) -> Array[Dictionary]:
 		issues.append(_issue("behavior_id", "缺少行为标识"))
 	if definition.frame_count < 1:
 		issues.append(_issue("frame_count", "行为至少需要一帧"))
-	if not definition.loop and definition.end_behavior.is_empty():
+	if legacy_rules and not definition.loop and definition.end_behavior.is_empty():
 		issues.append(_issue("end_behavior", "非循环行为需要指定结束去向"))
 	var motion_end := definition.frame_count if definition.motion_end_frame == -1 else definition.motion_end_frame
 	if definition.motion_start_frame < 0 or definition.motion_start_frame >= motion_end or motion_end > definition.frame_count:
@@ -101,6 +101,8 @@ static func diagnostics(value: Resource) -> Array[Dictionary]:
 				issues.append(_issue(location + ".radius / offset", "攻击球需要有限的几何与正半径", track.track_id))
 			if not is_finite(region.yaw_start_degrees) or not is_finite(region.yaw_travel_degrees) or not region.knockback.is_finite():
 				issues.append(_issue(location + ".yaw / knockback", "区域角度和击退速度必须为有限数值", track.track_id))
+	if not legacy_rules:
+		return issues
 	var rules: Dictionary = {}
 	var prior: Array[Transition] = []
 	var used_windows: Dictionary = {}

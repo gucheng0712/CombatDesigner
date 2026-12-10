@@ -16,3 +16,14 @@ extends Resource
 @export var required_direction: StringName
 @export var direction_at_decision: bool = false
 @export_enum("Any", "Ground", "Air") var footing: int = 0
+## Smaller order wins a priority tie. Ambiguous overlaps are invalid.
+@export var order: int = 0
+@export var overrides_global: StringName
+@export var replace_global: bool = false
+@export var pair_with_entry: bool = false
+@export var chord_intent: StringName
+@export var chord_steps: int = 0
+## While this chord window is open, let either key wait this many world steps
+## before it can commit a competing single. Zero leaves singles immediate.
+@export var wait_steps: int = 0
+@export var extensions: Array[Resource] = []

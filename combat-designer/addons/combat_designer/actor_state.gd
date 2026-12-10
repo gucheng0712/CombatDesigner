@@ -1,9 +1,20 @@
 extends RefCounted
 
 const Definition = preload("behavior_def.gd")
+const Graph = preload("behavior_graph.gd")
+const BehaviorNode = preload("behavior_node.gd")
 
 var id: StringName
 var behavior: Definition
+var graph: Graph
+var node: BehaviorNode
+var revision: String
+var entry_press: int = 0
+var held_by_intent: Dictionary = {}
+var release_pairs: Dictionary = {}
+var extension_tokens: Dictionary = {}
+var script_requests: Array[Dictionary] = []
+var segment_results: Dictionary = {}
 var execution: int = 0
 var frame: int = 0
 var freeze: int = 0
@@ -37,6 +48,7 @@ var new_cooldowns: Dictionary[StringName, bool] = {}
 
 
 func begin_step() -> void:
+	script_requests.clear()
 	just_landed = false
 	frozen_this_step = freeze > 0
 	started_this_step = false
@@ -46,6 +58,8 @@ func begin_step() -> void:
 
 func begin_behavior(definition: Definition) -> void:
 	behavior = definition
+	entry_press = 0
+	segment_results.clear()
 	execution += 1
 	execution_move_direction = Vector3.ZERO
 	execution_aim_direction = Vector3.ZERO

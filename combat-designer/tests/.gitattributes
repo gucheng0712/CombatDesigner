@@ -9,3 +9,5 @@ phase3/authoring_runtime_check.gd -text !eol
 phase3/authoring_runtime_check.tscn -text !eol
 phase3/document_check.gd -text !eol
 phase3/prepare_fixtures.gd -text !eol
+phase4/charge_check.gd -text !eol
+phase4/run_graph_rules.gd -text !eol

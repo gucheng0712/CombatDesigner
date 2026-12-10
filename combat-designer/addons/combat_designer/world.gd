@@ -10,7 +10,64 @@ const Library = preload("behavior_library.gd")
 const Track = preload("behavior_track.gd")
 const Transition = preload("behavior_transition.gd")
 const ValueRules = preload("value_rules.gd")
+const Config = preload("character_config.gd")
+const Graph = preload("behavior_graph.gd")
+const RuleTrace = preload("rule_trace.gd")
+const ExtensionType = preload("extension_type.gd")
+const ExtensionRef = preload("extension_ref.gd")
 const NO_DETAIL: Dictionary = {}
+
+var _trace := RuleTrace.new()
+var trace_capacity: int:
+	get:
+		return _trace.capacity
+	set(value):
+		_trace.capacity = value
+var _extensions: Dictionary = {}
+var _graph_definitions: Dictionary = {}
+var _graph_versions: Dictionary = {}
+var _decision_stage := "initial"
+
+func register_extension(id: StringName, implementation: ExtensionType) -> bool:
+	if id.is_empty() or implementation == null or _extensions.has(id):
+		return false
+	_extensions[id] = implementation
+	return true
+
+func trace_report() -> Dictionary:
+	var rows := _trace.records()
+	var revisions: Dictionary = {}
+	for actor: Actor in _actors.values():
+		revisions[actor.id] = actor.revision
+	return {"records": rows, "revision_by_actor": revisions, "truncated": _trace.truncated,
+			"first_step": rows.front().world_step if not rows.is_empty() else 0,
+			"last_step": rows.back().world_step if not rows.is_empty() else 0}
+
+func node_for(id: StringName) -> StringName:
+	var actor := _actors.get(id) as Actor
+	if actor == null:
+		return &""
+	return actor.node.node_id if actor.node != null else actor.behavior.behavior_id
+
+func add_graph_actor(id: StringName, config: Config, stamina: int = 10, health: int = 100) -> bool:
+	if config == null or id.is_empty() or _starts.has(id) or stamina < 0 or health <= 0:
+		return false
+	var errors := config.validation_errors(_extensions)
+	if not errors.is_empty():
+		push_error("\n".join(errors))
+		return false
+	var revision := config.graph.revision()
+	if not _graph_versions.has(revision):
+		_graph_versions[revision] = config.graph.duplicate_deep(Resource.DEEP_DUPLICATE_ALL)
+	var graph: Graph = _graph_versions[revision]
+	for node: Resource in graph.nodes:
+		_graph_definitions[node.definition.behavior_id] = node.definition
+	_starts[id] = {"initial":config.initial_node, "stamina":stamina, "health":health,
+			"reaction":config.hurt_node, "death":config.death_node, "graph":graph, "revision":revision}
+	_ids.append(id)
+	_ids.sort()
+	_spawn(id)
+	return true
 
 var values: ValueRules
 var retain_on_interrupt: Array[StringName] = []
@@ -37,12 +94,27 @@ var _graph_error: String = ""
 func _init(project_values: ValueRules = null) -> void:
 	values = project_values if project_values != null else ValueRules.new()
 
-## Definitions registered with a running world are read-only for its lifetime.
+## Legacy catalog lookup. For a graph actor use its node in the pinned revision.
 func definition_for(id: StringName) -> Definition:
-	return _definitions.get(id)
+	return _definitions.get(id, _graph_definitions.get(id))
+
+## A frame may still describe a node that was interrupted later that step.
+## Use the frame's node (or its behavior id if omitted), never the actor's new node.
+func definition_for_node(actor_id: StringName, node_id: StringName) -> Definition:
+	var actor := _actors.get(actor_id) as Actor
+	if actor == null:
+		return null
+	if actor.graph == null:
+		return _definitions.get(node_id)
+	var node := actor.graph.node_for(node_id)
+	return node.definition if node != null else null
 
 func behavior_ids() -> Array[StringName]:
-	return _definitions.keys()
+	var ids: Array[StringName] = _definitions.keys()
+	for id: StringName in _graph_definitions:
+		if not ids.has(id):
+			ids.append(id)
+	return ids
 
 
 func add_behavior(definition: Definition) -> bool:
@@ -96,6 +168,8 @@ func configuration_error() -> String:
 			prior.append(rule)
 	for id: StringName in _ids:
 		var actor := _actors[id]
+		if actor.graph != null:
+			continue
 		if not _definitions.has(actor.reaction) or not _definitions.has(actor.death):
 			return "%s has an unknown reaction or death behavior" % id
 	return ""
@@ -105,6 +179,8 @@ func _spawn(id: StringName) -> void:
 	var setup: Dictionary = _starts[id]
 	var actor := Actor.new()
 	actor.id = id
+	actor.graph = setup.get("graph")
+	actor.revision = setup.get("revision", "legacy")
 	actor.reaction = setup.reaction
 	actor.death = setup.death
 	_actors[id] = actor
@@ -113,6 +189,9 @@ func _spawn(id: StringName) -> void:
 
 
 func reset() -> void:
+	for actor: Actor in _actors.values():
+		_release_effects(actor)
+	_trace.clear()
 	world_step = 0
 	_input_sequence = 0
 	paused = false
@@ -152,7 +231,8 @@ func _advance(inputs: Array, contacts: Array, movement: Dictionary) -> Dictionar
 		push_error(_graph_error)
 		return {"error": _graph_error, "step": world_step}
 	for contact: Dictionary in contacts:
-		if contact.has("reaction") and not _definitions.has(contact.reaction):
+		var victim := _actors.get(StringName(contact.get("target", &""))) as Actor
+		if contact.has("reaction") and victim != null and not _has_target(victim, contact.reaction):
 			var error := "Unknown contact reaction: %s" % contact.reaction
 			push_error(error)
 			return {"error": error, "step": world_step}
@@ -160,9 +240,11 @@ func _advance(inputs: Array, contacts: Array, movement: Dictionary) -> Dictionar
 	_events = []
 	for actor: Actor in _actors.values():
 		actor.begin_step()
+	_decision_stage = "sample_inputs"
 	_sample_inputs(inputs)
 
 	# A free start pays immediately and its frame zero runs in this world step.
+	_decision_stage = "free_start"
 	for id: StringName in _ids:
 		var actor := _actors[id]
 		if actor.frozen_this_step or actor.defeated or not actor.behavior.free_action:
@@ -172,6 +254,7 @@ func _advance(inputs: Array, contacts: Array, movement: Dictionary) -> Dictionar
 			_commit_rule(actor, candidate, "free")
 			actor.started_this_step = true
 
+	_decision_stage = "run_frame"
 	for id: StringName in _ids:
 		var actor := _actors[id]
 		if actor.frozen_this_step:
@@ -198,9 +281,21 @@ func _advance(inputs: Array, contacts: Array, movement: Dictionary) -> Dictionar
 				actor.grounded = pose.grounded
 	var batch := Batch.new()
 	batch.collect(contacts, _actors, values)
+	_decision_stage = "contact_trial"
+	for item: Dictionary in batch.results:
+		var source := _actors[StringName(item.contact.source)]
+		if source.graph != null or trace_capacity > 0:
+			var hit_record := {"outcome":item.result.kind, "target_actor":item.contact.target, "world_step":world_step,
+					"segment":item.contact.segment, "source_execution":item.source_execution}
+			if item.result.settles or not source.segment_results.has(item.contact.segment):
+				source.segment_results[item.contact.segment] = hit_record
+			if trace_capacity > 0:
+				_detail(source, "contact", item.result.kind, null, {}, hit_record)
 	var plans: Dictionary = {}
+	_decision_stage = "end_arbitration"
 	for id: StringName in _ids:
 		plans[id] = _end_request(_actors[id], batch)
+	_decision_stage = "commit"
 	_commit_contacts(batch)
 	for id: StringName in _ids:
 		var actor := _actors[id]
@@ -225,6 +320,15 @@ func _sample_inputs(inputs: Array) -> void:
 		var ttl := int(input.get("ttl", 6))
 		if actor == null or actor.defeated or ttl <= 0:
 			continue
+		var intent := StringName(input.intent)
+		if input.get("pressed", true) and actor.entry_press > 0 and actor.held_by_intent.get(intent, -1) == actor.entry_press:
+			var paired_release := false
+			for rule: Transition in actor.node.rules:
+				if rule.pair_with_entry and rule.intent == intent:
+					paired_release = true
+					break
+			if paired_release:
+				continue
 		_input_sequence += 1
 		var entry := {"id": _input_sequence, "intent": StringName(input.intent),
 				"pressed": bool(input.get("pressed", true)), "remaining": ttl,
@@ -234,6 +338,14 @@ func _sample_inputs(inputs: Array) -> void:
 			if input.has(field):
 				entry[field] = input[field]
 		actor.inputs.append(entry)
+		if actor.graph != null:
+			if entry.pressed:
+				actor.held_by_intent[intent] = entry.id
+			else:
+				actor.release_pairs[entry.id] = actor.held_by_intent.get(intent, 0)
+				actor.held_by_intent.erase(intent)
+		if trace_capacity > 0:
+			_detail(actor, "input", "sampled", null, entry, {"paired_press":actor.release_pairs.get(entry.id, 0)})
 		if record_steps:
 			_note(actor, "input", entry.intent, {"input_id": entry.id, "order": order,
 					"pressed": entry.pressed})
@@ -242,43 +354,85 @@ func _sample_inputs(inputs: Array) -> void:
 func _choose_rule(actor: Actor, available: int, batch: Batch = null) -> Dictionary:
 	var best: Transition = null
 	var matched: Dictionary = {}
-	for resource: Resource in actor.behavior.transitions:
+	var rows: Array[Resource] = actor.node.rules if actor.node != null else actor.behavior.transitions
+	if actor.graph != null and not actor.graph.global_rules.is_empty():
+		rows = rows + actor.graph.global_rules
+	var suppressed: Dictionary = {}
+	var chord_waits: Dictionary = {}
+	if actor.node != null:
+		for id: StringName in actor.node.blocked_globals:
+			suppressed[id] = "masked_global"
+		for rule: Transition in actor.node.rules:
+			if rule.replace_global:
+				suppressed[rule.overrides_global] = "replaced_global"
+		for rule: Transition in rows:
+			if rule.chord_intent.is_empty() or rule.wait_steps == 0 or suppressed.has(rule.rule_id):
+				continue
+			var window := actor.behavior.find_window(rule.window_id)
+			if window == null or (actor.frame >= window.start_frame and actor.frame < window.end_frame):
+				for intent: StringName in [rule.intent,rule.chord_intent]:
+					chord_waits[intent] = maxi(chord_waits.get(intent,0), rule.wait_steps)
+	for resource: Resource in rows:
 		var rule := resource as Transition
-		var window: Track = actor.behavior.find_window(rule.window_id)
-		if actor.frame < window.start_frame or actor.frame >= window.end_frame:
+		if actor.graph != null and suppressed.has(rule.rule_id):
+			if trace_capacity > 0:
+				_detail(actor, "candidate", suppressed[rule.rule_id], rule)
 			continue
-		var input := _find_eligible_input(actor, rule, batch)
+		var window: Track = actor.behavior.find_window(rule.window_id)
+		if window != null and (actor.frame < window.start_frame or actor.frame >= window.end_frame):
+			if trace_capacity > 0:
+				_trace_unchecked(actor, rule, "window_closed")
+			continue
+		var input := _find_eligible_input(actor, rule, batch, chord_waits.get(rule.intent,0))
 		if input.is_empty():
 			continue
-		if actor.cooldowns.has(rule.rule_id) or not values.can_pay(actor.id, available, rule.cost):
-			if record_steps:
+		var cooling := actor.cooldowns.has(rule.rule_id)
+		var funded := not cooling and values.can_pay(actor.id, available, rule.cost)
+		if trace_capacity > 0:
+			_detail(actor, "condition", "budget", rule, input, {"available":available,"cost":rule.cost,"cooldown_remaining":actor.cooldowns.get(rule.rule_id,0),"passed":funded})
+		if not funded:
+			if record_steps or trace_capacity > 0:
 				var reason := "cooldown" if actor.cooldowns.has(rule.rule_id) else "insufficient_stamina"
 				_rejection(actor, rule, input, reason)
 			continue
-		if best == null or rule.priority > best.priority:
-			if record_steps and best != null:
+		if not rule.overrides_global.is_empty():
+			suppressed[rule.overrides_global] = "local_qualified"
+		if trace_capacity > 0:
+			_detail(actor, "candidate", "qualified", rule, input)
+		if best == null or rule.priority > best.priority or (rule.priority == best.priority and rule.order < best.order):
+			if (record_steps or trace_capacity > 0) and best != null:
 				_rejection(actor, best, matched, "lower_priority")
 			best = rule
 			matched = input
-		elif record_steps:
+		elif record_steps or trace_capacity > 0:
 			_rejection(actor, rule, input, "lower_priority")
 	return {} if best == null else {"rule": best, "input": matched}
 
 
 func _rejection(actor: Actor, rule: Transition, input: Dictionary, reason: String) -> void:
 	_note(actor, "request_rejected", rule.rule_id, {"reason": reason, "input_id": input.id})
+	if trace_capacity > 0:
+		var extra := {"segment":rule.required_hit, "input_state":"buffered"}
+		if reason == "required_hit":
+			extra["outcome"] = actor.segment_results.get(rule.required_hit, {"outcome":"whiff" if actor.observed_segments.has(rule.required_hit) else "unexecuted"})
+		_detail(actor, "candidate", reason, rule, input, extra)
 
 
-func _condition_failure(actor: Actor, rule: Transition, input: Dictionary, batch: Batch) -> String:
+func _condition_failure(actor: Actor, rule: Transition, input: Dictionary, batch: Batch, chord_wait: int) -> String:
+	if trace_capacity > 0 and rule.footing != 0:
+		_detail(actor,"condition","footing",rule,input,{"grounded":actor.grounded,"required":rule.footing})
 	if (rule.footing == 1 and not actor.grounded) or (rule.footing == 2 and actor.grounded):
 		return "footing"
-	if not rule.required_hit.is_empty() and not actor.hit_segments.has(rule.required_hit):
-		var landed := false
-		if batch != null:
+	if not rule.required_hit.is_empty():
+		var landed := actor.hit_segments.has(rule.required_hit)
+		if not landed and batch != null:
 			for item: Dictionary in batch.results:
-				if item.contact.source == actor.id and item.contact.segment == rule.required_hit and item.result.kind == "hit":
-					landed = true
-					break
+				if item.contact.source == actor.id and item.contact.segment == rule.required_hit:
+					if item.result.kind == "hit":
+						landed = true
+						break
+		if trace_capacity > 0:
+			_detail(actor,"condition","hit_check",rule,input,{"passed":landed,"outcome":actor.segment_results.get(rule.required_hit, {})})
 		if not landed:
 			return "required_hit"
 	if not rule.required_direction.is_empty():
@@ -290,20 +444,49 @@ func _condition_failure(actor: Actor, rule: Transition, input: Dictionary, batch
 		direction.y = 0
 		bearing.y = 0
 		var dot := direction.normalized().dot(bearing.normalized())
+		if trace_capacity > 0:
+			_detail(actor,"condition","direction_check",rule,input,{"dot":dot,"required":rule.required_direction,"at_decision":rule.direction_at_decision})
 		if (rule.required_direction == &"back" and dot > -0.5) or (rule.required_direction == &"forward" and dot < 0.5):
 			return "direction"
+	if rule.pair_with_entry and (actor.entry_press == 0 or actor.release_pairs.get(input.id, 0) != actor.entry_press):
+		return "different_press"
+	if not rule.chord_intent.is_empty() and _chord_input(actor, rule, input).is_empty():
+		return "chord_missing"
+	if rule.chord_intent.is_empty() and input.pressed and world_step - int(input.sampled_step) < maxi(chord_wait,rule.wait_steps):
+		return "chord_wait"
+	for descriptor: ExtensionRef in rule.extensions:
+		var context := _context(actor)
+		context["target"] = rule.target
+		context["input"] = input.duplicate(true)
+		var result: Dictionary = _extensions[descriptor.type_id].evaluate(context, descriptor.parameters.duplicate(true))
+		if trace_capacity > 0:
+			_detail(actor, "condition", String(descriptor.type_id), rule, input, {"result":result.duplicate(true)})
+		if not result.get("passed", false):
+			return "extension_condition"
 	return ""
 
 
-func _find_eligible_input(actor: Actor, rule: Transition, batch: Batch) -> Dictionary:
+func _find_eligible_input(actor: Actor, rule: Transition, batch: Batch, chord_wait: int) -> Dictionary:
+	var found := false
 	for input: Dictionary in actor.inputs:
 		if input.pressed == rule.on_release or input.intent != rule.intent:
 			continue
-		var unmet := _condition_failure(actor, rule, input, batch)
+		found = true
+		if trace_capacity > 0:
+			_detail(actor, "window", "open", rule, input)
+		var unmet := _condition_failure(actor, rule, input, batch, chord_wait)
 		if unmet.is_empty():
 			return input
-		if record_steps:
+		if record_steps or trace_capacity > 0:
 			_rejection(actor, rule, input, unmet)
+	if not found and trace_capacity > 0:
+		_detail(actor, "candidate", "input_missing", rule, {}, {"conditions":"not_evaluated"})
+	return {}
+
+func _chord_input(actor: Actor, rule: Transition, input: Dictionary) -> Dictionary:
+	for other: Dictionary in actor.inputs:
+		if other.pressed and other.intent == rule.chord_intent and absi(int(other.sampled_step) - int(input.sampled_step)) <= rule.chord_steps:
+			return other
 	return {}
 
 
@@ -313,7 +496,10 @@ func _run_frame(actor: Actor) -> void:
 		var effect := row as Track
 		if effect.kind == &"effect" and actor.frame >= effect.start_frame and actor.frame < effect.end_frame:
 			desired_effects[effect.signal_key()] = true
-	_note(actor, "frame", actor.behavior.behavior_id)
+	if record_steps and actor.node != null and actor.node.node_id != actor.behavior.behavior_id:
+		_note(actor, "frame", actor.behavior.behavior_id, {"node":actor.node.node_id})
+	else:
+		_note(actor, "frame", actor.behavior.behavior_id)
 	for resource: Resource in actor.behavior.tracks:
 		var track := resource as Track
 		var active := actor.frame >= track.start_frame and actor.frame < track.end_frame
@@ -321,12 +507,19 @@ func _run_frame(actor: Actor) -> void:
 			&"event":
 				if actor.frame == track.start_frame:
 					_note(actor, "event", track.signal_key())
+					if track.extension != null:
+						_script_event(actor, track)
 			&"attack":
 				if active:
 					actor.attack_segments[track.track_id] = true
 					actor.observed_segments[track.track_id] = true
 					_note(actor, "attack", track.track_id)
 			&"effect":
+				if track.extension != null:
+					if active:
+						_begin_extension(actor, track)
+					else:
+						_end_extension(actor, track)
 				var key := track.signal_key()
 				if active and not actor.effects.has(key):
 					actor.effects[key] = true
@@ -347,20 +540,40 @@ func _end_request(actor: Actor, batch: Batch) -> Dictionary:
 				"impact":contact.get("impact_velocity",Vector3.ZERO)}
 	if actor.frozen_this_step:
 		return forced
-	if forced.is_empty() and actor.just_landed and not actor.behavior.landing_behavior.is_empty():
-		forced = {"reason": "landing", "target": actor.behavior.landing_behavior}
+	var landing: StringName = actor.node.landing_target if actor.node != null else actor.behavior.landing_behavior
+	if forced.is_empty() and actor.just_landed and not landing.is_empty():
+		forced = {"reason": "landing", "target": landing}
+	var candidate: Dictionary = {}
 	if not actor.started_this_step and not actor.behavior.free_action:
 		var available: int = values.stamina(actor.id) - batch.spent.get(actor.id, 0)
-		var candidate := _choose_rule(actor, available, batch)
+		candidate = _choose_rule(actor, available, batch)
+	var script_winner: Dictionary = {}
+	for request: Dictionary in actor.script_requests:
+		if not forced.is_empty():
+			_detail(actor, "script", forced.reason, null, {}, request)
+			continue
 		if not candidate.is_empty():
-			if forced.is_empty():
-				return {"reason": "active", "candidate": candidate}
-			if record_steps:
-				_rejection(actor, candidate.rule, candidate.input, forced.reason)
+			var rule: Transition = candidate.rule
+			if not _request_before(request.priority, request.order, rule.priority, rule.order):
+				_detail(actor, "script", "lower_priority", null, {}, request)
+				continue
+		if script_winner.is_empty() or _request_before(request.priority, request.order, script_winner.priority, script_winner.order):
+			if not script_winner.is_empty():
+				_detail(actor, "script", "lower_priority", null, {}, script_winner)
+			script_winner = request
+		else:
+			_detail(actor, "script", "lower_priority", null, {}, request)
+	if not candidate.is_empty():
+		if forced.is_empty() and script_winner.is_empty():
+			return {"reason":"active", "candidate":candidate}
+		if record_steps or trace_capacity > 0:
+			_rejection(actor, candidate.rule, candidate.input, forced.get("reason","lower_priority"))
 	if not forced.is_empty():
 		return forced
+	if not script_winner.is_empty():
+		return {"reason":"script", "target":script_winner.target, "source_track":script_winner.track}
 	if actor.frame + 1 >= actor.behavior.frame_count and not actor.behavior.loop:
-		return {"reason": "natural_end", "target": actor.behavior.end_behavior}
+		return {"reason": "natural_end", "target": actor.node.end_target if actor.node != null else actor.behavior.end_behavior}
 	return {}
 
 
@@ -413,6 +626,8 @@ func _finish_actor(actor: Actor, request: Dictionary) -> void:
 		if not impulse.is_zero_approx():
 			impact_step.call(actor.id,impulse)
 	actor.defeated = reason == "death"
+	if trace_capacity > 0:
+		_detail(actor, "commit", reason, null, {}, {"target":request.target, "track":request.get("source_track",&"")})
 	_switch(actor, request.target, reason, reason)
 
 
@@ -426,7 +641,21 @@ func _commit_rule(actor: Actor, candidate: Dictionary, reason: String) -> void:
 	if rule.cooldown_steps > 0:
 		actor.cooldowns[rule.rule_id] = rule.cooldown_steps
 		actor.new_cooldowns[rule.rule_id] = true
+	if trace_capacity > 0:
+		_detail(actor, "commit", reason, rule, input, {"cost":rule.cost, "cooldown":rule.cooldown_steps,
+				"stamina_after":values.stamina(actor.id)})
 	actor.inputs.erase(input)
+	actor.release_pairs.erase(input.id)
+	if trace_capacity > 0:
+		_detail(actor, "input", "consumed", rule, input)
+	if not rule.chord_intent.is_empty():
+		var second := _chord_input(actor, rule, input)
+		actor.inputs.erase(second)
+		_note(actor, "input_consume", second.intent, {"input_id":second.id,"rule":rule.rule_id})
+		if trace_capacity > 0:
+			_detail(actor, "input", "consumed", rule, second, {"partner":input.id})
+		if rule.consume_same_batch:
+			_clear_same_batch(actor, second)
 	if record_steps:
 		_note(actor, "input_consume", input.intent, {"input_id": input.id, "rule": rule.rule_id})
 	# A committed transition clears redundant same-intent presses sampled during
@@ -434,6 +663,8 @@ func _commit_rule(actor: Actor, candidate: Dictionary, reason: String) -> void:
 	if rule.consume_same_batch:
 		_clear_same_batch(actor, input)
 	_switch(actor, rule.target, rule.rule_id, reason)
+	if actor.node != null and input.pressed:
+		actor.entry_press = int(input.id)
 	if actor.behavior.motion_uses_input:
 		var direction: Vector3 = input.get("world_direction", Vector3.ZERO)
 		actor.execution_move_direction = Vector3(direction.x, 0.0, direction.z).normalized()
@@ -447,6 +678,8 @@ func _clear_same_batch(actor: Actor, input: Dictionary) -> void:
 		var other: Dictionary = actor.inputs[index]
 		if other.pressed and other.intent == input.intent and other.source_execution == actor.execution:
 			actor.inputs.remove_at(index)
+			if trace_capacity > 0:
+				_detail(actor, "input", "same_batch", null, other)
 			if record_steps:
 				_note(actor, "input_invalid", other.intent, {"input_id": other.id, "reason": "same_batch"})
 
@@ -457,6 +690,9 @@ func _discard_interrupted(actor: Actor) -> void:
 		if retain_on_interrupt.has(input.intent):
 			continue
 		actor.inputs.remove_at(index)
+		actor.release_pairs.erase(input.id)
+		if trace_capacity > 0:
+			_detail(actor, "input", "interrupted", null, input)
 		if record_steps:
 			_note(actor, "input_invalid", input.intent, {"input_id": input.id, "reason": "interrupted"})
 
@@ -487,6 +723,8 @@ func _finish_segments(actor: Actor, exiting: bool) -> void:
 
 
 func _release_effects(actor: Actor) -> void:
+	for track: Track in actor.extension_tokens.keys():
+		_end_extension(actor, track)
 	if record_steps:
 		for effect: StringName in actor.effects:
 			_note(actor, "effect_exit", effect)
@@ -494,13 +732,19 @@ func _release_effects(actor: Actor) -> void:
 
 
 func _enter(actor: Actor, target: StringName, record_entry: bool = true) -> void:
-	actor.begin_behavior(_definitions[target])
+	if actor.graph != null:
+		actor.node = actor.graph.node_for(target)
+		actor.begin_behavior(actor.node.definition)
+	else:
+		actor.begin_behavior(_definitions[target])
 	if record_entry:
 		_note(actor, "enter", target)
 	for resource: Resource in actor.behavior.tracks:
 		var track := resource as Track
 		if track.kind == &"effect" and track.on_enter:
 			actor.effects[track.signal_key()] = true
+			if track.extension != null:
+				_begin_extension(actor, track)
 			if record_entry:
 				_note(actor, "effect_enter", track.signal_key())
 
@@ -511,6 +755,9 @@ func _age(actor: Actor) -> void:
 		input.remaining -= 1
 		if input.remaining == 0:
 			actor.inputs.remove_at(index)
+			actor.release_pairs.erase(input.id)
+			if trace_capacity > 0:
+				_detail(actor, "input", "expired", null, input)
 			if record_steps:
 				_note(actor, "input_expire", input.intent, {"input_id": input.id})
 	for rule_id: StringName in actor.cooldowns.keys():
@@ -528,3 +775,79 @@ func _note(actor: Actor, kind: String, id: StringName, extra: Dictionary = NO_DE
 			"execution": actor.execution, "frame": actor.frame}
 	entry.merge(extra)
 	_events.append(entry)
+
+
+func _has_target(actor: Actor, target: StringName) -> bool:
+	return actor.graph.node_for(target) != null if actor.graph != null else _definitions.has(target)
+
+
+static func _request_before(priority: int, order: int, other_priority: int, other_order: int) -> bool:
+	return priority > other_priority or (priority == other_priority and order < other_order)
+
+
+func _context(actor: Actor) -> Dictionary:
+	var positions: Dictionary = {}
+	for id: StringName in _actors:
+		positions[id] = _actors[id].position
+	return {"actor":actor.id, "position":actor.position, "positions":positions, "world_step":world_step,
+			"execution":actor.execution, "frame":actor.frame, "source":node_for(actor.id), "target":&""}
+
+
+func _script_event(actor: Actor, track: Track) -> void:
+	var descriptor := track.extension as ExtensionRef
+	var context := _context(actor)
+	context["track"] = track.track_id
+	var request: Dictionary = _extensions[descriptor.type_id].on_event(context, descriptor.parameters.duplicate(true))
+	if request.is_empty():
+		return
+	var target := StringName(request.get("target", &""))
+	if not _has_target(actor, target):
+		_detail(actor, "script", "invalid_target", null, {}, {"target":target, "track":track.track_id})
+		return
+	var candidate := {"target":target, "priority":int(request.get("priority",0)), "order":int(request.get("order",0)), "track":track.track_id}
+	actor.script_requests.append(candidate)
+	_detail(actor, "script", "requested", null, {}, candidate)
+
+
+func _begin_extension(actor: Actor, track: Track) -> void:
+	if actor.extension_tokens.has(track):
+		return
+	var descriptor := track.extension as ExtensionRef
+	var context := _context(actor)
+	context["track"] = track.track_id
+	actor.extension_tokens[track] = _extensions[descriptor.type_id].on_begin(context, descriptor.parameters.duplicate(true))
+	_detail(actor, "effect", "begin", null, {}, {"track":track.track_id, "extension":descriptor.type_id})
+
+
+func _end_extension(actor: Actor, track: Track) -> void:
+	if not actor.extension_tokens.has(track):
+		return
+	var descriptor := track.extension as ExtensionRef
+	var context := _context(actor)
+	context["track"] = track.track_id
+	var token: Variant = actor.extension_tokens[track]
+	actor.extension_tokens.erase(track)
+	_extensions[descriptor.type_id].on_end(context, descriptor.parameters.duplicate(true), token)
+	_detail(actor, "effect", "end", null, {}, {"track":track.track_id, "extension":descriptor.type_id})
+
+
+func _trace_unchecked(actor: Actor, rule: Transition, reason: String) -> void:
+	var found := false
+	for input: Dictionary in actor.inputs:
+		if input.intent == rule.intent and input.pressed != rule.on_release:
+			_detail(actor, "window", reason, rule, input, {"conditions":"not_evaluated", "input_state":"buffered"})
+			found = true
+	if not found:
+		_detail(actor, "window", reason, rule, {}, {"conditions":"not_evaluated"})
+
+
+func _detail(actor: Actor, phase: String, reason: String, rule: Transition = null, input: Dictionary = {}, extra: Dictionary = {}) -> void:
+	if trace_capacity <= 0:
+		return
+	var row := {"world_step":world_step, "actor":actor.id, "phase":phase, "reason":reason,
+			"execution":actor.execution, "frame":actor.frame, "source":node_for(actor.id), "revision":actor.revision, "stage":_decision_stage,
+			"target":rule.target if rule else &"", "rule":rule.rule_id if rule else &"", "window":rule.window_id if rule else &"",
+			"input_sequence":input.get("id", 0), "sampled_step":input.get("sampled_step", 0), "input_order":input.get("order",-1),
+			"intent":input.get("intent", rule.intent if rule else &""), "segment":rule.required_hit if rule else &""}
+	row.merge(extra, true)
+	_trace.append(row)

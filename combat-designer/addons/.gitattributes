@@ -5,3 +5,9 @@ combat_designer/editor/timeline_document.gd -text !eol
 combat_designer/spatial/arena_space.gd -text !eol
 combat_designer/spatial/attack_region.gd -text !eol
 combat_designer/world.gd -text !eol
+combat_designer/behavior_graph.gd -text !eol
+combat_designer/behavior_node.gd -text !eol
+combat_designer/character_config.gd -text !eol
+combat_designer/extension_ref.gd -text !eol
+combat_designer/extension_type.gd -text !eol
+combat_designer/rule_trace.gd -text !eol

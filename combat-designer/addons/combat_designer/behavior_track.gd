@@ -11,6 +11,7 @@ extends Resource
 @export var end_frame: int = 1
 @export var on_enter: bool = false
 @export var regions: Array[Resource] = []
+@export var extension: Resource
 
 
 func signal_key() -> StringName:
