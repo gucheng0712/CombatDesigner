@@ -85,10 +85,24 @@ func _click(control:Control) -> void:
 	_mouse(pos,false)
 	await _step()
 
-func _button(title:String) -> Button:
+func _button(key:String) -> Button:
 	for node:Node in work.find_children("*","Button",true,false):
-		if node is Button and node.text == title and node.is_visible_in_tree(): return node
+		if node is Button and node.is_visible_in_tree() and (node.name == key or node.text == key): return node
 	return null
+
+func _add_track(kind_id:int) -> void:
+	var btn:Button = work.add_track_menu
+	await _click(btn)
+	var popup:PopupMenu = work._add_track_popup
+	popup.id_pressed.emit(kind_id)
+	popup.hide()
+	await _step()
+
+func _is_saved(text:String) -> bool:
+	return text.begins_with("Saved") or text.begins_with("已保存")
+
+func _is_blocked(text:String) -> bool:
+	return text.contains("Fix") or text.contains("修复")
 
 func _drag(first:int,last:int,row:int,trim:bool=true) -> void:
 	var lanes:Control = work.lanes
@@ -139,7 +153,7 @@ func _cancel_drags() -> void:
 	var original:Resource = load(other)
 	var other_bounds:Array = [original.tracks[0].start_frame, original.tracks[0].end_frame]
 	await _drag(37,38,_row())
-	await _click(_button("撤销"))
+	await _click(_button("UndoButton"))
 	var history:UndoRedo = work.history.get_history_undo_redo(work.history.get_object_history_id(work.doc))
 	var before := _history_state(history)
 	var stamp_before:int = work.stamp
@@ -172,7 +186,7 @@ func _cancel_drags() -> void:
 		_check(action + ": no new document transaction",work.stamp,stamp_before)
 	_check("original file unchanged",FileAccess.get_sha256(PATH),first_hash)
 	_check("other file unchanged",FileAccess.get_sha256(other),other_hash)
-	await _click(_button("重做"))
+	await _click(_button("RedoButton"))
 	_check("the previous redo still performs its original edit",_start(),38)
 	_finish(1 if failed else 0)
 
@@ -205,66 +219,69 @@ func _number(control:SpinBox, text:String) -> void:
 	get_viewport().push_input(enter,true)
 	await _step()
 
-func _axis(title:String, axis:int) -> SpinBox:
+func _axis(key:String, axis:int) -> SpinBox:
+	var vec:Node = work.fields.form.find_child("Vec_" + key, true, false)
+	if vec != null and axis < vec.get_child_count():
+		return vec.get_child(axis) as SpinBox
 	for n:Node in work.fields.form.get_children():
-		if n is Label and n.text.begins_with(title):
+		if n is Label and n.text.begins_with(key):
 			return work.fields.form.get_child(n.get_index()+1).get_child(axis) as SpinBox
 	return null
 
 func _forms() -> void:
 	await _drag(0,18,0,false)
 	await _tab(1)
-	await _number(_axis("局部偏移",1),"3.96")
+	await _number(_axis("offset",1),"3.96")
 	_check("edit attack sphere Y through inspector",snappedf(work.doc.draft.tracks[0].regions[0].offset.y,0.01),3.96)
 	await _click(work.save_button)
-	_check("numeric edit saved",work.status.text.contains("已保存"),true)
+	_check("numeric edit saved",_is_saved(work.status.text),true)
 	_save_copy("high-attack")
-	await _click(_button("撤销"))
+	await _click(_button("UndoButton"))
 	await _click(work.save_button)
 	_check("undo attack sphere Y",snappedf(work.doc.draft.tracks[0].regions[0].offset.y,0.01),0.96)
 	var count:int = work.doc.draft.tracks[0].regions.size()
-	work.fields.scroll.ensure_control_visible(_button("新增球区"))
-	await _click(_button("新增球区"))
+	work.fields.scroll.ensure_control_visible(_button("AddRegionButton"))
+	await _click(_button("AddRegionButton"))
 	_check("create second owned sphere",work.doc.draft.tracks[0].regions.size(),count+1)
-	await _click(_button("删除球区"))
+	await _click(_button("DeleteRegionButton"))
 	_check("remove selected sphere",work.doc.draft.tracks[0].regions.size(),count)
 	await _open(HURT)
-	await _number(_axis("局部偏移",1),"3.9")
+	await _number(_axis("offset",1),"3.9")
 	_check("edit target-owned torso Y",snappedf(work.doc.draft.offset.y,0.1),3.9)
 	await _click(work.save_button)
 	DirAccess.copy_absolute(ProjectSettings.globalize_path(HURT),output.path_join("high-target.tres"))
-	await _click(_button("撤销"))
+	await _click(_button("UndoButton"))
 	await _click(work.save_button)
 	_check("undo target torso Y",snappedf(work.doc.draft.offset.y,0.1),0.9)
 	var dodge := "res://samples/phase2/actions/dodge.tres"
 	await _open(dodge)
 	await _tab(2)
-	work.fields.scroll.ensure_control_visible(_button("新增线性关键点"))
-	await _click(_button("新增线性关键点"))
+	work.fields.scroll.ensure_control_visible(_button("AddCurvePointButton"))
+	await _click(_button("AddCurvePointButton"))
 	_check("create midpoint",work.doc.draft.motion_curve.point_count,3)
-	var keys:Array = work.fields.form.find_children("*","Button",true,false).filter(func(n:Node)->bool: return n is Button and n.text == "移除")
-	await _number(keys[1].get_parent().get_child(1),"0.25")
+	var mid_row:Node = work.fields.form.find_child("CurvePointRow_1", true, false)
+	await _number(mid_row.get_child(1),"0.25")
 	_check("edit midpoint Y through inspector",float(work.doc.draft.motion_curve.sample(0.5)),0.25)
 	await _click(work.save_button)
 	DirAccess.copy_absolute(ProjectSettings.globalize_path(dodge),output.path_join("dodge-midpoint.tres"))
-	await _click(_button("撤销"))
-	await _click(_button("撤销"))
+	await _click(_button("UndoButton"))
+	await _click(_button("UndoButton"))
 	_check("undo curve changes",work.doc.draft.motion_curve.point_count,2)
-	await _click(_button("+ 事件"))
+	await _add_track(0)
 	_check("create event from toolbar",str(work.doc.draft.tracks[work.selection].kind),"event")
 	var event_id:String = work.doc.draft.tracks[work.selection].track_id
 	await _drag(0,2,work.selection)
 	_check("event follows integer body drag",work.doc.draft.tracks[work.selection].start_frame,2)
 	_check("event is exactly one frame",work.doc.draft.tracks[work.selection].end_frame,3)
-	await _click(_button("上移"))
+	await _click(_button("MoveUpButton"))
 	_check("reorder preserves ID",str(work.doc.draft.tracks[0].track_id),event_id)
-	await _click(_button("删除轨道"))
-	await _click(_button("撤销"))
+	await _click(_button("DeleteTrackButton"))
+	await _click(_button("UndoButton"))
 	_check("undo deletes preserves event ID",str(work.doc.draft.tracks[0].track_id),event_id)
 	_finish()
 
 func _new_from_dialog(fork:bool,id:String,path:String) -> void:
-	await _click(_button("独立副本…" if fork else "新建…"))
+	await _click(_button("ForkButton" if fork else "NewButton"))
 	_check("identity dialog visible for "+id,work.identity.visible,true)
 	work.name_field.text = id
 	work.identity.get_ok_button().pressed.emit()
@@ -285,10 +302,10 @@ func _files() -> void:
 	var fresh := "res://samples/phase2/actions/playable/calibration.tres"
 	await _new_from_dialog(false,"calibration",fresh)
 	_check("blank start length",work.doc.draft.frame_count,40)
-	await _click(_button("+ 效果"))
+	await _add_track(2)
 	_check("new behavior can author effects",str(work.doc.draft.tracks[0].kind),"effect")
 	await _click(work.save_button)
-	await _click(_button("重新载入"))
+	await _click(_button("ReloadButton"))
 	_check("reload from saved file",str(work.doc.draft.tracks[0].kind),"effect")
 	await _open(PATH)
 	_check("original resource retains own ID",str(work.doc.draft.behavior_id),"light_attack")
@@ -296,6 +313,7 @@ func _files() -> void:
 	_finish()
 
 func _run() -> void:
+	await get_tree().process_frame
 	get_window().mode = Window.MODE_WINDOWED
 	get_window().size = Vector2i(1480,900)
 	await _step(1.0)
@@ -347,12 +365,12 @@ func _run() -> void:
 	await _drag(37,41,_row())
 	_check("drag left endpoint",_start(),41)
 	_check("one editor action",work.stamp,1)
-	await _click(_button("撤销"))
+	await _click(_button("UndoButton"))
 	_check("undo drag",_start(),37)
-	await _click(_button("重做"))
+	await _click(_button("RedoButton"))
 	_check("redo drag",_start(),41)
 	await _click(work.save_button)
-	_check("saved via toolbar",work.status.text.begins_with("已保存"),true)
+	_check("saved via toolbar",_is_saved(work.status.text),true)
 	_save_copy("variant")
 	_shot("saved.png")
 	if mode == "edit":
@@ -361,19 +379,19 @@ func _run() -> void:
 		EditorInterface.stop_playing_scene()
 		work.get_parent().make_visible()
 		await _step()
-	await _click(_button("撤销"))
+	await _click(_button("UndoButton"))
 	_check("undo after save",_start(),37)
 	await _click(work.save_button)
 	_save_copy("restored")
 	_shot("restored.png")
 	if mode == "edit":
-		await _click(_button("重做"))
+		await _click(_button("RedoButton"))
 		await _click(work.save_button)
-		await _click(_button("删除轨道"))
+		await _click(_button("DeleteTrackButton"))
 		_check("deleted selected window",_start(),-1)
 		_check("both consumers diagnosed",work.issues.filter(func(d:Dictionary)->bool: return str(d.rule_id) in ["follow","finisher"]).size(),2)
 		await _click(work.save_button)
-		_check("error prevents save",work.status.text.contains("修复"),true)
+		_check("error prevents save",_is_blocked(work.status.text),true)
 		await _click(work.test_button)
 		_check("error prevents play",EditorInterface.is_playing_scene(),false)
 		var pos:Vector2 = work.diagnostics.get_global_rect().position + Vector2(25,11)
@@ -381,11 +399,11 @@ func _run() -> void:
 		_mouse(pos,false)
 		await _step()
 		_shot("diagnostics.png")
-		await _click(_button("撤销"))
+		await _click(_button("UndoButton"))
 		_check("undo deletion keeps id",_start(),41)
-		await _click(_button("重做"))
+		await _click(_button("RedoButton"))
 		_check("redo deletion",_start(),-1)
-		await _click(_button("撤销"))
+		await _click(_button("UndoButton"))
 		await _click(work.save_button)
 		await _open(HURT)
 		_check("target-owned body selection",work.doc.path,HURT)
