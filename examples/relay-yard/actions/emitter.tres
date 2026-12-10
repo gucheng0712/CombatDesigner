@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+
+[sub_resource type="Resource" id="pulse"]
+script = ExtResource("track")
+track_id = &"pulse"
+kind = &"attack"
+start_frame = 0
+end_frame = 6
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"emitter"
+frame_count = 6
+end_behavior = &"emitter"
+tracks = Array[Resource]([SubResource("pulse")])

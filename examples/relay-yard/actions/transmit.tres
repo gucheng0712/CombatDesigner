@@ -1,0 +1,25 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/extension_ref.gd" id="ext"]
+
+[sub_resource type="Resource" id="ext_notify"]
+script = ExtResource("ext")
+type_id = &"relay_request"
+parameters = {"target": "ack", "priority": 15, "order": 1}
+
+[sub_resource type="Resource" id="notify"]
+script = ExtResource("track")
+track_id = &"notify"
+kind = &"event"
+start_frame = 2
+end_frame = 3
+extension = SubResource("ext_notify")
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"transmit"
+frame_count = 9
+end_behavior = &"standby"
+tracks = Array[Resource]([SubResource("notify")])

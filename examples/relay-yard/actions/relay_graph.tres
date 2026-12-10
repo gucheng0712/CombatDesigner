@@ -1,0 +1,95 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_graph.gd" id="graph"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_node.gd" id="node"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_transition.gd" id="rule"]
+[ext_resource type="Resource" path="res://actions/standby.tres" id="act_standby"]
+[ext_resource type="Script" path="res://addons/combat_designer/extension_ref.gd" id="ext"]
+[ext_resource type="Resource" path="res://actions/scan.tres" id="act_scan"]
+[ext_resource type="Resource" path="res://actions/transmit.tres" id="act_transmit"]
+[ext_resource type="Resource" path="res://actions/ack.tres" id="act_ack"]
+[ext_resource type="Resource" path="res://actions/recoil.tres" id="act_recoil"]
+[ext_resource type="Resource" path="res://actions/shutdown.tres" id="act_shutdown"]
+[ext_resource type="Resource" path="res://actions/emitter.tres" id="act_emitter"]
+
+[sub_resource type="Resource" id="ext_scan_link"]
+script = ExtResource("ext")
+type_id = &"target_distance"
+parameters = {"target_actor": "beacon", "maximum": 3.0}
+
+[sub_resource type="Resource" id="scan_link"]
+script = ExtResource("rule")
+rule_id = &"scan_link"
+intent = &"signal"
+window_id = &"use"
+target = &"scan"
+priority = 10
+extensions = Array[Resource]([SubResource("ext_scan_link")])
+
+[sub_resource type="Resource" id="node_standby"]
+script = ExtResource("node")
+node_id = &"standby"
+display_name = "standby"
+definition = ExtResource("act_standby")
+rules = Array[Resource]([SubResource("scan_link")])
+
+[sub_resource type="Resource" id="ext_send_link"]
+script = ExtResource("ext")
+type_id = &"target_distance"
+parameters = {"target_actor": "beacon", "maximum": 1.0}
+
+[sub_resource type="Resource" id="send_link"]
+script = ExtResource("rule")
+rule_id = &"send_link"
+intent = &"confirm"
+window_id = &"reach"
+target = &"transmit"
+priority = 10
+extensions = Array[Resource]([SubResource("ext_send_link")])
+
+[sub_resource type="Resource" id="node_scan"]
+script = ExtResource("node")
+node_id = &"scan"
+display_name = "scan"
+definition = ExtResource("act_scan")
+end_target = &"standby"
+rules = Array[Resource]([SubResource("send_link")])
+
+[sub_resource type="Resource" id="node_transmit"]
+script = ExtResource("node")
+node_id = &"transmit"
+display_name = "transmit"
+definition = ExtResource("act_transmit")
+end_target = &"standby"
+
+[sub_resource type="Resource" id="node_ack"]
+script = ExtResource("node")
+node_id = &"ack"
+display_name = "ack"
+definition = ExtResource("act_ack")
+end_target = &"standby"
+
+[sub_resource type="Resource" id="node_recoil"]
+script = ExtResource("node")
+node_id = &"recoil"
+display_name = "recoil"
+definition = ExtResource("act_recoil")
+end_target = &"standby"
+
+[sub_resource type="Resource" id="node_shutdown"]
+script = ExtResource("node")
+node_id = &"shutdown"
+display_name = "shutdown"
+definition = ExtResource("act_shutdown")
+
+[sub_resource type="Resource" id="node_emitter"]
+script = ExtResource("node")
+node_id = &"emitter"
+display_name = "emitter"
+definition = ExtResource("act_emitter")
+end_target = &"emitter"
+
+[resource]
+script = ExtResource("graph")
+graph_id = &"relay_graph"
+nodes = Array[Resource]([SubResource("node_standby"), SubResource("node_scan"), SubResource("node_transmit"), SubResource("node_ack"), SubResource("node_recoil"), SubResource("node_shutdown"), SubResource("node_emitter")])

@@ -1,0 +1,25 @@
+; Independent Godot host for the CombatDesigner plugin.
+config_version=5
+
+[application]
+config/name="Relay Yard · 中继站"
+run/main_scene="res://relay_yard.tscn"
+config/features=PackedStringArray("4.8", "GL Compatibility")
+
+[combat_designer]
+authoring/graph="res://actions/relay_graph.tres"
+authoring/test_scene="res://relay_yard.tscn"
+authoring/character="res://actions/courier.tres"
+authoring/extensions={"target_distance": "res://extensions/target_distance.gd", "relay_request": "res://extensions/relay_request.gd", "relay_marker": "res://extensions/relay_marker.gd"}
+
+[display]
+window/size/viewport_width=820
+window/size/viewport_height=460
+window/stretch/mode="canvas_items"
+
+[editor_plugins]
+enabled=PackedStringArray("res://addons/combat_designer/editor/plugin.cfg")
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.045, 0.085, 0.105, 1)

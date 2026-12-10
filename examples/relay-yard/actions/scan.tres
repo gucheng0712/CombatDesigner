@@ -1,0 +1,45 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/extension_ref.gd" id="ext"]
+
+[sub_resource type="Resource" id="reach"]
+script = ExtResource("track")
+track_id = &"reach"
+kind = &"window"
+start_frame = 0
+end_frame = 10
+
+[sub_resource type="Resource" id="ext_carry"]
+script = ExtResource("ext")
+type_id = &"relay_marker"
+parameters = {"label": "pulse"}
+
+[sub_resource type="Resource" id="carry"]
+script = ExtResource("track")
+track_id = &"carry"
+kind = &"effect"
+start_frame = 0
+end_frame = 10
+extension = SubResource("ext_carry")
+
+[sub_resource type="Resource" id="ext_backup"]
+script = ExtResource("ext")
+type_id = &"relay_marker"
+parameters = {"label": "pulse"}
+
+[sub_resource type="Resource" id="backup"]
+script = ExtResource("track")
+track_id = &"backup"
+kind = &"effect"
+start_frame = 0
+end_frame = 8
+extension = SubResource("ext_backup")
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"scan"
+frame_count = 10
+end_behavior = &"standby"
+tracks = Array[Resource]([SubResource("reach"), SubResource("carry"), SubResource("backup")])

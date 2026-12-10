@@ -8,3 +8,13 @@ tools/phase2_device_windows.py -text !eol
 tools/phase3/package_editor_project.py -text !eol
 tools/phase3/project_probe.gd -text !eol
 tools/phase3/verify_plain_launch.py -text !eol
+# Preserve the sources recorded in the archived relay example.
+examples/relay-yard/** text=auto eol=lf
+examples/relay-yard/README.md -text !eol
+examples/relay-yard/extensions/relay_marker.gd -text !eol
+examples/relay-yard/extensions/relay_request.gd -text !eol
+examples/relay-yard/extensions/target_distance.gd -text !eol
+examples/relay-yard/project.godot -text !eol
+examples/relay-yard/relay_yard.gd -text !eol
+examples/relay-yard/relay_yard.tscn -text !eol
+examples/relay-yard/verify/relay_check.gd -text !eol
