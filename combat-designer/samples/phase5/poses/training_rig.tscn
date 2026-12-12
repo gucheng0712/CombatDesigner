@@ -1,0 +1,42 @@
+[gd_scene format=3]
+
+[sub_resource type="Animation" id="Swing"]
+resource_name = "Swing"
+length = 1.0
+tracks/0/type = "position_3d"
+tracks/0/path = NodePath("Skeleton:Motion")
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 1, 1, 2, 0, 0)
+tracks/1/type = "rotation_3d"
+tracks/1/path = NodePath("Skeleton:Wrist")
+tracks/1/keys = PackedFloat32Array(0, 1, 0, -0.573576, 0, 0.819152, 1, 1, 0, 0.573576, 0, 0.819152)
+
+[sub_resource type="Animation" id="Rest"]
+resource_name = "Rest"
+length = 1.0
+tracks/0/type = "position_3d"
+tracks/0/path = NodePath("Skeleton:Wrist")
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 1, 0, 1, 1, 0, 1, 0)
+
+[sub_resource type="AnimationLibrary" id="Library"]
+_data = {&"Swing": SubResource("Swing"), &"Rest": SubResource("Rest")}
+
+[node name="TrainingRig" type="Node3D"]
+
+[node name="Skeleton" type="Skeleton3D" parent="."]
+bones/0/name = "Motion"
+bones/0/parent = -1
+bones/0/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0)
+bones/0/enabled = true
+bones/0/position = Vector3(0, 0, 0)
+bones/0/rotation = Quaternion(0, 0, 0, 1)
+bones/0/scale = Vector3(1, 1, 1)
+bones/1/name = "Wrist"
+bones/1/parent = 0
+bones/1/rest = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+bones/1/enabled = true
+bones/1/position = Vector3(0, 1, 0)
+bones/1/rotation = Quaternion(0, 0, 0, 1)
+bones/1/scale = Vector3(1, 1, 1)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="."]
+libraries/ = SubResource("Library")

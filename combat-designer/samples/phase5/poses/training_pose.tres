@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CDPoseRig" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/pose_rig.gd" id="1"]
+[ext_resource type="PackedScene" path="res://samples/phase5/poses/training_rig.tscn" id="2"]
+
+[resource]
+script = ExtResource("1")
+model = ExtResource("2")
+skeleton_path = NodePath("Skeleton")
+player_path = NodePath("AnimationPlayer")
+sockets = Dictionary[StringName, StringName]({&"weapon_hand": &"Wrist"})
+motion_root_bone = &"Motion"
+default_clip = &"Rest"

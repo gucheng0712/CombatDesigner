@@ -1,0 +1,14 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" load_steps=3 format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="1"]
+[ext_resource type="Animation" path="res://samples/phase5/motion/stride.tres" id="2"]
+
+[resource]
+script = ExtResource("1")
+behavior_id = &"stride_root"
+animation_clip = &"Stride"
+end_behavior = &"stride_root"
+frame_count = 40
+motion_source = 1
+root_animation = ExtResource("2")
+root_track = NodePath("Root:Origin")

@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="CDPoseRig" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/pose_rig.gd" id="1"]
+[ext_resource type="PackedScene" path="res://samples/phase2/motion/knight.glb" id="2"]
+[ext_resource type="Script" path="res://samples/phase2/knight_clips.gd" id="3"]
+
+[resource]
+script = ExtResource("1")
+model = ExtResource("2")
+skeleton_path = NodePath("Rig/Skeleton3D")
+player_path = NodePath("AnimationPlayer")
+model_to_actor = Transform3D(-0.72, 0, 0, 0, 0.72, 0, 0, 0, -0.72, 0, 0, 0)
+sockets = Dictionary[StringName, StringName]({&"weapon_hand": &"handslot.r", &"shield_hand": &"handslot.l"})
+motion_root_bone = &"root"
+default_clip = &"Idle"
+profile_resolver = ExtResource("3")
