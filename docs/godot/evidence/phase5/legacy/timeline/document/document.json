@@ -1,0 +1,191 @@
+{
+	"checks": [
+		{
+			"case": "open_without_writes",
+			"details": "53443ca68c7090bec0e169f964ed6f1edf5bd624512bf8826c74b1af64a3662e",
+			"passed": true
+		},
+		{
+			"case": "rename_and_reorder_keep_references",
+			"details": [],
+			"passed": true
+		},
+		{
+			"case": "independent_ids_and_internal_links",
+			"details": {
+				"behavior": "separate_cut",
+				"external_target": "light_follow",
+				"window": "separate_cut_follow_window"
+			},
+			"passed": true
+		},
+		{
+			"case": "copied_event_retains_gameplay_key",
+			"details": [
+				"separate_cut_swing",
+				"swing"
+			],
+			"passed": true
+		},
+		{
+			"case": "independent_save",
+			"details": "",
+			"passed": true
+		},
+		{
+			"case": "reopen_deep_resource",
+			"details": [],
+			"passed": true
+		},
+		{
+			"case": "two_dangling_rules_block_save_and_test",
+			"details": [
+				{
+					"behavior_id": "light_attack",
+					"field": "follow.window_id",
+					"message": "找不到窗口 follow_window",
+					"resource": "user://phase3-authoring-41632-217662/light.tres",
+					"rule_id": "follow",
+					"severity": "error",
+					"track_id": "follow_window"
+				},
+				{
+					"behavior_id": "light_attack",
+					"field": "finisher.window_id",
+					"message": "找不到窗口 follow_window",
+					"resource": "user://phase3-authoring-41632-217662/light.tres",
+					"rule_id": "finisher",
+					"severity": "error",
+					"track_id": "follow_window"
+				}
+			],
+			"passed": true
+		},
+		{
+			"case": "atomic_undo_redo_and_restore",
+			"details": [],
+			"passed": true
+		},
+		{
+			"case": "restore_original_bytes_and_comments",
+			"details": {
+				"actual": "53443ca68c7090bec0e169f964ed6f1edf5bd624512bf8826c74b1af64a3662e",
+				"expected": "53443ca68c7090bec0e169f964ed6f1edf5bd624512bf8826c74b1af64a3662e"
+			},
+			"passed": true
+		},
+		{
+			"case": "duplicates_empty_interval_priority_and_hit_reference",
+			"details": [
+				{
+					"behavior_id": "light_attack",
+					"field": "tracks[1].track_id",
+					"message": "轨道标识缺失或重复",
+					"resource": "user://phase3-authoring-41632-217662/light.tres",
+					"rule_id": "",
+					"severity": "error",
+					"track_id": "swing"
+				},
+				{
+					"behavior_id": "light_attack",
+					"field": "tracks[1].start_frame / end_frame",
+					"message": "区间越界或为空",
+					"resource": "user://phase3-authoring-41632-217662/light.tres",
+					"rule_id": "",
+					"severity": "error",
+					"track_id": "swing"
+				},
+				{
+					"behavior_id": "light_attack",
+					"field": "finisher.required_hit",
+					"message": "缺少攻击段 strike_a",
+					"resource": "user://phase3-authoring-41632-217662/light.tres",
+					"rule_id": "finisher",
+					"severity": "error",
+					"track_id": "strike_a"
+				},
+				{
+					"behavior_id": "light_attack",
+					"field": "finisher.priority",
+					"message": "与规则 follow 同时开放且优先级相同",
+					"resource": "user://phase3-authoring-41632-217662/light.tres",
+					"rule_id": "finisher",
+					"severity": "error",
+					"track_id": "follow_window"
+				}
+			],
+			"passed": true
+		},
+		{
+			"case": "unused_window_warns_but_saves",
+			"details": [
+				{
+					"behavior_id": "light_attack",
+					"field": "window_id",
+					"message": "窗口目前未被转移引用",
+					"resource": "user://phase3-authoring-41632-217662/light.tres",
+					"rule_id": "",
+					"severity": "warning",
+					"track_id": "unused"
+				}
+			],
+			"passed": true
+		},
+		{
+			"case": "intervening_disk_revision_is_protected",
+			"details": "目标已存在或磁盘修订已更改，重新打开后再保存",
+			"passed": true
+		},
+		{
+			"case": "unknown_version",
+			"details": [
+				{
+					"behavior_id": "",
+					"field": "resource",
+					"message": "不支持的格式版本 45",
+					"resource": "user://phase3-authoring-41632-217662/unknown_version.tres",
+					"rule_id": "",
+					"severity": "error",
+					"track_id": ""
+				}
+			],
+			"passed": true
+		},
+		{
+			"case": "missing_required_dependency",
+			"details": [
+				{
+					"behavior_id": "",
+					"field": "resource",
+					"message": "user://phase3-authoring-41632-217662/missing_required_dependency.tres 缺少依赖 res://missing_phase3_required.gd",
+					"resource": "user://phase3-authoring-41632-217662/missing_required_dependency.tres",
+					"rule_id": "",
+					"severity": "error",
+					"track_id": ""
+				}
+			],
+			"passed": true
+		},
+		{
+			"case": "preserve_external_curve_and_invulnerability",
+			"details": {
+				"effect": "invulnerable",
+				"path": "user://phase3-authoring-41632-217662/shared.tres"
+			},
+			"passed": true
+		},
+		{
+			"case": "removed_dependency_after_open",
+			"details": "user://phase3-authoring-41632-217662/sidestep.tres 缺少依赖 user://phase3-authoring-41632-217662/shared.tres",
+			"passed": true
+		},
+		{
+			"case": "blank_behavior",
+			"details": [],
+			"passed": true
+		}
+	],
+	"engine": "4.8-rc (custom_build)",
+	"original_sha256": "53443ca68c7090bec0e169f964ed6f1edf5bd624512bf8826c74b1af64a3662e",
+	"passed": true
+}

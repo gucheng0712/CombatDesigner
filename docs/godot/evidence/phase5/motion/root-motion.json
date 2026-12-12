@@ -1,0 +1,169 @@
+{
+  "checks": [
+    {
+      "name": "sample root track",
+      "observed": null,
+      "passed": true,
+      "topics": [
+        "root-motion",
+        "extracted-motion"
+      ]
+    },
+    {
+      "name": "frozen root pose",
+      "observed": null,
+      "passed": true,
+      "topics": [
+        "root-motion",
+        "extracted-motion"
+      ]
+    },
+    {
+      "name": "direct and extracted through collision adapter",
+      "observed": 0.0000000596046447753906,
+      "passed": true,
+      "topics": [
+        "root-motion",
+        "extracted-motion"
+      ]
+    },
+    {
+      "name": "preview samples within 1 mm",
+      "observed": 0.000017821888832259,
+      "passed": true,
+      "topics": [
+        "root-motion",
+        "extracted-motion"
+      ]
+    },
+    {
+      "name": "selected root does not stack authored curve",
+      "observed": null,
+      "passed": true,
+      "topics": [
+        "root-motion",
+        "extracted-motion"
+      ]
+    },
+    {
+      "name": "selected timeline excludes root",
+      "observed": null,
+      "passed": true,
+      "topics": [
+        "root-motion",
+        "extracted-motion"
+      ]
+    },
+    {
+      "name": "wall removes blocked displacement",
+      "observed": "(0.25, 0.0, -0.8496)",
+      "passed": true,
+      "topics": [
+        "root-motion"
+      ]
+    },
+    {
+      "name": "root motion follows approved facing",
+      "observed": "(1.400007, 0.0, 0.25)",
+      "passed": true,
+      "topics": [
+        "root-motion"
+      ]
+    },
+    {
+      "name": "exiting root source stops motion",
+      "observed": null,
+      "passed": true,
+      "topics": [
+        "root-motion"
+      ]
+    },
+    {
+      "name": "loop at cycle seam sampling 0",
+      "observed": "(0.25, 0.0, -1.4)",
+      "passed": true,
+      "topics": [
+        "root-motion",
+        "extracted-motion"
+      ]
+    },
+    {
+      "name": "loop at cycle seam sampling 1",
+      "observed": "(0.249992, 0.0, -1.4)",
+      "passed": true,
+      "topics": [
+        "root-motion",
+        "extracted-motion"
+      ]
+    },
+    {
+      "name": "loop at cycle seam sampling 2",
+      "observed": "(0.25, 0.0, -1.4)",
+      "passed": true,
+      "topics": [
+        "root-motion",
+        "extracted-motion"
+      ]
+    },
+    {
+      "name": "interval mapping",
+      "observed": null,
+      "passed": true,
+      "topics": [
+        "root-motion",
+        "extracted-motion"
+      ]
+    },
+    {
+      "name": "endpoint override on loop",
+      "observed": null,
+      "passed": true,
+      "topics": [
+        "root-motion",
+        "extracted-motion"
+      ]
+    },
+    {
+      "name": "single frame samples origin",
+      "observed": null,
+      "passed": true,
+      "topics": [
+        "root-motion",
+        "extracted-motion"
+      ]
+    },
+    {
+      "name": "missing root path diagnostic",
+      "observed": [
+        "根轨道 unknown:Root 缺失或无可用位置键"
+      ],
+      "passed": true,
+      "topics": [
+        "root-motion",
+        "extracted-motion"
+      ]
+    },
+    {
+      "name": "out of bounds clip diagnostic",
+      "observed": [
+        "根运动的采样范围须落在有效片段内"
+      ],
+      "passed": true,
+      "topics": [
+        "root-motion",
+        "extracted-motion"
+      ]
+    },
+    {
+      "name": "looping source holds last root key",
+      "observed": "(0.25, 0.0, -1.4)",
+      "passed": true,
+      "topics": [
+        "root-motion",
+        "extracted-motion"
+      ]
+    }
+  ],
+  "count": 18,
+  "passed": true
+}

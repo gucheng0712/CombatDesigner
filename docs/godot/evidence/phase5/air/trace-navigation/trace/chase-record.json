@@ -1,0 +1,25 @@
+{
+  "actor": "player",
+  "execution": 2.0,
+  "frame": 19.0,
+  "input_order": 0.0,
+  "input_sequence": 3.0,
+  "intent": "special",
+  "phase": "condition",
+  "reason": "air_chase_target",
+  "result": {
+    "passed": false,
+    "reason": "no_lock",
+    "segment": "lift",
+    "target_actor": ""
+  },
+  "revision": "00b97445c536047140da92c4aae2cfa944f892298814352638ec586154573e0f",
+  "rule": "chase",
+  "sampled_step": 26.0,
+  "segment": "lift",
+  "source": "launcher",
+  "stage": "end_arbitration",
+  "target": "pursuit",
+  "window": "chase_window",
+  "world_step": 26.0
+}

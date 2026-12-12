@@ -1,0 +1,848 @@
+{
+	"failures": [],
+	"passed": true,
+	"routes": {
+		"air_whiff": {
+			"both_airborne": true,
+			"commits": [
+				"launch",
+				"chase",
+				"first",
+				"second"
+			],
+			"entered_execution": 0,
+			"false_prompts": [],
+			"final": {
+				"player": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 7,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.36154168844223,
+						0.0000525619252584875,
+						0.102436810731888
+					],
+					"stamina": 96
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						4.40442657470703,
+						0.0000525788054801524,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"hint_step_25": "E 追击",
+			"hits": [
+				"lift"
+			],
+			"landing_step": 0,
+			"reasons": {
+				"input_missing": true,
+				"qualified": true,
+				"ready": true
+			}
+		},
+		"cancel": {
+			"both_airborne": true,
+			"commits": [
+				"launch",
+				"chase",
+				"first",
+				"cancel"
+			],
+			"entered_execution": 0,
+			"false_prompts": [],
+			"final": {
+				"player": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 7,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.36154168844223,
+						0.000052601913921535,
+						0.102436810731888
+					],
+					"stamina": 92
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 5,
+					"frame": 0,
+					"freeze": 0,
+					"health": 83,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525678042322397,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"hint_step_25": "E 追击",
+			"hits": [
+				"lift",
+				"first_cut"
+			],
+			"landing_step": 0,
+			"reasons": {
+				"input_missing": true,
+				"qualified": true,
+				"ready": true
+			}
+		},
+		"continue": {
+			"both_airborne": true,
+			"commits": [
+				"launch",
+				"chase",
+				"first",
+				"launch"
+			],
+			"entered_execution": 4,
+			"false_prompts": [],
+			"final": {
+				"player": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 8,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.207601398229599,
+						0.0000526507792528719,
+						0.0588204003870487
+					],
+					"stamina": 96
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 8,
+					"frame": 0,
+					"freeze": 0,
+					"health": 66,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						2.9658784866333,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"hint_step_25": "E 追击",
+			"hits": [
+				"lift",
+				"first_cut",
+				"landing_probe",
+				"lift"
+			],
+			"landing_step": 49,
+			"reasons": {
+				"input_missing": true,
+				"qualified": true,
+				"ready": true
+			}
+		},
+		"continue_second": {
+			"both_airborne": true,
+			"commits": [
+				"launch",
+				"chase",
+				"first",
+				"second",
+				"launch"
+			],
+			"entered_execution": 0,
+			"false_prompts": [],
+			"final": {
+				"player": {
+					"behavior": "launcher",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 8,
+					"frame": 14,
+					"freeze": 1,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.266786754131317,
+						-0.000320057908538729,
+						0.075589582324028
+					],
+					"stamina": 96
+				},
+				"rival": {
+					"behavior": "hurt",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 8,
+					"frame": 0,
+					"freeze": 2,
+					"health": 62,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525890209246427,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"hint_step_25": "E 追击",
+			"hits": [
+				"lift",
+				"first_cut",
+				"second_cut",
+				"lift"
+			],
+			"landing_step": 108,
+			"reasons": {
+				"input_missing": true,
+				"qualified": true,
+				"ready": true
+			}
+		},
+		"dead_target": {
+			"both_airborne": false,
+			"commits": [
+				"launch"
+			],
+			"entered_execution": 0,
+			"false_prompts": [],
+			"final": {
+				"player": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.446059763431549,
+						0.0000526658550370485,
+						0.126383617520332
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "dead",
+					"cooldowns": {},
+					"defeated": true,
+					"effects": [],
+					"execution": 2,
+					"frame": 0,
+					"freeze": 0,
+					"health": 0,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526090152561665,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"hint_step_25": "目标已失效",
+			"hits": [
+				"lift"
+			],
+			"landing_step": 0,
+			"reasons": {
+				"extension_condition": true,
+				"input_missing": true,
+				"target_invalid": true
+			}
+		},
+		"guard": {
+			"both_airborne": false,
+			"commits": [
+				"launch"
+			],
+			"entered_execution": 0,
+			"false_prompts": [],
+			"final": {
+				"player": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.446059763431549,
+						0.0000526658550370485,
+						0.126383617520332
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "guard",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [
+						"guard"
+					],
+					"execution": 2,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525812502019107,
+						-0.170000001788139
+					],
+					"stamina": 97
+				}
+			},
+			"hint_step_25": "挑空被格挡，无法追击",
+			"hits": [],
+			"landing_step": 0,
+			"reasons": {
+				"input_missing": true,
+				"required_hit": true
+			}
+		},
+		"height": {
+			"both_airborne": false,
+			"commits": [
+				"launch"
+			],
+			"entered_execution": 0,
+			"false_prompts": [],
+			"final": {
+				"player": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.446059763431549,
+						0.0000526243529748172,
+						0.126383617520332
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525843352079391,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"hint_step_25": "挑空未命中",
+			"hits": [],
+			"landing_step": 0,
+			"reasons": {
+				"input_missing": true,
+				"required_hit": true
+			}
+		},
+		"landed_target": {
+			"both_airborne": false,
+			"commits": [
+				"launch"
+			],
+			"entered_execution": 0,
+			"false_prompts": [],
+			"final": {
+				"player": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.446059763431549,
+						0.0000526658550370485,
+						0.126383617520332
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525806099176407,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"hint_step_25": "目标已落地",
+			"hits": [
+				"lift"
+			],
+			"landing_step": 0,
+			"reasons": {
+				"extension_condition": true,
+				"input_missing": true,
+				"target_grounded": true
+			}
+		},
+		"late": {
+			"both_airborne": false,
+			"commits": [
+				"launch"
+			],
+			"entered_execution": 0,
+			"false_prompts": [],
+			"final": {
+				"player": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.446059763431549,
+						0.0000526658550370485,
+						0.126383617520332
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525743816979229,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"hint_step_25": "E 追击",
+			"hits": [
+				"lift"
+			],
+			"landing_step": 0,
+			"reasons": {
+				"input_missing": true
+			}
+		},
+		"lost_lock": {
+			"both_airborne": false,
+			"commits": [
+				"launch"
+			],
+			"entered_execution": 0,
+			"false_prompts": [],
+			"final": {
+				"player": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.446059763431549,
+						0.0000526663789059967,
+						0.126383617520332
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 92,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000525743816979229,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"hint_step_25": "Q 重新锁定目标",
+			"hits": [
+				"lift"
+			],
+			"landing_step": 0,
+			"reasons": {
+				"extension_condition": true,
+				"input_missing": true,
+				"no_lock": true
+			}
+		},
+		"miss": {
+			"both_airborne": false,
+			"commits": [
+				"launch"
+			],
+			"entered_execution": 0,
+			"false_prompts": [],
+			"final": {
+				"player": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 3,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.440521746873856,
+						0.0000525859068147838,
+						0.157089859247208
+					],
+					"stamina": 100
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 1,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						3.59999990463257,
+						0.0000525998184457421,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"hint_step_25": "挑空未命中",
+			"hits": [],
+			"landing_step": 0,
+			"reasons": {
+				"input_missing": true,
+				"required_hit": true
+			}
+		},
+		"normal": {
+			"both_airborne": true,
+			"commits": [
+				"launch",
+				"chase",
+				"first",
+				"second"
+			],
+			"entered_execution": 0,
+			"false_prompts": [],
+			"final": {
+				"player": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 7,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.36154168844223,
+						0.0000525824725627899,
+						0.102436810731888
+					],
+					"stamina": 96
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 7,
+					"frame": 0,
+					"freeze": 0,
+					"health": 70,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526091607753187,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"hint_step_25": "E 追击",
+			"hits": [
+				"lift",
+				"first_cut",
+				"second_cut"
+			],
+			"landing_step": 0,
+			"reasons": {
+				"input_missing": true,
+				"qualified": true,
+				"ready": true
+			}
+		},
+		"recovery": {
+			"both_airborne": true,
+			"commits": [
+				"launch",
+				"chase",
+				"first",
+				"launch"
+			],
+			"entered_execution": 4,
+			"false_prompts": [],
+			"final": {
+				"player": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 8,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.20760141313076,
+						0.0000526317453477532,
+						0.0588203966617584
+					],
+					"stamina": 96
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 7,
+					"frame": 0,
+					"freeze": 0,
+					"health": 75,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						2.9658784866333,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"hint_step_25": "E 追击",
+			"hits": [
+				"lift",
+				"first_cut",
+				"lift"
+			],
+			"landing_step": 49,
+			"reasons": {
+				"input_missing": true,
+				"qualified": true,
+				"ready": true
+			}
+		},
+		"special_land": {
+			"both_airborne": true,
+			"commits": [
+				"launch",
+				"chase",
+				"first",
+				"launch"
+			],
+			"entered_execution": 4,
+			"false_prompts": [],
+			"final": {
+				"player": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 8,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.20760141313076,
+						0.0000526317453477532,
+						0.0588203966617584
+					],
+					"stamina": 96
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 7,
+					"frame": 0,
+					"freeze": 0,
+					"health": 75,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						2.9658784866333,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"hint_step_25": "E 追击",
+			"hits": [
+				"lift",
+				"first_cut",
+				"lift"
+			],
+			"landing_step": 49,
+			"reasons": {
+				"input_missing": true,
+				"qualified": true,
+				"ready": true
+			}
+		},
+		"third_camera": {
+			"both_airborne": true,
+			"commits": [
+				"launch",
+				"chase",
+				"first",
+				"second"
+			],
+			"entered_execution": 0,
+			"false_prompts": [],
+			"final": {
+				"player": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 7,
+					"frame": 0,
+					"freeze": 0,
+					"health": 100,
+					"inputs": [],
+					"position": [
+						-0.36154168844223,
+						0.0000525824725627899,
+						0.102436810731888
+					],
+					"stamina": 96
+				},
+				"rival": {
+					"behavior": "idle",
+					"cooldowns": {},
+					"defeated": false,
+					"effects": [],
+					"execution": 7,
+					"frame": 0,
+					"freeze": 0,
+					"health": 70,
+					"inputs": [],
+					"position": [
+						0.600000023841858,
+						0.0000526091607753187,
+						-0.170000001788139
+					],
+					"stamina": 100
+				}
+			},
+			"hint_step_25": "E 追击",
+			"hits": [
+				"lift",
+				"first_cut",
+				"second_cut"
+			],
+			"landing_step": 0,
+			"reasons": {
+				"input_missing": true,
+				"qualified": true,
+				"ready": true
+			}
+		}
+	},
+	"source": "Godot keyboard/mouse events, actual arena bodies, fixed world steps"
+}

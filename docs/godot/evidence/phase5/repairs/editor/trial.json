@@ -1,0 +1,61 @@
+{
+  "checks": {
+    "character_mixed": true,
+    "character_opponent": true,
+    "definition_mixed": true,
+    "definition_opponent": true,
+    "graph_mixed": true,
+    "graph_opponent": true,
+    "guard_command": true,
+    "guarded_launcher": true,
+    "local_coverage": true,
+    "missing_context_rejected": true,
+    "socket_coverage": true,
+    "socket_target_animation": true,
+    "trajectory_coverage": true,
+    "trajectory_target_animation": true
+  },
+  "engine": "4.8-rc (custom_build)",
+  "observations": {
+    "blocked": {
+      "actor": "rival",
+      "behavior": "guard",
+      "block_cost": 3,
+      "damage": 0,
+      "execution": 2,
+      "frame": 0,
+      "id": "lift",
+      "kind": "block",
+      "part": "torso",
+      "region": "lift_edge",
+      "source": "player",
+      "source_execution": 2,
+      "time": 1.0
+    },
+    "character": {
+      "error": "",
+      "rival": "courtyard"
+    },
+    "definition": {
+      "error": "",
+      "rival": "courtyard"
+    },
+    "graph": {
+      "error": "",
+      "rival": "courtyard"
+    },
+    "local": {
+      "faults": [],
+      "hurt_steps": 48
+    },
+    "socket": {
+      "faults": [],
+      "hurt_steps": 48
+    },
+    "trajectory": {
+      "faults": [],
+      "hurt_steps": 48
+    }
+  },
+  "passed": true
+}

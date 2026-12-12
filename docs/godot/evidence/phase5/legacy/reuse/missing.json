@@ -1,0 +1,33 @@
+{
+	"errors": [],
+	"issues": [
+		"standby/scan_link/extension: missing type target_distance",
+		"scan/send_link/extension: missing type target_distance"
+	],
+	"mode": "missing",
+	"references": [
+		{
+			"node": "standby",
+			"parameters": {
+				"maximum": 3.0,
+				"target_actor": "beacon"
+			},
+			"rule": "scan_link",
+			"type": "target_distance"
+		},
+		{
+			"node": "scan",
+			"parameters": {
+				"maximum": 1.0,
+				"target_actor": "beacon"
+			},
+			"rule": "send_link",
+			"type": "target_distance"
+		}
+	],
+	"save_error": "graph · standby/scan_link/extension: missing type target_distance",
+	"saved": false,
+	"sha256_after": "acd1ef8bee1f98bdb45ce6298d07e5be5c108bf123a0315c397e7616cc9fc9ea",
+	"sha256_before": "acd1ef8bee1f98bdb45ce6298d07e5be5c108bf123a0315c397e7616cc9fc9ea",
+	"test_error": "graph · standby/scan_link/extension: missing type target_distance"
+}

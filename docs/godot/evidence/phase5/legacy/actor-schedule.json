@@ -1,0 +1,144 @@
+{
+  "checks": [
+    {
+      "actual": [
+        "rival",
+        "player",
+        "ally"
+      ],
+      "check": "graph registration [&\"player\", &\"rival\", &\"ally\"]",
+      "expected": [
+        "rival",
+        "player",
+        "ally"
+      ],
+      "passed": true
+    },
+    {
+      "actual": [
+        "rival",
+        "player",
+        "ally"
+      ],
+      "check": "graph after reset [&\"player\", &\"rival\", &\"ally\"]",
+      "expected": [
+        "rival",
+        "player",
+        "ally"
+      ],
+      "passed": true
+    },
+    {
+      "actual": [
+        "rival",
+        "player",
+        "ally"
+      ],
+      "check": "legacy registration [&\"player\", &\"rival\", &\"ally\"]",
+      "expected": [
+        "rival",
+        "player",
+        "ally"
+      ],
+      "passed": true
+    },
+    {
+      "actual": [
+        "rival>player",
+        "rival>ally",
+        "player>rival",
+        "player>ally",
+        "ally>rival",
+        "ally>player"
+      ],
+      "check": "simultaneous physical contacts [&\"player\", &\"rival\", &\"ally\"]",
+      "expected": [
+        "rival>player",
+        "rival>ally",
+        "player>rival",
+        "player>ally",
+        "ally>rival",
+        "ally>player"
+      ],
+      "passed": true
+    },
+    {
+      "actual": [
+        "rival",
+        "player",
+        "ally"
+      ],
+      "check": "graph registration [&\"ally\", &\"rival\", &\"player\"]",
+      "expected": [
+        "rival",
+        "player",
+        "ally"
+      ],
+      "passed": true
+    },
+    {
+      "actual": [
+        "rival",
+        "player",
+        "ally"
+      ],
+      "check": "graph after reset [&\"ally\", &\"rival\", &\"player\"]",
+      "expected": [
+        "rival",
+        "player",
+        "ally"
+      ],
+      "passed": true
+    },
+    {
+      "actual": [
+        "rival",
+        "player",
+        "ally"
+      ],
+      "check": "legacy registration [&\"ally\", &\"rival\", &\"player\"]",
+      "expected": [
+        "rival",
+        "player",
+        "ally"
+      ],
+      "passed": true
+    },
+    {
+      "actual": [
+        "rival>player",
+        "rival>ally",
+        "player>rival",
+        "player>ally",
+        "ally>rival",
+        "ally>player"
+      ],
+      "check": "simultaneous physical contacts [&\"ally\", &\"rival\", &\"player\"]",
+      "expected": [
+        "rival>player",
+        "rival>ally",
+        "player>rival",
+        "player>ally",
+        "ally>rival",
+        "ally>player"
+      ],
+      "passed": true
+    },
+    {
+      "actual": [
+        "ally",
+        "rival",
+        "player"
+      ],
+      "check": "declared replay order before unlisted actors",
+      "expected": [
+        "ally",
+        "rival",
+        "player"
+      ],
+      "passed": true
+    }
+  ],
+  "engine": "4.8-rc (custom_build)",
+  "passed": true
+}

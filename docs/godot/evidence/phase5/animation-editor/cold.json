@@ -1,0 +1,8 @@
+{
+  "checks": {
+    "character_rig_loaded_from_graph": true,
+    "saved_horizontal_key": true,
+    "saved_trajectory_key": true
+  },
+  "passed": true
+}

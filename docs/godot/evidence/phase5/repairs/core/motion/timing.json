@@ -1,0 +1,46 @@
+{
+  "checks": [
+    {
+      "name": "free start step-end=false",
+      "observed": null,
+      "passed": true,
+      "topics": [
+        "timing"
+      ]
+    },
+    {
+      "name": "free start step-end=true",
+      "observed": null,
+      "passed": true,
+      "topics": [
+        "timing"
+      ]
+    },
+    {
+      "name": "on enter during hitstop=true",
+      "observed": null,
+      "passed": true,
+      "topics": [
+        "timing"
+      ]
+    },
+    {
+      "name": "on enter during hitstop=false",
+      "observed": null,
+      "passed": true,
+      "topics": [
+        "timing"
+      ]
+    },
+    {
+      "name": "signed graph revision",
+      "observed": "583d4937104d081283ce263c60c3e1647355801102d681cb442bcc5ff0b8a31c",
+      "passed": true,
+      "topics": [
+        "timing"
+      ]
+    }
+  ],
+  "count": 5,
+  "passed": true
+}

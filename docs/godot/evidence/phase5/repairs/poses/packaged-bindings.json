@@ -1,0 +1,324 @@
+{
+  "checks": [
+    {
+      "case": "legacy graph with knight socket",
+      "observed": [],
+      "passed": true
+    },
+    {
+      "case": "active frames light_attack",
+      "observed": [
+        {
+          "clip": "1H_Melee_Attack_Slice_Horizontal",
+          "frame": 18,
+          "socket_error_m": 9.42432194506182e-08,
+          "time": 0.241999998688698,
+          "trajectory_error_m": 9.42432194506182e-08,
+          "visible": "(0.392657, 0.489181, -0.369565)"
+        },
+        {
+          "clip": "1H_Melee_Attack_Slice_Horizontal",
+          "frame": 19,
+          "socket_error_m": 7.30004856563937e-08,
+          "time": 0.249249998480082,
+          "trajectory_error_m": 7.30004856563937e-08,
+          "visible": "(0.450503, 0.490059, -0.34122)"
+        },
+        {
+          "clip": "1H_Melee_Attack_Slice_Horizontal",
+          "frame": 20,
+          "socket_error_m": 1.90827975643515e-07,
+          "time": 0.256499998271465,
+          "trajectory_error_m": 1.90827975643515e-07,
+          "visible": "(0.501471, 0.49874, -0.304436)"
+        },
+        {
+          "clip": "1H_Melee_Attack_Slice_Horizontal",
+          "frame": 21,
+          "socket_error_m": 6.6640019724673e-08,
+          "time": 0.263749998062849,
+          "trajectory_error_m": 6.6640019724673e-08,
+          "visible": "(0.543332, 0.514841, -0.261043)"
+        },
+        {
+          "clip": "1H_Melee_Attack_Slice_Horizontal",
+          "frame": 22,
+          "socket_error_m": 0.0,
+          "time": 0.270999997854233,
+          "trajectory_error_m": 0.0,
+          "visible": "(0.56373, 0.52759, -0.22863)"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "active frames copied_light",
+      "observed": [
+        {
+          "clip": "1H_Melee_Attack_Slice_Horizontal",
+          "frame": 18,
+          "socket_error_m": 5.96046447753906e-08,
+          "time": 0.241999998688698,
+          "trajectory_error_m": 5.96046447753906e-08,
+          "visible": "(0.392657, 0.489181, -0.369565)"
+        },
+        {
+          "clip": "1H_Melee_Attack_Slice_Horizontal",
+          "frame": 19,
+          "socket_error_m": 5.96046447753906e-08,
+          "time": 0.249249998480082,
+          "trajectory_error_m": 5.96046447753906e-08,
+          "visible": "(0.450503, 0.490059, -0.34122)"
+        },
+        {
+          "clip": "1H_Melee_Attack_Slice_Horizontal",
+          "frame": 20,
+          "socket_error_m": 1.19209289550781e-07,
+          "time": 0.256499998271465,
+          "trajectory_error_m": 1.19209289550781e-07,
+          "visible": "(0.501471, 0.49874, -0.304436)"
+        },
+        {
+          "clip": "1H_Melee_Attack_Slice_Horizontal",
+          "frame": 21,
+          "socket_error_m": 1.03238271265127e-07,
+          "time": 0.263749998062849,
+          "trajectory_error_m": 1.03238271265127e-07,
+          "visible": "(0.543332, 0.514841, -0.261043)"
+        },
+        {
+          "clip": "1H_Melee_Attack_Slice_Horizontal",
+          "frame": 22,
+          "socket_error_m": 0.0,
+          "time": 0.270999997854233,
+          "trajectory_error_m": 0.0,
+          "visible": "(0.56373, 0.52759, -0.22863)"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "active frames launcher",
+      "observed": [
+        {
+          "clip": "1H_Melee_Attack_Slice_Diagonal",
+          "frame": 13,
+          "socket_error_m": 2.211454841472e-07,
+          "time": 0.295454545454545,
+          "trajectory_error_m": 2.211454841472e-07,
+          "visible": "(0.107474, 0.620457, -0.324783)"
+        },
+        {
+          "clip": "1H_Melee_Attack_Slice_Diagonal",
+          "frame": 14,
+          "socket_error_m": 2.34663716014438e-07,
+          "time": 0.318181818181818,
+          "trajectory_error_m": 2.34663716014438e-07,
+          "visible": "(0.107197, 0.620573, -0.325041)"
+        },
+        {
+          "clip": "1H_Melee_Attack_Slice_Diagonal",
+          "frame": 15,
+          "socket_error_m": 1.49754811218372e-07,
+          "time": 0.340909090909091,
+          "trajectory_error_m": 1.49754811218372e-07,
+          "visible": "(0.125033, 0.615707, -0.323791)"
+        },
+        {
+          "clip": "1H_Melee_Attack_Slice_Diagonal",
+          "frame": 16,
+          "socket_error_m": 1.76941483687187e-07,
+          "time": 0.363636363636364,
+          "trajectory_error_m": 1.76941483687187e-07,
+          "visible": "(0.173633, 0.603672, -0.314147)"
+        }
+      ],
+      "passed": true
+    },
+    {
+      "case": "dynamic profile requires a clip",
+      "observed": [
+        "copied_light / weapon_hand / 姿态 dodge 无固定采样映射，请为行为指定动画片段"
+      ],
+      "passed": true
+    },
+    {
+      "case": "motion_scale 0.5",
+      "observed": {
+        "socket": "(0.0, 0.5, 0.0)",
+        "trajectory": "(0.0, 0.5, 0.0)",
+        "visible": "(0.0, 0.5, 0.0)"
+      },
+      "passed": true
+    },
+    {
+      "case": "unkeyed rest 0.5",
+      "observed": "(0.0, 1.0, 0.0)",
+      "passed": true
+    },
+    {
+      "case": "motion_scale 1.0",
+      "observed": {
+        "socket": "(0.0, 1.0, 0.0)",
+        "trajectory": "(0.0, 1.0, 0.0)",
+        "visible": "(0.0, 1.0, 0.0)"
+      },
+      "passed": true
+    },
+    {
+      "case": "unkeyed rest 1.0",
+      "observed": "(0.0, 1.0, 0.0)",
+      "passed": true
+    },
+    {
+      "case": "motion_scale 2.0",
+      "observed": {
+        "socket": "(0.0, 2.0, 0.0)",
+        "trajectory": "(0.0, 2.0, 0.0)",
+        "visible": "(0.0, 2.0, 0.0)"
+      },
+      "passed": true
+    },
+    {
+      "case": "unkeyed rest 2.0",
+      "observed": "(0.0, 1.0, 0.0)",
+      "passed": true
+    },
+    {
+      "case": "missing skeleton rejected",
+      "observed": [
+        "target/rest_10/torso · 挂点 weapon_hand 缺少角色骨架配置"
+      ],
+      "passed": true
+    },
+    {
+      "case": "valid socket accepted",
+      "observed": [],
+      "passed": true
+    },
+    {
+      "case": "reopened old single trajectory",
+      "observed": 10,
+      "passed": true
+    },
+    {
+      "case": "legacy single track catches mismatched action",
+      "observed": [
+        "target/rest_12/torso · rest_12 的受击轨迹为 10 帧，行为为 12 帧，请重新提取"
+      ],
+      "passed": true
+    },
+    {
+      "case": "bypassed preflight cannot disable the only hurt volume",
+      "observed": [
+        "step=1 actor=target region=torso rest_12: rest_12 的受击轨迹为 10 帧，行为为 12 帧，请重新提取 · 已临时回退至角色躯干"
+      ],
+      "passed": true
+    },
+    {
+      "case": "mapped actions require coverage",
+      "observed": [
+        "target/rest_12/torso · rest_12 缺少受击轨迹"
+      ],
+      "passed": true
+    },
+    {
+      "case": "reopened two-action mapping",
+      "observed": [],
+      "passed": true
+    },
+    {
+      "case": "contact on step 2 / rest_10",
+      "observed": {
+        "contacts": [
+          {
+            "attack_instance": "source/1",
+            "attacker_freeze": 3,
+            "block_cost": 3,
+            "damage": 10,
+            "execution": 1,
+            "guard_front": true,
+            "impact_velocity": "(0.0, 0.0, 0.0)",
+            "interrupt": true,
+            "part": "torso",
+            "priority": 0,
+            "region": "tip",
+            "segment": "swing",
+            "source": "source",
+            "step": 2,
+            "target": "target",
+            "target_freeze": 4,
+            "time": 1.0
+          }
+        ],
+        "faults": [],
+        "height_m": 1.0
+      },
+      "passed": true
+    },
+    {
+      "case": "contact on step 3 / rest_12",
+      "observed": {
+        "contacts": [
+          {
+            "attack_instance": "source/1",
+            "attacker_freeze": 3,
+            "block_cost": 3,
+            "damage": 10,
+            "execution": 1,
+            "guard_front": true,
+            "impact_velocity": "(0.0, 0.0, 0.0)",
+            "interrupt": true,
+            "part": "torso",
+            "priority": 0,
+            "region": "tip",
+            "segment": "swing",
+            "source": "source",
+            "step": 3,
+            "target": "target",
+            "target_freeze": 4,
+            "time": 1.0
+          }
+        ],
+        "faults": [],
+        "height_m": 1.25
+      },
+      "passed": true
+    },
+    {
+      "case": "contact on step 4 / rest_10",
+      "observed": {
+        "contacts": [
+          {
+            "attack_instance": "source/1",
+            "attacker_freeze": 3,
+            "block_cost": 3,
+            "damage": 10,
+            "execution": 1,
+            "guard_front": true,
+            "impact_velocity": "(0.0, 0.0, 0.0)",
+            "interrupt": true,
+            "part": "torso",
+            "priority": 0,
+            "region": "tip",
+            "segment": "swing",
+            "source": "source",
+            "step": 4,
+            "target": "target",
+            "target_freeze": 4,
+            "time": 1.0
+          }
+        ],
+        "faults": [],
+        "height_m": 1.0
+      },
+      "passed": true
+    }
+  ],
+  "engine": "4.8-rc (custom_build)",
+  "passed": true,
+  "archive_sha256": "943011446F87677530EF5F10AC9D060AB715718A1E95CBCA4805ACAF5423EA6F",
+  "pck_sha256": "5938A1721211E29F7F0368AC252FDCE80F2C8D8AFFAB3DF16500AA859727DC75",
+  "host_mode": "GD-SNG editor binary in headless game mode, unmodified release PCK and external test script",
+  "driver_sha256": "D43D18488694DBE604AF71516190D109ADCEE7BE23FDF8ED4BDF67D8CB1F8C56"
+}

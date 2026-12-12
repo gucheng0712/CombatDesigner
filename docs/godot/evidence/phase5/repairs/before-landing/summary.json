@@ -1,0 +1,21 @@
+{
+  "archive_sha256": "01284181B41BE9AB88138DE4A09D1104C689A26E6A361BABA30816B452610052",
+  "fixture": "Original phase 5 probes changed the default action. The repaired tests keep idle and start from a player command. Do not compare these timelines step by step.",
+  "routes": {
+    "recovery": {
+      "last_step": 165,
+      "last_action": "fall",
+      "airborne": false
+    },
+    "continue": {
+      "last_step": 165,
+      "last_action": "fall",
+      "airborne": false
+    },
+    "special_land": {
+      "last_step": 165,
+      "last_action": "fall",
+      "airborne": false
+    }
+  }
+}

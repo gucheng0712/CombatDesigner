@@ -1,0 +1,67 @@
+{
+  "passed": true,
+  "checked": 11,
+  "runs": {
+    "record": {
+      "commits": [
+        [
+          47,
+          40
+        ]
+      ],
+      "hits": [
+        [
+          22,
+          8
+        ],
+        [
+          62,
+          13
+        ]
+      ],
+      "hud_window": 37,
+      "rules_window": 37,
+      "revision": "cc9bc1de1ce662da593d2d1e5a6a9d2e2dcee2f6e5078e2f73cf1b42d83f289b"
+    },
+    "replay": {
+      "commits": [
+        [
+          48,
+          41
+        ]
+      ],
+      "hits": [
+        [
+          22,
+          8
+        ],
+        [
+          63,
+          13
+        ]
+      ],
+      "hud_window": 41,
+      "rules_window": 41,
+      "revision": "b302a3942555dee1a6903bfe2bf41f0816f24e083759fc701138dd37c072d044"
+    }
+  },
+  "notice": "资源修订不一致：录制 cc9bc1de1ce6，当前 b302a3942555",
+  "restored": "cc9bc1de1ce662da593d2d1e5a6a9d2e2dcee2f6e5078e2f73cf1b42d83f289b",
+  "restored_steps": 96,
+  "independent_dodge": {
+    "dodge-edited": [
+      [
+        47,
+        40,
+        92
+      ]
+    ],
+    "dodge-restored": [
+      [
+        47,
+        40,
+        92
+      ]
+    ]
+  }
+}

@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="CDHurtRegion" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/hurt_region.gd" id="1_6wush"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/hit_trajectory.gd" id="2_einwo"]
+
+[sub_resource type="Resource" id="Resource_725jf"]
+script = ExtResource("2_einwo")
+positions = PackedVector3Array(0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0)
+rotations_degrees = PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+scales = PackedVector3Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+source_clip = &"Rest"
+source_socket = &"weapon_hand"
+source_revision = "581dfd0e365f629aefce1194a0d02d2a373ea0e0fe915704f6d70ba2ced14215"
+
+[sub_resource type="Resource" id="Resource_621yp"]
+script = ExtResource("2_einwo")
+positions = PackedVector3Array(0, 1.25, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0)
+rotations_degrees = PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+scales = PackedVector3Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+source_clip = &"Rest"
+source_socket = &"weapon_hand"
+source_revision = "2491a2b3e57cf0cac1ca1a0a25fa7c44892bb92ede12769d726776ceddc3648e"
+
+[resource]
+script = ExtResource("1_6wush")
+offset = Vector3(0, 0, 0)
+trajectories_by_behavior = Dictionary[StringName, ExtResource("2_einwo")]({
+&"rest_10": SubResource("Resource_725jf"),
+&"rest_12": SubResource("Resource_621yp")
+})
+reference_mode = 2
+socket_id = &"weapon_hand"

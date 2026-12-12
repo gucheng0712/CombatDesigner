@@ -1,0 +1,20 @@
+{
+  "actor": "player",
+  "execution": 2.0,
+  "frame": 43.0,
+  "input_order": 0.0,
+  "input_sequence": 4.0,
+  "input_state": "buffered",
+  "intent": "dodge",
+  "phase": "candidate",
+  "reason": "forced_hit",
+  "revision": "583d4937104d081283ce263c60c3e1647355801102d681cb442bcc5ff0b8a31c",
+  "rule": "dodge",
+  "sampled_step": 47.0,
+  "segment": "",
+  "source": "light_attack",
+  "stage": "end_arbitration",
+  "target": "dodge",
+  "window": "cancel_window",
+  "world_step": 47.0
+}

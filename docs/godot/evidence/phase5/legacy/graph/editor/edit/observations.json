@@ -1,0 +1,115 @@
+{
+  "checks": [
+    {
+      "actual": true,
+      "check": "Graph workspace loaded",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "res://samples/phase4/playable_graph.tres",
+      "check": "Host graph open",
+      "expected": "res://samples/phase4/playable_graph.tres",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "check": "Graph validated",
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Control offers light_attack",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Native menu is open",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Control offers follow",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Native menu is open",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "follow_window",
+      "check": "Window resolves",
+      "expected": "follow_window",
+      "pass": true
+    },
+    {
+      "actual": "",
+      "check": "Original gate",
+      "expected": "",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Control offers strike_a",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Native menu is open",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "strike_a",
+      "check": "Applied normal hit gate",
+      "expected": "strike_a",
+      "pass": true
+    },
+    {
+      "actual": "",
+      "check": "Undo",
+      "expected": "",
+      "pass": true
+    },
+    {
+      "actual": "strike_a",
+      "check": "Redo",
+      "expected": "strike_a",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "check": "Saved valid edit",
+      "expected": false,
+      "pass": true
+    },
+    {
+      "actual": "",
+      "check": "Same session restore",
+      "expected": "",
+      "pass": true
+    },
+    {
+      "actual": "5aa97c46e77d3b5d3275a61b8ebfde69ddcb0f06f75905702020137b64357d27",
+      "check": "Restore original bytes",
+      "expected": "5aa97c46e77d3b5d3275a61b8ebfde69ddcb0f06f75905702020137b64357d27",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Authored revision changed",
+      "expected": true,
+      "pass": true
+    }
+  ],
+  "frames": 27,
+  "mode": "edit",
+  "pid": 3356
+}

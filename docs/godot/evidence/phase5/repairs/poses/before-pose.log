@@ -1,0 +1,9 @@
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+
+pack: 0
+scale: 1.0 real: (0.0, 1.0, 0.0) logical: (0.0, 1.0, 0.0) baked: (0.0, 1.0, 0.0)
+pack: 0
+scale: 2.0 real: (0.0, 2.0, 0.0) logical: (0.0, 1.0, 0.0) baked: (0.0, 1.0, 0.0)
+behavior count 10 contacts: 1 faults: []
+behavior count 12 contacts: 0 faults: ["step=12 actor=target region=torso rest_12: 提取轨迹帧数与行为不同，请重新提取或调整轨迹"]
+behavior count 10 contacts: 1 faults: []

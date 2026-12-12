@@ -1,0 +1,198 @@
+{
+  "passed": true,
+  "checks": [
+    {
+      "evidence": "phase1/rules/results.json",
+      "passed": true,
+      "observations": "2640fe4e68569ce58983386a7f088fd25e9909a13c4a880c2c2fba170ef76e64"
+    },
+    {
+      "evidence": "phase1/rules/steps.jsonl",
+      "passed": true,
+      "observations": "4630068c7e0511f237296ae4e0ea4dde16086e17358402f9e2b5ddb2e93c7f20"
+    },
+    {
+      "evidence": "phase1/render/trace-30.json.gz",
+      "passed": true,
+      "observations": "7c80e727e60bb730b98f7f6c9f34ce297dbf2d2214bb9696c90fc5784ee431e1"
+    },
+    {
+      "evidence": "phase1/render/trace-60.json.gz",
+      "passed": true,
+      "observations": "7c80e727e60bb730b98f7f6c9f34ce297dbf2d2214bb9696c90fc5784ee431e1"
+    },
+    {
+      "evidence": "phase1/render/trace-120.json.gz",
+      "passed": true,
+      "observations": "7c80e727e60bb730b98f7f6c9f34ce297dbf2d2214bb9696c90fc5784ee431e1"
+    },
+    {
+      "evidence": "phase1/render/trace-144.json.gz",
+      "passed": true,
+      "observations": "7c80e727e60bb730b98f7f6c9f34ce297dbf2d2214bb9696c90fc5784ee431e1"
+    },
+    {
+      "evidence": "phase1/render/T10.json",
+      "passed": true,
+      "observations": [
+        30.00024000192,
+        60.0032001706758,
+        120.005680268866,
+        144.009120577637
+      ]
+    },
+    {
+      "evidence": "actor-schedule.json",
+      "passed": true,
+      "observations": 9
+    },
+    {
+      "evidence": "timeline/document/document.json",
+      "passed": true,
+      "observations": 17
+    },
+    {
+      "evidence": "timeline/preview/pose-preview.json",
+      "passed": true,
+      "observations": 10
+    },
+    {
+      "evidence": "graph/core/results.json",
+      "passed": true,
+      "observations": 115
+    },
+    {
+      "evidence": "timeline/revision/verification.json",
+      "passed": true,
+      "observations": 11
+    },
+    {
+      "evidence": "timeline/editor/edit/observations.json",
+      "passed": true,
+      "observations": 19
+    },
+    {
+      "evidence": "timeline/editor/reopen/observations.json",
+      "passed": true,
+      "observations": 3
+    },
+    {
+      "evidence": "timeline/editor/restore/observations.json",
+      "passed": true,
+      "observations": 9
+    },
+    {
+      "evidence": "timeline/editor/cold/observations.json",
+      "passed": true,
+      "observations": 3
+    },
+    {
+      "evidence": "timeline/forms/forms/observations.json",
+      "passed": true,
+      "observations": 16
+    },
+    {
+      "evidence": "timeline/forms/files/observations.json",
+      "passed": true,
+      "observations": 15
+    },
+    {
+      "evidence": "timeline/cancel/observations.json",
+      "passed": true,
+      "observations": 29
+    },
+    {
+      "evidence": "graph/editor/edit/observations.json",
+      "passed": true,
+      "observations": 18
+    },
+    {
+      "evidence": "graph/editor/reopen/observations.json",
+      "passed": true,
+      "observations": 10
+    },
+    {
+      "evidence": "graph/editor/restored/observations.json",
+      "passed": true,
+      "observations": 10
+    },
+    {
+      "evidence": "graph/editor/linked/observations.json",
+      "passed": true,
+      "observations": 13
+    },
+    {
+      "evidence": "graph/navigation/navigation/observations.json",
+      "passed": true,
+      "observations": 130
+    },
+    {
+      "evidence": "graph/miss/trace/observations.json",
+      "passed": true,
+      "observations": 9
+    },
+    {
+      "evidence": "graph/interrupt/trace/observations.json",
+      "passed": true,
+      "observations": 9
+    },
+    {
+      "evidence": "charge/boundaries.json",
+      "passed": true,
+      "observations": "base"
+    },
+    {
+      "evidence": "charge/timeline-edit.json",
+      "passed": true,
+      "observations": "edit"
+    },
+    {
+      "evidence": "charge/edited-boundaries.json",
+      "passed": true,
+      "observations": "edited"
+    },
+    {
+      "evidence": "reuse/baseline.json",
+      "passed": true,
+      "observations": "baseline"
+    },
+    {
+      "evidence": "reuse/edit.json",
+      "passed": true,
+      "observations": "edit"
+    },
+    {
+      "evidence": "reuse/edited.json",
+      "passed": true,
+      "observations": "edited"
+    },
+    {
+      "evidence": "reuse/missing.json",
+      "passed": true,
+      "observations": "missing"
+    },
+    {
+      "evidence": "reuse/restored.json",
+      "passed": true,
+      "observations": "restored"
+    },
+    {
+      "evidence": "charge/verification.json",
+      "passed": true,
+      "observations": 5
+    },
+    {
+      "evidence": "reuse/dependency-manifest.json",
+      "passed": true,
+      "observations": 9
+    },
+    {
+      "evidence": "reuse/CombatDesigner-relay-project.zip",
+      "passed": true,
+      "observations": {
+        "sha256": "fe3514a3087e65e899d0be60d8bfbef4b76c1f45b9fd3ab59f393ae2cb043546",
+        "changed": []
+      }
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+	"edited": {
+		"center": "(0.249526, 1.094722, -1.057575)",
+		"contacts": [
+			{
+				"attack_instance": "source/1",
+				"attacker_freeze": 3,
+				"block_cost": 3,
+				"damage": 8,
+				"execution": 1,
+				"guard_front": false,
+				"impact_velocity": "(0.0, 10.8, 0.0)",
+				"interrupt": true,
+				"part": "finger",
+				"priority": 0,
+				"region": "lift_edge",
+				"segment": "lift",
+				"source": "source",
+				"step": 14,
+				"target": "probe",
+				"target_freeze": 4,
+				"time": 1.0
+			}
+		],
+		"faults": []
+	},
+	"frame": 13,
+	"input": "D:/GitRepo/CombatDesigner/docs/godot/evidence/phase5/animation-editor/edited-launcher.tres",
+	"original": {
+		"center": "(-0.0, 1.094722, -1.057575)",
+		"contacts": [],
+		"faults": []
+	},
+	"passed": true,
+	"radius": 0.62,
+	"target_position": "(0.794763, 1.094722, -1.057575)"
+}

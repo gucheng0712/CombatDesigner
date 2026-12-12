@@ -1,0 +1,28 @@
+{
+	"destination": "air_second",
+	"edited": 22,
+	"ending": {
+		"changed": "land",
+		"endings": [
+			"fall",
+			"air_land"
+		],
+		"passed": true,
+		"undo": "air_land"
+	},
+	"inheritance": {
+		"hidden": true,
+		"inherited": true,
+		"initial_vector": true,
+		"passed": true,
+		"undo": true
+	},
+	"located_record": {},
+	"passed": true,
+	"path": "res://samples/phase5/air/air_first.tres",
+	"reopened_end": 36,
+	"restored_bytes": true,
+	"rule": "second",
+	"source": "air_first",
+	"window": "second_window"
+}

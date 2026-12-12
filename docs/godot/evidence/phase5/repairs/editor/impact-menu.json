@@ -1,0 +1,20 @@
+{
+  "checks": {
+    "legacy_auto": true,
+    "nonzero_0": true,
+    "nonzero_1": true,
+    "nonzero_2": true,
+    "saved_0": true,
+    "saved_1": true,
+    "saved_2": true,
+    "visible_vector_0": true,
+    "visible_vector_1": true,
+    "visible_vector_2": true,
+    "zero_0": true,
+    "zero_1": true,
+    "zero_2": true
+  },
+  "engine": "4.8-rc (custom_build)",
+  "passed": true,
+  "pid": 41620
+}

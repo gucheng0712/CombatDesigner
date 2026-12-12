@@ -1,0 +1,9 @@
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+
+errors=[]
+frame 13 action light_attack clip 1H_Melee_Attack_Slice_Horizontal logic Idle live vs logic 0.36118736863136 / baked 0.36118736863136
+frame 18 action light_attack clip 1H_Melee_Attack_Slice_Horizontal logic Idle live vs logic 0.29659247398376 / baked 0.29659247398376
+frame 19 action light_attack clip 1H_Melee_Attack_Slice_Horizontal logic Idle live vs logic 0.28325197100639 / baked 0.28325197100639
+frame 13 action launcher clip 1H_Melee_Attack_Slice_Diagonal logic 1H_Melee_Attack_Slice_Diagonal live vs logic 0.00000025906172 / baked 0.00000025906172
+frame 18 action launcher clip 1H_Melee_Attack_Slice_Diagonal logic 1H_Melee_Attack_Slice_Diagonal live vs logic 0.00000022696773 / baked 0.00000022696773
+frame 19 action launcher clip 1H_Melee_Attack_Slice_Diagonal logic 1H_Melee_Attack_Slice_Diagonal live vs logic 0.00000016924466 / baked 0.00000016924466

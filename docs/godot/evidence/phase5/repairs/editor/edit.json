@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "bare_graph_character": true,
+    "bare_graph_rig": true,
+    "direct_action_graph_end": true,
+    "direct_action_rig": true,
+    "hurt_extraction_available": true,
+    "hurt_keeps_rig": true,
+    "hurt_saved_by_behavior": true,
+    "hurt_trial_context": true,
+    "hurt_trial_validated": true,
+    "invalid_graph_rejected": true,
+    "invalid_timeline_rejected": true,
+    "kept_history": true,
+    "kept_invalid_draft": true,
+    "kept_unsaved_draft": true,
+    "same_doc_rig": true,
+    "saved_radius": true,
+    "saved_socket": true,
+    "uses_graph_end": true,
+    "valid_edit_saved": true
+  },
+  "passed": true,
+  "pid": 44920
+}

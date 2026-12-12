@@ -1,0 +1,12 @@
+{
+  "checks": {
+    "character_rig_loaded_from_graph": true,
+    "declining_reimport_preserves_key": true,
+    "overlay_moves_with_edited_key": true,
+    "overlay_same_after_extraction": true,
+    "reimport_shows_difference": true,
+    "saved_horizontal_key": true,
+    "saved_trajectory_key": true
+  },
+  "passed": true
+}

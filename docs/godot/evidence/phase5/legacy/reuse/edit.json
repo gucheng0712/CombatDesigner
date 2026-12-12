@@ -1,0 +1,25 @@
+{
+	"errors": [],
+	"issues": [],
+	"mode": "edit",
+	"references": [
+		{
+			"node": "standby",
+			"parameters": {
+				"maximum": 3.0,
+				"target_actor": "beacon"
+			},
+			"rule": "scan_link",
+			"type": "target_distance"
+		},
+		{
+			"node": "scan",
+			"parameters": {
+				"maximum": 2.5,
+				"target_actor": "beacon"
+			},
+			"rule": "send_link",
+			"type": "target_distance"
+		}
+	]
+}

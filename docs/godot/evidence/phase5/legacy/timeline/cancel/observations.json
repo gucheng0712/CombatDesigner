@@ -1,0 +1,241 @@
+{
+  "checks": [
+    {
+      "actual": "res://samples/phase2/actions/playable/light_attack.tres",
+      "check": "opened playable first attack",
+      "expected": "res://samples/phase2/actions/playable/light_attack.tres",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "pre-existing redo available",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "left",
+      "check": "Escape: left handle held",
+      "expected": "left",
+      "pass": true
+    },
+    {
+      "actual": 41,
+      "check": "Escape: provisional left edge",
+      "expected": 41,
+      "pass": true
+    },
+    {
+      "actual": 37,
+      "check": "Escape: uncommitted draft start",
+      "expected": 37,
+      "pass": true
+    },
+    {
+      "actual": "",
+      "check": "Escape: provisional drag cleared before release",
+      "expected": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        37,
+        54
+      ],
+      "check": "Escape: source interval after release",
+      "expected": [
+        37,
+        54
+      ],
+      "pass": true
+    },
+    {
+      "actual": {
+        "current": -1,
+        "entries": 1,
+        "redo": true,
+        "undo": false,
+        "version": 1
+      },
+      "check": "Escape: native history preserved",
+      "expected": {
+        "current": -1,
+        "entries": 1,
+        "redo": true,
+        "undo": false,
+        "version": 1
+      },
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "check": "Escape: no new document transaction",
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "actual": "left",
+      "check": "focus loss: left handle held",
+      "expected": "left",
+      "pass": true
+    },
+    {
+      "actual": 41,
+      "check": "focus loss: provisional left edge",
+      "expected": 41,
+      "pass": true
+    },
+    {
+      "actual": 37,
+      "check": "focus loss: uncommitted draft start",
+      "expected": 37,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "focus passed to frame input",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "",
+      "check": "focus loss: provisional drag cleared before release",
+      "expected": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        37,
+        54
+      ],
+      "check": "focus loss: source interval after release",
+      "expected": [
+        37,
+        54
+      ],
+      "pass": true
+    },
+    {
+      "actual": {
+        "current": -1,
+        "entries": 1,
+        "redo": true,
+        "undo": false,
+        "version": 1
+      },
+      "check": "focus loss: native history preserved",
+      "expected": {
+        "current": -1,
+        "entries": 1,
+        "redo": true,
+        "undo": false,
+        "version": 1
+      },
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "check": "focus loss: no new document transaction",
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "actual": "left",
+      "check": "switch resource: left handle held",
+      "expected": "left",
+      "pass": true
+    },
+    {
+      "actual": 41,
+      "check": "switch resource: provisional left edge",
+      "expected": 41,
+      "pass": true
+    },
+    {
+      "actual": 37,
+      "check": "switch resource: uncommitted draft start",
+      "expected": 37,
+      "pass": true
+    },
+    {
+      "actual": "res://samples/phase2/actions/dodge.tres",
+      "check": "different action selected before release",
+      "expected": "res://samples/phase2/actions/dodge.tres",
+      "pass": true
+    },
+    {
+      "actual": "",
+      "check": "switch resource: provisional drag cleared before release",
+      "expected": "",
+      "pass": true
+    },
+    {
+      "actual": [
+        0,
+        6
+      ],
+      "check": "new action interval protected",
+      "expected": [
+        0,
+        6
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        37,
+        54
+      ],
+      "check": "switch resource: source interval after release",
+      "expected": [
+        37,
+        54
+      ],
+      "pass": true
+    },
+    {
+      "actual": {
+        "current": -1,
+        "entries": 1,
+        "redo": true,
+        "undo": false,
+        "version": 1
+      },
+      "check": "switch resource: native history preserved",
+      "expected": {
+        "current": -1,
+        "entries": 1,
+        "redo": true,
+        "undo": false,
+        "version": 1
+      },
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "check": "switch resource: no new document transaction",
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "actual": "53443ca68c7090bec0e169f964ed6f1edf5bd624512bf8826c74b1af64a3662e",
+      "check": "original file unchanged",
+      "expected": "53443ca68c7090bec0e169f964ed6f1edf5bd624512bf8826c74b1af64a3662e",
+      "pass": true
+    },
+    {
+      "actual": "0aeb024b0ba16a4307526d3ab62f16257cf8e1a2ddd629bf6a54661dcbb545e8",
+      "check": "other file unchanged",
+      "expected": "0aeb024b0ba16a4307526d3ab62f16257cf8e1a2ddd629bf6a54661dcbb545e8",
+      "pass": true
+    },
+    {
+      "actual": 38,
+      "check": "the previous redo still performs its original edit",
+      "expected": 38,
+      "pass": true
+    }
+  ],
+  "mode": "cancel",
+  "pid": 46348,
+  "video_frames": 0
+}

@@ -1,0 +1,11 @@
+{
+  "checks": {
+    "bare_graph_character": true,
+    "bare_graph_rig": true,
+    "hurt_saved_by_behavior": true,
+    "saved_radius": true,
+    "saved_socket": true
+  },
+  "passed": true,
+  "pid": 41620
+}

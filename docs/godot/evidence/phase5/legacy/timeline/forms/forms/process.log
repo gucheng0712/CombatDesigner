@@ -1,0 +1,49 @@
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Started Project initialization (5 steps)[39m[0m
+[   0% ] [90m[1mfirst_scan_filesystem[22m | Scanning file structure...[39m[0m
+[  16% ] [90m[1mfirst_scan_filesystem[22m | Loading global class names...[39m[0m
+[  33% ] [90m[1mfirst_scan_filesystem[22m | Verifying GDExtensions...[39m[0m
+[  50% ] [90m[1mfirst_scan_filesystem[22m | Creating autoload scripts...[39m[0m
+[  66% ] [90m[1mfirst_scan_filesystem[22m | Initializing plugins...[39m[0m
+[  83% ] [90m[1mfirst_scan_filesystem[22m | Starting file scan...[39m[0m
+[92m[ DONE ][39m [1mfirst_scan_filesystem[22m
+[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Started Loading editor (5 steps)[39m[0m
+[   0% ] [90m[1mloading_editor_layout[22m | Loading editor layout...[39m[0m
+[  16% ] [90m[1mloading_editor_layout[22m | Loading docks...[39m[0m
+[92m[ DONE ][39m [1mloading_editor_layout[22m
+[0m
+TIMELINE_GUI opened playable first attack = res://samples/phase2/actions/playable/light_attack.tres / res://samples/phase2/actions/playable/light_attack.tres
+TIMELINE_GUI edit attack sphere Y through inspector = 3.96 / 3.96
+FORM_CLICK SaveButton (1373.5, 92.5) viewport=(1480.0, 900.0)
+TIMELINE_GUI numeric edit saved = true / true
+FORM_CLICK UndoButton (319.0, 92.5) viewport=(1480.0, 900.0)
+FORM_CLICK SaveButton (1373.5, 92.5) viewport=(1480.0, 900.0)
+TIMELINE_GUI undo attack sphere Y = 0.96 / 0.96
+FORM_CLICK AddRegionButton (1406.0, 315.5) viewport=(1480.0, 900.0)
+TIMELINE_GUI create second owned sphere = 2 / 2
+FORM_CLICK DeleteRegionButton (1436.0, 315.5) viewport=(1480.0, 900.0)
+TIMELINE_GUI remove selected sphere = 1 / 1
+TIMELINE_GUI edit target-owned torso Y = 3.9 / 3.9
+FORM_CLICK SaveButton (1373.5, 92.5) viewport=(1480.0, 900.0)
+FORM_CLICK UndoButton (319.0, 92.5) viewport=(1480.0, 900.0)
+FORM_CLICK SaveButton (1373.5, 92.5) viewport=(1480.0, 900.0)
+TIMELINE_GUI undo target torso Y = 0.9 / 0.9
+FORM_CLICK AddCurvePointButton (1406.0, 211.5) viewport=(1480.0, 900.0)
+TIMELINE_GUI create midpoint = 3 / 3
+TIMELINE_GUI edit midpoint Y through inspector = 0.25 / 0.25
+FORM_CLICK SaveButton (1373.5, 92.5) viewport=(1480.0, 900.0)
+FORM_CLICK UndoButton (319.0, 92.5) viewport=(1480.0, 900.0)
+FORM_CLICK UndoButton (319.0, 92.5) viewport=(1480.0, 900.0)
+TIMELINE_GUI undo curve changes = 2 / 2
+FORM_CLICK AddTrackMenu (405.0, 551.5) viewport=(1480.0, 900.0)
+TIMELINE_GUI create event from toolbar = event / event
+TIMELINE_GUI event follows integer body drag = 2 / 2
+TIMELINE_GUI event is exactly one frame = 3 / 3
+FORM_CLICK MoveUpButton (435.0, 551.5) viewport=(1480.0, 900.0)
+TIMELINE_GUI reorder preserves ID = event_1 / event_1
+FORM_CLICK DeleteTrackButton (495.0, 551.5) viewport=(1480.0, 900.0)
+FORM_CLICK UndoButton (319.0, 92.5) viewport=(1480.0, 900.0)
+TIMELINE_GUI undo deletes preserves event ID = event_1 / event_1
+TIMELINE_GUI_EXIT 0

@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CDHurtRegion" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/hurt_region.gd" id="1_4qshd"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/hit_trajectory.gd" id="2_04vow"]
+
+[sub_resource type="Resource" id="Resource_725jf"]
+script = ExtResource("2_04vow")
+positions = PackedVector3Array(0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0, 0, 1, 0)
+rotations_degrees = PackedVector3Array(0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)
+scales = PackedVector3Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1, 1)
+source_clip = &"Rest"
+source_socket = &"weapon_hand"
+source_revision = "581dfd0e365f629aefce1194a0d02d2a373ea0e0fe915704f6d70ba2ced14215"
+
+[resource]
+script = ExtResource("1_4qshd")
+offset = Vector3(0, 0, 0)
+reference_mode = 2
+socket_id = &"weapon_hand"
+trajectory = SubResource("Resource_725jf")

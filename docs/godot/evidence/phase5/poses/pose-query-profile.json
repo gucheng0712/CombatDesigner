@@ -1,0 +1,185 @@
+{
+  "archive_sha256": "943011446f87677530ef5f10ac9d060ab715718a1e95cbca4805acaf5423ea6f",
+  "environment": {
+    "arch": "x86_64",
+    "driver": "alternating fixed poses, no input events",
+    "engine": "4.8-rc (custom_build)",
+    "measured_per_run": 300,
+    "os": "Windows 10.0.26300",
+    "processor": "AMD Ryzen 9 9950X3D 16-Core Processor",
+    "rounds": 4,
+    "trace_scope": "CDArenaSpace.trace_enabled (shape overlay, collision path and contact detail recording)",
+    "warmup_per_run": 60
+  },
+  "pck_sha256": "5938a1721211e29f7f0368ac252fdce80f2c8d8affab3df16500aa859727dc75",
+  "host_executable": "D:\\GitRepo\\ProjectSNG\\GD-SNG\\bin\\godot.windows.editor.x86_64.console.exe",
+  "host_sha256": "91b5f57233c7ddbf10ad2bb7a68179e689cc6bc83e9dc5f5ae6a4ab0e40a9bd1",
+  "driver_sha256": "f79988e18a04ff340f59310493e312f90b7ab1d7aa5de37ce689894035df9da0",
+  "host_mode": "editor binary in runtime mode, headless, external script plus unmodified --main-pack; Windows release binary disables external scene overrides",
+  "geometry": "2 actors, 1 mounted attack sphere and 2 hurt spheres, 0.08 m probe radii; weapon rotates from -70 to +70 degrees",
+  "units": "microseconds; p95 nearest rank; includes engine work only, excludes harness serialization",
+  "quantities": "queries counts endpoint and subdivided relative-motion tests; candidates counts broad-phase survivors",
+  "groups": {
+    "endpoint": {
+      "samples": 1200,
+      "faults": 0,
+      "contacts": 0,
+      "shapes": {
+        "min": 3,
+        "mean": 3,
+        "median": 3.0,
+        "p95": 3,
+        "max": 3
+      },
+      "queries": {
+        "min": 1,
+        "mean": 1,
+        "median": 1.0,
+        "p95": 1,
+        "max": 1
+      },
+      "candidates": {
+        "min": 1,
+        "mean": 1,
+        "median": 1.0,
+        "p95": 1,
+        "max": 1
+      },
+      "query_us": {
+        "min": 22,
+        "mean": 23.66,
+        "median": 23.0,
+        "p95": 25,
+        "max": 69
+      },
+      "advance_us": {
+        "min": 55,
+        "mean": 59,
+        "median": 57.0,
+        "p95": 63,
+        "max": 269
+      }
+    },
+    "sweep": {
+      "samples": 1200,
+      "faults": 0,
+      "contacts": 600,
+      "shapes": {
+        "min": 3,
+        "mean": 3,
+        "median": 3.0,
+        "p95": 3,
+        "max": 3
+      },
+      "queries": {
+        "min": 1,
+        "mean": 6,
+        "median": 6.0,
+        "p95": 11,
+        "max": 11
+      },
+      "candidates": {
+        "min": 1,
+        "mean": 1,
+        "median": 1.0,
+        "p95": 1,
+        "max": 1
+      },
+      "query_us": {
+        "min": 31,
+        "mean": 59.27,
+        "median": 71.0,
+        "p95": 88,
+        "max": 169
+      },
+      "advance_us": {
+        "min": 66,
+        "mean": 95.96,
+        "median": 118.0,
+        "p95": 125,
+        "max": 210
+      }
+    },
+    "endpoint_trace": {
+      "samples": 1200,
+      "faults": 0,
+      "contacts": 0,
+      "shapes": {
+        "min": 3,
+        "mean": 3,
+        "median": 3.0,
+        "p95": 3,
+        "max": 3
+      },
+      "queries": {
+        "min": 1,
+        "mean": 1,
+        "median": 1.0,
+        "p95": 1,
+        "max": 1
+      },
+      "candidates": {
+        "min": 1,
+        "mean": 1,
+        "median": 1.0,
+        "p95": 1,
+        "max": 1
+      },
+      "query_us": {
+        "min": 25,
+        "mean": 26.94,
+        "median": 27.0,
+        "p95": 28,
+        "max": 55
+      },
+      "advance_us": {
+        "min": 64,
+        "mean": 67.52,
+        "median": 67.0,
+        "p95": 71,
+        "max": 145
+      }
+    },
+    "sweep_trace": {
+      "samples": 1200,
+      "faults": 0,
+      "contacts": 600,
+      "shapes": {
+        "min": 3,
+        "mean": 3,
+        "median": 3.0,
+        "p95": 3,
+        "max": 3
+      },
+      "queries": {
+        "min": 1,
+        "mean": 6,
+        "median": 6.0,
+        "p95": 11,
+        "max": 11
+      },
+      "candidates": {
+        "min": 1,
+        "mean": 1,
+        "median": 1.0,
+        "p95": 1,
+        "max": 1
+      },
+      "query_us": {
+        "min": 40,
+        "mean": 101.74,
+        "median": 127.0,
+        "p95": 163,
+        "max": 375
+      },
+      "advance_us": {
+        "min": 85,
+        "mean": 147.41,
+        "median": 188.0,
+        "p95": 207,
+        "max": 649
+      }
+    }
+  },
+  "passed": true
+}

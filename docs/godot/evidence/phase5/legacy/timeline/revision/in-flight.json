@@ -1,0 +1,45 @@
+{
+	"revision": "cc9bc1de1ce662da593d2d1e5a6a9d2e2dcee2f6e5078e2f73cf1b42d83f289b",
+	"state": {
+		"behavior": "light_attack",
+		"cooldowns": {},
+		"defeated": false,
+		"effects": [],
+		"execution": 2,
+		"frame": 7,
+		"freeze": 0,
+		"health": 100,
+		"inputs": [
+			{
+				"device": "keyboard_mouse",
+				"device_id": -1,
+				"id": 2,
+				"intent": "attack",
+				"order": 1,
+				"pressed": false,
+				"remaining": 2,
+				"sampled_step": 4,
+				"source_execution": 1,
+				"strength": 0.0,
+				"target_direction": [
+					0.962126731872559,
+					0.0,
+					-0.272602558135986
+				],
+				"target_id": "rival",
+				"world_direction": [
+					0.0,
+					0.0,
+					0.0
+				]
+			}
+		],
+		"position": [
+			-0.585820496082306,
+			-0.000354960822733119,
+			0.165982484817505
+		],
+		"stamina": 100
+	},
+	"step": 10
+}
