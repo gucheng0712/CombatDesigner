@@ -1,0 +1,40 @@
+{
+	"air_assists": {
+		"checks": {
+			"air_hold_frames": true,
+			"air_hold_start": true,
+			"assist_frames": true,
+			"assist_speed": true,
+			"chase_lift": true,
+			"gravity_scale": true,
+			"target_float_frames": true
+		},
+		"passed": true
+	},
+	"destination": "air_second",
+	"edited": 22,
+	"ending": {
+		"changed": "land",
+		"endings": [
+			"fall",
+			"air_land"
+		],
+		"passed": true,
+		"undo": "air_land"
+	},
+	"inheritance": {
+		"hidden": true,
+		"inherited": true,
+		"initial_vector": true,
+		"passed": true,
+		"undo": true
+	},
+	"located_record": {},
+	"passed": true,
+	"path": "res://samples/phase5/air/air_first.tres",
+	"reopened_end": 36,
+	"restored_bytes": true,
+	"rule": "second",
+	"source": "air_first",
+	"window": "second_window"
+}

@@ -1,0 +1,150 @@
+{
+  "checks": [
+    {
+      "name": "entry velocity mode 0",
+      "observed": "(-2.0, 3.683333, 1.0)",
+      "passed": true,
+      "topics": [
+        "velocity"
+      ]
+    },
+    {
+      "name": "entry velocity mode 1",
+      "observed": "(1.0, 3.683333, -3.0)",
+      "passed": true,
+      "topics": [
+        "velocity"
+      ]
+    },
+    {
+      "name": "entry velocity mode 2",
+      "observed": "(-2.0, -2.316667, 1.0)",
+      "passed": true,
+      "topics": [
+        "velocity"
+      ]
+    },
+    {
+      "name": "entry velocity mode 3",
+      "observed": "(1.0, -2.316667, -3.0)",
+      "passed": true,
+      "topics": [
+        "velocity"
+      ]
+    },
+    {
+      "name": "cross apex and carry fall velocity",
+      "observed": null,
+      "passed": true,
+      "topics": [
+        "velocity"
+      ]
+    },
+    {
+      "name": "hitstop pauses impulse and gravity",
+      "observed": null,
+      "passed": true,
+      "topics": [
+        "velocity"
+      ]
+    },
+    {
+      "name": "external hit impulse wins both axes",
+      "observed": "(3.0, 2.683333, 2.0)",
+      "passed": true,
+      "topics": [
+        "velocity"
+      ]
+    },
+    {
+      "name": "zero-impact interrupt suppresses voluntary slide/entry speeds",
+      "observed": "(0.0, 0.0, 0.0)",
+      "passed": true,
+      "topics": [
+        "velocity"
+      ]
+    },
+    {
+      "name": "follow-up impact clear",
+      "observed": "(0.0, 0.0, 0.0)",
+      "passed": true,
+      "topics": [
+        "velocity"
+      ]
+    },
+    {
+      "name": "follow-up impact replace",
+      "observed": "(-3.0, 0.0, 0.0)",
+      "passed": true,
+      "topics": [
+        "velocity"
+      ]
+    },
+    {
+      "name": "follow-up impact keep",
+      "observed": "(6.0, 10.0, 0.0)",
+      "passed": true,
+      "topics": [
+        "velocity"
+      ]
+    },
+    {
+      "name": "follow-up impact keep_grounded",
+      "observed": "(6.0, 0.0, 0.0)",
+      "passed": true,
+      "topics": [
+        "velocity"
+      ]
+    },
+    {
+      "name": "follow-up impact legacy_zero",
+      "observed": "(6.0, 10.0, 0.0)",
+      "passed": true,
+      "topics": [
+        "velocity"
+      ]
+    },
+    {
+      "name": "follow-up impact legacy_nonzero",
+      "observed": "(-3.0, 0.0, 0.0)",
+      "passed": true,
+      "topics": [
+        "velocity"
+      ]
+    },
+    {
+      "name": "curve exit=0.0 mid=0.15",
+      "observed": "(0.0, -0.316667, 0.0)",
+      "passed": true,
+      "topics": [
+        "velocity"
+      ]
+    },
+    {
+      "name": "curve exit=0.0 mid=0.9",
+      "observed": "(0.0, -0.316667, 0.0)",
+      "passed": true,
+      "topics": [
+        "velocity"
+      ]
+    },
+    {
+      "name": "curve exit=2.0 mid=0.15",
+      "observed": "(0.0, -0.316667, -2.0)",
+      "passed": true,
+      "topics": [
+        "velocity"
+      ]
+    },
+    {
+      "name": "curve exit=2.0 mid=0.9",
+      "observed": "(0.0, -0.316667, -2.0)",
+      "passed": true,
+      "topics": [
+        "velocity"
+      ]
+    }
+  ],
+  "count": 18,
+  "passed": true
+}

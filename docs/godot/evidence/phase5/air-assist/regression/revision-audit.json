@@ -1,0 +1,53 @@
+{
+  "passed_except_graph_revision": true,
+  "unadjusted_passed": false,
+  "archive_sha256": "5fdb406986d057ede9480efc1cd7ba104ee870800238fcac4446b90483e4a2c5",
+  "signed_sha256": "66350531943C23CF740189E9AC350B4C1D1C606D5AF6994E982BC63C59E9B845",
+  "reports_passed": 13,
+  "states_passed": 8,
+  "traces_passed_except_revision": 8,
+  "signed_revision": "583d4937104d081283ce263c60c3e1647355801102d681cb442bcc5ff0b8a31c",
+  "candidate_revision": "03fe1c1f416af92f38d225e18a651e16309a03123bae8d8906a4aea77f09f147",
+  "traces": {
+    "far_attack-trace.json.gz": {
+      "revision_match": true,
+      "fields_changed": 541,
+      "first_remaining_difference": null
+    },
+    "far_special-trace.json.gz": {
+      "revision_match": true,
+      "fields_changed": 661,
+      "first_remaining_difference": null
+    },
+    "interrupt-trace.json.gz": {
+      "revision_match": true,
+      "fields_changed": 520,
+      "first_remaining_difference": null
+    },
+    "near_attack-trace.json.gz": {
+      "revision_match": true,
+      "fields_changed": 375,
+      "first_remaining_difference": null
+    },
+    "near_special-trace.json.gz": {
+      "revision_match": true,
+      "fields_changed": 350,
+      "first_remaining_difference": null
+    },
+    "paused-trace.json.gz": {
+      "revision_match": true,
+      "fields_changed": 375,
+      "first_remaining_difference": null
+    },
+    "silent-trace.json.gz": {
+      "revision_match": true,
+      "fields_changed": 3,
+      "first_remaining_difference": null
+    },
+    "truncated-trace.json.gz": {
+      "revision_match": true,
+      "fields_changed": 12,
+      "first_remaining_difference": null
+    }
+  }
+}

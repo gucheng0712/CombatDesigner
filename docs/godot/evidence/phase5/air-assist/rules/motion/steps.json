@@ -1,0 +1,1621 @@
+{
+  "blocked": [
+    "(0.0, 0.0, 0.0)",
+    "(0.010256, 0.0, -0.015385)",
+    "(0.020513, 0.0, -0.030769)",
+    "(0.030769, 0.0, -0.046154)",
+    "(0.041026, 0.0, -0.061538)",
+    "(0.051282, 0.0, -0.076923)",
+    "(0.061538, 0.0, -0.092308)",
+    "(0.071795, 0.0, -0.107692)",
+    "(0.082051, 0.0, -0.123077)",
+    "(0.092308, 0.0, -0.138462)",
+    "(0.104808, 0.0, -0.163622)",
+    "(0.124038, 0.0, -0.218109)",
+    "(0.143269, 0.0, -0.272596)",
+    "(0.1625, 0.0, -0.327083)",
+    "(0.181731, 0.0, -0.381571)",
+    "(0.200962, 0.0, -0.436058)",
+    "(0.220192, 0.0, -0.490545)",
+    "(0.239423, 0.0, -0.545032)",
+    "(0.258654, 0.0, -0.599519)",
+    "(0.277885, 0.0, -0.654006)",
+    "(0.297115, 0.0, -0.708494)",
+    "(0.316346, 0.0, -0.762981)",
+    "(0.335577, 0.0, -0.817468)",
+    "(0.354808, 0.0, -0.84982)",
+    "(0.374039, 0.0, -0.850037)",
+    "(0.393269, 0.0, -0.850086)",
+    "(0.392857, 0.0, -0.849736)",
+    "(0.381868, 0.0, -0.849632)",
+    "(0.370879, 0.0, -0.849608)",
+    "(0.35989, 0.0, -0.849602)",
+    "(0.348901, 0.0, -0.8496)",
+    "(0.337912, 0.0, -0.8496)",
+    "(0.326923, 0.0, -0.8496)",
+    "(0.315934, 0.0, -0.8496)",
+    "(0.304945, 0.0, -0.8496)",
+    "(0.293956, 0.0, -0.8496)",
+    "(0.282967, 0.0, -0.8496)",
+    "(0.271978, 0.0, -0.8496)",
+    "(0.260989, 0.0, -0.8496)",
+    "(0.25, 0.0, -0.8496)"
+  ],
+  "direct": [
+    "(0.0, 0.0, 0.0)",
+    "(0.010256, 0.0, -0.015385)",
+    "(0.020512, 0.0, -0.030769)",
+    "(0.030767, 0.0, -0.046154)",
+    "(0.041023, 0.0, -0.061538)",
+    "(0.051279, 0.0, -0.076923)",
+    "(0.061535, 0.0, -0.092308)",
+    "(0.071791, 0.0, -0.107692)",
+    "(0.082047, 0.0, -0.123077)",
+    "(0.092302, 0.0, -0.138462)",
+    "(0.104803, 0.0, -0.163622)",
+    "(0.124033, 0.0, -0.218109)",
+    "(0.143263, 0.0, -0.272596)",
+    "(0.162493, 0.0, -0.327083)",
+    "(0.181723, 0.0, -0.381571)",
+    "(0.200953, 0.0, -0.436058)",
+    "(0.220182, 0.0, -0.490545)",
+    "(0.239412, 0.0, -0.545032)",
+    "(0.258642, 0.0, -0.599519)",
+    "(0.277872, 0.0, -0.654006)",
+    "(0.297102, 0.0, -0.708494)",
+    "(0.316332, 0.0, -0.762981)",
+    "(0.335562, 0.0, -0.817468)",
+    "(0.354792, 0.0, -0.871955)",
+    "(0.374022, 0.0, -0.926442)",
+    "(0.393251, 0.0, -0.98093)",
+    "(0.392839, 0.0, -1.019048)",
+    "(0.381851, 0.0, -1.048352)",
+    "(0.370863, 0.0, -1.077656)",
+    "(0.359875, 0.0, -1.10696)",
+    "(0.348886, 0.0, -1.136264)",
+    "(0.337898, 0.0, -1.165568)",
+    "(0.32691, 0.0, -1.194872)",
+    "(0.315922, 0.0, -1.224176)",
+    "(0.304934, 0.0, -1.25348)",
+    "(0.293945, 0.0, -1.282784)",
+    "(0.282957, 0.0, -1.312088)",
+    "(0.271969, 0.0, -1.341392)",
+    "(0.260981, 0.0, -1.370696)",
+    "(0.249992, 0.0, -1.4)"
+  ],
+  "extracted": [
+    "(0.0, 0.0, 0.0)",
+    "(0.010256, 0.0, -0.015385)",
+    "(0.020512, 0.0, -0.030769)",
+    "(0.030767, 0.0, -0.046154)",
+    "(0.041023, 0.0, -0.061538)",
+    "(0.051279, 0.0, -0.076923)",
+    "(0.061535, 0.0, -0.092308)",
+    "(0.071791, 0.0, -0.107692)",
+    "(0.082047, 0.0, -0.123077)",
+    "(0.092302, 0.0, -0.138462)",
+    "(0.104803, 0.0, -0.163622)",
+    "(0.124033, 0.0, -0.218109)",
+    "(0.143263, 0.0, -0.272596)",
+    "(0.162493, 0.0, -0.327083)",
+    "(0.181723, 0.0, -0.381571)",
+    "(0.200953, 0.0, -0.436058)",
+    "(0.220182, 0.0, -0.490545)",
+    "(0.239412, 0.0, -0.545032)",
+    "(0.258642, 0.0, -0.599519)",
+    "(0.277872, 0.0, -0.654006)",
+    "(0.297102, 0.0, -0.708494)",
+    "(0.316332, 0.0, -0.762981)",
+    "(0.335562, 0.0, -0.817468)",
+    "(0.354792, 0.0, -0.871955)",
+    "(0.374022, 0.0, -0.926442)",
+    "(0.393251, 0.0, -0.98093)",
+    "(0.392839, 0.0, -1.019048)",
+    "(0.381851, 0.0, -1.048352)",
+    "(0.370863, 0.0, -1.077656)",
+    "(0.359875, 0.0, -1.10696)",
+    "(0.348886, 0.0, -1.136264)",
+    "(0.337898, 0.0, -1.165568)",
+    "(0.32691, 0.0, -1.194872)",
+    "(0.315922, 0.0, -1.224176)",
+    "(0.304934, 0.0, -1.25348)",
+    "(0.293945, 0.0, -1.282784)",
+    "(0.282957, 0.0, -1.312088)",
+    "(0.271969, 0.0, -1.341392)",
+    "(0.260981, 0.0, -1.370696)",
+    "(0.249992, 0.0, -1.4)"
+  ],
+  "followup_clear": [
+    {
+      "contacts": [
+        {
+          "attack_instance": "enemy/1",
+          "attacker_freeze": 3,
+          "block_cost": 3,
+          "damage": 1,
+          "execution": 1,
+          "guard_front": false,
+          "impact_velocity": "(6.0, 10.0, 0.0)",
+          "interrupt": true,
+          "part": "torso",
+          "priority": 0,
+          "region": "weapon",
+          "segment": "launch",
+          "source": "enemy",
+          "step": 1,
+          "target": "fighter",
+          "target_freeze": 3,
+          "time": 1.0
+        }
+      ],
+      "execution": 2,
+      "freeze": 3,
+      "grounded": false,
+      "health": 99,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 1,
+      "velocity": "(6.0, 10.0, 0.0)"
+    },
+    {
+      "contacts": [
+        {
+          "attack_instance": "third/1",
+          "attacker_freeze": 3,
+          "block_cost": 3,
+          "damage": 1,
+          "execution": 1,
+          "explicit_impact": true,
+          "guard_front": false,
+          "impact_velocity": "(0.0, 0.0, 0.0)",
+          "interrupt": true,
+          "part": "torso",
+          "priority": 0,
+          "region": "weapon",
+          "segment": "follow",
+          "source": "third",
+          "step": 2,
+          "target": "fighter",
+          "target_freeze": 2,
+          "time": 1.0
+        }
+      ],
+      "execution": 3,
+      "freeze": 2,
+      "grounded": false,
+      "health": 98,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 2,
+      "velocity": "(0.0, 0.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 1,
+      "grounded": false,
+      "health": 98,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 3,
+      "velocity": "(0.0, 0.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 0,
+      "grounded": false,
+      "health": 98,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 4,
+      "velocity": "(0.0, 0.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 0,
+      "grounded": false,
+      "health": 98,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 5,
+      "velocity": "(0.0, 0.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 0,
+      "grounded": false,
+      "health": 98,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 6,
+      "velocity": "(0.0, 0.0, 0.0)"
+    }
+  ],
+  "followup_keep": [
+    {
+      "contacts": [
+        {
+          "attack_instance": "enemy/1",
+          "attacker_freeze": 3,
+          "block_cost": 3,
+          "damage": 1,
+          "execution": 1,
+          "guard_front": false,
+          "impact_velocity": "(6.0, 10.0, 0.0)",
+          "interrupt": true,
+          "part": "torso",
+          "priority": 0,
+          "region": "weapon",
+          "segment": "launch",
+          "source": "enemy",
+          "step": 1,
+          "target": "fighter",
+          "target_freeze": 3,
+          "time": 1.0
+        }
+      ],
+      "execution": 2,
+      "freeze": 3,
+      "grounded": false,
+      "health": 99,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 1,
+      "velocity": "(6.0, 10.0, 0.0)"
+    },
+    {
+      "contacts": [
+        {
+          "attack_instance": "third/1",
+          "attacker_freeze": 3,
+          "block_cost": 3,
+          "damage": 1,
+          "execution": 1,
+          "guard_front": false,
+          "interrupt": true,
+          "part": "torso",
+          "priority": 0,
+          "region": "weapon",
+          "segment": "follow",
+          "source": "third",
+          "step": 2,
+          "target": "fighter",
+          "target_freeze": 2,
+          "time": 1.0
+        }
+      ],
+      "execution": 3,
+      "freeze": 2,
+      "grounded": false,
+      "health": 98,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 2,
+      "velocity": "(6.0, 10.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 1,
+      "grounded": false,
+      "health": 98,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 3,
+      "velocity": "(6.0, 10.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 0,
+      "grounded": false,
+      "health": 98,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 4,
+      "velocity": "(6.0, 10.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 0,
+      "grounded": false,
+      "health": 98,
+      "position": "(30.1, 4.166667, 10.0)",
+      "step": 5,
+      "velocity": "(6.0, 10.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 0,
+      "grounded": false,
+      "health": 98,
+      "position": "(30.2, 4.333333, 10.0)",
+      "step": 6,
+      "velocity": "(6.0, 10.0, 0.0)"
+    }
+  ],
+  "followup_keep_grounded": [
+    {
+      "contacts": [
+        {
+          "attack_instance": "enemy/1",
+          "attacker_freeze": 3,
+          "block_cost": 3,
+          "damage": 1,
+          "execution": 1,
+          "guard_front": false,
+          "impact_velocity": "(6.0, 0.0, 0.0)",
+          "interrupt": true,
+          "part": "torso",
+          "priority": 0,
+          "region": "weapon",
+          "segment": "launch",
+          "source": "enemy",
+          "step": 1,
+          "target": "fighter",
+          "target_freeze": 3,
+          "time": 1.0
+        }
+      ],
+      "execution": 2,
+      "freeze": 3,
+      "grounded": true,
+      "health": 99,
+      "position": "(30.0, 0.151, 10.0)",
+      "step": 1,
+      "velocity": "(6.0, 0.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 2,
+      "freeze": 2,
+      "grounded": true,
+      "health": 99,
+      "position": "(30.0, 0.151, 10.0)",
+      "step": 2,
+      "velocity": "(6.0, 0.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 2,
+      "freeze": 1,
+      "grounded": true,
+      "health": 99,
+      "position": "(30.0, 0.151, 10.0)",
+      "step": 3,
+      "velocity": "(6.0, 0.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 2,
+      "freeze": 0,
+      "grounded": true,
+      "health": 99,
+      "position": "(30.0, 0.151, 10.0)",
+      "step": 4,
+      "velocity": "(6.0, 0.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 2,
+      "freeze": 0,
+      "grounded": true,
+      "health": 99,
+      "position": "(30.1, 0.151, 10.0)",
+      "step": 5,
+      "velocity": "(6.0, 0.0, 0.0)"
+    },
+    {
+      "contacts": [
+        {
+          "attack_instance": "third/1",
+          "attacker_freeze": 3,
+          "block_cost": 3,
+          "damage": 1,
+          "execution": 1,
+          "guard_front": false,
+          "interrupt": true,
+          "part": "torso",
+          "priority": 0,
+          "region": "weapon",
+          "segment": "follow",
+          "source": "third",
+          "step": 6,
+          "target": "fighter",
+          "target_freeze": 2,
+          "time": 1.0
+        }
+      ],
+      "execution": 3,
+      "freeze": 2,
+      "grounded": true,
+      "health": 98,
+      "position": "(30.2, 0.151, 10.0)",
+      "step": 6,
+      "velocity": "(6.0, 0.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 1,
+      "grounded": true,
+      "health": 98,
+      "position": "(30.2, 0.151, 10.0)",
+      "step": 7,
+      "velocity": "(6.0, 0.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 0,
+      "grounded": true,
+      "health": 98,
+      "position": "(30.2, 0.151, 10.0)",
+      "step": 8,
+      "velocity": "(6.0, 0.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 0,
+      "grounded": true,
+      "health": 98,
+      "position": "(30.3, 0.151, 10.0)",
+      "step": 9,
+      "velocity": "(6.0, 0.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 0,
+      "grounded": true,
+      "health": 98,
+      "position": "(30.4, 0.151, 10.0)",
+      "step": 10,
+      "velocity": "(6.0, 0.0, 0.0)"
+    }
+  ],
+  "followup_legacy_nonzero": [
+    {
+      "contacts": [
+        {
+          "attack_instance": "enemy/1",
+          "attacker_freeze": 3,
+          "block_cost": 3,
+          "damage": 1,
+          "execution": 1,
+          "guard_front": false,
+          "impact_velocity": "(6.0, 10.0, 0.0)",
+          "interrupt": true,
+          "part": "torso",
+          "priority": 0,
+          "region": "weapon",
+          "segment": "launch",
+          "source": "enemy",
+          "step": 1,
+          "target": "fighter",
+          "target_freeze": 3,
+          "time": 1.0
+        }
+      ],
+      "execution": 2,
+      "freeze": 3,
+      "grounded": false,
+      "health": 99,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 1,
+      "velocity": "(6.0, 10.0, 0.0)"
+    },
+    {
+      "contacts": [
+        {
+          "attack_instance": "third/1",
+          "attacker_freeze": 3,
+          "block_cost": 3,
+          "damage": 1,
+          "execution": 1,
+          "guard_front": false,
+          "impact_velocity": "(-3.0, 0.0, 0.0)",
+          "interrupt": true,
+          "part": "torso",
+          "priority": 0,
+          "region": "weapon",
+          "segment": "follow",
+          "source": "third",
+          "step": 2,
+          "target": "fighter",
+          "target_freeze": 2,
+          "time": 1.0
+        }
+      ],
+      "execution": 3,
+      "freeze": 2,
+      "grounded": false,
+      "health": 98,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 2,
+      "velocity": "(-3.0, 0.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 1,
+      "grounded": false,
+      "health": 98,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 3,
+      "velocity": "(-3.0, 0.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 0,
+      "grounded": false,
+      "health": 98,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 4,
+      "velocity": "(-3.0, 0.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 0,
+      "grounded": false,
+      "health": 98,
+      "position": "(29.95, 4.0, 10.0)",
+      "step": 5,
+      "velocity": "(-3.0, 0.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 0,
+      "grounded": false,
+      "health": 98,
+      "position": "(29.9, 4.0, 10.0)",
+      "step": 6,
+      "velocity": "(-3.0, 0.0, 0.0)"
+    }
+  ],
+  "followup_legacy_zero": [
+    {
+      "contacts": [
+        {
+          "attack_instance": "enemy/1",
+          "attacker_freeze": 3,
+          "block_cost": 3,
+          "damage": 1,
+          "execution": 1,
+          "guard_front": false,
+          "impact_velocity": "(6.0, 10.0, 0.0)",
+          "interrupt": true,
+          "part": "torso",
+          "priority": 0,
+          "region": "weapon",
+          "segment": "launch",
+          "source": "enemy",
+          "step": 1,
+          "target": "fighter",
+          "target_freeze": 3,
+          "time": 1.0
+        }
+      ],
+      "execution": 2,
+      "freeze": 3,
+      "grounded": false,
+      "health": 99,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 1,
+      "velocity": "(6.0, 10.0, 0.0)"
+    },
+    {
+      "contacts": [
+        {
+          "attack_instance": "third/1",
+          "attacker_freeze": 3,
+          "block_cost": 3,
+          "damage": 1,
+          "execution": 1,
+          "guard_front": false,
+          "impact_velocity": "(0.0, 0.0, 0.0)",
+          "interrupt": true,
+          "part": "torso",
+          "priority": 0,
+          "region": "weapon",
+          "segment": "follow",
+          "source": "third",
+          "step": 2,
+          "target": "fighter",
+          "target_freeze": 2,
+          "time": 1.0
+        }
+      ],
+      "execution": 3,
+      "freeze": 2,
+      "grounded": false,
+      "health": 98,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 2,
+      "velocity": "(6.0, 10.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 1,
+      "grounded": false,
+      "health": 98,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 3,
+      "velocity": "(6.0, 10.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 0,
+      "grounded": false,
+      "health": 98,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 4,
+      "velocity": "(6.0, 10.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 0,
+      "grounded": false,
+      "health": 98,
+      "position": "(30.1, 4.166667, 10.0)",
+      "step": 5,
+      "velocity": "(6.0, 10.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 0,
+      "grounded": false,
+      "health": 98,
+      "position": "(30.2, 4.333333, 10.0)",
+      "step": 6,
+      "velocity": "(6.0, 10.0, 0.0)"
+    }
+  ],
+  "followup_replace": [
+    {
+      "contacts": [
+        {
+          "attack_instance": "enemy/1",
+          "attacker_freeze": 3,
+          "block_cost": 3,
+          "damage": 1,
+          "execution": 1,
+          "guard_front": false,
+          "impact_velocity": "(6.0, 10.0, 0.0)",
+          "interrupt": true,
+          "part": "torso",
+          "priority": 0,
+          "region": "weapon",
+          "segment": "launch",
+          "source": "enemy",
+          "step": 1,
+          "target": "fighter",
+          "target_freeze": 3,
+          "time": 1.0
+        }
+      ],
+      "execution": 2,
+      "freeze": 3,
+      "grounded": false,
+      "health": 99,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 1,
+      "velocity": "(6.0, 10.0, 0.0)"
+    },
+    {
+      "contacts": [
+        {
+          "attack_instance": "third/1",
+          "attacker_freeze": 3,
+          "block_cost": 3,
+          "damage": 1,
+          "execution": 1,
+          "explicit_impact": true,
+          "guard_front": false,
+          "impact_velocity": "(-3.0, 0.0, 0.0)",
+          "interrupt": true,
+          "part": "torso",
+          "priority": 0,
+          "region": "weapon",
+          "segment": "follow",
+          "source": "third",
+          "step": 2,
+          "target": "fighter",
+          "target_freeze": 2,
+          "time": 1.0
+        }
+      ],
+      "execution": 3,
+      "freeze": 2,
+      "grounded": false,
+      "health": 98,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 2,
+      "velocity": "(-3.0, 0.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 1,
+      "grounded": false,
+      "health": 98,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 3,
+      "velocity": "(-3.0, 0.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 0,
+      "grounded": false,
+      "health": 98,
+      "position": "(30.0, 4.0, 10.0)",
+      "step": 4,
+      "velocity": "(-3.0, 0.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 0,
+      "grounded": false,
+      "health": 98,
+      "position": "(29.95, 4.0, 10.0)",
+      "step": 5,
+      "velocity": "(-3.0, 0.0, 0.0)"
+    },
+    {
+      "contacts": [],
+      "execution": 3,
+      "freeze": 0,
+      "grounded": false,
+      "health": 98,
+      "position": "(29.9, 4.0, 10.0)",
+      "step": 6,
+      "velocity": "(-3.0, 0.0, 0.0)"
+    }
+  ],
+  "guard_false": [
+    {
+      "actors": {
+        "first": {
+          "behavior": "emitter",
+          "cooldowns": {},
+          "defeated": false,
+          "effects": [],
+          "execution": 1,
+          "frame": 1,
+          "freeze": 0,
+          "health": 100,
+          "inputs": [],
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stamina": 10
+        },
+        "hero": {
+          "behavior": "guard",
+          "cooldowns": {},
+          "defeated": false,
+          "effects": [],
+          "execution": 2,
+          "frame": 0,
+          "freeze": 2,
+          "health": 99,
+          "inputs": [],
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stamina": 10
+        },
+        "second": {
+          "behavior": "emitter",
+          "cooldowns": {},
+          "defeated": false,
+          "effects": [],
+          "execution": 1,
+          "frame": 1,
+          "freeze": 0,
+          "health": 100,
+          "inputs": [],
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stamina": 10
+        }
+      },
+      "events": [
+        {
+          "actor": "hero",
+          "behavior": "free",
+          "execution": 1,
+          "frame": 0,
+          "id": "guard",
+          "input_id": 1,
+          "kind": "input",
+          "order": 0,
+          "pressed": true
+        },
+        {
+          "actor": "second",
+          "behavior": "emitter",
+          "execution": 1,
+          "frame": 0,
+          "id": "emitter",
+          "kind": "frame"
+        },
+        {
+          "actor": "second",
+          "behavior": "emitter",
+          "execution": 1,
+          "frame": 0,
+          "id": "pulse",
+          "kind": "attack"
+        },
+        {
+          "actor": "hero",
+          "behavior": "free",
+          "execution": 1,
+          "frame": 0,
+          "id": "free",
+          "kind": "frame"
+        },
+        {
+          "actor": "first",
+          "behavior": "emitter",
+          "execution": 1,
+          "frame": 0,
+          "id": "emitter",
+          "kind": "frame"
+        },
+        {
+          "actor": "first",
+          "behavior": "emitter",
+          "execution": 1,
+          "frame": 0,
+          "id": "pulse",
+          "kind": "attack"
+        },
+        {
+          "actor": "hero",
+          "behavior": "free",
+          "block_cost": 0,
+          "damage": 1,
+          "execution": 1,
+          "frame": 0,
+          "id": "pulse",
+          "kind": "hit",
+          "part": "",
+          "source": "first",
+          "source_execution": 1
+        },
+        {
+          "actor": "hero",
+          "behavior": "free",
+          "execution": 1,
+          "frame": 0,
+          "id": "guard",
+          "input_id": 1,
+          "kind": "input_consume",
+          "rule": "guard_now"
+        },
+        {
+          "actor": "hero",
+          "behavior": "free",
+          "execution": 1,
+          "frame": 0,
+          "id": "guard_now",
+          "kind": "transition",
+          "reason": "active",
+          "target": "guard"
+        },
+        {
+          "actor": "hero",
+          "behavior": "free",
+          "execution": 1,
+          "frame": 0,
+          "id": "free",
+          "kind": "exit",
+          "reason": "active"
+        },
+        {
+          "actor": "hero",
+          "behavior": "guard",
+          "execution": 2,
+          "frame": 0,
+          "id": "guard",
+          "kind": "enter"
+        }
+      ],
+      "step": 1
+    },
+    {
+      "actors": {
+        "first": {
+          "behavior": "emitter",
+          "cooldowns": {},
+          "defeated": false,
+          "effects": [],
+          "execution": 1,
+          "frame": 0,
+          "freeze": 0,
+          "health": 100,
+          "inputs": [],
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stamina": 10
+        },
+        "hero": {
+          "behavior": "hurt",
+          "cooldowns": {},
+          "defeated": false,
+          "effects": [],
+          "execution": 3,
+          "frame": 0,
+          "freeze": 1,
+          "health": 96,
+          "inputs": [],
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stamina": 10
+        },
+        "second": {
+          "behavior": "emitter",
+          "cooldowns": {},
+          "defeated": false,
+          "effects": [],
+          "execution": 1,
+          "frame": 0,
+          "freeze": 0,
+          "health": 100,
+          "inputs": [],
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stamina": 10
+        }
+      },
+      "events": [
+        {
+          "actor": "second",
+          "behavior": "emitter",
+          "execution": 1,
+          "frame": 1,
+          "id": "emitter",
+          "kind": "frame"
+        },
+        {
+          "actor": "second",
+          "behavior": "emitter",
+          "execution": 1,
+          "frame": 1,
+          "id": "pulse",
+          "kind": "attack"
+        },
+        {
+          "actor": "hero",
+          "behavior": "guard",
+          "execution": 2,
+          "frame": 0,
+          "id": "guard",
+          "kind": "frozen"
+        },
+        {
+          "actor": "first",
+          "behavior": "emitter",
+          "execution": 1,
+          "frame": 1,
+          "id": "emitter",
+          "kind": "frame"
+        },
+        {
+          "actor": "first",
+          "behavior": "emitter",
+          "execution": 1,
+          "frame": 1,
+          "id": "pulse",
+          "kind": "attack"
+        },
+        {
+          "actor": "hero",
+          "behavior": "guard",
+          "block_cost": 0,
+          "damage": 3,
+          "execution": 2,
+          "frame": 0,
+          "id": "pulse",
+          "kind": "hit",
+          "part": "",
+          "source": "second",
+          "source_execution": 1
+        },
+        {
+          "actor": "hero",
+          "behavior": "guard",
+          "execution": 2,
+          "frame": 0,
+          "id": "forced_hit",
+          "kind": "transition",
+          "reason": "forced_hit",
+          "target": "hurt"
+        },
+        {
+          "actor": "hero",
+          "behavior": "guard",
+          "execution": 2,
+          "frame": 0,
+          "id": "guard",
+          "kind": "exit",
+          "reason": "forced_hit"
+        },
+        {
+          "actor": "hero",
+          "behavior": "hurt",
+          "execution": 3,
+          "frame": 0,
+          "id": "hurt",
+          "kind": "enter"
+        }
+      ],
+      "step": 2
+    }
+  ],
+  "guard_true": [
+    {
+      "actors": {
+        "first": {
+          "behavior": "emitter",
+          "cooldowns": {},
+          "defeated": false,
+          "effects": [],
+          "execution": 1,
+          "frame": 1,
+          "freeze": 0,
+          "health": 100,
+          "inputs": [],
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stamina": 10
+        },
+        "hero": {
+          "behavior": "guard",
+          "cooldowns": {},
+          "defeated": false,
+          "effects": [
+            "invulnerable"
+          ],
+          "execution": 2,
+          "frame": 0,
+          "freeze": 2,
+          "health": 99,
+          "inputs": [],
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stamina": 10
+        },
+        "second": {
+          "behavior": "emitter",
+          "cooldowns": {},
+          "defeated": false,
+          "effects": [],
+          "execution": 1,
+          "frame": 1,
+          "freeze": 0,
+          "health": 100,
+          "inputs": [],
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stamina": 10
+        }
+      },
+      "events": [
+        {
+          "actor": "hero",
+          "behavior": "free",
+          "execution": 1,
+          "frame": 0,
+          "id": "guard",
+          "input_id": 1,
+          "kind": "input",
+          "order": 0,
+          "pressed": true
+        },
+        {
+          "actor": "second",
+          "behavior": "emitter",
+          "execution": 1,
+          "frame": 0,
+          "id": "emitter",
+          "kind": "frame"
+        },
+        {
+          "actor": "second",
+          "behavior": "emitter",
+          "execution": 1,
+          "frame": 0,
+          "id": "pulse",
+          "kind": "attack"
+        },
+        {
+          "actor": "hero",
+          "behavior": "free",
+          "execution": 1,
+          "frame": 0,
+          "id": "free",
+          "kind": "frame"
+        },
+        {
+          "actor": "first",
+          "behavior": "emitter",
+          "execution": 1,
+          "frame": 0,
+          "id": "emitter",
+          "kind": "frame"
+        },
+        {
+          "actor": "first",
+          "behavior": "emitter",
+          "execution": 1,
+          "frame": 0,
+          "id": "pulse",
+          "kind": "attack"
+        },
+        {
+          "actor": "hero",
+          "behavior": "free",
+          "block_cost": 0,
+          "damage": 1,
+          "execution": 1,
+          "frame": 0,
+          "id": "pulse",
+          "kind": "hit",
+          "part": "",
+          "source": "first",
+          "source_execution": 1
+        },
+        {
+          "actor": "hero",
+          "behavior": "free",
+          "execution": 1,
+          "frame": 0,
+          "id": "guard",
+          "input_id": 1,
+          "kind": "input_consume",
+          "rule": "guard_now"
+        },
+        {
+          "actor": "hero",
+          "behavior": "free",
+          "execution": 1,
+          "frame": 0,
+          "id": "guard_now",
+          "kind": "transition",
+          "reason": "active",
+          "target": "guard"
+        },
+        {
+          "actor": "hero",
+          "behavior": "free",
+          "execution": 1,
+          "frame": 0,
+          "id": "free",
+          "kind": "exit",
+          "reason": "active"
+        },
+        {
+          "actor": "hero",
+          "behavior": "guard",
+          "execution": 2,
+          "frame": 0,
+          "id": "guard",
+          "kind": "enter"
+        },
+        {
+          "actor": "hero",
+          "behavior": "guard",
+          "execution": 2,
+          "frame": 0,
+          "id": "invulnerable",
+          "kind": "effect_enter"
+        }
+      ],
+      "step": 1
+    },
+    {
+      "actors": {
+        "first": {
+          "behavior": "emitter",
+          "cooldowns": {},
+          "defeated": false,
+          "effects": [],
+          "execution": 1,
+          "frame": 0,
+          "freeze": 0,
+          "health": 100,
+          "inputs": [],
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stamina": 10
+        },
+        "hero": {
+          "behavior": "guard",
+          "cooldowns": {},
+          "defeated": false,
+          "effects": [
+            "invulnerable"
+          ],
+          "execution": 2,
+          "frame": 0,
+          "freeze": 1,
+          "health": 99,
+          "inputs": [],
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stamina": 10
+        },
+        "second": {
+          "behavior": "emitter",
+          "cooldowns": {},
+          "defeated": false,
+          "effects": [],
+          "execution": 1,
+          "frame": 0,
+          "freeze": 0,
+          "health": 100,
+          "inputs": [],
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stamina": 10
+        }
+      },
+      "events": [
+        {
+          "actor": "second",
+          "behavior": "emitter",
+          "execution": 1,
+          "frame": 1,
+          "id": "emitter",
+          "kind": "frame"
+        },
+        {
+          "actor": "second",
+          "behavior": "emitter",
+          "execution": 1,
+          "frame": 1,
+          "id": "pulse",
+          "kind": "attack"
+        },
+        {
+          "actor": "hero",
+          "behavior": "guard",
+          "execution": 2,
+          "frame": 0,
+          "id": "guard",
+          "kind": "frozen"
+        },
+        {
+          "actor": "first",
+          "behavior": "emitter",
+          "execution": 1,
+          "frame": 1,
+          "id": "emitter",
+          "kind": "frame"
+        },
+        {
+          "actor": "first",
+          "behavior": "emitter",
+          "execution": 1,
+          "frame": 1,
+          "id": "pulse",
+          "kind": "attack"
+        },
+        {
+          "actor": "hero",
+          "behavior": "guard",
+          "block_cost": 0,
+          "damage": 0,
+          "execution": 2,
+          "frame": 0,
+          "id": "pulse",
+          "kind": "immune",
+          "part": "",
+          "source": "second",
+          "source_execution": 1
+        }
+      ],
+      "step": 2
+    }
+  ],
+  "start_false": [
+    {
+      "actors": {
+        "hero": {
+          "behavior": "light_attack",
+          "cooldowns": {},
+          "defeated": false,
+          "effects": [],
+          "execution": 2,
+          "frame": 1,
+          "freeze": 0,
+          "health": 100,
+          "inputs": [],
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stamina": 10
+        }
+      },
+      "events": [
+        {
+          "actor": "hero",
+          "behavior": "idle",
+          "execution": 1,
+          "frame": 0,
+          "id": "attack",
+          "input_id": 1,
+          "kind": "input",
+          "order": 0,
+          "pressed": true
+        },
+        {
+          "actor": "hero",
+          "behavior": "idle",
+          "execution": 1,
+          "frame": 0,
+          "id": "attack",
+          "input_id": 1,
+          "kind": "input_consume",
+          "rule": "basic_attack"
+        },
+        {
+          "actor": "hero",
+          "behavior": "idle",
+          "execution": 1,
+          "frame": 0,
+          "id": "basic_attack",
+          "kind": "transition",
+          "reason": "free",
+          "target": "light_attack"
+        },
+        {
+          "actor": "hero",
+          "behavior": "idle",
+          "execution": 1,
+          "frame": 0,
+          "id": "idle",
+          "kind": "exit",
+          "reason": "free"
+        },
+        {
+          "actor": "hero",
+          "behavior": "light_attack",
+          "execution": 2,
+          "frame": 0,
+          "id": "light_attack",
+          "kind": "enter"
+        },
+        {
+          "actor": "hero",
+          "behavior": "light_attack",
+          "execution": 2,
+          "frame": 0,
+          "id": "light_attack",
+          "kind": "frame"
+        }
+      ],
+      "step": 1
+    },
+    {
+      "actors": {
+        "hero": {
+          "behavior": "light_attack",
+          "cooldowns": {},
+          "defeated": false,
+          "effects": [],
+          "execution": 2,
+          "frame": 2,
+          "freeze": 0,
+          "health": 100,
+          "inputs": [],
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stamina": 10
+        }
+      },
+      "events": [
+        {
+          "actor": "hero",
+          "behavior": "light_attack",
+          "execution": 2,
+          "frame": 1,
+          "id": "light_attack",
+          "kind": "frame"
+        }
+      ],
+      "step": 2
+    }
+  ],
+  "start_true": [
+    {
+      "actors": {
+        "hero": {
+          "behavior": "light_attack",
+          "cooldowns": {},
+          "defeated": false,
+          "effects": [],
+          "execution": 2,
+          "frame": 0,
+          "freeze": 0,
+          "health": 100,
+          "inputs": [],
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stamina": 10
+        }
+      },
+      "events": [
+        {
+          "actor": "hero",
+          "behavior": "idle",
+          "execution": 1,
+          "frame": 0,
+          "id": "attack",
+          "input_id": 1,
+          "kind": "input",
+          "order": 0,
+          "pressed": true
+        },
+        {
+          "actor": "hero",
+          "behavior": "idle",
+          "execution": 1,
+          "frame": 0,
+          "id": "idle",
+          "kind": "frame"
+        },
+        {
+          "actor": "hero",
+          "behavior": "idle",
+          "execution": 1,
+          "frame": 0,
+          "id": "attack",
+          "input_id": 1,
+          "kind": "input_consume",
+          "rule": "basic_attack"
+        },
+        {
+          "actor": "hero",
+          "behavior": "idle",
+          "execution": 1,
+          "frame": 0,
+          "id": "basic_attack",
+          "kind": "transition",
+          "reason": "active",
+          "target": "light_attack"
+        },
+        {
+          "actor": "hero",
+          "behavior": "idle",
+          "execution": 1,
+          "frame": 0,
+          "id": "idle",
+          "kind": "exit",
+          "reason": "active"
+        },
+        {
+          "actor": "hero",
+          "behavior": "light_attack",
+          "execution": 2,
+          "frame": 0,
+          "id": "light_attack",
+          "kind": "enter"
+        }
+      ],
+      "step": 1
+    },
+    {
+      "actors": {
+        "hero": {
+          "behavior": "light_attack",
+          "cooldowns": {},
+          "defeated": false,
+          "effects": [],
+          "execution": 2,
+          "frame": 1,
+          "freeze": 0,
+          "health": 100,
+          "inputs": [],
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "stamina": 10
+        }
+      },
+      "events": [
+        {
+          "actor": "hero",
+          "behavior": "light_attack",
+          "execution": 2,
+          "frame": 0,
+          "id": "light_attack",
+          "kind": "frame"
+        }
+      ],
+      "step": 2
+    }
+  ],
+  "velocity": {
+    "0": {
+      "facing": "(0.0, 0.0, -1.0)",
+      "grounded": false,
+      "landed": false,
+      "position": "(19.96667, 4.061389, 0.016667)",
+      "velocity": "(-2.0, 3.683333, 1.0)"
+    },
+    "1": {
+      "facing": "(0.0, 0.0, -1.0)",
+      "grounded": false,
+      "landed": false,
+      "position": "(20.01667, 4.061389, -0.05)",
+      "velocity": "(1.0, 3.683333, -3.0)"
+    },
+    "2": {
+      "facing": "(0.0, 0.0, -1.0)",
+      "grounded": false,
+      "landed": false,
+      "position": "(19.96667, 3.961389, 0.016667)",
+      "velocity": "(-2.0, -2.316667, 1.0)"
+    },
+    "3": {
+      "facing": "(0.0, 0.0, -1.0)",
+      "grounded": false,
+      "landed": false,
+      "position": "(20.01667, 3.961389, -0.05)",
+      "velocity": "(1.0, -2.316667, -3.0)"
+    }
+  }
+}

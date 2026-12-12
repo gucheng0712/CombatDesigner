@@ -1,0 +1,2981 @@
+{
+  "before": {
+    "standard/nominal": {
+      "schedules": 1,
+      "complete": 1,
+      "success_values": [
+        [
+          4,
+          26,
+          38,
+          64
+        ]
+      ]
+    },
+    "standard/unlocked": {
+      "schedules": 1,
+      "complete": 0,
+      "success_values": []
+    },
+    "standard/air_wait": {
+      "schedules": 24,
+      "complete": 21,
+      "success_values": [
+        [
+          4,
+          26,
+          31,
+          49
+        ],
+        [
+          4,
+          26,
+          31,
+          57
+        ],
+        [
+          4,
+          26,
+          31,
+          65
+        ],
+        [
+          4,
+          26,
+          35,
+          53
+        ],
+        [
+          4,
+          26,
+          35,
+          61
+        ],
+        [
+          4,
+          26,
+          35,
+          69
+        ],
+        [
+          4,
+          26,
+          38,
+          56
+        ],
+        [
+          4,
+          26,
+          38,
+          64
+        ],
+        [
+          4,
+          26,
+          38,
+          72
+        ],
+        [
+          4,
+          26,
+          42,
+          60
+        ],
+        [
+          4,
+          26,
+          42,
+          68
+        ],
+        [
+          4,
+          26,
+          42,
+          76
+        ],
+        [
+          4,
+          26,
+          46,
+          64
+        ],
+        [
+          4,
+          26,
+          46,
+          72
+        ],
+        [
+          4,
+          26,
+          46,
+          80
+        ],
+        [
+          4,
+          26,
+          50,
+          68
+        ],
+        [
+          4,
+          26,
+          50,
+          76
+        ],
+        [
+          4,
+          26,
+          50,
+          84
+        ],
+        [
+          4,
+          26,
+          52,
+          70
+        ],
+        [
+          4,
+          26,
+          52,
+          78
+        ],
+        [
+          4,
+          26,
+          52,
+          86
+        ]
+      ]
+    },
+    "standard/chase_wait": {
+      "schedules": 20,
+      "complete": 18,
+      "success_values": [
+        [
+          4,
+          22,
+          30,
+          56
+        ],
+        [
+          4,
+          22,
+          36,
+          62
+        ],
+        [
+          4,
+          22,
+          42,
+          68
+        ],
+        [
+          4,
+          22,
+          48,
+          74
+        ],
+        [
+          4,
+          30,
+          38,
+          64
+        ],
+        [
+          4,
+          30,
+          44,
+          70
+        ],
+        [
+          4,
+          30,
+          50,
+          76
+        ],
+        [
+          4,
+          30,
+          56,
+          82
+        ],
+        [
+          4,
+          34,
+          42,
+          68
+        ],
+        [
+          4,
+          34,
+          48,
+          74
+        ],
+        [
+          4,
+          34,
+          54,
+          80
+        ],
+        [
+          4,
+          34,
+          60,
+          86
+        ],
+        [
+          4,
+          38,
+          46,
+          72
+        ],
+        [
+          4,
+          38,
+          52,
+          78
+        ],
+        [
+          4,
+          38,
+          58,
+          84
+        ],
+        [
+          4,
+          40,
+          48,
+          74
+        ],
+        [
+          4,
+          40,
+          54,
+          80
+        ],
+        [
+          4,
+          40,
+          60,
+          86
+        ]
+      ]
+    },
+    "mixed/nominal": {
+      "schedules": 1,
+      "complete": 1,
+      "success_values": [
+        [
+          4,
+          26,
+          38,
+          64
+        ]
+      ]
+    },
+    "mixed/unlocked": {
+      "schedules": 1,
+      "complete": 0,
+      "success_values": []
+    },
+    "mixed/air_wait": {
+      "schedules": 24,
+      "complete": 21,
+      "success_values": [
+        [
+          4,
+          26,
+          31,
+          49
+        ],
+        [
+          4,
+          26,
+          31,
+          57
+        ],
+        [
+          4,
+          26,
+          31,
+          65
+        ],
+        [
+          4,
+          26,
+          35,
+          53
+        ],
+        [
+          4,
+          26,
+          35,
+          61
+        ],
+        [
+          4,
+          26,
+          35,
+          69
+        ],
+        [
+          4,
+          26,
+          38,
+          56
+        ],
+        [
+          4,
+          26,
+          38,
+          64
+        ],
+        [
+          4,
+          26,
+          38,
+          72
+        ],
+        [
+          4,
+          26,
+          42,
+          60
+        ],
+        [
+          4,
+          26,
+          42,
+          68
+        ],
+        [
+          4,
+          26,
+          42,
+          76
+        ],
+        [
+          4,
+          26,
+          46,
+          64
+        ],
+        [
+          4,
+          26,
+          46,
+          72
+        ],
+        [
+          4,
+          26,
+          46,
+          80
+        ],
+        [
+          4,
+          26,
+          50,
+          68
+        ],
+        [
+          4,
+          26,
+          50,
+          76
+        ],
+        [
+          4,
+          26,
+          50,
+          84
+        ],
+        [
+          4,
+          26,
+          52,
+          70
+        ],
+        [
+          4,
+          26,
+          52,
+          78
+        ],
+        [
+          4,
+          26,
+          52,
+          86
+        ]
+      ]
+    },
+    "mixed/chase_wait": {
+      "schedules": 20,
+      "complete": 18,
+      "success_values": [
+        [
+          4,
+          22,
+          30,
+          56
+        ],
+        [
+          4,
+          22,
+          36,
+          62
+        ],
+        [
+          4,
+          22,
+          42,
+          68
+        ],
+        [
+          4,
+          22,
+          48,
+          74
+        ],
+        [
+          4,
+          30,
+          38,
+          64
+        ],
+        [
+          4,
+          30,
+          44,
+          70
+        ],
+        [
+          4,
+          30,
+          50,
+          76
+        ],
+        [
+          4,
+          30,
+          56,
+          82
+        ],
+        [
+          4,
+          34,
+          42,
+          68
+        ],
+        [
+          4,
+          34,
+          48,
+          74
+        ],
+        [
+          4,
+          34,
+          54,
+          80
+        ],
+        [
+          4,
+          34,
+          60,
+          86
+        ],
+        [
+          4,
+          38,
+          46,
+          72
+        ],
+        [
+          4,
+          38,
+          52,
+          78
+        ],
+        [
+          4,
+          38,
+          58,
+          84
+        ],
+        [
+          4,
+          40,
+          48,
+          74
+        ],
+        [
+          4,
+          40,
+          54,
+          80
+        ],
+        [
+          4,
+          40,
+          60,
+          86
+        ]
+      ]
+    },
+    "free/nominal": {
+      "schedules": 1,
+      "complete": 1,
+      "success_values": [
+        [
+          4,
+          26,
+          38,
+          58,
+          73,
+          81,
+          101,
+          116,
+          124,
+          144,
+          164,
+          181
+        ]
+      ]
+    },
+    "free/unlocked": {
+      "schedules": 1,
+      "complete": 0,
+      "success_values": []
+    },
+    "free/stretched": {
+      "schedules": 11,
+      "complete": 5,
+      "success_values": [
+        -4,
+        -2,
+        0,
+        2,
+        6
+      ]
+    },
+    "free/regular": {
+      "schedules": 11,
+      "complete": 1,
+      "success_values": [
+        12
+      ]
+    }
+  },
+  "after": {
+    "standard/nominal": {
+      "schedules": 1,
+      "complete": 1,
+      "success_values": [
+        [
+          4,
+          26,
+          38,
+          64
+        ]
+      ]
+    },
+    "standard/unlocked": {
+      "schedules": 1,
+      "complete": 1,
+      "success_values": [
+        [
+          4,
+          26,
+          38,
+          64
+        ]
+      ]
+    },
+    "standard/air_wait": {
+      "schedules": 24,
+      "complete": 24,
+      "success_values": [
+        [
+          4,
+          26,
+          31,
+          49
+        ],
+        [
+          4,
+          26,
+          31,
+          57
+        ],
+        [
+          4,
+          26,
+          31,
+          65
+        ],
+        [
+          4,
+          26,
+          35,
+          53
+        ],
+        [
+          4,
+          26,
+          35,
+          61
+        ],
+        [
+          4,
+          26,
+          35,
+          69
+        ],
+        [
+          4,
+          26,
+          38,
+          56
+        ],
+        [
+          4,
+          26,
+          38,
+          64
+        ],
+        [
+          4,
+          26,
+          38,
+          72
+        ],
+        [
+          4,
+          26,
+          42,
+          60
+        ],
+        [
+          4,
+          26,
+          42,
+          68
+        ],
+        [
+          4,
+          26,
+          42,
+          76
+        ],
+        [
+          4,
+          26,
+          46,
+          64
+        ],
+        [
+          4,
+          26,
+          46,
+          72
+        ],
+        [
+          4,
+          26,
+          46,
+          80
+        ],
+        [
+          4,
+          26,
+          50,
+          68
+        ],
+        [
+          4,
+          26,
+          50,
+          76
+        ],
+        [
+          4,
+          26,
+          50,
+          84
+        ],
+        [
+          4,
+          26,
+          52,
+          70
+        ],
+        [
+          4,
+          26,
+          52,
+          78
+        ],
+        [
+          4,
+          26,
+          52,
+          86
+        ],
+        [
+          4,
+          26,
+          55,
+          73
+        ],
+        [
+          4,
+          26,
+          55,
+          81
+        ],
+        [
+          4,
+          26,
+          55,
+          89
+        ]
+      ]
+    },
+    "standard/chase_wait": {
+      "schedules": 20,
+      "complete": 20,
+      "success_values": [
+        [
+          4,
+          22,
+          30,
+          56
+        ],
+        [
+          4,
+          22,
+          36,
+          62
+        ],
+        [
+          4,
+          22,
+          42,
+          68
+        ],
+        [
+          4,
+          22,
+          48,
+          74
+        ],
+        [
+          4,
+          30,
+          38,
+          64
+        ],
+        [
+          4,
+          30,
+          44,
+          70
+        ],
+        [
+          4,
+          30,
+          50,
+          76
+        ],
+        [
+          4,
+          30,
+          56,
+          82
+        ],
+        [
+          4,
+          34,
+          42,
+          68
+        ],
+        [
+          4,
+          34,
+          48,
+          74
+        ],
+        [
+          4,
+          34,
+          54,
+          80
+        ],
+        [
+          4,
+          34,
+          60,
+          86
+        ],
+        [
+          4,
+          38,
+          46,
+          72
+        ],
+        [
+          4,
+          38,
+          52,
+          78
+        ],
+        [
+          4,
+          38,
+          58,
+          84
+        ],
+        [
+          4,
+          38,
+          64,
+          90
+        ],
+        [
+          4,
+          40,
+          48,
+          74
+        ],
+        [
+          4,
+          40,
+          54,
+          80
+        ],
+        [
+          4,
+          40,
+          60,
+          86
+        ],
+        [
+          4,
+          40,
+          66,
+          92
+        ]
+      ]
+    },
+    "mixed/nominal": {
+      "schedules": 1,
+      "complete": 1,
+      "success_values": [
+        [
+          4,
+          26,
+          38,
+          64
+        ]
+      ]
+    },
+    "mixed/unlocked": {
+      "schedules": 1,
+      "complete": 1,
+      "success_values": [
+        [
+          4,
+          26,
+          38,
+          64
+        ]
+      ]
+    },
+    "mixed/air_wait": {
+      "schedules": 24,
+      "complete": 24,
+      "success_values": [
+        [
+          4,
+          26,
+          31,
+          49
+        ],
+        [
+          4,
+          26,
+          31,
+          57
+        ],
+        [
+          4,
+          26,
+          31,
+          65
+        ],
+        [
+          4,
+          26,
+          35,
+          53
+        ],
+        [
+          4,
+          26,
+          35,
+          61
+        ],
+        [
+          4,
+          26,
+          35,
+          69
+        ],
+        [
+          4,
+          26,
+          38,
+          56
+        ],
+        [
+          4,
+          26,
+          38,
+          64
+        ],
+        [
+          4,
+          26,
+          38,
+          72
+        ],
+        [
+          4,
+          26,
+          42,
+          60
+        ],
+        [
+          4,
+          26,
+          42,
+          68
+        ],
+        [
+          4,
+          26,
+          42,
+          76
+        ],
+        [
+          4,
+          26,
+          46,
+          64
+        ],
+        [
+          4,
+          26,
+          46,
+          72
+        ],
+        [
+          4,
+          26,
+          46,
+          80
+        ],
+        [
+          4,
+          26,
+          50,
+          68
+        ],
+        [
+          4,
+          26,
+          50,
+          76
+        ],
+        [
+          4,
+          26,
+          50,
+          84
+        ],
+        [
+          4,
+          26,
+          52,
+          70
+        ],
+        [
+          4,
+          26,
+          52,
+          78
+        ],
+        [
+          4,
+          26,
+          52,
+          86
+        ],
+        [
+          4,
+          26,
+          55,
+          73
+        ],
+        [
+          4,
+          26,
+          55,
+          81
+        ],
+        [
+          4,
+          26,
+          55,
+          89
+        ]
+      ]
+    },
+    "mixed/chase_wait": {
+      "schedules": 20,
+      "complete": 20,
+      "success_values": [
+        [
+          4,
+          22,
+          30,
+          56
+        ],
+        [
+          4,
+          22,
+          36,
+          62
+        ],
+        [
+          4,
+          22,
+          42,
+          68
+        ],
+        [
+          4,
+          22,
+          48,
+          74
+        ],
+        [
+          4,
+          30,
+          38,
+          64
+        ],
+        [
+          4,
+          30,
+          44,
+          70
+        ],
+        [
+          4,
+          30,
+          50,
+          76
+        ],
+        [
+          4,
+          30,
+          56,
+          82
+        ],
+        [
+          4,
+          34,
+          42,
+          68
+        ],
+        [
+          4,
+          34,
+          48,
+          74
+        ],
+        [
+          4,
+          34,
+          54,
+          80
+        ],
+        [
+          4,
+          34,
+          60,
+          86
+        ],
+        [
+          4,
+          38,
+          46,
+          72
+        ],
+        [
+          4,
+          38,
+          52,
+          78
+        ],
+        [
+          4,
+          38,
+          58,
+          84
+        ],
+        [
+          4,
+          38,
+          64,
+          90
+        ],
+        [
+          4,
+          40,
+          48,
+          74
+        ],
+        [
+          4,
+          40,
+          54,
+          80
+        ],
+        [
+          4,
+          40,
+          60,
+          86
+        ],
+        [
+          4,
+          40,
+          66,
+          92
+        ]
+      ]
+    },
+    "free/nominal": {
+      "schedules": 1,
+      "complete": 1,
+      "success_values": [
+        [
+          4,
+          26,
+          38,
+          58,
+          73,
+          81,
+          101,
+          116,
+          124,
+          144,
+          164,
+          181
+        ]
+      ]
+    },
+    "free/unlocked": {
+      "schedules": 1,
+      "complete": 1,
+      "success_values": [
+        [
+          4,
+          26,
+          38,
+          58,
+          73,
+          81,
+          101,
+          116,
+          124,
+          144,
+          164,
+          181
+        ]
+      ]
+    },
+    "free/stretched": {
+      "schedules": 11,
+      "complete": 10,
+      "success_values": [
+        -4,
+        -2,
+        0,
+        2,
+        4,
+        6,
+        8,
+        10,
+        12,
+        14
+      ]
+    },
+    "free/regular": {
+      "schedules": 11,
+      "complete": 10,
+      "success_values": [
+        12,
+        14,
+        16,
+        18,
+        20,
+        22,
+        24,
+        26,
+        28,
+        30
+      ]
+    }
+  },
+  "improved": 27,
+  "regressions": [],
+  "checks": {
+    "every_nominal_route_with_or_without_lock": true,
+    "no_prior_success_lost": true,
+    "more_free_air_schedules_complete": true
+  },
+  "passed": true,
+  "outcomes": [
+    {
+      "scene": "standard",
+      "group": "nominal",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        64
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "nominal",
+      "lock": false,
+      "presses": [
+        4,
+        26,
+        38,
+        64
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        31,
+        49
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        31,
+        57
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        31,
+        65
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        35,
+        53
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        35,
+        61
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        35,
+        69
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        56
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        64
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        72
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        42,
+        60
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        42,
+        68
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        42,
+        76
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        46,
+        64
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        46,
+        72
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        46,
+        80
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        50,
+        68
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        50,
+        76
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        50,
+        84
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        52,
+        70
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        52,
+        78
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        52,
+        86
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        55,
+        73
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        55,
+        81
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        55,
+        89
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        22,
+        30,
+        56
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        22,
+        36,
+        62
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        22,
+        42,
+        68
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        22,
+        48,
+        74
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        30,
+        38,
+        64
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        30,
+        44,
+        70
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        30,
+        50,
+        76
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        30,
+        56,
+        82
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        34,
+        42,
+        68
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        34,
+        48,
+        74
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        34,
+        54,
+        80
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        34,
+        60,
+        86
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        38,
+        46,
+        72
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        38,
+        52,
+        78
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        38,
+        58,
+        84
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        38,
+        64,
+        90
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        40,
+        48,
+        74
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        40,
+        54,
+        80
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        40,
+        60,
+        86
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "standard",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        40,
+        66,
+        92
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "nominal",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        64
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "nominal",
+      "lock": false,
+      "presses": [
+        4,
+        26,
+        38,
+        64
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        31,
+        49
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        31,
+        57
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        31,
+        65
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        35,
+        53
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        35,
+        61
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        35,
+        69
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        56
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        64
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        72
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        42,
+        60
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        42,
+        68
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        42,
+        76
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        46,
+        64
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        46,
+        72
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        46,
+        80
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        50,
+        68
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        50,
+        76
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        50,
+        84
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        52,
+        70
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        52,
+        78
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        52,
+        86
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        55,
+        73
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        55,
+        81
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "air_wait",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        55,
+        89
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        22,
+        30,
+        56
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        22,
+        36,
+        62
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        22,
+        42,
+        68
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        22,
+        48,
+        74
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        30,
+        38,
+        64
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        30,
+        44,
+        70
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        30,
+        50,
+        76
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        30,
+        56,
+        82
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        34,
+        42,
+        68
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        34,
+        48,
+        74
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        34,
+        54,
+        80
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        34,
+        60,
+        86
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        38,
+        46,
+        72
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        38,
+        52,
+        78
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        38,
+        58,
+        84
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        38,
+        64,
+        90
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        40,
+        48,
+        74
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        40,
+        54,
+        80
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        40,
+        60,
+        86
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "mixed",
+      "group": "chase_wait",
+      "lock": true,
+      "presses": [
+        4,
+        40,
+        66,
+        92
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "nominal",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        58,
+        73,
+        81,
+        101,
+        116,
+        124,
+        144,
+        164,
+        181
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "nominal",
+      "lock": false,
+      "presses": [
+        4,
+        26,
+        38,
+        58,
+        73,
+        81,
+        101,
+        116,
+        124,
+        144,
+        164,
+        181
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "stretched",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        52,
+        61,
+        63,
+        77,
+        86,
+        88,
+        102,
+        116,
+        127
+      ],
+      "before": false,
+      "after": false
+    },
+    {
+      "scene": "free",
+      "group": "stretched",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        54,
+        65,
+        69,
+        85,
+        96,
+        100,
+        116,
+        132,
+        145
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "stretched",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        56,
+        69,
+        75,
+        93,
+        106,
+        112,
+        130,
+        148,
+        163
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "stretched",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        58,
+        73,
+        81,
+        101,
+        116,
+        124,
+        144,
+        164,
+        181
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "stretched",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        60,
+        77,
+        87,
+        109,
+        126,
+        136,
+        158,
+        180,
+        199
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "stretched",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        62,
+        81,
+        93,
+        117,
+        136,
+        148,
+        172,
+        196,
+        217
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "stretched",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        64,
+        85,
+        99,
+        125,
+        146,
+        160,
+        186,
+        212,
+        235
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "stretched",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        66,
+        89,
+        105,
+        133,
+        156,
+        172,
+        200,
+        228,
+        253
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "stretched",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        68,
+        93,
+        111,
+        141,
+        166,
+        184,
+        214,
+        244,
+        271
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "stretched",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        70,
+        97,
+        117,
+        149,
+        176,
+        196,
+        228,
+        260,
+        289
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "stretched",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        72,
+        101,
+        123,
+        157,
+        186,
+        208,
+        242,
+        276,
+        307
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "regular",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        48,
+        58,
+        68,
+        78,
+        88,
+        98,
+        108,
+        118,
+        128
+      ],
+      "before": false,
+      "after": false
+    },
+    {
+      "scene": "free",
+      "group": "regular",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        50,
+        62,
+        74,
+        86,
+        98,
+        110,
+        122,
+        134,
+        146
+      ],
+      "before": true,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "regular",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        52,
+        66,
+        80,
+        94,
+        108,
+        122,
+        136,
+        150,
+        164
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "regular",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        54,
+        70,
+        86,
+        102,
+        118,
+        134,
+        150,
+        166,
+        182
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "regular",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        56,
+        74,
+        92,
+        110,
+        128,
+        146,
+        164,
+        182,
+        200
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "regular",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        58,
+        78,
+        98,
+        118,
+        138,
+        158,
+        178,
+        198,
+        218
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "regular",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        60,
+        82,
+        104,
+        126,
+        148,
+        170,
+        192,
+        214,
+        236
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "regular",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        62,
+        86,
+        110,
+        134,
+        158,
+        182,
+        206,
+        230,
+        254
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "regular",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        64,
+        90,
+        116,
+        142,
+        168,
+        194,
+        220,
+        246,
+        272
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "regular",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        66,
+        94,
+        122,
+        150,
+        178,
+        206,
+        234,
+        262,
+        290
+      ],
+      "before": false,
+      "after": true
+    },
+    {
+      "scene": "free",
+      "group": "regular",
+      "lock": true,
+      "presses": [
+        4,
+        26,
+        38,
+        68,
+        98,
+        128,
+        158,
+        188,
+        218,
+        248,
+        278,
+        308
+      ],
+      "before": false,
+      "after": true
+    }
+  ],
+  "archive_sha256": "5FDB406986D057EDE9480EFC1CD7BA104EE870800238FCAC4446B90483E4A2C5",
+  "engine_sha256": "91B5F57233C7DDBF10AD2BB7A68179E689CC6BC83E9DC5F5AE6A4AB0E40A9BD1",
+  "driver_sha256": "5A66994A2B9BD668D9633EBB1B5987BDB89DB9A85B5B5C86E65AC70F2D1E7947",
+  "original": {
+    "archive_sha256": "943011446F87677530EF5F10AC9D060AB715718A1E95CBCA4805ACAF5423EA6F",
+    "pck_sha256": "5938A1721211E29F7F0368AC252FDCE80F2C8D8AFFAB3DF16500AA859727DC75",
+    "trials": 116,
+    "trace_sha256": "EC8AABD4CFC1890AB3359A5979571FF5C8F1FF63E959E1F1144C7ACD6F00D06A"
+  },
+  "candidate": {
+    "archive_sha256": "5FDB406986D057EDE9480EFC1CD7BA104EE870800238FCAC4446B90483E4A2C5",
+    "pck_sha256": "042A12228260E70482592A8A72B830D603091BA34A30339E5DBEEC60E5CD1543",
+    "trials": 116,
+    "trace_sha256": "88B84195E05ED28C687E403C57F9249EF371E7988639AE548F670C66E2D6A5C9"
+  },
+  "method": "GD-SNG 60 Hz headless. Keyboard and mouse via actual scene adapter. No contact injection.",
+  "units": "World steps. Attack on step 4, then E, first cut, remaining actions. Q on step 2 except unlocked. Regular = interval. Stretched = extra steps on each of the nine intervals after first cut. Counts include repeated controls in separate groups. Each test requires a continuous airborne sequence. These schedules do not estimate real player success rates.",
+  "hit_and_miss_columns": [
+    "world_step",
+    "segment",
+    "player_y_m",
+    "rival_y_m",
+    "horizontal_distance_m"
+  ]
+}

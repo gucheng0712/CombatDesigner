@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "archive_sha256": "5fdb406986d057ede9480efc1cd7ba104ee870800238fcac4446b90483e4a2c5",
+  "checks": {
+    "motion_scene": true,
+    "air": true,
+    "mixed": true,
+    "poses": true,
+    "combo": true,
+    "guard": true,
+    "mixed-combo": true
+  }
+}

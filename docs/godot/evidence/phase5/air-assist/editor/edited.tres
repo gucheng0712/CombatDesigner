@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3 uid="uid://bgnirwk8gj12q"]
+
+[ext_resource type="Script" uid="uid://d0sicqgd3fyb1" path="res://addons/combat_designer/behavior_def.gd" id="1_lj4fl"]
+[ext_resource type="Script" uid="uid://bsjt2n43yw1po" path="res://addons/combat_designer/behavior_track.gd" id="2_i4w8q"]
+[ext_resource type="Script" uid="uid://yp21b1tqja30" path="res://addons/combat_designer/spatial/attack_region.gd" id="3_y8tby"]
+
+[sub_resource type="Resource" id="Resource_y17gp"]
+script = ExtResource("2_i4w8q")
+track_id = &"second_window"
+kind = &"window"
+start_frame = 14
+end_frame = 22
+
+[sub_resource type="Resource" id="Resource_ifp5j"]
+script = ExtResource("2_i4w8q")
+track_id = &"cancel_window"
+kind = &"window"
+start_frame = 19
+end_frame = 36
+
+[sub_resource type="Resource" id="Resource_out3x"]
+script = ExtResource("2_i4w8q")
+track_id = &"first_swing"
+start_frame = 10
+end_frame = 11
+
+[sub_resource type="Resource" id="Resource_7ojs5"]
+script = ExtResource("3_y8tby")
+region_id = &"first_cut_edge"
+offset = Vector3(0, 1.02, -1.05)
+radius = 0.62
+damage = 9
+knockback = Vector3(0, 6.4, 0)
+
+[sub_resource type="Resource" id="Resource_hgbtt"]
+script = ExtResource("2_i4w8q")
+track_id = &"first_cut"
+kind = &"attack"
+start_frame = 10
+end_frame = 15
+regions = Array[Resource]([SubResource("Resource_7ojs5")])
+
+[resource]
+script = ExtResource("1_lj4fl")
+behavior_id = &"air_first"
+pose_profile = &"air_attack"
+animation_clip = &"1H_Melee_Attack_Slice_Horizontal"
+frame_count = 39
+tracks = Array[Resource]([SubResource("Resource_y17gp"), SubResource("Resource_ifp5j"), SubResource("Resource_out3x"), SubResource("Resource_hgbtt")])
+gravity_scale = 0.78
+air_hold_start = 11
+air_hold_frames = 16
+target_float_frames = 14
+assist_frames = 11
+assist_speed = 4.2

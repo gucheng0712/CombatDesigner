@@ -1,0 +1,30 @@
+{
+	"destination": "air_second",
+	"located_record": {
+		"actor": "player",
+		"conditions": "not_evaluated",
+		"execution": 4.0,
+		"frame": 22.0,
+		"input_order": 0.0,
+		"input_sequence": 7.0,
+		"input_state": "buffered",
+		"intent": "attack",
+		"phase": "window",
+		"reason": "window_closed",
+		"revision": "d02f246bfbd0765825ceed809b40bb4db5f9b5010fe27a6d40e7deef86743d42",
+		"rule": "second",
+		"sampled_step": 64.0,
+		"segment": "",
+		"source": "air_first",
+		"stage": "end_arbitration",
+		"target": "air_second",
+		"window": "second_window",
+		"world_step": 64.0
+	},
+	"passed": true,
+	"path": "res://samples/phase5/air/air_first.tres",
+	"reopened_end": 22,
+	"rule": "second",
+	"source": "air_first",
+	"window": "second_window"
+}

@@ -1,0 +1,13 @@
+{
+  "passed": true,
+  "routes": {
+    "normal": {
+      "first_difference": 64,
+      "restored": true
+    },
+    "guard": {
+      "first_difference": null,
+      "restored": true
+    }
+  }
+}

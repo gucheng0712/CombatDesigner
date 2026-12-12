@@ -1,0 +1,41 @@
+{
+  "archive_sha256": "5FDB406986D057EDE9480EFC1CD7BA104EE870800238FCAC4446B90483E4A2C5",
+  "pck_sha256": "042A12228260E70482592A8A72B830D603091BA34A30339E5DBEEC60E5CD1543",
+  "checks": {
+    "export": true,
+    "source": true,
+    "package": true,
+    "jump/comparison": true,
+    "free-air/pack/comparison": true,
+    "rhythm/comparison": true,
+    "playable/verification": true,
+    "chains/verification": true,
+    "new-scenes/verification": true,
+    "jump_input": true,
+    "free-air_input": true,
+    "rhythm_input": true,
+    "timing": true,
+    "death": true,
+    "controls": true,
+    "all_steps": true,
+    "air": true,
+    "mixed": true,
+    "nine_hits": true,
+    "phase1": true,
+    "rules/phase4/results": true,
+    "rules/motion/results": true,
+    "rules/poses/bindings": true,
+    "editor/edit": true,
+    "editor/cold": true,
+    "editor/verification": true,
+    "regression/baseline-comparison": true,
+    "timeline": true,
+    "regression_except_graph_revision": true
+  },
+  "source_changes_outside_package": [
+    "samples/phase5/air/README.md",
+    "tests/phase5/motion/run.gd"
+  ],
+  "raw_phase4_comparison_passed": false,
+  "passed_except_graph_revision": true
+}

@@ -1,0 +1,1422 @@
+{
+  "cases": {
+    "air_hold": {
+      "checks": {
+        "collision": true,
+        "dead": true,
+        "frozen": true,
+        "gravity": true,
+        "grounded": true,
+        "landing_count": true,
+        "no_control": true,
+        "setup": true,
+        "terminal": true
+      },
+      "landed": [
+        38
+      ],
+      "passed": true,
+      "samples": [
+        {
+          "behavior": "skill",
+          "foot_y": 3.07805562019348,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": false,
+          "step": 1,
+          "velocity_y": 4.68333339691162
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.07805562019348,
+          "frame": 0,
+          "freeze": 2,
+          "grounded": false,
+          "step": 2,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.07805562019348,
+          "frame": 0,
+          "freeze": 1,
+          "grounded": false,
+          "step": 3,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.07805562019348,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 4,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.07277774810791,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 5,
+          "velocity_y": -0.316666662693024
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.06222224235535,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 6,
+          "velocity_y": -0.633333325386047
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.04638886451721,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 7,
+          "velocity_y": -0.949999988079071
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.02527785301208,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 8,
+          "velocity_y": -1.26666665077209
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 2.99888896942139,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 9,
+          "velocity_y": -1.58333337306976
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 2.96722221374512,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 10,
+          "velocity_y": -1.90000009536743
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 2.36027789115906,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 20,
+          "velocity_y": -5.06666612625122
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 1.22555589675903,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 30,
+          "velocity_y": -8.23333263397217
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 38,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 40,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 50,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 60,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 70,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 80,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 90,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 100,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 110,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 120,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 125,
+          "velocity_y": 0.0
+        }
+      ]
+    },
+    "arena": {
+      "checks": {
+        "airborne": true,
+        "dead": true,
+        "follows_body": true,
+        "grounded": true,
+        "lethal_contact": true
+      },
+      "killed": 30,
+      "landed": [
+        51
+      ],
+      "passed": true,
+      "samples": [
+        {
+          "foot_y": 0.751333355903625,
+          "freeze": 4,
+          "step": 30,
+          "view_y": 0.751333355903625
+        },
+        {
+          "foot_y": 0.751333355903625,
+          "freeze": 3,
+          "step": 31,
+          "view_y": 0.751333355903625
+        },
+        {
+          "foot_y": 0.751333355903625,
+          "freeze": 2,
+          "step": 32,
+          "view_y": 0.751333355903625
+        },
+        {
+          "foot_y": 0.751333355903625,
+          "freeze": 1,
+          "step": 33,
+          "view_y": 0.751333355903625
+        },
+        {
+          "foot_y": 0.751333355903625,
+          "freeze": 0,
+          "step": 34,
+          "view_y": 0.751333355903625
+        },
+        {
+          "foot_y": 0.746055603027344,
+          "freeze": 0,
+          "step": 35,
+          "view_y": 0.746055603027344
+        },
+        {
+          "foot_y": 0.735500037670135,
+          "freeze": 0,
+          "step": 36,
+          "view_y": 0.735500037670135
+        },
+        {
+          "foot_y": 0.00131166726350784,
+          "freeze": 0,
+          "step": 51,
+          "view_y": 0.00131166726350784
+        },
+        {
+          "foot_y": 0.00131166726350784,
+          "freeze": 0,
+          "step": 125,
+          "view_y": 0.00131166726350784
+        }
+      ]
+    },
+    "falling": {
+      "checks": {
+        "collision": true,
+        "dead": true,
+        "frozen": true,
+        "gravity": true,
+        "grounded": true,
+        "landing_count": true,
+        "no_control": true,
+        "setup": true,
+        "terminal": true
+      },
+      "landed": [
+        28
+      ],
+      "passed": true,
+      "samples": [
+        {
+          "behavior": "skill",
+          "foot_y": 4.44472217559814,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": false,
+          "step": 1,
+          "velocity_y": -3.31666660308838
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 4.3841667175293,
+          "frame": 0,
+          "freeze": 2,
+          "grounded": false,
+          "step": 2,
+          "velocity_y": -3.63333320617676
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 4.3841667175293,
+          "frame": 0,
+          "freeze": 1,
+          "grounded": false,
+          "step": 3,
+          "velocity_y": -3.63333320617676
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 4.3841667175293,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 4,
+          "velocity_y": -3.63333320617676
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 4.31833362579346,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 5,
+          "velocity_y": -3.94999980926514
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 4.24722242355347,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 6,
+          "velocity_y": -4.26666641235352
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 4.17083358764648,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 7,
+          "velocity_y": -4.58333301544189
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 4.08916711807251,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 8,
+          "velocity_y": -4.89999961853027
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 4.00222253799438,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 9,
+          "velocity_y": -5.21666622161865
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.91000032424927,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 10,
+          "velocity_y": -5.53333282470703
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 2.69750046730042,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 20,
+          "velocity_y": -8.69999885559082
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 1.50108134746552,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 28,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 1.50108134746552,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 30,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 1.50108134746552,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 40,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 1.50108134746552,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 50,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 1.50108134746552,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 60,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 1.50108134746552,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 70,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 1.50108134746552,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 80,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 1.50108134746552,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 90,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 1.50108134746552,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 100,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 1.50108134746552,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 110,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 1.50108134746552,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 120,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 1.50108134746552,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 125,
+          "velocity_y": 0.0
+        }
+      ]
+    },
+    "ground": {
+      "checks": {
+        "collision": true,
+        "dead": true,
+        "frozen": true,
+        "gravity": true,
+        "grounded": true,
+        "landing_count": true,
+        "no_control": true,
+        "setup": true,
+        "terminal": true
+      },
+      "landed": [],
+      "passed": true,
+      "samples": [
+        {
+          "behavior": "skill",
+          "foot_y": 0.0000458340509794652,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": true,
+          "step": 1,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0000517091830261052,
+          "frame": 0,
+          "freeze": 2,
+          "grounded": true,
+          "step": 2,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0000517091830261052,
+          "frame": 0,
+          "freeze": 1,
+          "grounded": true,
+          "step": 3,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0000517091830261052,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 4,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0000517091830261052,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 5,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0000517091830261052,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 6,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0000517091830261052,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 7,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0000517091830261052,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 8,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0000517091830261052,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 9,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0000517091830261052,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 10,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0000517091830261052,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 20,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0000517091830261052,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 30,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0000517091830261052,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 40,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0000517091830261052,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 50,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0000517091830261052,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 60,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0000517091830261052,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 70,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0000517091830261052,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 80,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0000517091830261052,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 90,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0000517091830261052,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 100,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0000517091830261052,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 110,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0000517091830261052,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 120,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0000517091830261052,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 125,
+          "velocity_y": 0.0
+        }
+      ]
+    },
+    "mid_freeze": {
+      "checks": {
+        "collision": true,
+        "dead": true,
+        "frozen": true,
+        "gravity": true,
+        "grounded": true,
+        "landing_count": true,
+        "no_control": true,
+        "setup": true,
+        "terminal": true
+      },
+      "landed": [
+        39
+      ],
+      "passed": true,
+      "samples": [
+        {
+          "behavior": "skill",
+          "foot_y": 3.07805562019348,
+          "frame": 1,
+          "freeze": 4,
+          "grounded": false,
+          "step": 1,
+          "velocity_y": 4.68333339691162
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.07805562019348,
+          "frame": 0,
+          "freeze": 3,
+          "grounded": false,
+          "step": 2,
+          "velocity_y": 4.68333339691162
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.07805562019348,
+          "frame": 0,
+          "freeze": 2,
+          "grounded": false,
+          "step": 3,
+          "velocity_y": 4.68333339691162
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.07805562019348,
+          "frame": 0,
+          "freeze": 1,
+          "grounded": false,
+          "step": 4,
+          "velocity_y": 4.68333339691162
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.07805562019348,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 5,
+          "velocity_y": 4.68333339691162
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.07277774810791,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 6,
+          "velocity_y": -0.316666662693024
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.06222224235535,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 7,
+          "velocity_y": -0.633333325386047
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.04638886451721,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 8,
+          "velocity_y": -0.949999988079071
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.02527785301208,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 9,
+          "velocity_y": -1.26666665077209
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 2.99888896942139,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 10,
+          "velocity_y": -1.58333337306976
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 2.44472241401672,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 20,
+          "velocity_y": -4.74999952316284
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 1.36277806758881,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 30,
+          "velocity_y": -7.91666555404663
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 39,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 40,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 50,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 60,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 70,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 80,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 90,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 100,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 110,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 120,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.000864081084728241,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 125,
+          "velocity_y": 0.0
+        }
+      ]
+    },
+    "rising": {
+      "checks": {
+        "collision": true,
+        "dead": true,
+        "frozen": true,
+        "gravity": true,
+        "grounded": true,
+        "landing_count": true,
+        "no_control": true,
+        "setup": true,
+        "terminal": true
+      },
+      "landed": [
+        38
+      ],
+      "passed": true,
+      "samples": [
+        {
+          "behavior": "skill",
+          "foot_y": 3.07805562019348,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": false,
+          "step": 1,
+          "velocity_y": 4.68333339691162
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.15083336830139,
+          "frame": 0,
+          "freeze": 2,
+          "grounded": false,
+          "step": 2,
+          "velocity_y": 4.36666679382324
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.15083336830139,
+          "frame": 0,
+          "freeze": 1,
+          "grounded": false,
+          "step": 3,
+          "velocity_y": 4.36666679382324
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.15083336830139,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 4,
+          "velocity_y": 4.36666679382324
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.14555549621582,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 5,
+          "velocity_y": -0.316666662693024
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.13499999046326,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 6,
+          "velocity_y": -0.633333325386047
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.11916661262512,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 7,
+          "velocity_y": -0.949999988079071
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.09805560112,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 8,
+          "velocity_y": -1.26666665077209
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.0716667175293,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 9,
+          "velocity_y": -1.58333337306976
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 3.03999996185303,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 10,
+          "velocity_y": -1.90000009536743
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 2.43305563926697,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 20,
+          "velocity_y": -5.06666612625122
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 1.29833364486694,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 30,
+          "velocity_y": -8.23333263397217
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0105558931827545,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 38,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0105558931827545,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 40,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0105558931827545,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 50,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0105558931827545,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 60,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0105558931827545,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 70,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0105558931827545,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 80,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0105558931827545,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 90,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0105558931827545,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 100,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0105558931827545,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 110,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0105558931827545,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 120,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.0105558931827545,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": true,
+          "step": 125,
+          "velocity_y": 0.0
+        }
+      ]
+    },
+    "terminal": {
+      "checks": {
+        "collision": true,
+        "dead": true,
+        "frozen": true,
+        "gravity": true,
+        "grounded": true,
+        "landing_count": true,
+        "no_control": true,
+        "setup": true,
+        "terminal": true
+      },
+      "landed": [
+        75
+      ],
+      "passed": true,
+      "samples": [
+        {
+          "behavior": "skill",
+          "foot_y": 13.0780553817749,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": false,
+          "step": 1,
+          "velocity_y": 4.68333339691162
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 13.1508331298828,
+          "frame": 0,
+          "freeze": 2,
+          "grounded": false,
+          "step": 2,
+          "velocity_y": 4.36666679382324
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 13.1508331298828,
+          "frame": 0,
+          "freeze": 1,
+          "grounded": false,
+          "step": 3,
+          "velocity_y": 4.36666679382324
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 13.1508331298828,
+          "frame": 0,
+          "freeze": 0,
+          "grounded": false,
+          "step": 4,
+          "velocity_y": 4.36666679382324
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 13.1455554962158,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": false,
+          "step": 5,
+          "velocity_y": -0.316666662693024
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 13.1350002288818,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": false,
+          "step": 6,
+          "velocity_y": -0.633333325386047
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 13.1191673278809,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": false,
+          "step": 7,
+          "velocity_y": -0.949999988079071
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 13.0980558395386,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": false,
+          "step": 8,
+          "velocity_y": -1.26666665077209
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 13.0716667175293,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": false,
+          "step": 9,
+          "velocity_y": -1.58333337306976
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 13.039999961853,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": false,
+          "step": 10,
+          "velocity_y": -1.90000009536743
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 12.4330558776855,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": false,
+          "step": 20,
+          "velocity_y": -5.06666612625122
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 11.2983331680298,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": false,
+          "step": 30,
+          "velocity_y": -8.23333263397217
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 9.63583374023438,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": false,
+          "step": 40,
+          "velocity_y": -11.399998664856
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 7.44555616378784,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": false,
+          "step": 50,
+          "velocity_y": -14.5666646957397
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 4.72750091552734,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": false,
+          "step": 60,
+          "velocity_y": -17.7333354949951
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 1.48166632652283,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": false,
+          "step": 70,
+          "velocity_y": -20.9000110626221
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.00115590542554855,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": true,
+          "step": 75,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.00115590542554855,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": true,
+          "step": 80,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.00115590542554855,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": true,
+          "step": 90,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.00115590542554855,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": true,
+          "step": 100,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.00115590542554855,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": true,
+          "step": 110,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.00115590542554855,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": true,
+          "step": 120,
+          "velocity_y": 0.0
+        },
+        {
+          "behavior": "dead",
+          "foot_y": 0.00115590542554855,
+          "frame": 1,
+          "freeze": 0,
+          "grounded": true,
+          "step": 125,
+          "velocity_y": 0.0
+        }
+      ]
+    }
+  },
+  "engine": "4.8-rc (custom_build)",
+  "legacy": false,
+  "passed": true
+}

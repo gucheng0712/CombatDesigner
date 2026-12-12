@@ -1,0 +1,14 @@
+{
+  "passed": true,
+  "method": "GD-SNG --headless --fixed-fps 60, scene input events. Source includes editor recording replay. Unmodified Windows PCK loaded via --main-pack, not a physical device test.",
+  "archive_sha256": "5FDB406986D057EDE9480EFC1CD7BA104EE870800238FCAC4446B90483E4A2C5",
+  "pck_sha256": "042A12228260E70482592A8A72B830D603091BA34A30339E5DBEEC60E5CD1543",
+  "probe_sha256": "C82EFC6F12FCC6EF78C6F0AA3922CBFBE266AECB9FA40DAE7ECEFA9432630BC9",
+  "matching_source_files": 281,
+  "source_passed": 37,
+  "pck_passed": 36,
+  "source_only": [
+    "record_and_replay"
+  ],
+  "shared_checks_different": []
+}

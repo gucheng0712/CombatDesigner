@@ -1,0 +1,3 @@
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+
+Half speed, pause, single step and resume: { "passed": true, "physical_ticks": 305, "world_steps": 210, "checks": { "physical_cadence_and_label": true, "click_edges": true, "one_move_per_batch": true, "four_hits": true, "pause_count": true, "recovery": true }, "failures": [], "presses": [4, 38, 58, 58, 78], "moves": [[4, &"launch"], [26, &"chase"], [38, &"first"], [58, &"second"], [78, &"third"]], "hits": [[17, &"lift"], [48, &"first_cut"], [67, &"second_cut"], [89, &"third_cut"]] }
