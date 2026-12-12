@@ -7,11 +7,14 @@ const Rule = preload("../behavior_transition.gd")
 const NodeDef = preload("../behavior_node.gd")
 const Def = preload("../behavior_def.gd")
 const Extension = preload("../extension_ref.gd")
+const Variables = preload("graph_variable_form.gd")
+const Graph = preload("../behavior_graph.gd")
 
 signal applied
 signal timeline_requested
 signal definition_requested
 signal fold_state_changed
+signal variables_requested
 
 var fields: Dictionary = {}
 var active: Resource
@@ -20,6 +23,7 @@ var form_error := ""
 var _collapsed: Dictionary = {}
 var _section_defs: Array[Dictionary] = []
 var _target: VBoxContainer
+var _variable_forms: Array[Variables] = []
 
 
 static func t(en: String, zh: String) -> String:
@@ -305,13 +309,14 @@ func _track_ref_field(caption: String, key: String, current_id: String, source: 
 		_line_field(caption, key, current_id, t("Shared track ID", "共享轨道标识"))
 
 
-func present(resource: Resource, node_labels: Dictionary, source: NodeDef) -> void:
+func present(resource: Resource, node_labels: Dictionary, source: NodeDef, graph: Graph = null) -> void:
 	for child: Node in get_children():
 		remove_child(child)
 		child.queue_free()
 	active = resource
 	fields.clear()
 	_section_defs.clear()
+	_variable_forms.clear()
 	_target = self
 	if resource == null:
 		add_child(_label(t("Select a node or rule to edit its properties.", "选择一个节点或规则以编辑属性。"), true, true))
@@ -322,7 +327,45 @@ func present(resource: Resource, node_labels: Dictionary, source: NodeDef) -> vo
 		_present_rule(resource as Rule, node_labels, source)
 	elif resource is NodeDef:
 		_present_node(resource as NodeDef, node_labels)
+	if graph != null:
+		var for_node := resource is NodeDef
+		var clauses := "entry_conditions" if for_node else "variable_conditions"
+		var changes := "variable_events" if for_node else "variable_operations"
+		var condition_summary := Variables.summary(graph, resource.get(clauses))
+		var count: int = resource.get(changes).size()
+		_variable_section(graph, resource, clauses,
+				t("Active entry conditions", "主动进入条件") if for_node else t("Variable conditions", "变量条件"),
+				condition_summary)
+		_variable_section(graph, resource, changes,
+				t("Variable events", "事件与变量修改") if for_node else t("On winning transition", "转移成功时修改"),
+				str(count) if count > 0 else "")
 	fold_state_changed.emit()
+
+
+func _variable_section(graph: Graph, resource: Resource, property: String, title: String, summary: String) -> void:
+	_begin_section(property, title, summary.is_empty(), summary.left(18) + ("…" if summary.length() > 18 else ""))
+	var form := Variables.new()
+	_target.add_child(form)
+	_variable_forms.append(form)
+	form.definitions_requested.connect(variables_requested.emit)
+	form.present(graph, resource, property)
+
+
+func reveal_variable_section(property: String) -> void:
+	for entry: Dictionary in _section_defs:
+		if entry.id == property:
+			_set_section_collapsed(entry, false)
+			fold_state_changed.emit()
+			_scroll_to.call_deferred(entry.toggle.get_instance_id())
+			return
+
+
+func _scroll_to(header_id: int) -> void:
+	if not is_inside_tree() or not is_instance_id_valid(header_id): return
+	var header := instance_from_id(header_id) as Button
+	var scroll := get_parent().get_parent() as ScrollContainer
+	if scroll != null and scroll.is_ancestor_of(header):
+		scroll.ensure_control_visible(header)
 
 
 func _present_node(node: NodeDef, node_labels: Dictionary) -> void:
@@ -451,6 +494,10 @@ func _present_rule(rule: Rule, node_labels: Dictionary, source: NodeDef) -> void
 
 func write_into(target: Resource) -> bool:
 	form_error = ""
+	for form: Variables in _variable_forms:
+		if not form.write_into(target):
+			form_error = t("Variable value must be a 64-bit integer", "变量数值必须是 64 位整数")
+			return false
 	for key: String in fields:
 		var c: Control = fields[key]
 		if c is OptionButton:

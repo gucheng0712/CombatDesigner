@@ -3,6 +3,8 @@ extends VBoxContainer
 ## Compact icon-first combat decision trace viewer & locator.
 
 const UI = preload("graph_inspector.gd")
+const Monitor = preload("graph_variable_monitor.gd")
+const VariableForm = preload("graph_variable_form.gd")
 
 signal locate(record: Dictionary, timeline: bool)
 signal message(text: String)
@@ -14,6 +16,9 @@ var range_label := Label.new()
 var report: Dictionary = {}
 var selected: Dictionary = {}
 var dialog := EditorFileDialog.new()
+var monitor := Monitor.new()
+var monitor_toggle := CheckButton.new()
+var filterbar := HFlowContainer.new()
 
 
 func _ready() -> void:
@@ -39,7 +44,14 @@ func _ready() -> void:
 
 	UI.icon_button(bar, "Clear", "×", UI.t("Clear all filters", "清空筛选条件"), _clear_filters, "ClearTraceFilters")
 
-	var filterbar := HFlowContainer.new()
+	monitor_toggle.name = "MonitorVariables"
+	monitor_toggle.text = UI.t("Variable monitor", "变量监视")
+	monitor_toggle.toggled.connect(_toggle_monitor)
+	add_child(monitor_toggle)
+	monitor.size_flags_vertical = SIZE_EXPAND_FILL
+	monitor.locate.connect(locate.emit)
+	add_child(monitor)
+	monitor.hide()
 	filterbar.add_theme_constant_override("h_separation", 4)
 	filterbar.add_theme_constant_override("v_separation", 3)
 	add_child(filterbar)
@@ -49,6 +61,7 @@ func _ready() -> void:
 		["execution", "Exec", "执行"],
 		["rule", "Rule", "规则"],
 		["input_sequence", "Input", "输入"],
+		["variable_id", "Variable", "变量"],
 	]:
 		var field := LineEdit.new()
 		field.placeholder_text = UI.t(pair[1], pair[2])
@@ -82,6 +95,14 @@ func _ready() -> void:
 	dialog.file_selected.connect(_file_chosen)
 	add_child(dialog)
 	refresh()
+
+
+func _toggle_monitor(active: bool) -> void:
+	filterbar.visible = not active
+	rows.visible = not active
+	detail.visible = not active
+	monitor.visible = active
+	if active: monitor.present(report.get("records", []), selected)
 
 
 func _clear_filters() -> void:
@@ -128,6 +149,7 @@ func refresh() -> void:
 	rows.clear()
 	detail.text = ""
 	selected = {}
+	if monitor.visible: monitor.present(report.get("records", []), selected)
 	if report.is_empty():
 		range_label.text = UI.t("No trace loaded", "未载入记录")
 		range_label.tooltip_text = range_label.text
@@ -178,19 +200,46 @@ func refresh() -> void:
 				record.get("rule", record.get("phase", "")),
 				reason,
 			]
+			if record.has("variable_id"):
+				label = "W%d · %s · %s" % [int(record.world_step), record.actor, _variable_summary(record)]
+				if record.get("phase") == "condition":
+					ic = ok_ic if record.passed else err_ic
+					col = ok_col if record.passed else err_col
+				else:
+					ic = ok_ic
+					col = ok_col
 			var idx := rows.add_item(label, ic)
 			if col != Color.TRANSPARENT:
 				rows.set_item_custom_fg_color(idx, col)
-			rows.set_item_tooltip(idx, "%s / %s · %s" % [record.get("phase", ""), record.get("rule", ""), reason])
+			rows.set_item_tooltip(idx, label if record.has("variable_id") else "%s / %s · %s" % [record.get("phase", ""), record.get("rule", ""), reason])
 			rows.set_item_metadata(idx, record)
 
 
 func _select(i: int) -> void:
 	selected = rows.get_item_metadata(i)
 	detail.text = JSON.stringify(selected, "  ")
+	if selected.has("variable_id"):
+		var summary := _variable_summary(selected)
+		var last: Dictionary = selected.get("last_change", {})
+		if not last.is_empty():
+			summary += "\n" + UI.t("Last write", "上次修改") + " · W%d · %s · %s" % [
+					int(last.world_step), last.source, VariableForm.trigger_label(last.reason)]
+		detail.text = summary + "\n\n" + detail.text
+
+
+func _variable_summary(record: Dictionary) -> String:
+	if record.get("phase") == "condition":
+		var result := UI.t("Pass", "满足") if record.passed else UI.t("Fail", "未满足")
+		return "%s %s %s · %s · %s %s" % [record.variable_id, record.comparator, record.expected,
+				result, UI.t("actual", "实际"), record.actual]
+	return "%s · %s → %s · %s" % [record.variable_id, record.before, record.after, VariableForm.trigger_label(record.reason)]
 
 
 func _locate(timeline: bool) -> void:
+	if monitor.visible:
+		var indices := monitor.list.get_selected_items()
+		if not indices.is_empty(): monitor._locate(indices[0])
+		return
 	if selected.is_empty():
 		message.emit(UI.t("Select a recorded decision first", "请先选择一条实战记录"))
 	else:

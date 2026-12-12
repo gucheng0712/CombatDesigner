@@ -11,8 +11,9 @@ const Def = preload("../behavior_def.gd")
 const Config = preload("../character_config.gd")
 const Relations = preload("graph_relations.gd")
 const TaskGroups = preload("graph_task_groups.gd")
+const VariablePanel = preload("graph_variables.gd")
 
-enum { TAB_RELATIONS, TAB_PROPERTIES, TAB_TRACE, TAB_DIAGNOSTICS }
+enum { TAB_RELATIONS, TAB_PROPERTIES, TAB_VARIABLES, TAB_TRACE, TAB_DIAGNOSTICS }
 
 const PORT_IN := Color("#6ea4d8")
 const PORT_OUT := Color("#6ec49c")
@@ -32,6 +33,7 @@ var config: Config
 var canvas := GraphEdit.new()
 var inspector := UI.new()
 var trace := Trace.new()
+var variables := VariablePanel.new()
 var tabs := TabContainer.new()
 var relations := Relations.new()
 var groups := TaskGroups.new()
@@ -261,20 +263,30 @@ func _ready() -> void:
 	inspector.timeline_requested.connect(open_timeline)
 	inspector.definition_requested.connect(file_dialog.bind("definition"))
 	inspector.fold_state_changed.connect(_sync_fold_all_btn)
+	inspector.variables_requested.connect(_open_variables)
 
 	reactions.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
 	reactions.add_theme_color_override("font_color", _muted_color())
 	reactions.visible = false
 	edit.add_child(reactions)
 
-	# Tab 2: Combat Trace
+	# Tab 2: Variable definitions and graph events
+	variables.name = "GraphVariables"
+	tabs.add_child(variables)
+	tabs.set_tab_title(TAB_VARIABLES, UI.t("Variables", "变量"))
+	variables.committed.connect(commit)
+	variables.locate.connect(_locate_variable)
+	variables.message.connect(notice)
+	tabs.get_tab_bar().clip_tabs = true
+
+	# Tab 3: Combat Trace
 	trace.name = "Trace"
 	tabs.add_child(trace)
 	tabs.set_tab_title(TAB_TRACE, UI.t("Trace", "实战记录"))
 	trace.locate.connect(_locate_record)
 	trace.message.connect(notice)
 
-	# Tab 3: Diagnostics
+	# Tab 4: Diagnostics
 	diagnostics.name = "Diagnostics"
 	diagnostics.item_selected.connect(_locate_diagnostic)
 	var diag_st := StyleBoxFlat.new()
@@ -591,7 +603,7 @@ func _show_selection() -> void:
 			edge_picker.select(edge_picker.item_count - 1)
 			active = rule
 
-	inspector.present(active, labels, null if global_mode else node)
+	inspector.present(active, labels, null if global_mode else node, graph)
 	_sync_property_buttons(active, node)
 
 	if config != null:
@@ -793,6 +805,7 @@ func _rule(graph: Graph) -> Rule:
 
 func refresh() -> void:
 	var graph := doc.draft as Graph
+	variables.present(graph)
 	graph_id_field.text = str(graph.graph_id) if graph != null else ""
 	groups.present(doc, selected_node, _default_node())
 	if graph != null and not global_mode:
@@ -1087,12 +1100,40 @@ func refresh_diagnostics() -> void:
 func _locate_diagnostic(index: int) -> void:
 	var location := diagnostics.get_item_text(index).get_slice(":", 0).split("/")
 	var graph := doc.draft as Graph
+	if graph != null and location.size() >= 2:
+		if location[0] == "variables":
+			_open_variables()
+			variables.reveal(location[1])
+			return
+		for i: int in range(1, mini(3, location.size())):
+			if location[i] in ["entry_conditions", "variable_conditions", "variable_operations", "variable_events"]:
+				_locate_variable({"node":"" if location[0] == "global" else location[0],
+						"rule":location[1] if i == 2 else "", "field":location[i]})
+				return
 	if location.is_empty() or graph == null or graph.node_for(location[0]) == null:
 		return
 	var rule_id := StringName(location[1]) if location.size() > 1 else &""
 	select(location[0], rule_id)
 	tabs.current_tab = TAB_PROPERTIES
 	_focus_node(selected_node)
+
+
+func _open_variables() -> void:
+	tabs.current_tab = TAB_VARIABLES
+	variables.show_events(false)
+
+
+func _locate_variable(ref: Dictionary) -> void:
+	var id := StringName(ref.node)
+	var rule := StringName(ref.rule)
+	if id.is_empty() and rule.is_empty():
+		_open_variables()
+		variables.show_events(true)
+		return
+	select(id, rule, id.is_empty())
+	tabs.current_tab = TAB_PROPERTIES
+	inspector.reveal_variable_section(str(ref.field).get_slice("/", 0))
+	if not id.is_empty(): _focus_node(id)
 
 
 func commit(value: Graph, title: String) -> void:
@@ -1330,6 +1371,26 @@ func _locate_record(record: Dictionary, jump_window: bool) -> void:
 		return
 	var source := StringName(record.get("source", ""))
 	var rule := StringName(record.get("rule", ""))
+	if not jump_window and record.has("variable_id"):
+		var reason := str(record.get("reason", ""))
+		if reason == "initial":
+			_open_variables()
+			variables.reveal(record.variable_id)
+			return
+		var field := "variable_events"
+		if reason in ["land", "interrupted"]:
+			source = &""
+		elif record.get("scope", "") == "entry":
+			source = record.target
+			rule = &""
+			field = "entry_conditions"
+		elif not rule.is_empty():
+			field = "variable_conditions" if reason == "variable" else "variable_operations"
+			var owner_node := graph.node_for(source)
+			if owner_node == null or not owner_node.rules.any(func(r: Resource) -> bool: return r.rule_id == rule):
+				source = &""
+		_locate_variable({"node":source, "rule":rule, "field":field})
+		return
 	var node := graph.node_for(source)
 	if node == null:
 		notice(UI.t("Recorded node is missing · ", "记录中的节点已不存在 · ") + str(source), _editor_color("error_color", Color("#d96b6b")))

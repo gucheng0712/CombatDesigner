@@ -3,6 +3,7 @@ extends VBoxContainer
 ## Read-only structured route overview of transitions entering or leaving one node.
 
 const UI = preload("graph_inspector.gd")
+const VariableForm = preload("graph_variable_form.gd")
 const Graph = preload("../behavior_graph.gd")
 const NodeDef = preload("../behavior_node.gd")
 const Rule = preload("../behavior_transition.gd")
@@ -202,6 +203,11 @@ func _input_row(source: NodeDef, rule: Rule, inherited: bool, fallbacks: PackedS
 		pieces.append("≤%d" % rule.chord_steps)
 	if rule.wait_steps > 0:
 		pieces.append(UI.t("wait %d", "等 %d 步") % rule.wait_steps)
+	if rule.variable_conditions != null:
+		pieces.append(VariableForm.summary(_graph, rule.variable_conditions))
+	var destination := _graph.node_for(rule.target)
+	if destination != null and destination.entry_conditions != null:
+		pieces.append(UI.t("Entry · ", "主动进入 · ") + VariableForm.summary(_graph, destination.entry_conditions))
 	for entry: Resource in rule.extensions:
 		var ext := entry as Extension
 		if ext != null:
