@@ -1,0 +1,398 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_graph.gd" id="graph"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_node.gd" id="node"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_transition.gd" id="rule"]
+[ext_resource type="Script" path="res://addons/combat_designer/extension_ref.gd" id="ext"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/idle.tres" id="idle"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/hurt.tres" id="hurt"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/land.tres" id="land"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/fall.tres" id="fall"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/dead.tres" id="dead"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/dodge.tres" id="dodge"]
+[ext_resource type="Resource" path="res://samples/phase5/air/launcher.tres" id="launcher"]
+[ext_resource type="Resource" path="res://samples/phase5/free_air/pursuit.tres" id="pursuit"]
+[ext_resource type="Resource" path="res://samples/phase5/free_air/air_first.tres" id="air_first"]
+[ext_resource type="Resource" path="res://samples/phase5/free_air/air_second.tres" id="air_second"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/playable/air_land.tres" id="air_land"]
+
+[ext_resource type="Resource" path="res://samples/phase5/free_air/air_delay.tres" id="air_delay"]
+[ext_resource type="Resource" path="res://samples/phase5/free_air/air_third.tres" id="air_third"]
+[ext_resource type="Resource" path="res://samples/phase5/free_air/enemy_step.tres" id="enemy_step"]
+[ext_resource type="Resource" path="res://samples/phase5/free_air/dive_start.tres" id="dive_start"]
+[ext_resource type="Resource" path="res://samples/phase5/free_air/air_slam.tres" id="air_slam"]
+
+[sub_resource type="Resource" id="chase_condition"]
+script = ExtResource("ext")
+type_id = &"air_chase_target"
+parameters = {"segment": &"lift"}
+
+[sub_resource type="Resource" id="idle_r_launch"]
+script = ExtResource("rule")
+rule_id = &"launch"
+intent = &"attack"
+target = &"launcher"
+window_id = &"ready"
+priority = 10
+footing = 1
+
+[sub_resource type="Resource" id="idle_r_dodge"]
+script = ExtResource("rule")
+rule_id = &"dodge"
+intent = &"dodge"
+target = &"dodge"
+window_id = &"ready"
+priority = 20
+cost = 8
+
+[sub_resource type="Resource" id="launcher_r_chase"]
+script = ExtResource("rule")
+rule_id = &"chase"
+intent = &"special"
+target = &"pursuit"
+window_id = &"chase_window"
+priority = 20
+cost = 4
+required_hit = &"lift"
+extensions = Array[Resource]([SubResource("chase_condition")])
+
+[sub_resource type="Resource" id="pursuit_r_first"]
+script = ExtResource("rule")
+rule_id = &"first"
+intent = &"attack"
+target = &"air_first"
+window_id = &"first_window"
+priority = 10
+footing = 2
+
+[sub_resource type="Resource" id="n_idle"]
+script = ExtResource("node")
+node_id = &"idle"
+display_name = "Default"
+definition = ExtResource("idle")
+rules = Array[Resource]([SubResource("idle_r_launch"), SubResource("idle_r_dodge")])
+
+[sub_resource type="Resource" id="n_hurt"]
+script = ExtResource("node")
+node_id = &"hurt"
+display_name = "受击"
+definition = ExtResource("hurt")
+
+[sub_resource type="Resource" id="n_land"]
+script = ExtResource("node")
+node_id = &"land"
+display_name = "落地恢复"
+definition = ExtResource("land")
+
+[sub_resource type="Resource" id="n_fall"]
+script = ExtResource("node")
+node_id = &"fall"
+display_name = "下落"
+definition = ExtResource("fall")
+landing_target = &"land"
+
+[sub_resource type="Resource" id="n_dead"]
+script = ExtResource("node")
+node_id = &"dead"
+display_name = "倒地"
+definition = ExtResource("dead")
+
+[sub_resource type="Resource" id="n_dodge"]
+script = ExtResource("node")
+node_id = &"dodge"
+display_name = "闪避"
+definition = ExtResource("dodge")
+
+[sub_resource type="Resource" id="n_launcher"]
+script = ExtResource("node")
+node_id = &"launcher"
+display_name = "挑空斩"
+definition = ExtResource("launcher")
+rules = Array[Resource]([SubResource("launcher_r_chase")])
+
+[sub_resource type="Resource" id="n_pursuit"]
+script = ExtResource("node")
+node_id = &"pursuit"
+display_name = "追击起跳"
+definition = ExtResource("pursuit")
+rules = Array[Resource]([SubResource("pursuit_r_first")])
+end_target = &"fall"
+landing_target = &"land"
+grounded_end_target = &"land"
+
+[sub_resource type="Resource" id="air_first_r_second"]
+script = ExtResource("rule")
+rule_id = &"second"
+intent = &"attack"
+target = &"air_second"
+window_id = &"second_window"
+footing = 2
+priority = 10
+
+[sub_resource type="Resource" id="air_first_r_delay"]
+script = ExtResource("rule")
+rule_id = &"delay"
+intent = &"attack"
+target = &"air_delay"
+window_id = &"delay_window"
+footing = 2
+priority = 10
+
+[sub_resource type="Resource" id="from_first_cut"]
+script = ExtResource("ext")
+type_id = &"air_step"
+parameters = {"segment": &"first_cut"}
+
+[sub_resource type="Resource" id="air_first_r_step"]
+script = ExtResource("rule")
+rule_id = &"step"
+intent = &"jump"
+target = &"enemy_step"
+window_id = &"step_window"
+footing = 2
+priority = 40
+cost = 16
+required_hit = &"first_cut"
+extensions = Array[Resource]([SubResource("from_first_cut")])
+
+[sub_resource type="Resource" id="air_first_r_cancel"]
+script = ExtResource("rule")
+rule_id = &"cancel"
+intent = &"dodge"
+target = &"fall"
+window_id = &"cancel_window"
+footing = 2
+priority = 20
+cost = 4
+
+[sub_resource type="Resource" id="air_first_r_plunge"]
+script = ExtResource("rule")
+rule_id = &"plunge"
+intent = &"special"
+target = &"dive_start"
+window_id = &"plunge_window"
+footing = 2
+priority = 30
+
+[sub_resource type="Resource" id="n_air_first"]
+script = ExtResource("node")
+node_id = &"air_first"
+display_name = "空中横斩"
+definition = ExtResource("air_first")
+rules = Array[Resource]([SubResource("air_first_r_second"), SubResource("air_first_r_delay"), SubResource("air_first_r_step"), SubResource("air_first_r_cancel"), SubResource("air_first_r_plunge")])
+end_target = &"fall"
+landing_target = &"air_land"
+grounded_end_target = &"air_land"
+
+[sub_resource type="Resource" id="air_second_r_third"]
+script = ExtResource("rule")
+rule_id = &"third"
+intent = &"attack"
+target = &"air_third"
+window_id = &"third_window"
+footing = 2
+priority = 10
+
+[sub_resource type="Resource" id="from_second_cut"]
+script = ExtResource("ext")
+type_id = &"air_step"
+parameters = {"segment": &"second_cut"}
+
+[sub_resource type="Resource" id="air_second_r_step"]
+script = ExtResource("rule")
+rule_id = &"step"
+intent = &"jump"
+target = &"enemy_step"
+window_id = &"step_window"
+footing = 2
+priority = 40
+cost = 16
+required_hit = &"second_cut"
+extensions = Array[Resource]([SubResource("from_second_cut")])
+
+[sub_resource type="Resource" id="air_second_r_cancel"]
+script = ExtResource("rule")
+rule_id = &"cancel"
+intent = &"dodge"
+target = &"fall"
+window_id = &"cancel_window"
+footing = 2
+priority = 20
+cost = 4
+
+[sub_resource type="Resource" id="air_second_r_plunge"]
+script = ExtResource("rule")
+rule_id = &"plunge"
+intent = &"special"
+target = &"dive_start"
+window_id = &"plunge_window"
+footing = 2
+priority = 30
+
+[sub_resource type="Resource" id="n_air_second"]
+script = ExtResource("node")
+node_id = &"air_second"
+display_name = "斜掠"
+definition = ExtResource("air_second")
+rules = Array[Resource]([SubResource("air_second_r_third"), SubResource("air_second_r_step"), SubResource("air_second_r_cancel"), SubResource("air_second_r_plunge")])
+end_target = &"fall"
+landing_target = &"air_land"
+grounded_end_target = &"air_land"
+
+[sub_resource type="Resource" id="air_delay_r_third"]
+script = ExtResource("rule")
+rule_id = &"third"
+intent = &"attack"
+target = &"air_third"
+window_id = &"third_window"
+footing = 2
+priority = 10
+
+[sub_resource type="Resource" id="from_delay_cut"]
+script = ExtResource("ext")
+type_id = &"air_step"
+parameters = {"segment": &"delay_cut"}
+
+[sub_resource type="Resource" id="air_delay_r_step"]
+script = ExtResource("rule")
+rule_id = &"step"
+intent = &"jump"
+target = &"enemy_step"
+window_id = &"step_window"
+footing = 2
+priority = 40
+cost = 16
+required_hit = &"delay_cut"
+extensions = Array[Resource]([SubResource("from_delay_cut")])
+
+[sub_resource type="Resource" id="air_delay_r_cancel"]
+script = ExtResource("rule")
+rule_id = &"cancel"
+intent = &"dodge"
+target = &"fall"
+window_id = &"cancel_window"
+footing = 2
+priority = 20
+cost = 4
+
+[sub_resource type="Resource" id="air_delay_r_plunge"]
+script = ExtResource("rule")
+rule_id = &"plunge"
+intent = &"special"
+target = &"dive_start"
+window_id = &"plunge_window"
+footing = 2
+priority = 30
+
+[sub_resource type="Resource" id="n_air_delay"]
+script = ExtResource("node")
+node_id = &"air_delay"
+display_name = "停顿突刺"
+definition = ExtResource("air_delay")
+rules = Array[Resource]([SubResource("air_delay_r_third"), SubResource("air_delay_r_step"), SubResource("air_delay_r_cancel"), SubResource("air_delay_r_plunge")])
+end_target = &"fall"
+landing_target = &"air_land"
+grounded_end_target = &"air_land"
+
+[sub_resource type="Resource" id="from_third_cut"]
+script = ExtResource("ext")
+type_id = &"air_step"
+parameters = {"segment": &"third_cut"}
+
+[sub_resource type="Resource" id="air_third_r_step"]
+script = ExtResource("rule")
+rule_id = &"step"
+intent = &"jump"
+target = &"enemy_step"
+window_id = &"step_window"
+footing = 2
+priority = 40
+cost = 16
+required_hit = &"third_cut"
+extensions = Array[Resource]([SubResource("from_third_cut")])
+
+[sub_resource type="Resource" id="air_third_r_cancel"]
+script = ExtResource("rule")
+rule_id = &"cancel"
+intent = &"dodge"
+target = &"fall"
+window_id = &"cancel_window"
+footing = 2
+priority = 20
+cost = 4
+
+[sub_resource type="Resource" id="air_third_r_plunge"]
+script = ExtResource("rule")
+rule_id = &"plunge"
+intent = &"special"
+target = &"dive_start"
+window_id = &"plunge_window"
+footing = 2
+priority = 30
+
+[sub_resource type="Resource" id="n_air_third"]
+script = ExtResource("node")
+node_id = &"air_third"
+display_name = "回锋"
+definition = ExtResource("air_third")
+rules = Array[Resource]([SubResource("air_third_r_step"), SubResource("air_third_r_cancel"), SubResource("air_third_r_plunge")])
+end_target = &"fall"
+landing_target = &"air_land"
+grounded_end_target = &"air_land"
+
+[sub_resource type="Resource" id="enemy_step_r_reprise"]
+script = ExtResource("rule")
+rule_id = &"reprise"
+intent = &"attack"
+target = &"air_first"
+window_id = &"return_window"
+footing = 2
+priority = 10
+
+[sub_resource type="Resource" id="enemy_step_r_plunge"]
+script = ExtResource("rule")
+rule_id = &"plunge"
+intent = &"special"
+target = &"dive_start"
+window_id = &"plunge_window"
+footing = 2
+priority = 30
+
+[sub_resource type="Resource" id="n_enemy_step"]
+script = ExtResource("node")
+node_id = &"enemy_step"
+display_name = "踏空"
+definition = ExtResource("enemy_step")
+rules = Array[Resource]([SubResource("enemy_step_r_reprise"), SubResource("enemy_step_r_plunge")])
+end_target = &"fall"
+landing_target = &"air_land"
+grounded_end_target = &"air_land"
+
+[sub_resource type="Resource" id="n_dive_start"]
+script = ExtResource("node")
+node_id = &"dive_start"
+display_name = "蓄势"
+definition = ExtResource("dive_start")
+end_target = &"air_slam"
+landing_target = &"air_land"
+grounded_end_target = &"air_land"
+
+[sub_resource type="Resource" id="n_air_slam"]
+script = ExtResource("node")
+node_id = &"air_slam"
+display_name = "落星"
+definition = ExtResource("air_slam")
+end_target = &"fall"
+landing_target = &"air_land"
+grounded_end_target = &"air_land"
+
+[sub_resource type="Resource" id="n_air_land"]
+script = ExtResource("node")
+node_id = &"air_land"
+display_name = "空斩落地"
+definition = ExtResource("air_land")
+
+[resource]
+script = ExtResource("graph")
+graph_id = &"free_air"
+nodes = Array[Resource]([SubResource("n_idle"), SubResource("n_hurt"), SubResource("n_land"), SubResource("n_fall"), SubResource("n_dead"), SubResource("n_dodge"), SubResource("n_launcher"), SubResource("n_pursuit"), SubResource("n_air_first"), SubResource("n_air_second"), SubResource("n_air_delay"), SubResource("n_air_third"), SubResource("n_enemy_step"), SubResource("n_dive_start"), SubResource("n_air_slam"), SubResource("n_air_land")])

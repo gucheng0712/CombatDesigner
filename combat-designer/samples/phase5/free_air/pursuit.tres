@@ -1,0 +1,42 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+
+[ext_resource type="Script" path="res://addons/combat_designer/extension_ref.gd" id="ext"]
+
+[sub_resource type="Resource" id="counter"]
+script = ExtResource("ext")
+type_id = &"air_step"
+parameters = {"operation": "reset_steps"}
+
+[sub_resource type="Resource" id="reset_steps"]
+script = ExtResource("track")
+track_id = &"reset_steps"
+kind = &"effect"
+on_enter = true
+extension = SubResource("counter")
+
+[sub_resource type="Curve" id="advance"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Resource" id="first_window"]
+script = ExtResource("track")
+track_id = &"first_window"
+kind = &"window"
+start_frame = 5
+end_frame = 27
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"pursuit"
+pose_profile = &"jump"
+frame_count = 28
+launch_speed = 10.8
+motion_curve = SubResource("advance")
+motion_distance = 0.24
+motion_start_frame = 0
+motion_end_frame = 10
+animation_clip = &"Jump_Start"
+tracks = Array[Resource]([SubResource("first_window"), SubResource("reset_steps")])

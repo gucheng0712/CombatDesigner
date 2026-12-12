@@ -44,6 +44,8 @@ var profile_trace: FileAccess
 var demo_log: Array[Dictionary] = []
 var pad_seen: bool = false
 var has_air_lab := ResourceLoader.exists("res://samples/phase5/air/air_lab.tscn")
+const FREE_AIR_SCENE := "res://samples/phase5/free_air/free_air.tscn"
+var has_free_air := ResourceLoader.exists(FREE_AIR_SCENE)
 
 func _ready() -> void:
 	for param in OS.get_cmdline_user_args():
@@ -200,6 +202,10 @@ func _exit_tree() -> void:
 func _input(event:InputEvent) -> void:
 	if not is_node_ready(): return
 	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_F10 and has_free_air:
+			get_tree().change_scene_to_file.call_deferred(FREE_AIR_SCENE)
+			get_viewport().set_input_as_handled()
+			return
 		if event.keycode == KEY_F4 and has_air_lab:
 			get_tree().change_scene_to_file.call_deferred("res://samples/phase2/arena.tscn" if _is_air_lab() else "res://samples/phase5/air/air_lab.tscn")
 			return
@@ -376,6 +382,7 @@ func _draw_hud(states:Dictionary) -> void:
 	hud.refresh(states,MODES[preset],pad_seen,devices.locked or not demo_dir.is_empty(),third,debug,recorder.active,world.paused,msg,mouse_on_rival,devices.target_relative_locked_movement)
 	if has_air_lab and not _is_air_lab():
 		hud.arena_label.text += "    F4 空战"
+		if has_free_air: hud.arena_label.text += "    F10 自由空战"
 
 func _write(path:String, data:Variant) -> void:
 	var file := FileAccess.open(path,FileAccess.WRITE)

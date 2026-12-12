@@ -1,0 +1,36 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+
+[sub_resource type="Resource" id="edge"]
+script = ExtResource("region")
+region_id = &"slam_cut_edge"
+offset = Vector3(0, 0.92, -1.02)
+radius = 0.78
+damage = 14
+attacker_freeze = 5
+target_freeze = 6
+knockback = Vector3(0, -16.5, 0)
+
+[sub_resource type="Resource" id="slam_cut"]
+script = ExtResource("track")
+track_id = &"slam_cut"
+kind = &"attack"
+start_frame = 0
+end_frame = 19
+regions = Array[Resource]([SubResource("edge")])
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"air_slam"
+pose_profile = &"air_attack"
+animation_clip = &"1H_Melee_Attack_Chop"
+frame_count = 32
+animation_start = 0.55
+animation_end = 1.05
+override_vertical_speed = true
+entry_vertical_speed = -11.2
+gravity_scale = 2.2
+tracks = Array[Resource]([SubResource("slam_cut")])

@@ -1,0 +1,46 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/extension_ref.gd" id="ext"]
+
+[sub_resource type="Resource" id="counter"]
+script = ExtResource("ext")
+type_id = &"air_step"
+parameters = {"operation": "spend_step"}
+
+[sub_resource type="Resource" id="spend_step"]
+script = ExtResource("track")
+track_id = &"spend_step"
+kind = &"effect"
+start_frame = 0
+end_frame = 1
+on_enter = true
+extension = SubResource("counter")
+
+[sub_resource type="Resource" id="return_window"]
+script = ExtResource("track")
+track_id = &"return_window"
+kind = &"window"
+start_frame = 3
+end_frame = 19
+
+[sub_resource type="Resource" id="plunge_window"]
+script = ExtResource("track")
+track_id = &"plunge_window"
+kind = &"window"
+start_frame = 3
+end_frame = 21
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"enemy_step"
+pose_profile = &"jump"
+animation_clip = &"Jump_Start"
+frame_count = 22
+animation_start = 0.22
+animation_end = 0.595
+override_vertical_speed = true
+entry_vertical_speed = 3.75
+gravity_scale = 0.22
+tracks = Array[Resource]([SubResource("spend_step"), SubResource("return_window"), SubResource("plunge_window")])

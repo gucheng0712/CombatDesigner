@@ -1,0 +1,15 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"dive_start"
+pose_profile = &"air_attack"
+animation_clip = &"1H_Melee_Attack_Chop"
+frame_count = 6
+animation_start = 0.16
+animation_end = 0.49
+override_vertical_speed = true
+entry_vertical_speed = 1.7

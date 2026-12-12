@@ -1,0 +1,69 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+
+[sub_resource type="Resource" id="edge"]
+script = ExtResource("region")
+region_id = &"first_cut_edge"
+offset = Vector3(0, 1, -1.02)
+radius = 0.66
+damage = 6
+attacker_freeze = 3
+target_freeze = 4
+knockback = Vector3(0, 4.2, 0)
+
+[sub_resource type="Resource" id="second_window"]
+script = ExtResource("track")
+track_id = &"second_window"
+kind = &"window"
+start_frame = 12
+end_frame = 22
+
+[sub_resource type="Resource" id="delay_window"]
+script = ExtResource("track")
+track_id = &"delay_window"
+kind = &"window"
+start_frame = 22
+end_frame = 32
+
+[sub_resource type="Resource" id="step_window"]
+script = ExtResource("track")
+track_id = &"step_window"
+kind = &"window"
+start_frame = 9
+end_frame = 29
+
+[sub_resource type="Resource" id="plunge_window"]
+script = ExtResource("track")
+track_id = &"plunge_window"
+kind = &"window"
+start_frame = 9
+end_frame = 32
+
+[sub_resource type="Resource" id="cancel_window"]
+script = ExtResource("track")
+track_id = &"cancel_window"
+kind = &"window"
+start_frame = 11
+end_frame = 32
+
+[sub_resource type="Resource" id="first_cut"]
+script = ExtResource("track")
+track_id = &"first_cut"
+kind = &"attack"
+start_frame = 9
+end_frame = 14
+regions = Array[Resource]([SubResource("edge")])
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"air_first"
+pose_profile = &"air_attack"
+animation_clip = &"1H_Melee_Attack_Slice_Horizontal"
+frame_count = 36
+animation_start = 0.035
+animation_end = 0.825
+gravity_scale = 0.94
+tracks = Array[Resource]([SubResource("second_window"), SubResource("delay_window"), SubResource("step_window"), SubResource("plunge_window"), SubResource("cancel_window"), SubResource("first_cut")])

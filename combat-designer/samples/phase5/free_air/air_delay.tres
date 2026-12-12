@@ -1,0 +1,64 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+
+[sub_resource type="Resource" id="edge"]
+script = ExtResource("region")
+region_id = &"delay_cut_edge"
+offset = Vector3(0, 1, -1.02)
+radius = 0.66
+damage = 10
+attacker_freeze = 4
+target_freeze = 5
+knockback = Vector3(0, 6.4, 0)
+
+[sub_resource type="Resource" id="third_window"]
+script = ExtResource("track")
+track_id = &"third_window"
+kind = &"window"
+start_frame = 13
+end_frame = 31
+
+[sub_resource type="Resource" id="step_window"]
+script = ExtResource("track")
+track_id = &"step_window"
+kind = &"window"
+start_frame = 10
+end_frame = 29
+
+[sub_resource type="Resource" id="plunge_window"]
+script = ExtResource("track")
+track_id = &"plunge_window"
+kind = &"window"
+start_frame = 10
+end_frame = 32
+
+[sub_resource type="Resource" id="cancel_window"]
+script = ExtResource("track")
+track_id = &"cancel_window"
+kind = &"window"
+start_frame = 12
+end_frame = 32
+
+[sub_resource type="Resource" id="delay_cut"]
+script = ExtResource("track")
+track_id = &"delay_cut"
+kind = &"attack"
+start_frame = 10
+end_frame = 15
+regions = Array[Resource]([SubResource("edge")])
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"air_delay"
+pose_profile = &"air_attack"
+animation_clip = &"1H_Melee_Attack_Stab"
+frame_count = 37
+animation_start = 0.12
+animation_end = 1.05
+override_vertical_speed = true
+entry_vertical_speed = 4.4
+gravity_scale = 1.04
+tracks = Array[Resource]([SubResource("third_window"), SubResource("step_window"), SubResource("plunge_window"), SubResource("cancel_window"), SubResource("delay_cut")])
