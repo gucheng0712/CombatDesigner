@@ -1,0 +1,889 @@
+{
+	"assertions": [
+		{
+			"actual": true,
+			"check": "graph actor hero/idle valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "60 complete legacy/adapted reports match",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/light_attack valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": "light_attack",
+			"check": "saved graph owns only successor rules",
+			"expected": "light_attack",
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/idle valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor partner/alternate valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": [
+				"light_attack",
+				"light_attack"
+			],
+			"check": "Both actors enter the same action",
+			"expected": [
+				"light_attack",
+				"light_attack"
+			],
+			"passed": true
+		},
+		{
+			"actual": "light_attack",
+			"check": "Default return waits for the last frame",
+			"expected": "light_attack",
+			"passed": true
+		},
+		{
+			"actual": [
+				"idle",
+				"alternate"
+			],
+			"check": "One graph returns each actor to its configured default",
+			"expected": [
+				"idle",
+				"alternate"
+			],
+			"passed": true
+		},
+		{
+			"actual": 1,
+			"check": "Default return preserves the natural-end event",
+			"expected": 1,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/idle valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": "dodge",
+			"check": "Explicit natural successor overrides the actor default",
+			"expected": "dodge",
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "Explicit unknown successor is still rejected",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/idle valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": "dead",
+			"check": "A finished death action stays in the terminal state",
+			"expected": "dead",
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/light_attack valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": "light_follow",
+			"check": "local fallback 20",
+			"expected": "light_follow",
+			"passed": true
+		},
+		{
+			"actual": 5,
+			"check": "committed cost 20",
+			"expected": 5,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/light_attack valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": "dodge",
+			"check": "local fallback 10",
+			"expected": "dodge",
+			"passed": true
+		},
+		{
+			"actual": 2,
+			"check": "committed cost 10",
+			"expected": 2,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/light_attack valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": "light_attack",
+			"check": "local fallback 5",
+			"expected": "light_attack",
+			"passed": true
+		},
+		{
+			"actual": 5,
+			"check": "committed cost 5",
+			"expected": 5,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/light_attack valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": "light_attack",
+			"check": "replacement blocks fallback on cost failure",
+			"expected": "light_attack",
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/light_attack valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": "dead",
+			"check": "named mask leaves independent global eligible",
+			"expected": "dead",
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/light_attack valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor enemy/emitter valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": "hurt",
+			"check": "forced request wins over qualified local",
+			"expected": "hurt",
+			"passed": true
+		},
+		{
+			"actual": [
+				20,
+				{},
+				0
+			],
+			"check": "forced loss has no cost, cooldown or matched consume",
+			"expected": [
+				20,
+				{},
+				0
+			],
+			"passed": true
+		},
+		{
+			"actual": "interrupted",
+			"check": "interrupted input retains reason",
+			"expected": "interrupted",
+			"passed": true
+		},
+		{
+			"actual": "follow_window",
+			"check": "forced loss trace navigates local edge",
+			"expected": "follow_window",
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/idle valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": "light_attack",
+			"check": "default immediately commits single",
+			"expected": "light_attack",
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/idle valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": [
+				"light_follow",
+				[]
+			],
+			"check": "world-step chord consumes both (true/0)",
+			"expected": [
+				"light_follow",
+				[]
+			],
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/idle valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": [
+				"light_follow",
+				[]
+			],
+			"check": "world-step chord consumes both (true/3)",
+			"expected": [
+				"light_follow",
+				[]
+			],
+			"passed": true
+		},
+		{
+			"actual": [
+				true,
+				3,
+				3
+			],
+			"check": "trace truncation retains bounded range",
+			"expected": [
+				true,
+				3,
+				3
+			],
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/idle valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": [
+				"light_follow",
+				[]
+			],
+			"check": "world-step chord consumes both (true/100)",
+			"expected": [
+				"light_follow",
+				[]
+			],
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/idle valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": [
+				"light_follow",
+				[]
+			],
+			"check": "world-step chord consumes both (false/0)",
+			"expected": [
+				"light_follow",
+				[]
+			],
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/idle valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": [
+				"light_follow",
+				[]
+			],
+			"check": "world-step chord consumes both (false/3)",
+			"expected": [
+				"light_follow",
+				[]
+			],
+			"passed": true
+		},
+		{
+			"actual": [
+				true,
+				3,
+				3
+			],
+			"check": "trace truncation retains bounded range",
+			"expected": [
+				true,
+				3,
+				3
+			],
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/idle valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": [
+				"light_follow",
+				[]
+			],
+			"check": "world-step chord consumes both (false/100)",
+			"expected": [
+				"light_follow",
+				[]
+			],
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/idle valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": "light_attack",
+			"check": "outside chord grace commits buffered single",
+			"expected": "light_attack",
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/idle valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/idle valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/idle valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "all twelve full reports identical: disabled / bounded / paused detailed",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/light_attack valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor enemy/idle valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": "light_attack",
+			"check": "block destination",
+			"expected": "light_attack",
+			"passed": true
+		},
+		{
+			"actual": [
+				"strike_b",
+				"block"
+			],
+			"check": "block reason links attack segment",
+			"expected": [
+				"strike_b",
+				"block"
+			],
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/light_attack valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor enemy/idle valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": "light_attack",
+			"check": "unexecuted destination",
+			"expected": "light_attack",
+			"passed": true
+		},
+		{
+			"actual": [
+				"strike_b",
+				"unexecuted"
+			],
+			"check": "unexecuted reason links attack segment",
+			"expected": [
+				"strike_b",
+				"unexecuted"
+			],
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/light_attack valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor enemy/idle valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": "light_follow",
+			"check": "hit destination",
+			"expected": "light_follow",
+			"passed": true
+		},
+		{
+			"actual": 96,
+			"check": "same-step hit pays successful special",
+			"expected": 96,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/light_attack valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor enemy/idle valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": "light_attack",
+			"check": "whiff destination",
+			"expected": "light_attack",
+			"passed": true
+		},
+		{
+			"actual": [
+				"strike_b",
+				"whiff"
+			],
+			"check": "whiff reason links attack segment",
+			"expected": [
+				"strike_b",
+				"whiff"
+			],
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/light_attack valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": 15,
+			"check": "shared window commit frame 15",
+			"expected": 15,
+			"passed": true
+		},
+		{
+			"actual": 1,
+			"check": "input expired traced 15",
+			"expected": 1,
+			"passed": true
+		},
+		{
+			"actual": "follow_window",
+			"check": "closed window traces rule and input 15",
+			"expected": "follow_window",
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/light_attack valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": 13,
+			"check": "shared window commit frame 13",
+			"expected": 13,
+			"passed": true
+		},
+		{
+			"actual": 1,
+			"check": "input expired traced 13",
+			"expected": 1,
+			"passed": true
+		},
+		{
+			"actual": "follow_window",
+			"check": "closed window traces rule and input 13",
+			"expected": "follow_window",
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor actor0/alias0 valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor actor1/alias1 valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor actor2/alias2 valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": [
+				"idle",
+				"dodge",
+				"dead"
+			],
+			"check": "shared behavior three independent successors",
+			"expected": [
+				"idle",
+				"dodge",
+				"dead"
+			],
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "content changes revision",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": "e77f8dc67e7f17fdb844471922793ff2f702bdf290257a86ae70f62b05d49c96",
+			"check": "running world retains original revision",
+			"expected": "e77f8dc67e7f17fdb844471922793ff2f702bdf290257a86ae70f62b05d49c96",
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/alias0 valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": "e0eaa2b5fec1d3449fa2f3ed02b34a626d6e0604c45ba3000f2dd01c7c416d7b",
+			"check": "new trial uses new revision",
+			"expected": "e0eaa2b5fec1d3449fa2f3ed02b34a626d6e0604c45ba3000f2dd01c7c416d7b",
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "missing required death reaction",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "ambiguous explicit order",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "explicit rank resolves overlap",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "graph actor hero/light_attack valid",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": "dodge",
+			"check": "equal priority selects smallest explicit order",
+			"expected": "dodge",
+			"passed": true
+		},
+		{
+			"actual": 15,
+			"check": "eligible losing rule identified",
+			"expected": 15,
+			"passed": true
+		},
+		{
+			"actual": 1,
+			"check": "shared aliases retained as unreachable advisories",
+			"expected": 1,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "dangling node diagnosis",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "duplicate identifier",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "unknown schema",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "register independently authored role red",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "register independently authored role blue",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": "react_node",
+			"check": "interruption uses recipient graph reaction",
+			"expected": "react_node",
+			"passed": true
+		},
+		{
+			"actual": [
+				"shared_swing",
+				"swing_node",
+				"red_swing",
+				"shared_swing",
+				"swing_node",
+				"blue_swing"
+			],
+			"check": "swing frames survive step-end interruption in either registration order",
+			"expected": [
+				"shared_swing",
+				"swing_node",
+				"red_swing",
+				"shared_swing",
+				"swing_node",
+				"blue_swing"
+			],
+			"passed": true
+		},
+		{
+			"actual": [
+				"shared_reaction",
+				"react_node",
+				"red_reaction"
+			],
+			"check": "reaction pose resolved in recipient graph",
+			"expected": [
+				"shared_reaction",
+				"react_node",
+				"red_reaction"
+			],
+			"passed": true
+		},
+		{
+			"actual": [
+				"swing_node",
+				1,
+				0,
+				"red_swing"
+			],
+			"check": "reset restores graph entry, execution and own pose",
+			"expected": [
+				"swing_node",
+				1,
+				0,
+				"red_swing"
+			],
+			"passed": true
+		},
+		{
+			"actual": "red_swing",
+			"check": "retained frame source valid after new execution and reset",
+			"expected": "red_swing",
+			"passed": true
+		},
+		{
+			"actual": [
+				null,
+				null
+			],
+			"check": "unknown actor or node is rejected",
+			"expected": [
+				null,
+				null
+			],
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "register independently authored role blue",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": true,
+			"check": "register independently authored role red",
+			"expected": true,
+			"passed": true
+		},
+		{
+			"actual": "react_node",
+			"check": "interruption uses recipient graph reaction",
+			"expected": "react_node",
+			"passed": true
+		},
+		{
+			"actual": [
+				"shared_swing",
+				"swing_node",
+				"red_swing",
+				"shared_swing",
+				"swing_node",
+				"blue_swing"
+			],
+			"check": "swing frames survive step-end interruption in either registration order",
+			"expected": [
+				"shared_swing",
+				"swing_node",
+				"red_swing",
+				"shared_swing",
+				"swing_node",
+				"blue_swing"
+			],
+			"passed": true
+		},
+		{
+			"actual": [
+				"shared_reaction",
+				"react_node",
+				"red_reaction"
+			],
+			"check": "reaction pose resolved in recipient graph",
+			"expected": [
+				"shared_reaction",
+				"react_node",
+				"red_reaction"
+			],
+			"passed": true
+		},
+		{
+			"actual": [
+				"swing_node",
+				1,
+				0,
+				"red_swing"
+			],
+			"check": "reset restores graph entry, execution and own pose",
+			"expected": [
+				"swing_node",
+				1,
+				0,
+				"red_swing"
+			],
+			"passed": true
+		},
+		{
+			"actual": "red_swing",
+			"check": "retained frame source valid after new execution and reset",
+			"expected": "red_swing",
+			"passed": true
+		},
+		{
+			"actual": [
+				null,
+				null
+			],
+			"check": "unknown actor or node is rejected",
+			"expected": [
+				null,
+				null
+			],
+			"passed": true
+		},
+		{
+			"actual": [
+				false,
+				"idle"
+			],
+			"check": "legacy reports need no additional node field",
+			"expected": [
+				false,
+				"idle"
+			],
+			"passed": true
+		}
+	],
+	"engine": {
+		"build": "custom_build",
+		"hash": "a98fd89c1d46bc47857fbf81b1c8a4a4ccd03e28",
+		"hex": 264192,
+		"major": 4,
+		"minor": 8,
+		"patch": 0,
+		"status": "rc",
+		"string": "4.8-rc (custom_build)",
+		"timestamp": 1796241534
+	},
+	"passed": true,
+	"replay": "<GD-SNG-console> --headless --path combat-designer --script res://tests/phase4/run_graph_rules.gd -- --evidence-dir=<absolute output directory>",
+	"runtime_sha256": "b66a71902bb8cffc1a15c73cba535592dabd2f59b6e8b86fd4b4fd285a0880f3",
+	"test_sha256": "eb18c4c43cb9f9ae23007dbe60df3adfec97ab59caecb11bc446b9b35203fb8f"
+}

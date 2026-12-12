@@ -1,0 +1,274 @@
+{
+  "passed": true,
+  "checks": {
+    "archive_crc": true,
+    "archive_hashes_match": true,
+    "source_manifest_hash": true,
+    "packed_runtime_entries": true,
+    "current_source_hashes": true,
+    "plain_launch": true,
+    "graph_routes": true,
+    "routes_match_original_phase4_candidate": true,
+    "previous_release_comparisons": true
+  },
+  "archive_sha256": "66350531943c23cf740189e9ac350b4c1d1c606d5af6994e982bc63c59e9b845",
+  "archive_report_hashes": {
+    "windows/export-result.json": "66350531943c23cf740189e9ac350b4c1d1c606d5af6994e982bc63c59e9b845",
+    "presentation/verification.json": "66350531943c23cf740189e9ac350b4c1d1c606d5af6994e982bc63c59e9b845",
+    "motion/motion-results.json": "66350531943c23cf740189e9ac350b4c1d1c606d5af6994e982bc63c59e9b845",
+    "routes/verification.json": "66350531943c23cf740189e9ac350b4c1d1c606d5af6994e982bc63c59e9b845",
+    "launch/launch.json": "66350531943c23cf740189e9ac350b4c1d1c606d5af6994e982bc63c59e9b845",
+    "whiff-movie.json": "66350531943c23cf740189e9ac350b4c1d1c606d5af6994e982bc63c59e9b845"
+  },
+  "source_files_match_workspace": {
+    "addons/combat_designer/world.gd": true,
+    "addons/combat_designer/behavior_graph.gd": true,
+    "addons/combat_designer/behavior_node.gd": true,
+    "samples/phase4/playable_graph.tres": true
+  },
+  "changed_release_source_inputs": [
+    "addons/combat_designer/behavior_graph.gd",
+    "addons/combat_designer/behavior_node.gd",
+    "addons/combat_designer/world.gd",
+    "samples/phase4/playable_graph.layout.cfg"
+  ],
+  "packed_release": {
+    "passed": true,
+    "entries": 172,
+    "editor_or_lab_files": [],
+    "arena": [
+      "samples/phase2/arena.tscn.remap"
+    ],
+    "archive_sha256": "66350531943c23cf740189e9ac350b4c1d1c606d5af6994e982bc63c59e9b845"
+  },
+  "previous_release_comparisons": {
+    "original_phase4_candidate": {
+      "passed": true,
+      "reports": {
+        "fight/fight.json": {
+          "tolerance_m": 0.025,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "collision/collision.json": {
+          "tolerance_m": 0.01,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "gameplay/controls.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "spatial/directional-motion.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "ground/ground-chain.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "air/air-rhythm.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "pointer/pointer.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "devices/equivalence/results.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "devices/equivalence/intent-pairs.jsonl": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "presentation/observations.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "presentation/profile-trace.jsonl": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "presentation/profile.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "motion/pose-steps.jsonl.gz": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        }
+      }
+    },
+    "archived_phase3_signed": {
+      "passed": true,
+      "reports": {
+        "fight/fight.json": {
+          "tolerance_m": 0.025,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "collision/collision.json": {
+          "tolerance_m": 0.01,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "gameplay/controls.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "spatial/directional-motion.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "ground/ground-chain.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "air/air-rhythm.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "pointer/pointer.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "devices/equivalence/results.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "devices/equivalence/intent-pairs.jsonl": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "presentation/observations.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "presentation/profile-trace.jsonl": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "presentation/profile.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "motion/pose-steps.jsonl.gz": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        }
+      }
+    },
+    "phase3_replay_from_phase4": {
+      "passed": true,
+      "reports": {
+        "fight/fight.json": {
+          "tolerance_m": 0.025,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "collision/collision.json": {
+          "tolerance_m": 0.01,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "gameplay/controls.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "spatial/directional-motion.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "ground/ground-chain.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "air/air-rhythm.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "pointer/pointer.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "devices/equivalence/results.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "devices/equivalence/intent-pairs.jsonl": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "presentation/observations.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "presentation/profile-trace.jsonl": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "presentation/profile.json": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        },
+        "motion/pose-steps.jsonl.gz": {
+          "tolerance_m": 0.001,
+          "first_difference": null,
+          "exact_after_excluding_provenance_and_timings": true
+        }
+      }
+    }
+  },
+  "graph_route_differences": {
+    "far_attack-trace.json.gz": null,
+    "far_attack.json.gz": null,
+    "far_special-trace.json.gz": null,
+    "far_special.json.gz": null,
+    "interrupt-trace.json.gz": null,
+    "interrupt.json.gz": null,
+    "near_attack-trace.json.gz": null,
+    "near_attack.json.gz": null,
+    "near_special-trace.json.gz": null,
+    "near_special.json.gz": null,
+    "paused-trace.json.gz": null,
+    "paused.json.gz": null,
+    "silent-trace.json.gz": null,
+    "silent.json.gz": null,
+    "truncated-trace.json.gz": null,
+    "truncated.json.gz": null
+  }
+}

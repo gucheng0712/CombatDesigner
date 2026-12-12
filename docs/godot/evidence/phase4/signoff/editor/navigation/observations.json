@@ -1,0 +1,961 @@
+{
+  "checks": [
+    {
+      "actual": true,
+      "check": "Graph editor loaded",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Task navigation and relations present",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Chinese editor labels loaded",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": [
+        "连招图",
+        "连招图"
+      ],
+      "check": "The Combo Graph workspace and timeline shortcut use the new name",
+      "expected": [
+        "连招图",
+        "连招图"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "Default",
+        "Default"
+      ],
+      "check": "Character default is named Default on the canvas and in the directory",
+      "expected": [
+        "Default",
+        "Default"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        false,
+        0
+      ],
+      "check": "Default has no entry row or input port",
+      "expected": [
+        false,
+        0
+      ],
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "check": "Regular nodes still have a dedicated entry port",
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "actual": 1,
+      "check": "The guard output still addresses its own rule",
+      "expected": 1,
+      "pass": true
+    },
+    {
+      "actual": "↩ guard",
+      "check": "The backward guard rule uses a labeled link",
+      "expected": "↩ guard",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "check": "The backward rule has no wire through its source",
+      "expected": false,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "An explicit release to Default has a readable label without a wire",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Default consolidates repeated natural ends",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "guard",
+      "check": "Clicking the backward rule opens its destination",
+      "expected": "guard",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "incoming: idle → guard (input/guard)",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "incoming: idle → guard (input/guard) has visible trigger",
+      "expected": true,
+      "pass": true,
+      "trigger": "guard · 在地面 · [0, 1)"
+    },
+    {
+      "actual": true,
+      "check": "outgoing: guard → idle (input/lower_guard)",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "outgoing: guard → idle (input/lower_guard) has visible trigger",
+      "expected": true,
+      "pass": true,
+      "trigger": "松开 guard · [0, 1)"
+    },
+    {
+      "actual": true,
+      "check": "Link available: RuleLink",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Native link received the click: RuleLink",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "idle",
+      "check": "Returns to Default are still editable by target",
+      "expected": "idle",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Moving guard to the right restores the native wire",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": false,
+      "check": "Moving guard keeps the return to Default free of a wire",
+      "expected": false,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Visible directory row: 空中动作 (5)",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Visible directory row: jump",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Jump card is in the canvas viewport",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Directory navigation keeps jump clear of the graph toolbar",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Directory navigation brings the selected node to readable scale",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "jump",
+      "check": "Selected jump",
+      "expected": "jump",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Selecting a node presents relations",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "incoming: idle → jump (input/jump)",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "incoming: idle → jump (input/jump) has visible trigger",
+      "expected": true,
+      "pass": true,
+      "trigger": "jump · 在地面 · [0, 1)"
+    },
+    {
+      "actual": true,
+      "check": "outgoing: jump → fall (end/)",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "outgoing: jump → fall (end/) has visible trigger",
+      "expected": true,
+      "pass": true,
+      "trigger": "第 20 帧结束"
+    },
+    {
+      "actual": true,
+      "check": "outgoing: jump → land (landing/)",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "outgoing: jump → land (landing/) has visible trigger",
+      "expected": true,
+      "pass": true,
+      "trigger": "空中接触地面时"
+    },
+    {
+      "actual": true,
+      "check": "outgoing: jump → air_attack (input/air)",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "outgoing: jump → air_attack (input/air) has visible trigger",
+      "expected": true,
+      "pass": true,
+      "trigger": "attack · 在空中 · [0, 21)"
+    },
+    {
+      "actual": true,
+      "check": "Natural exit explains the final zero-based frame of the 21-frame action",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Aerial attack requires attack, airborne footing and the full window",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": [
+        "air_attack",
+        "air_land",
+        "fall",
+        "jump",
+        "land"
+      ],
+      "check": "Air task filters canvas",
+      "expected": [
+        "air_attack",
+        "air_land",
+        "fall",
+        "jump",
+        "land"
+      ],
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Link available: NodeLink",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Native link received the click: NodeLink",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "fall",
+      "check": "Natural exit opens fall",
+      "expected": "fall",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "incoming: jump → fall (end/)",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "incoming: jump → fall (end/) has visible trigger",
+      "expected": true,
+      "pass": true,
+      "trigger": "第 20 帧结束"
+    },
+    {
+      "actual": true,
+      "check": "Visible directory row: 地面连段 (4)",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Visible directory row: light_attack",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": [
+        "light_attack",
+        "light_follow",
+        "light_third",
+        "special"
+      ],
+      "check": "Ground task filters canvas",
+      "expected": [
+        "light_attack",
+        "light_follow",
+        "light_third",
+        "special"
+      ],
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "outgoing: light_attack → light_follow (input/follow)",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "outgoing: light_attack → light_follow (input/follow) has visible trigger",
+      "expected": true,
+      "pass": true,
+      "trigger": "attack · [37, 54)"
+    },
+    {
+      "actual": true,
+      "check": "outgoing: light_attack → special (input/finisher)",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "outgoing: light_attack → special (input/finisher) has visible trigger",
+      "expected": true,
+      "pass": true,
+      "trigger": "special · [37, 54) · 命中 strike_a · 精力 4"
+    },
+    {
+      "actual": true,
+      "check": "outgoing: light_attack → dodge (input/dodge)",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "outgoing: light_attack → dodge (input/dodge) has visible trigger",
+      "expected": true,
+      "pass": true,
+      "trigger": "dodge · [37, 54) · 精力 8"
+    },
+    {
+      "actual": true,
+      "check": "Special gate includes hit segment and cost",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Link available: NodeLink",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Native link received the click: NodeLink",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "light_follow",
+      "check": "Second attack opens",
+      "expected": "light_follow",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "incoming: light_attack → light_follow (input/follow)",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "incoming: light_attack → light_follow (input/follow) has visible trigger",
+      "expected": true,
+      "pass": true,
+      "trigger": "attack · [37, 54)"
+    },
+    {
+      "actual": true,
+      "check": "outgoing: light_follow → light_third (input/third_cut)",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "outgoing: light_follow → light_third (input/third_cut) has visible trigger",
+      "expected": true,
+      "pass": true,
+      "trigger": "attack · [31, 46)"
+    },
+    {
+      "actual": true,
+      "check": "Link available: NodeLink",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Native link received the click: NodeLink",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "light_third",
+      "check": "Third attack opens",
+      "expected": "light_third",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "outgoing: light_third → idle (end/)",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "outgoing: light_third → idle (end/) has visible trigger",
+      "expected": true,
+      "pass": true,
+      "trigger": "第 61 帧结束"
+    },
+    {
+      "actual": true,
+      "check": "Visible directory row: light_attack",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Link available: NodeLink",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Native link received the click: NodeLink",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "dodge",
+      "check": "Cross-group jump selects dodge",
+      "expected": "dodge",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Cross-group target visible on focused canvas",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Visible directory row: 全部节点 (14)",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": 14,
+      "check": "All graph nodes available",
+      "expected": 14,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Task disclosure arrow toggles: 地面连段",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": [
+        "air_attack",
+        "air_land",
+        "dead",
+        "dodge",
+        "fall",
+        "guard",
+        "hurt",
+        "idle",
+        "jump",
+        "land"
+      ],
+      "check": "Fold hides only the four ground nodes from the overview",
+      "expected": [
+        "air_attack",
+        "air_land",
+        "dead",
+        "dodge",
+        "fall",
+        "guard",
+        "hurt",
+        "idle",
+        "jump",
+        "land"
+      ],
+      "pass": true
+    },
+    {
+      "actual": false,
+      "check": "Task disclosure arrow toggles: 地面连段",
+      "expected": false,
+      "pass": true
+    },
+    {
+      "actual": [
+        "air_attack",
+        "air_land",
+        "dead",
+        "dodge",
+        "fall",
+        "guard",
+        "hurt",
+        "idle",
+        "jump",
+        "land",
+        "light_attack",
+        "light_follow",
+        "light_third",
+        "special"
+      ],
+      "check": "Expanding restores all four ground nodes",
+      "expected": [
+        "air_attack",
+        "air_land",
+        "dead",
+        "dodge",
+        "fall",
+        "guard",
+        "hurt",
+        "idle",
+        "jump",
+        "land",
+        "light_attack",
+        "light_follow",
+        "light_third",
+        "special"
+      ],
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Task disclosure arrow toggles: 基础移动",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Task disclosure arrow toggles: 地面连段",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Task disclosure arrow toggles: 空中动作",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Task disclosure arrow toggles: 防御与闪避",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Task disclosure arrow toggles: 受击与死亡",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "check": "Folding every group clears the overview canvas",
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "actual": false,
+      "check": "Task disclosure arrow toggles: 基础移动",
+      "expected": false,
+      "pass": true
+    },
+    {
+      "actual": false,
+      "check": "Task disclosure arrow toggles: 地面连段",
+      "expected": false,
+      "pass": true
+    },
+    {
+      "actual": false,
+      "check": "Task disclosure arrow toggles: 空中动作",
+      "expected": false,
+      "pass": true
+    },
+    {
+      "actual": false,
+      "check": "Task disclosure arrow toggles: 防御与闪避",
+      "expected": false,
+      "pass": true
+    },
+    {
+      "actual": false,
+      "check": "Task disclosure arrow toggles: 受击与死亡",
+      "expected": false,
+      "pass": true
+    },
+    {
+      "actual": [
+        "air_attack",
+        "air_land",
+        "dead",
+        "dodge",
+        "fall",
+        "guard",
+        "hurt",
+        "idle",
+        "jump",
+        "land",
+        "light_attack",
+        "light_follow",
+        "light_third",
+        "special"
+      ],
+      "check": "Expanding every group restores the full graph",
+      "expected": [
+        "air_attack",
+        "air_land",
+        "dead",
+        "dodge",
+        "fall",
+        "guard",
+        "hurt",
+        "idle",
+        "jump",
+        "land",
+        "light_attack",
+        "light_follow",
+        "light_third",
+        "special"
+      ],
+      "pass": true
+    },
+    {
+      "actual": "583d4937104d081283ce263c60c3e1647355801102d681cb442bcc5ff0b8a31c",
+      "check": "Layout navigation preserved graph revision",
+      "expected": "583d4937104d081283ce263c60c3e1647355801102d681cb442bcc5ff0b8a31c",
+      "pass": true
+    },
+    {
+      "actual": "5aa97c46e77d3b5d3275a61b8ebfde69ddcb0f06f75905702020137b64357d27",
+      "check": "Layout navigation preserved graph source",
+      "expected": "5aa97c46e77d3b5d3275a61b8ebfde69ddcb0f06f75905702020137b64357d27",
+      "pass": true
+    },
+    {
+      "actual": false,
+      "check": "Navigation left graph clean",
+      "expected": false,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Visible directory row: 空中动作 (5)",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Visible directory row: 地面连段 (4)",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Visible directory row: light_attack",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Link available: WindowLink",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Native link received the click: WindowLink",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": [
+        "res://samples/phase2/actions/playable/light_attack.tres",
+        "follow_window"
+      ],
+      "check": "Window link requests the exact source action and window",
+      "expected": [
+        "res://samples/phase2/actions/playable/light_attack.tres",
+        "follow_window"
+      ],
+      "pass": true
+    },
+    {
+      "actual": "follow_window",
+      "check": "Window link locates the actual timeline track",
+      "expected": "follow_window",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Transition window opens its timeline",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Link available: RuleLink",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Native link received the click: RuleLink",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "follow",
+      "check": "Rule navigation selects existing authored rule",
+      "expected": "follow",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Property form for selected edge is visible",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Visible directory row: light_attack",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "N10",
+      "check": "Native graph resolves the displayed combo edge",
+      "expected": "N10",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Clicking the edge opens its property form",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Control offers strike_a",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Native menu is open",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "strike_a",
+      "check": "Existing rule form still applies changes",
+      "expected": "strike_a",
+      "pass": true
+    },
+    {
+      "actual": "",
+      "check": "Undo restored the initial rule",
+      "expected": "",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Visible directory row: light_third",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Control offers ",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Native menu is open",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "",
+      "check": "Selecting the character default clears the explicit end target",
+      "expected": "",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "outgoing: light_third → idle (end/)",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "outgoing: light_third → idle (end/) has visible trigger",
+      "expected": true,
+      "pass": true,
+      "trigger": "第 61 帧结束"
+    },
+    {
+      "actual": "idle",
+      "check": "Undo restores the old explicit target",
+      "expected": "idle",
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Visible directory row: 地面连段 (4)",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": [
+        "light_attack",
+        "light_follow"
+      ],
+      "check": "A native selection box highlights both light attacks",
+      "expected": [
+        "light_attack",
+        "light_follow"
+      ],
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "The inspector focuses one of the highlighted nodes",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": [
+        "light_attack",
+        "light_follow",
+        "light_third"
+      ],
+      "check": "Ctrl-drag adds a third node",
+      "expected": [
+        "light_attack",
+        "light_follow",
+        "light_third"
+      ],
+      "pass": true
+    },
+    {
+      "actual": [
+        "light_attack",
+        "light_follow"
+      ],
+      "check": "Shift-drag removes a node from the selection",
+      "expected": [
+        "light_attack",
+        "light_follow"
+      ],
+      "pass": true
+    },
+    {
+      "actual": true,
+      "check": "Dragging one card moves both selected nodes together",
+      "expected": true,
+      "pass": true
+    },
+    {
+      "actual": "(500.0, 340.0)",
+      "check": "Dragging the selection keeps the unselected third attack stationary",
+      "expected": "(500.0, 340.0)",
+      "pass": true
+    },
+    {
+      "actual": 0,
+      "check": "The group drag writes the layout sidecar",
+      "expected": 0,
+      "pass": true
+    },
+    {
+      "actual": [
+        "(100.0, 160.0)",
+        "(340.0, 160.0)"
+      ],
+      "check": "Both moved node positions persist",
+      "expected": [
+        "(100.0, 160.0)",
+        "(340.0, 160.0)"
+      ],
+      "pass": true
+    },
+    {
+      "actual": "583d4937104d081283ce263c60c3e1647355801102d681cb442bcc5ff0b8a31c",
+      "check": "A group drag preserves the gameplay graph revision",
+      "expected": "583d4937104d081283ce263c60c3e1647355801102d681cb442bcc5ff0b8a31c",
+      "pass": true
+    },
+    {
+      "actual": [
+        [],
+        ""
+      ],
+      "check": "Clicking empty canvas clears both the highlight and inspector selection",
+      "expected": [
+        [],
+        ""
+      ],
+      "pass": true
+    }
+  ],
+  "frames": 0,
+  "mode": "navigation",
+  "pid": 50004
+}
