@@ -1,0 +1,217 @@
+{
+  "passed": false,
+  "reports": {
+    "fight/fight.json": {
+      "tolerance_m": 0.025,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "collision/collision.json": {
+      "tolerance_m": 0.01,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "gameplay/controls.json": {
+      "tolerance_m": 0.001,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "spatial/directional-motion.json": {
+      "tolerance_m": 0.001,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "ground/ground-chain.json": {
+      "tolerance_m": 0.001,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "air/air-rhythm.json": {
+      "tolerance_m": 0.001,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "pointer/pointer.json": {
+      "tolerance_m": 0.001,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "devices/equivalence/results.json": {
+      "tolerance_m": 0.001,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "devices/equivalence/intent-pairs.jsonl": {
+      "tolerance_m": 0.001,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "presentation/observations.json": {
+      "tolerance_m": 0.001,
+      "first_difference": {
+        "at": "[5]/actors/player",
+        "before": [],
+        "after": [
+          "variables"
+        ]
+      },
+      "exact_after_excluding_provenance_and_timings": false
+    },
+    "presentation/profile-trace.jsonl": {
+      "tolerance_m": 0.001,
+      "first_difference": {
+        "at": "[0]/report/actors/player",
+        "before": [],
+        "after": [
+          "variables"
+        ]
+      },
+      "exact_after_excluding_provenance_and_timings": false
+    },
+    "presentation/profile.json": {
+      "tolerance_m": 0.001,
+      "first_difference": null,
+      "exact_after_excluding_provenance_and_timings": true
+    },
+    "motion/pose-steps.jsonl.gz": {
+      "tolerance_m": 0.001,
+      "first_difference": {
+        "at": "[triple,1]/state",
+        "before": [],
+        "after": [
+          "variables"
+        ]
+      },
+      "exact_after_excluding_provenance_and_timings": false
+    }
+  },
+  "package": {
+    "passed": true,
+    "entries": 290,
+    "editor_or_lab_files": [],
+    "arena": [
+      "samples/phase2/arena.tscn.remap"
+    ],
+    "archive_sha256": "5ab6c51209a5678ae434e049a3c22eb72f8b7661fd26ae6487ef0a41f713debc",
+    "required_resources": {
+      "samples/phase5/air/air_lab.tscn": true,
+      "samples/phase5/mixed/air_lab.tscn": true,
+      "samples/phase5/motion/motion_lab.tscn": true,
+      "samples/phase5/motion/stride_extracted.tres": true
+    }
+  },
+  "route_differences": {
+    "far_attack-trace.json.gz": {
+      "at": "/records[rival,1]",
+      "before": [],
+      "after": [
+        "variables"
+      ]
+    },
+    "far_attack.json.gz": {
+      "at": "[1]/state/player",
+      "before": [],
+      "after": [
+        "variables"
+      ]
+    },
+    "far_special-trace.json.gz": {
+      "at": "/records[rival,1]",
+      "before": [],
+      "after": [
+        "variables"
+      ]
+    },
+    "far_special.json.gz": {
+      "at": "[1]/state/player",
+      "before": [],
+      "after": [
+        "variables"
+      ]
+    },
+    "interrupt-trace.json.gz": {
+      "at": "/records[rival,1]",
+      "before": [],
+      "after": [
+        "variables"
+      ]
+    },
+    "interrupt.json.gz": {
+      "at": "[1]/state/player",
+      "before": [],
+      "after": [
+        "variables"
+      ]
+    },
+    "near_attack-trace.json.gz": {
+      "at": "/records[rival,1]",
+      "before": [],
+      "after": [
+        "variables"
+      ]
+    },
+    "near_attack.json.gz": {
+      "at": "[1]/state/player",
+      "before": [],
+      "after": [
+        "variables"
+      ]
+    },
+    "near_special-trace.json.gz": {
+      "at": "/records[rival,1]",
+      "before": [],
+      "after": [
+        "variables"
+      ]
+    },
+    "near_special.json.gz": {
+      "at": "[1]/state/player",
+      "before": [],
+      "after": [
+        "variables"
+      ]
+    },
+    "paused-trace.json.gz": {
+      "at": "/records[rival,1]",
+      "before": [],
+      "after": [
+        "variables"
+      ]
+    },
+    "paused.json.gz": {
+      "at": "[1]/state/player",
+      "before": [],
+      "after": [
+        "variables"
+      ]
+    },
+    "silent-trace.json.gz": {
+      "at": "/revision",
+      "before": "03fe1c1f416af92f38d225e18a651e16309a03123bae8d8906a4aea77f09f147",
+      "after": "97810210108e19df53ae266abe3d680d30f13a60777a1ae28945fbe958b0d2ab"
+    },
+    "silent.json.gz": {
+      "at": "[1]/state/player",
+      "before": [],
+      "after": [
+        "variables"
+      ]
+    },
+    "truncated-trace.json.gz": {
+      "at": "/records[rival,5]",
+      "before": [],
+      "after": [
+        "variables"
+      ]
+    },
+    "truncated.json.gz": {
+      "at": "[1]/state/player",
+      "before": [],
+      "after": [
+        "variables"
+      ]
+    }
+  },
+  "compared_to": "D:\\GitRepo\\CombatDesigner\\build\\phase6\\regression\\baseline",
+  "archive_sha256": "5ab6c51209a5678ae434e049a3c22eb72f8b7661fd26ae6487ef0a41f713debc"
+}

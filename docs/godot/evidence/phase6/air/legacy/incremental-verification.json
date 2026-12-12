@@ -1,0 +1,300 @@
+{
+	"cases": {
+		"limit": {
+			"blocks": [],
+			"buttons": [
+				[
+					2,
+					"Q"
+				],
+				[
+					4,
+					"LMB"
+				],
+				[
+					26,
+					"E"
+				],
+				[
+					38,
+					"LMB"
+				],
+				[
+					54,
+					"Space"
+				],
+				[
+					62,
+					"LMB"
+				],
+				[
+					78,
+					"Space"
+				],
+				[
+					86,
+					"LMB"
+				],
+				[
+					102,
+					"Space"
+				],
+				[
+					174,
+					"LMB"
+				],
+				[
+					196,
+					"E"
+				],
+				[
+					208,
+					"LMB"
+				],
+				[
+					224,
+					"Space"
+				]
+			],
+			"checks": {
+				"back_in_control": true,
+				"held_during_hit_stop": true,
+				"hit_order": true,
+				"intervening_landing": true,
+				"landed": true,
+				"manual_chain": true,
+				"manual_reset": true,
+				"no_invalid_step_cost": true,
+				"no_spatial_faults": true,
+				"only_requested_steps": true,
+				"other_gates_open": true,
+				"permitted_step_224": true,
+				"permitted_step_54": true,
+				"permitted_step_78": true,
+				"rejection_cause": true,
+				"rise_on_each_reprise": true,
+				"step_hint_102": true,
+				"step_hint_224": true,
+				"step_hint_54": true,
+				"step_hint_78": true,
+				"step_requests_recorded": true,
+				"third_step_not_spent": true,
+				"two_steps_per_round": true
+			},
+			"commits": [
+				[
+					4,
+					"launch",
+					"launcher"
+				],
+				[
+					26,
+					"chase",
+					"pursuit"
+				],
+				[
+					38,
+					"first",
+					"air_first"
+				],
+				[
+					54,
+					"step",
+					"enemy_step"
+				],
+				[
+					62,
+					"reprise",
+					"air_first"
+				],
+				[
+					78,
+					"step",
+					"enemy_step"
+				],
+				[
+					86,
+					"reprise",
+					"air_first"
+				],
+				[
+					174,
+					"launch",
+					"launcher"
+				],
+				[
+					196,
+					"chase",
+					"pursuit"
+				],
+				[
+					208,
+					"first",
+					"air_first"
+				],
+				[
+					224,
+					"step",
+					"enemy_step"
+				]
+			],
+			"gates": {
+				"102": {
+					"airborne": true,
+					"horizontal": 0.873724102973938,
+					"locked": true,
+					"node": "air_first",
+					"previous_hint": "左键  斜掠     ·     E  下砸",
+					"stamina_spent": 0,
+					"steps_left": 0,
+					"target_airborne": true,
+					"vertical": 0.219433307647705
+				},
+				"224": {
+					"airborne": true,
+					"horizontal": 0.639521360397339,
+					"locked": true,
+					"node": "enemy_step",
+					"previous_hint": "左键  斜掠     ·     空格  踩敌 ×2     ·     E  下砸",
+					"stamina_spent": 16,
+					"steps_left": 1,
+					"target_airborne": true,
+					"vertical": 0.391583442687988
+				},
+				"54": {
+					"airborne": true,
+					"horizontal": 0.873724102973938,
+					"locked": true,
+					"node": "enemy_step",
+					"previous_hint": "左键  斜掠     ·     空格  踩敌 ×2     ·     E  下砸",
+					"stamina_spent": 16,
+					"steps_left": 1,
+					"target_airborne": true,
+					"vertical": 0.391583442687988
+				},
+				"78": {
+					"airborne": true,
+					"horizontal": 0.873724102973938,
+					"locked": true,
+					"node": "enemy_step",
+					"previous_hint": "左键  斜掠     ·     空格  踩敌 ×1     ·     E  下砸",
+					"stamina_spent": 16,
+					"steps_left": 0,
+					"target_airborne": true,
+					"vertical": 0.0522713661193848
+				}
+			},
+			"health_left": 60,
+			"hits": [
+				[
+					17,
+					"lift"
+				],
+				[
+					48,
+					"first_cut"
+				],
+				[
+					72,
+					"first_cut"
+				],
+				[
+					96,
+					"first_cut"
+				],
+				[
+					187,
+					"lift"
+				],
+				[
+					218,
+					"first_cut"
+				]
+			],
+			"idle_step": 166,
+			"jump_steps": [
+				54,
+				78,
+				224
+			],
+			"landed_step": 159,
+			"passed": true,
+			"pause_drift_m": 0.0,
+			"peak_m": 4.44055032730103,
+			"reprise_lift": [
+				{
+					"entry_step": 62,
+					"entry_y": 3.47491192817688,
+					"hit_step": 72,
+					"hit_velocity_y": 0.21600079536438,
+					"hit_y": 3.73416209220886,
+					"rise_m": 0.259250164031982
+				},
+				{
+					"entry_step": 86,
+					"entry_y": 4.1923623085022,
+					"hit_step": 96,
+					"hit_velocity_y": 0.21600079536438,
+					"hit_y": 4.43558883666992,
+					"rise_m": 0.243226528167725
+				}
+			],
+			"step_decisions": [
+				[
+					54,
+					"ready"
+				],
+				[
+					78,
+					"ready"
+				],
+				[
+					102,
+					"step_limit"
+				],
+				[
+					103,
+					"step_limit"
+				],
+				[
+					104,
+					"step_limit"
+				],
+				[
+					105,
+					"step_limit"
+				],
+				[
+					106,
+					"step_limit"
+				],
+				[
+					107,
+					"step_limit"
+				],
+				[
+					108,
+					"step_limit"
+				],
+				[
+					109,
+					"step_limit"
+				],
+				[
+					110,
+					"step_limit"
+				],
+				[
+					224,
+					"ready"
+				]
+			],
+			"steps": 380
+		}
+	},
+	"default_steps_per_route": 210,
+	"engine": "4.8-rc (custom_build)",
+	"failures": [],
+	"passed": true,
+	"source": "GD-SNG game, 60Hz, keyboard and mouse events through the free air scene"
+}

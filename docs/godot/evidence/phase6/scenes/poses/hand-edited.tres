@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CDHitTrajectory" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/hit_trajectory.gd" id="1"]
+
+[resource]
+script = ExtResource("1")
+positions = PackedVector3Array(0, 1, 0, 0, 1.5, 0, 0, 1, 0)
+rotations_degrees = PackedVector3Array(0, -69.99996, 0, 0, -3.4150955e-06, 0, 0, 69.99996, 0)
+scales = PackedVector3Array(1, 1, 1, 1, 1, 1, 1, 1, 1)
+source_clip = &"Swing"
+source_socket = &"weapon_hand"
+source_revision = "a737094ecd1ea33f47907fcd0a85bb022fb20275bcf5031c43a3d0e47456956a"

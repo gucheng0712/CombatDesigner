@@ -1,0 +1,13 @@
+{
+  "sample_zip_sha256": "5FDB406986D057EDE9480EFC1CD7BA104EE870800238FCAC4446B90483E4A2C5",
+  "old_resource_count": 65,
+  "manifest_sha256": "ADAC12CF8412DE0F08D0BB5FEF1F9E7609882CF231A61A4BB15706597473D61E",
+  "engine_sha256": "91B5F57233C7DDBF10AD2BB7A68179E689CC6BC83E9DC5F5AE6A4AB0E40A9BD1",
+  "jump_checks": 36,
+  "jump_identical": true,
+  "free_cases": 20,
+  "free_differences": [],
+  "incremental_jump_identical": true,
+  "incremental_step_identical": true,
+  "passed": true
+}

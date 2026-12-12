@@ -1,0 +1,16 @@
+{
+  "passed": true,
+  "method": "Native GD-SNG editor widgets in a disposable project. Private Windows desktop during initial edit, headless combat replay, cold editor reload.",
+  "replay": "python -B tools/phase6/editor_variables.py --screens --output build/phase6/editor_screens",
+  "graph_revision": "f49b26ff329ec513634860fc7f985319b722597a0990c052ea884442a92bf47c",
+  "initial_checks": 24,
+  "cold_checks": 12,
+  "files": {
+    "edit.json": "EFD7123A8750B0F32376185E81B5F92347DCEE5A7B6E1991685DE65D36CA9744",
+    "cold.json": "509BE855C9C5B75A3C1E3588317F73EB2AC5DE45274DCF77B02027E4D3EBD567",
+    "edited-graph.tres": "9967DD85FDEC36B5D6C10678EAA168DF1D2492921F5AB6961D89F5B25D14CE53",
+    "conditions.png": "A82EFCAA8936F8F670604F7966C34DEB931195B3A5BF246ACED26FE634D17997",
+    "variables.png": "687F422628E9877F6DCD18F1BC3C2B055FDD5AA6E42B2C93E42F49A45419D065",
+    "trace.json.gz": "FBFB898A4F57D5C275B777911EEC7EED699683781101C627F86D23FC245D8966"
+  }
+}

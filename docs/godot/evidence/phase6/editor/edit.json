@@ -1,0 +1,30 @@
+{
+  "checks": {
+    "commit operation order": true,
+    "create bool": true,
+    "delete": true,
+    "duplicate": true,
+    "exact int64": true,
+    "exhausted unique events / 2": true,
+    "exhausted unique events / 4": true,
+    "graph events": true,
+    "integer bounds": true,
+    "locate graph event": true,
+    "locate node": true,
+    "locate rule": true,
+    "nested all and any": true,
+    "node events": true,
+    "redo rename": true,
+    "references": true,
+    "reject duplicate id": true,
+    "reject out of bounds": true,
+    "relation summary": true,
+    "rename references": true,
+    "save": true,
+    "search group": true,
+    "unchanged legacy graph": true,
+    "undo rename": true
+  },
+  "passed": true,
+  "revision": "f49b26ff329ec513634860fc7f985319b722597a0990c052ea884442a92bf47c"
+}

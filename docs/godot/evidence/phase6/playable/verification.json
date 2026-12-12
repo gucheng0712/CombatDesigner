@@ -1,0 +1,229 @@
+{
+  "source": "Windows release on a separate desktop. PostMessage keyboard and mouse to its own HWND, Movie Maker 60 Hz.",
+  "archive": "CombatDesigner-phase6-win64.zip",
+  "archive_sha256": "5AB6C51209A5678AE434E049A3C22EB72F8B7661FD26AE6487EF0A41F713DEBC",
+  "passed": true,
+  "screens": {
+    "01-courtyard": {
+      "method": "Windows release on a separate desktop. PostMessage keyboard and mouse to its own HWND, Movie Maker 60 Hz.",
+      "file": "01-courtyard.png",
+      "render_frame": "run00000001",
+      "foreground_at_capture": false
+    },
+    "02-air": {
+      "method": "Windows release on a separate desktop. PostMessage keyboard and mouse to its own HWND, Movie Maker 60 Hz.",
+      "file": "02-air.png",
+      "render_frame": "run00000013",
+      "foreground_at_capture": false
+    },
+    "03-mixed": {
+      "method": "Windows release on a separate desktop. PostMessage keyboard and mouse to its own HWND, Movie Maker 60 Hz.",
+      "file": "03-mixed.png",
+      "render_frame": "run00000165",
+      "foreground_at_capture": false
+    },
+    "06-blocked": {
+      "method": "Windows release on a separate desktop. PostMessage keyboard and mouse to its own HWND, Movie Maker 60 Hz.",
+      "file": "06-blocked.png",
+      "render_frame": "run00000367",
+      "foreground_at_capture": false
+    },
+    "07-mixed-lift-frame13": {
+      "method": "Windows release on a separate desktop. PostMessage keyboard and mouse to its own HWND, Movie Maker 60 Hz.",
+      "file": "07-mixed-lift-frame13.png",
+      "render_frame": "run00000507",
+      "foreground_at_capture": false
+    },
+    "04-motion": {
+      "method": "Windows release on a separate desktop. PostMessage keyboard and mouse to its own HWND, Movie Maker 60 Hz.",
+      "file": "04-motion.png",
+      "render_frame": "run00000547",
+      "foreground_at_capture": false
+    },
+    "05-return": {
+      "method": "Windows release on a separate desktop. PostMessage keyboard and mouse to its own HWND, Movie Maker 60 Hz.",
+      "file": "05-return.png",
+      "render_frame": "run00000555",
+      "foreground_at_capture": false
+    }
+  },
+  "pid": 63936,
+  "standard": {
+    "player_transitions": [
+      [
+        9,
+        "launcher"
+      ],
+      [
+        32,
+        "pursuit"
+      ],
+      [
+        45,
+        "air_first"
+      ],
+      [
+        72,
+        "air_second"
+      ],
+      [
+        117,
+        "air_land"
+      ],
+      [
+        137,
+        "idle"
+      ]
+    ],
+    "hits": [
+      [
+        22,
+        "lift"
+      ],
+      [
+        56,
+        "first_cut"
+      ],
+      [
+        84,
+        "second_cut"
+      ]
+    ],
+    "last_health": 70,
+    "session": "session-1797089438-581"
+  },
+  "mixed": {
+    "player_transitions": [
+      [
+        9,
+        "launcher"
+      ],
+      [
+        32,
+        "pursuit"
+      ],
+      [
+        45,
+        "air_first"
+      ],
+      [
+        72,
+        "air_second"
+      ],
+      [
+        117,
+        "air_land"
+      ],
+      [
+        137,
+        "idle"
+      ]
+    ],
+    "hits": [
+      [
+        22,
+        "lift"
+      ],
+      [
+        56,
+        "first_cut"
+      ],
+      [
+        84,
+        "second_cut"
+      ]
+    ],
+    "last_health": 70,
+    "session": "session-1797089445-88"
+  },
+  "guard": {
+    "source": "Windows release on a separate desktop. PostMessage keyboard and mouse to its own HWND, Movie Maker 60 Hz., R then Tab, Q, left mouse, E and F8 to save trace",
+    "block_world_step": 41,
+    "rejected_record": {
+      "actor": "player",
+      "execution": 2,
+      "frame": 19,
+      "input_order": 0,
+      "input_sequence": 4,
+      "input_state": "buffered",
+      "intent": "special",
+      "outcome": {
+        "outcome": "block",
+        "segment": "lift",
+        "source_execution": 2,
+        "target_actor": "rival",
+        "world_step": 41
+      },
+      "phase": "candidate",
+      "reason": "required_hit",
+      "revision": "8653f12d202559876d874d4572bea68dedd9ab0e13922863e8c3dfe17df41299",
+      "rule": "chase",
+      "sampled_step": 50,
+      "segment": "lift",
+      "source": "launcher",
+      "stage": "end_arbitration",
+      "target": "pursuit",
+      "variables": {
+        "air_jumps_left": 1
+      },
+      "window": "chase_window",
+      "world_step": 50
+    },
+    "consumed_rules": [
+      "launch"
+    ],
+    "final_player_stamina": 100,
+    "final_rival_health": 100,
+    "final_player_behavior": "idle",
+    "video": "blocked-chase.mp4",
+    "video_sample_rate_hz": 3,
+    "video_samples": [
+      20,
+      40,
+      60,
+      80,
+      100,
+      120
+    ],
+    "session": "session-1797089453-145"
+  },
+  "active_region": {
+    "world_step": 24,
+    "event": {
+      "actor": "player",
+      "behavior": "launcher",
+      "execution": 2,
+      "frame": 13,
+      "id": "launcher",
+      "kind": "frame"
+    },
+    "contacts": [
+      {
+        "attack_instance": "player/2",
+        "attacker_freeze": 3,
+        "block_cost": 3,
+        "damage": 8,
+        "execution": 2,
+        "guard_front": true,
+        "impact_velocity": [
+          0.0,
+          10.8000001907349,
+          0.0
+        ],
+        "interrupt": true,
+        "part": "torso",
+        "priority": 0,
+        "region": "lift_edge",
+        "segment": "lift",
+        "source": "player",
+        "step": 24,
+        "target": "rival",
+        "target_freeze": 4,
+        "time": 1.0
+      }
+    ],
+    "input": "Windows release on a separate desktop. PostMessage keyboard and mouse to its own HWND, Movie Maker 60 Hz.",
+    "session": "session-1797089459-07"
+  },
+  "exit_code": 0
+}

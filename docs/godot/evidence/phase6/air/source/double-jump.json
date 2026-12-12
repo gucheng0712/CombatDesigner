@@ -1,0 +1,1919 @@
+{
+	"checks": {
+		"air/attack_from_double_jump": {
+			"actual": {
+				"actions": [
+					"jump",
+					"double_jump",
+					"air_first",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 6.483334, 0.0)",
+				"before": "(0.0, 3.966667, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						10,
+						"air_jump"
+					],
+					[
+						15,
+						"attack"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						10,
+						"double_jump"
+					],
+					[
+						15,
+						"air_first"
+					],
+					[
+						54,
+						"fall"
+					],
+					[
+						71,
+						"land"
+					],
+					[
+						78,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 1.8497369289398193
+			},
+			"passed": true
+		},
+		"air/attack_from_fall": {
+			"actual": {
+				"actions": [
+					"jump",
+					"fall",
+					"air_first",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 0.0, 0.0)",
+				"before": "(0.0, 0.0, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						26,
+						"attack"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						23,
+						"fall"
+					],
+					[
+						26,
+						"air_first"
+					],
+					[
+						68,
+						"fall"
+					],
+					[
+						72,
+						"land"
+					],
+					[
+						79,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 1.0592148303985596
+			},
+			"passed": true
+		},
+		"air/attack_from_jump": {
+			"actual": {
+				"actions": [
+					"jump",
+					"air_first",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 0.0, 0.0)",
+				"before": "(0.0, 0.0, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						15,
+						"attack"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						15,
+						"air_first"
+					],
+					[
+						54,
+						"fall"
+					],
+					[
+						64,
+						"land"
+					],
+					[
+						71,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 1.1011871099472046
+			},
+			"passed": true
+		},
+		"air/carry_horizontal": {
+			"actual": [
+				"(-4.207562, 1.287019)",
+				"(-4.207562, 1.287019)"
+			],
+			"passed": true
+		},
+		"air/chase": {
+			"actual": {
+				"actions": [
+					"launcher",
+					"pursuit",
+					"double_jump",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 6.483334, 0.0)",
+				"before": "(0.0, 7.316668, 0.0)",
+				"consumed": [
+					[
+						4,
+						"attack"
+					],
+					[
+						26,
+						"special"
+					],
+					[
+						37,
+						"air_jump"
+					]
+				],
+				"entries": [
+					[
+						4,
+						"launcher"
+					],
+					[
+						26,
+						"pursuit"
+					],
+					[
+						37,
+						"double_jump"
+					],
+					[
+						55,
+						"fall"
+					],
+					[
+						91,
+						"land"
+					],
+					[
+						98,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 2.7933366298675537
+			},
+			"passed": true
+		},
+		"air/hold": {
+			"actual": {
+				"actions": [
+					"jump",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 0.0, 0.0)",
+				"before": "(0.0, 0.0, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						23,
+						"fall"
+					],
+					[
+						42,
+						"land"
+					],
+					[
+						49,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 1.0592148303985596
+			},
+			"passed": true
+		},
+		"air/one_relaunch": {
+			"actual": {
+				"actions": [
+					"jump",
+					"fall",
+					"double_jump",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(-4.207562, 6.483334, 1.287019)",
+				"before": "(-4.207562, -0.783333, 1.287019)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						25,
+						"air_jump"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						23,
+						"fall"
+					],
+					[
+						25,
+						"double_jump"
+					],
+					[
+						43,
+						"fall"
+					],
+					[
+						75,
+						"land"
+					],
+					[
+						82,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 2.1964468955993652
+			},
+			"passed": true
+		},
+		"air/recharge_on_landing": {
+			"actual": {
+				"actions": [
+					"jump",
+					"double_jump",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 6.483334, 0.0)",
+				"before": "(0.0, 3.333334, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						12,
+						"air_jump"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						12,
+						"double_jump"
+					],
+					[
+						30,
+						"fall"
+					],
+					[
+						61,
+						"land"
+					],
+					[
+						68,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 1.9547666311264038
+			},
+			"passed": true
+		},
+		"air/recharge_on_reset": {
+			"actual": {
+				"actions": [
+					"jump",
+					"double_jump",
+					"jump",
+					"double_jump",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 6.483334, 0.0)",
+				"before": "(0.0, 3.016667, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						9,
+						"air_jump"
+					],
+					[
+						19,
+						"jump"
+					],
+					[
+						29,
+						"air_jump"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						9,
+						"double_jump"
+					],
+					[
+						19,
+						"jump"
+					],
+					[
+						29,
+						"double_jump"
+					],
+					[
+						47,
+						"fall"
+					],
+					[
+						78,
+						"land"
+					],
+					[
+						85,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 2,
+				"peak": 2.0050485134124756
+			},
+			"passed": true
+		},
+		"courtyard/attack_from_double_jump": {
+			"actual": {
+				"actions": [
+					"jump",
+					"double_jump",
+					"air_attack",
+					"air_land",
+					"idle"
+				],
+				"after": "(0.0, 6.483334, 0.0)",
+				"before": "(0.0, 3.966667, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						10,
+						"air_jump"
+					],
+					[
+						15,
+						"attack"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						10,
+						"double_jump"
+					],
+					[
+						15,
+						"air_attack"
+					],
+					[
+						58,
+						"air_land"
+					],
+					[
+						78,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 1.8383817672729492
+			},
+			"passed": true
+		},
+		"courtyard/attack_from_fall": {
+			"actual": {
+				"actions": [
+					"jump",
+					"fall",
+					"air_attack",
+					"air_land",
+					"idle"
+				],
+				"after": "(0.0, 0.0, 0.0)",
+				"before": "(0.0, 0.0, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						26,
+						"attack"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						23,
+						"fall"
+					],
+					[
+						26,
+						"air_attack"
+					],
+					[
+						42,
+						"air_land"
+					],
+					[
+						62,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 1.0592148303985596
+			},
+			"passed": true
+		},
+		"courtyard/attack_from_jump": {
+			"actual": {
+				"actions": [
+					"jump",
+					"air_attack",
+					"air_land",
+					"idle"
+				],
+				"after": "(0.0, 0.0, 0.0)",
+				"before": "(0.0, 0.0, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						15,
+						"attack"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						15,
+						"air_attack"
+					],
+					[
+						45,
+						"air_land"
+					],
+					[
+						65,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 1.0592148303985596
+			},
+			"passed": true
+		},
+		"courtyard/carry_horizontal": {
+			"actual": [
+				"(-4.207562, 1.287019)",
+				"(-4.207562, 1.287019)"
+			],
+			"passed": true
+		},
+		"courtyard/hold": {
+			"actual": {
+				"actions": [
+					"jump",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 0.0, 0.0)",
+				"before": "(0.0, 0.0, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						23,
+						"fall"
+					],
+					[
+						42,
+						"land"
+					],
+					[
+						49,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 1.0592148303985596
+			},
+			"passed": true
+		},
+		"courtyard/one_relaunch": {
+			"actual": {
+				"actions": [
+					"jump",
+					"fall",
+					"double_jump",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(-4.207562, 6.483334, 1.287019)",
+				"before": "(-4.207562, -0.783333, 1.287019)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						25,
+						"air_jump"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						23,
+						"fall"
+					],
+					[
+						25,
+						"double_jump"
+					],
+					[
+						43,
+						"fall"
+					],
+					[
+						75,
+						"land"
+					],
+					[
+						82,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 2.1964468955993652
+			},
+			"passed": true
+		},
+		"courtyard/recharge_on_landing": {
+			"actual": {
+				"actions": [
+					"jump",
+					"double_jump",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 6.483334, 0.0)",
+				"before": "(0.0, 3.333334, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						12,
+						"air_jump"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						12,
+						"double_jump"
+					],
+					[
+						30,
+						"fall"
+					],
+					[
+						61,
+						"land"
+					],
+					[
+						68,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 1.9547666311264038
+			},
+			"passed": true
+		},
+		"courtyard/recharge_on_reset": {
+			"actual": {
+				"actions": [
+					"jump",
+					"double_jump",
+					"jump",
+					"double_jump",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 6.483334, 0.0)",
+				"before": "(0.0, 3.016667, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						9,
+						"air_jump"
+					],
+					[
+						19,
+						"jump"
+					],
+					[
+						29,
+						"air_jump"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						9,
+						"double_jump"
+					],
+					[
+						19,
+						"jump"
+					],
+					[
+						29,
+						"double_jump"
+					],
+					[
+						47,
+						"fall"
+					],
+					[
+						78,
+						"land"
+					],
+					[
+						85,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 2,
+				"peak": 2.0050485134124756
+			},
+			"passed": true
+		},
+		"free/attack_from_double_jump": {
+			"actual": {
+				"actions": [
+					"jump",
+					"double_jump",
+					"air_first",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 6.483334, 0.0)",
+				"before": "(0.0, 3.966667, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						10,
+						"air_jump"
+					],
+					[
+						15,
+						"attack"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						10,
+						"double_jump"
+					],
+					[
+						15,
+						"air_first"
+					],
+					[
+						51,
+						"fall"
+					],
+					[
+						70,
+						"land"
+					],
+					[
+						77,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 1.7616316080093384
+			},
+			"passed": true
+		},
+		"free/attack_from_fall": {
+			"actual": {
+				"actions": [
+					"jump",
+					"fall",
+					"air_first",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 0.0, 0.0)",
+				"before": "(0.0, 0.0, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						26,
+						"attack"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						23,
+						"fall"
+					],
+					[
+						26,
+						"air_first"
+					],
+					[
+						65,
+						"fall"
+					],
+					[
+						73,
+						"land"
+					],
+					[
+						80,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 1.0592148303985596
+			},
+			"passed": true
+		},
+		"free/attack_from_jump": {
+			"actual": {
+				"actions": [
+					"jump",
+					"air_first",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 0.0, 0.0)",
+				"before": "(0.0, 0.0, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						15,
+						"attack"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						15,
+						"air_first"
+					],
+					[
+						51,
+						"fall"
+					],
+					[
+						64,
+						"land"
+					],
+					[
+						71,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 1.0681148767471313
+			},
+			"passed": true
+		},
+		"free/carry_horizontal": {
+			"actual": [
+				"(-4.207562, 1.287019)",
+				"(-4.207562, 1.287019)"
+			],
+			"passed": true
+		},
+		"free/chase": {
+			"actual": {
+				"actions": [
+					"launcher",
+					"pursuit",
+					"double_jump",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 6.483334, 0.0)",
+				"before": "(0.0, 7.316668, 0.0)",
+				"consumed": [
+					[
+						4,
+						"attack"
+					],
+					[
+						26,
+						"special"
+					],
+					[
+						37,
+						"air_jump"
+					]
+				],
+				"entries": [
+					[
+						4,
+						"launcher"
+					],
+					[
+						26,
+						"pursuit"
+					],
+					[
+						37,
+						"double_jump"
+					],
+					[
+						55,
+						"fall"
+					],
+					[
+						91,
+						"land"
+					],
+					[
+						98,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 2.7933366298675537
+			},
+			"passed": true
+		},
+		"free/hold": {
+			"actual": {
+				"actions": [
+					"jump",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 0.0, 0.0)",
+				"before": "(0.0, 0.0, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						23,
+						"fall"
+					],
+					[
+						42,
+						"land"
+					],
+					[
+						49,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 1.0592148303985596
+			},
+			"passed": true
+		},
+		"free/one_relaunch": {
+			"actual": {
+				"actions": [
+					"jump",
+					"fall",
+					"double_jump",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(-4.207562, 6.483334, 1.287019)",
+				"before": "(-4.207562, -0.783333, 1.287019)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						25,
+						"air_jump"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						23,
+						"fall"
+					],
+					[
+						25,
+						"double_jump"
+					],
+					[
+						43,
+						"fall"
+					],
+					[
+						75,
+						"land"
+					],
+					[
+						82,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 2.1964468955993652
+			},
+			"passed": true
+		},
+		"free/recharge_on_landing": {
+			"actual": {
+				"actions": [
+					"jump",
+					"double_jump",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 6.483334, 0.0)",
+				"before": "(0.0, 3.333334, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						12,
+						"air_jump"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						12,
+						"double_jump"
+					],
+					[
+						30,
+						"fall"
+					],
+					[
+						61,
+						"land"
+					],
+					[
+						68,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 1.9547666311264038
+			},
+			"passed": true
+		},
+		"free/recharge_on_reset": {
+			"actual": {
+				"actions": [
+					"jump",
+					"double_jump",
+					"jump",
+					"double_jump",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 6.483334, 0.0)",
+				"before": "(0.0, 3.016667, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						9,
+						"air_jump"
+					],
+					[
+						19,
+						"jump"
+					],
+					[
+						29,
+						"air_jump"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						9,
+						"double_jump"
+					],
+					[
+						19,
+						"jump"
+					],
+					[
+						29,
+						"double_jump"
+					],
+					[
+						47,
+						"fall"
+					],
+					[
+						78,
+						"land"
+					],
+					[
+						85,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 2,
+				"peak": 2.0050485134124756
+			},
+			"passed": true
+		},
+		"free/step_priority": {
+			"actual": {
+				"actions": [
+					"launcher",
+					"pursuit",
+					"air_first",
+					"enemy_step",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 0.0, 0.0)",
+				"before": "(0.0, 0.0, 0.0)",
+				"consumed": [
+					[
+						4,
+						"attack"
+					],
+					[
+						26,
+						"special"
+					],
+					[
+						38,
+						"attack"
+					],
+					[
+						54,
+						"jump"
+					]
+				],
+				"entries": [
+					[
+						4,
+						"launcher"
+					],
+					[
+						26,
+						"pursuit"
+					],
+					[
+						38,
+						"air_first"
+					],
+					[
+						54,
+						"enemy_step"
+					],
+					[
+						87,
+						"fall"
+					],
+					[
+						123,
+						"land"
+					],
+					[
+						130,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 3.5778510570526123
+			},
+			"passed": true
+		},
+		"mixed/attack_from_double_jump": {
+			"actual": {
+				"actions": [
+					"jump",
+					"double_jump",
+					"air_first",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 6.483334, 0.0)",
+				"before": "(0.0, 3.966667, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						10,
+						"air_jump"
+					],
+					[
+						15,
+						"attack"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						10,
+						"double_jump"
+					],
+					[
+						15,
+						"air_first"
+					],
+					[
+						54,
+						"fall"
+					],
+					[
+						71,
+						"land"
+					],
+					[
+						78,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 1.8497369289398193
+			},
+			"passed": true
+		},
+		"mixed/attack_from_fall": {
+			"actual": {
+				"actions": [
+					"jump",
+					"fall",
+					"air_first",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 0.0, 0.0)",
+				"before": "(0.0, 0.0, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						26,
+						"attack"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						23,
+						"fall"
+					],
+					[
+						26,
+						"air_first"
+					],
+					[
+						68,
+						"fall"
+					],
+					[
+						72,
+						"land"
+					],
+					[
+						79,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 1.0592148303985596
+			},
+			"passed": true
+		},
+		"mixed/attack_from_jump": {
+			"actual": {
+				"actions": [
+					"jump",
+					"air_first",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 0.0, 0.0)",
+				"before": "(0.0, 0.0, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						15,
+						"attack"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						15,
+						"air_first"
+					],
+					[
+						54,
+						"fall"
+					],
+					[
+						64,
+						"land"
+					],
+					[
+						71,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 1.1011871099472046
+			},
+			"passed": true
+		},
+		"mixed/carry_horizontal": {
+			"actual": [
+				"(-4.207562, 1.287019)",
+				"(-4.207562, 1.287019)"
+			],
+			"passed": true
+		},
+		"mixed/chase": {
+			"actual": {
+				"actions": [
+					"launcher",
+					"pursuit",
+					"double_jump",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 6.483334, 0.0)",
+				"before": "(0.0, 7.316668, 0.0)",
+				"consumed": [
+					[
+						4,
+						"attack"
+					],
+					[
+						26,
+						"special"
+					],
+					[
+						37,
+						"air_jump"
+					]
+				],
+				"entries": [
+					[
+						4,
+						"launcher"
+					],
+					[
+						26,
+						"pursuit"
+					],
+					[
+						37,
+						"double_jump"
+					],
+					[
+						55,
+						"fall"
+					],
+					[
+						91,
+						"land"
+					],
+					[
+						98,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 2.7932612895965576
+			},
+			"passed": true
+		},
+		"mixed/hold": {
+			"actual": {
+				"actions": [
+					"jump",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 0.0, 0.0)",
+				"before": "(0.0, 0.0, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						23,
+						"fall"
+					],
+					[
+						42,
+						"land"
+					],
+					[
+						49,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 1.0592148303985596
+			},
+			"passed": true
+		},
+		"mixed/one_relaunch": {
+			"actual": {
+				"actions": [
+					"jump",
+					"fall",
+					"double_jump",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(-4.207562, 6.483334, 1.287019)",
+				"before": "(-4.207562, -0.783333, 1.287019)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						25,
+						"air_jump"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						23,
+						"fall"
+					],
+					[
+						25,
+						"double_jump"
+					],
+					[
+						43,
+						"fall"
+					],
+					[
+						75,
+						"land"
+					],
+					[
+						82,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 2.1964468955993652
+			},
+			"passed": true
+		},
+		"mixed/recharge_on_landing": {
+			"actual": {
+				"actions": [
+					"jump",
+					"double_jump",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 6.483334, 0.0)",
+				"before": "(0.0, 3.333334, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						12,
+						"air_jump"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						12,
+						"double_jump"
+					],
+					[
+						30,
+						"fall"
+					],
+					[
+						61,
+						"land"
+					],
+					[
+						68,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 1,
+				"peak": 1.9547666311264038
+			},
+			"passed": true
+		},
+		"mixed/recharge_on_reset": {
+			"actual": {
+				"actions": [
+					"jump",
+					"double_jump",
+					"jump",
+					"double_jump",
+					"fall",
+					"land",
+					"idle"
+				],
+				"after": "(0.0, 6.483334, 0.0)",
+				"before": "(0.0, 3.016667, 0.0)",
+				"consumed": [
+					[
+						3,
+						"jump"
+					],
+					[
+						9,
+						"air_jump"
+					],
+					[
+						19,
+						"jump"
+					],
+					[
+						29,
+						"air_jump"
+					]
+				],
+				"entries": [
+					[
+						3,
+						"jump"
+					],
+					[
+						9,
+						"double_jump"
+					],
+					[
+						19,
+						"jump"
+					],
+					[
+						29,
+						"double_jump"
+					],
+					[
+						47,
+						"fall"
+					],
+					[
+						78,
+						"land"
+					],
+					[
+						85,
+						"idle"
+					]
+				],
+				"faults": 0,
+				"final": "idle",
+				"grounded": true,
+				"landings": 2,
+				"peak": 2.0050485134124756
+			},
+			"passed": true
+		},
+		"record_and_replay": {
+			"actual": [
+				{
+					"actions": [
+						"jump",
+						"fall",
+						"double_jump",
+						"fall",
+						"land",
+						"idle"
+					],
+					"after": "(0.0, 6.483334, 0.0)",
+					"before": "(0.0, -0.466666, 0.0)",
+					"consumed": [
+						[
+							3,
+							"jump"
+						],
+						[
+							24,
+							"air_jump"
+						]
+					],
+					"entries": [
+						[
+							3,
+							"jump"
+						],
+						[
+							23,
+							"fall"
+						],
+						[
+							24,
+							"double_jump"
+						],
+						[
+							42,
+							"fall"
+						],
+						[
+							74,
+							"land"
+						],
+						[
+							81,
+							"idle"
+						]
+					],
+					"faults": 0,
+					"final": "idle",
+					"grounded": true,
+					"landings": 1,
+					"peak": 2.209770679473877
+				},
+				{
+					"actions": [
+						"jump",
+						"fall",
+						"double_jump",
+						"fall",
+						"land",
+						"idle"
+					],
+					"after": "(0.0, 6.483334, 0.0)",
+					"before": "(0.0, -0.466666, 0.0)",
+					"consumed": [
+						[
+							3,
+							"jump"
+						],
+						[
+							24,
+							"air_jump"
+						]
+					],
+					"entries": [
+						[
+							3,
+							"jump"
+						],
+						[
+							23,
+							"fall"
+						],
+						[
+							24,
+							"double_jump"
+						],
+						[
+							42,
+							"fall"
+						],
+						[
+							74,
+							"land"
+						],
+						[
+							81,
+							"idle"
+						]
+					],
+					"faults": 0,
+					"final": "idle",
+					"grounded": true,
+					"landings": 1,
+					"peak": 2.209770679473877
+				}
+			],
+			"passed": true
+		}
+	},
+	"failed": [],
+	"passed": true
+}

@@ -1,0 +1,67 @@
+{
+  "graph_revision": "7f80fffdc1f187fba2f2a198ea05c7edbad118f8d08a25fc094a24ecb45dd0c4",
+  "passed": true,
+  "sequence": [
+    [
+      1,
+      "burst",
+      1,
+      2
+    ],
+    [
+      2,
+      "ready",
+      1,
+      2
+    ],
+    [
+      3,
+      "burst",
+      0,
+      2
+    ],
+    [
+      4,
+      "ready",
+      0,
+      2
+    ],
+    [
+      5,
+      "ready",
+      0,
+      2
+    ],
+    [
+      6,
+      "ready",
+      0,
+      2
+    ],
+    [
+      7,
+      "refresh",
+      2,
+      2
+    ],
+    [
+      8,
+      "ready",
+      2,
+      2
+    ],
+    [
+      9,
+      "burst",
+      1,
+      2
+    ],
+    [
+      10,
+      "ready",
+      1,
+      2
+    ]
+  ],
+  "trace_sha256": "f7817d2b051e9a0118c5aac70b3e6de3b9dbaf1a2ead179ad0fae3fc1a71c334"
+}

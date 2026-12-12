@@ -1,0 +1,1183 @@
+{
+  "checks": [
+    {
+      "actual": "ae656989f1fbabaffcba742279d62635956aafc38f8d63daffb0dd4649b8b8ff",
+      "expected": "ae656989f1fbabaffcba742279d62635956aafc38f8d63daffb0dd4649b8b8ff",
+      "name": "graph revision",
+      "passed": true,
+      "suite": "legacy"
+    },
+    {
+      "actual": "b77540d74eeb9173ad0de68f9367fbc42a24bc6ccdb9a1af02e577f8165493cb",
+      "expected": "b77540d74eeb9173ad0de68f9367fbc42a24bc6ccdb9a1af02e577f8165493cb",
+      "name": "step reports",
+      "passed": true,
+      "suite": "legacy"
+    },
+    {
+      "actual": "5d01c982122ea78da637c6c29d28bd8d954e46cf32fe722bd1f3cf75dd21c444",
+      "expected": "5d01c982122ea78da637c6c29d28bd8d954e46cf32fe722bd1f3cf75dd21c444",
+      "name": "trace",
+      "passed": true,
+      "suite": "legacy"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "name": "no empty snapshot key",
+      "passed": true,
+      "suite": "legacy"
+    },
+    {
+      "actual": 9,
+      "expected": 9,
+      "name": "exit then rule commit then enter then frame zero",
+      "passed": true,
+      "suite": "lifecycle"
+    },
+    {
+      "actual": {
+        "allow": true,
+        "counter": 0
+      },
+      "expected": {
+        "allow": true,
+        "counter": 0
+      },
+      "name": "V14 independent characters",
+      "passed": true,
+      "suite": "lifecycle"
+    },
+    {
+      "actual": {
+        "allow": false,
+        "counter": -10
+      },
+      "expected": {
+        "allow": false,
+        "counter": 9
+      },
+      "name": "world copy of variables",
+      "passed": true,
+      "suite": "lifecycle"
+    },
+    {
+      "actual": "f71dcdc6df58d70989e8c025430e97eb2326069b1c0570cf97b7f845c8cab8fd",
+      "expected": "f71dcdc6df58d70989e8c025430e97eb2326069b1c0570cf97b7f845c8cab8fd",
+      "name": "graph resource remains immutable",
+      "passed": true,
+      "suite": "lifecycle"
+    },
+    {
+      "actual": [
+        8,
+        9
+      ],
+      "expected": [
+        8,
+        9
+      ],
+      "name": "history before/after",
+      "passed": true,
+      "suite": "lifecycle"
+    },
+    {
+      "actual": [
+        "event",
+        1,
+        "cast"
+      ],
+      "expected": [
+        "event",
+        1,
+        "cast"
+      ],
+      "name": "last write frame",
+      "passed": true,
+      "suite": "lifecycle"
+    },
+    {
+      "actual": [
+        9,
+        9
+      ],
+      "expected": [
+        9,
+        9
+      ],
+      "name": "read-only copies",
+      "passed": true,
+      "suite": "lifecycle"
+    },
+    {
+      "actual": 8,
+      "expected": 8,
+      "name": "missing value fallback",
+      "passed": true,
+      "suite": "lifecycle"
+    },
+    {
+      "actual": {},
+      "expected": {},
+      "name": "paused",
+      "passed": true,
+      "suite": "lifecycle"
+    },
+    {
+      "actual": 9,
+      "expected": 9,
+      "name": "pause holds values",
+      "passed": true,
+      "suite": "lifecycle"
+    },
+    {
+      "actual": 9,
+      "expected": 9,
+      "name": "frame zero is not repeated",
+      "passed": true,
+      "suite": "lifecycle"
+    },
+    {
+      "actual": [
+        "idle",
+        19
+      ],
+      "expected": [
+        "idle",
+        19
+      ],
+      "name": "ordinary end exits once",
+      "passed": true,
+      "suite": "lifecycle"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "name": "cross-node persistence",
+      "passed": true,
+      "suite": "lifecycle"
+    },
+    {
+      "actual": {
+        "allow": true,
+        "counter": 0
+      },
+      "expected": {
+        "allow": true,
+        "counter": 0
+      },
+      "name": "reset restores pinned defaults",
+      "passed": true,
+      "suite": "lifecycle"
+    },
+    {
+      "actual": 8,
+      "expected": 8,
+      "name": "step-end enters now, frame zero later",
+      "passed": true,
+      "suite": "lifecycle"
+    },
+    {
+      "actual": 9,
+      "expected": 9,
+      "name": "deferred frame zero",
+      "passed": true,
+      "suite": "lifecycle"
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "name": "enter on spawn and upper bound",
+      "passed": true,
+      "suite": "operations"
+    },
+    {
+      "actual": -1,
+      "expected": -1,
+      "name": "lower bound",
+      "passed": true,
+      "suite": "operations"
+    },
+    {
+      "actual": {
+        "allow": true,
+        "counter": 1
+      },
+      "expected": {
+        "allow": true,
+        "counter": 1
+      },
+      "name": "reset bool and integer",
+      "passed": true,
+      "suite": "operations"
+    },
+    {
+      "actual": -1,
+      "expected": -1,
+      "name": "loop repeats event",
+      "passed": true,
+      "suite": "operations"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "loop does not enter again",
+      "passed": true,
+      "suite": "operations"
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "name": "large positive increment never wraps",
+      "passed": true,
+      "suite": "operations"
+    },
+    {
+      "actual": -5,
+      "expected": -5,
+      "name": "large decrement never wraps",
+      "passed": true,
+      "suite": "operations"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "0 == 0",
+      "passed": true,
+      "suite": "conditions"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "name": "0 == 1",
+      "passed": true,
+      "suite": "conditions"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "0 != 2",
+      "passed": true,
+      "suite": "conditions"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "name": "0 != 0",
+      "passed": true,
+      "suite": "conditions"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "0 < 1",
+      "passed": true,
+      "suite": "conditions"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "name": "0 < 0",
+      "passed": true,
+      "suite": "conditions"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "0 <= 0",
+      "passed": true,
+      "suite": "conditions"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "name": "0 <= -1",
+      "passed": true,
+      "suite": "conditions"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "0 > -1",
+      "passed": true,
+      "suite": "conditions"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "name": "0 > 0",
+      "passed": true,
+      "suite": "conditions"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "0 >= 0",
+      "passed": true,
+      "suite": "conditions"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "name": "0 >= 1",
+      "passed": true,
+      "suite": "conditions"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "nested all-any",
+      "passed": true,
+      "suite": "conditions"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "nested any-all",
+      "passed": true,
+      "suite": "conditions"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "name": "nested negative",
+      "passed": true,
+      "suite": "conditions"
+    },
+    {
+      "actual": [
+        0,
+        10,
+        0
+      ],
+      "expected": [
+        0,
+        10,
+        0
+      ],
+      "name": "queries do not write, pay or append records",
+      "passed": true,
+      "suite": "conditions"
+    },
+    {
+      "actual": [
+        "idle",
+        10,
+        0,
+        1
+      ],
+      "expected": [
+        "idle",
+        10,
+        0,
+        1
+      ],
+      "name": "failure does not spend",
+      "passed": true,
+      "suite": "conditions"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "rule rejection",
+      "passed": true,
+      "suite": "conditions"
+    },
+    {
+      "actual": [
+        false,
+        false
+      ],
+      "expected": [
+        false,
+        false
+      ],
+      "name": "public target and rule checks",
+      "passed": true,
+      "suite": "conditions"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "entry rejection",
+      "passed": true,
+      "suite": "conditions"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "explainable failure",
+      "passed": true,
+      "suite": "conditions"
+    },
+    {
+      "actual": [
+        "finish",
+        4
+      ],
+      "expected": [
+        "finish",
+        4
+      ],
+      "name": "unqualified local falls back",
+      "passed": true,
+      "suite": "arbitration"
+    },
+    {
+      "actual": [
+        "idle",
+        0
+      ],
+      "expected": [
+        "idle",
+        0
+      ],
+      "name": "explicit replacement suppresses global",
+      "passed": true,
+      "suite": "arbitration"
+    },
+    {
+      "actual": [
+        "cast",
+        2
+      ],
+      "expected": [
+        "cast",
+        2
+      ],
+      "name": "qualified local takes priority",
+      "passed": true,
+      "suite": "arbitration"
+    },
+    {
+      "actual": [
+        "finish",
+        4
+      ],
+      "expected": [
+        "finish",
+        4
+      ],
+      "name": "insufficient stamina falls back without local write",
+      "passed": true,
+      "suite": "arbitration"
+    },
+    {
+      "actual": [
+        "finish",
+        4
+      ],
+      "expected": [
+        "finish",
+        4
+      ],
+      "name": "lower priority loses without writing",
+      "passed": true,
+      "suite": "arbitration"
+    },
+    {
+      "actual": [
+        "cast",
+        2
+      ],
+      "expected": [
+        "cast",
+        2
+      ],
+      "name": "global has the same guard semantics",
+      "passed": true,
+      "suite": "arbitration"
+    },
+    {
+      "actual": "cast",
+      "expected": "cast",
+      "name": "ineligible chord does not delay single (entry=true)",
+      "passed": true,
+      "suite": "arbitration"
+    },
+    {
+      "actual": "cast",
+      "expected": "cast",
+      "name": "ineligible chord does not delay single (entry=false)",
+      "passed": true,
+      "suite": "arbitration"
+    },
+    {
+      "actual": [
+        "idle",
+        0
+      ],
+      "expected": [
+        "idle",
+        0
+      ],
+      "name": "eligible chord waits",
+      "passed": true,
+      "suite": "arbitration"
+    },
+    {
+      "actual": [
+        "finish",
+        3
+      ],
+      "expected": [
+        "finish",
+        3
+      ],
+      "name": "paired inputs produce a single write",
+      "passed": true,
+      "suite": "arbitration"
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "name": "three distinct, no duplicate, immune or blocked",
+      "passed": true,
+      "suite": "fifth_hit"
+    },
+    {
+      "actual": "cast",
+      "expected": "cast",
+      "name": "no rule below threshold",
+      "passed": true,
+      "suite": "fifth_hit"
+    },
+    {
+      "actual": 4,
+      "expected": 4,
+      "name": "same execution cannot hit same target twice",
+      "passed": true,
+      "suite": "fifth_hit"
+    },
+    {
+      "actual": [
+        "finish",
+        5,
+        false
+      ],
+      "expected": [
+        "finish",
+        5,
+        false
+      ],
+      "name": "V13 fifth hit and buffered attack on same step",
+      "passed": true,
+      "suite": "fifth_hit"
+    },
+    {
+      "actual": [
+        [
+          "rule",
+          1,
+          3,
+          "hit",
+          1,
+          3,
+          "cast"
+        ],
+        [
+          "rule",
+          2,
+          4,
+          "hit",
+          2,
+          4,
+          "cast"
+        ],
+        [
+          "rule",
+          3,
+          5,
+          "hit",
+          3,
+          5,
+          "cast"
+        ],
+        [
+          "entry",
+          3,
+          5,
+          "hit",
+          3,
+          5,
+          "cast"
+        ]
+      ],
+      "expected": [
+        [
+          "rule",
+          1,
+          3,
+          "hit",
+          1,
+          3,
+          "cast"
+        ],
+        [
+          "rule",
+          2,
+          4,
+          "hit",
+          2,
+          4,
+          "cast"
+        ],
+        [
+          "rule",
+          3,
+          5,
+          "hit",
+          3,
+          5,
+          "cast"
+        ],
+        [
+          "entry",
+          3,
+          5,
+          "hit",
+          3,
+          5,
+          "cast"
+        ]
+      ],
+      "name": "same-step reads trace to their own provisional write",
+      "passed": true,
+      "suite": "fifth_hit"
+    },
+    {
+      "actual": 3,
+      "expected": 3,
+      "name": "three distinct, no duplicate, immune or blocked",
+      "passed": true,
+      "suite": "fifth_hit"
+    },
+    {
+      "actual": "cast",
+      "expected": "cast",
+      "name": "no rule below threshold",
+      "passed": true,
+      "suite": "fifth_hit"
+    },
+    {
+      "actual": 4,
+      "expected": 4,
+      "name": "same execution cannot hit same target twice",
+      "passed": true,
+      "suite": "fifth_hit"
+    },
+    {
+      "actual": [
+        "finish",
+        5,
+        false
+      ],
+      "expected": [
+        "finish",
+        5,
+        false
+      ],
+      "name": "V13 fifth hit and buffered attack on same step",
+      "passed": true,
+      "suite": "fifth_hit"
+    },
+    {
+      "actual": {
+        "behavior": "finish",
+        "cooldowns": {},
+        "defeated": false,
+        "effects": [],
+        "execution": 2,
+        "frame": 0,
+        "freeze": 0,
+        "health": 100,
+        "inputs": [],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stamina": 10,
+        "variables": {
+          "allow": false,
+          "counter": 5
+        }
+      },
+      "expected": {
+        "behavior": "finish",
+        "cooldowns": {},
+        "defeated": false,
+        "effects": [],
+        "execution": 2,
+        "frame": 0,
+        "freeze": 0,
+        "health": 100,
+        "inputs": [],
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "stamina": 10,
+        "variables": {
+          "allow": false,
+          "counter": 5
+        }
+      },
+      "name": "recording and contact order independence",
+      "passed": true,
+      "suite": "fifth_hit"
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "name": "whiff never increments",
+      "passed": true,
+      "suite": "fifth_hit"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "name": "not reset while airborne",
+      "passed": true,
+      "suite": "landing_order"
+    },
+    {
+      "actual": [
+        "hurt",
+        31
+      ],
+      "expected": [
+        "hurt",
+        31
+      ],
+      "name": "V15 hit beats landing and input despite target guard",
+      "passed": true,
+      "suite": "landing_order"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "actual landing still resets during forced reaction",
+      "passed": true,
+      "suite": "landing_order"
+    },
+    {
+      "actual": [
+        "hit",
+        "land",
+        "exit",
+        "interrupted",
+        "enter"
+      ],
+      "expected": [
+        "hit",
+        "land",
+        "exit",
+        "interrupted",
+        "enter"
+      ],
+      "name": "write order",
+      "passed": true,
+      "suite": "landing_order"
+    },
+    {
+      "actual": [
+        "finish",
+        6
+      ],
+      "expected": [
+        "finish",
+        6
+      ],
+      "name": "landing bypasses voluntary guard",
+      "passed": true,
+      "suite": "landing_order"
+    },
+    {
+      "actual": 6,
+      "expected": 6,
+      "name": "not repeated on ground",
+      "passed": true,
+      "suite": "landing_order"
+    },
+    {
+      "actual": [
+        "cast",
+        2,
+        true
+      ],
+      "expected": [
+        "cast",
+        2,
+        true
+      ],
+      "name": "landing reset even when action continues",
+      "passed": true,
+      "suite": "landing_order"
+    },
+    {
+      "actual": "finish",
+      "expected": "finish",
+      "name": "natural end is not a voluntary entry",
+      "passed": true,
+      "suite": "landing_order"
+    },
+    {
+      "actual": [
+        "dead",
+        4
+      ],
+      "expected": [
+        "dead",
+        4
+      ],
+      "name": "death wins and is not a hit interruption",
+      "passed": true,
+      "suite": "landing_order"
+    },
+    {
+      "actual": [
+        "hurt",
+        false
+      ],
+      "expected": [
+        "hurt",
+        false
+      ],
+      "name": "interruption alone cannot trigger a landing reset",
+      "passed": true,
+      "suite": "landing_order"
+    },
+    {
+      "actual": 5,
+      "expected": 5,
+      "name": "immediate enter before hitstop",
+      "passed": true,
+      "suite": "freeze"
+    },
+    {
+      "actual": 5,
+      "expected": 5,
+      "name": "no frame-zero operation during hitstop",
+      "passed": true,
+      "suite": "freeze"
+    },
+    {
+      "actual": 10,
+      "expected": 10,
+      "name": "one frame-zero operation after thaw",
+      "passed": true,
+      "suite": "freeze"
+    },
+    {
+      "actual": [
+        "hurt",
+        12
+      ],
+      "expected": [
+        "hurt",
+        12
+      ],
+      "name": "third-party interrupt during hitstop",
+      "passed": true,
+      "suite": "freeze"
+    },
+    {
+      "actual": 12,
+      "expected": 12,
+      "name": "discarded frame zero never runs",
+      "passed": true,
+      "suite": "freeze"
+    },
+    {
+      "actual": [
+        "finish",
+        2
+      ],
+      "expected": [
+        "finish",
+        2
+      ],
+      "name": "typed writes without script transfer",
+      "passed": true,
+      "suite": "extensions"
+    },
+    {
+      "actual": 2,
+      "expected": 2,
+      "name": "read-only contexts see event changes",
+      "passed": true,
+      "suite": "extensions"
+    },
+    {
+      "actual": [
+        "cast",
+        0
+      ],
+      "expected": [
+        "cast",
+        0
+      ],
+      "name": "invalid script request rejects all operations and transfer",
+      "passed": true,
+      "suite": "extensions"
+    },
+    {
+      "actual": 1,
+      "expected": 1,
+      "name": "script failure traced",
+      "passed": true,
+      "suite": "extensions"
+    },
+    {
+      "actual": [
+        "cast",
+        0
+      ],
+      "expected": [
+        "cast",
+        0
+      ],
+      "name": "invalid script type rejects transfer and earlier writes",
+      "passed": true,
+      "suite": "extensions"
+    },
+    {
+      "actual": 0,
+      "expected": 0,
+      "name": "unknown requested target cannot write",
+      "passed": true,
+      "suite": "extensions"
+    },
+    {
+      "actual": [
+        "cast",
+        false
+      ],
+      "expected": [
+        "cast",
+        false
+      ],
+      "name": "script entry blocked, event still committed",
+      "passed": true,
+      "suite": "extensions"
+    },
+    {
+      "actual": "finish",
+      "expected": "finish",
+      "name": "script can enter after valid operation",
+      "passed": true,
+      "suite": "extensions"
+    },
+    {
+      "actual": 6,
+      "expected": 6,
+      "name": "six uses",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "name": "no ID collision",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": false,
+      "expected": false,
+      "name": "invalid stable ID",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "atomic rename",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": [
+        0,
+        6
+      ],
+      "expected": [
+        0,
+        6
+      ],
+      "name": "rename updates all uses",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "schema change updates revision",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": [],
+      "expected": [],
+      "name": "rebind valid",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "reverse rename",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": "bd9f18bcddf99da96a6172a8946705ef78bcb5ae9d411e25ae8ca2b6ac07b85e",
+      "expected": "bd9f18bcddf99da96a6172a8946705ef78bcb5ae9d411e25ae8ca2b6ac07b85e",
+      "name": "original revision after reversal",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "reject duplicate ID",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "reject invalid ID",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "reject bad kind",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "reject boolean default",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "reject boolean maximum",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "reject range",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "reject missing definition",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "reject unknown event",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "reject duplicate event binding",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "reject wrong track kind",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "reject missing track",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "reject wrong operation",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "reject negative increment",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "reject operation type",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "reject bad bool comparator",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "reject bad compare value",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "reject depth",
+      "passed": true,
+      "suite": "schema"
+    },
+    {
+      "actual": true,
+      "expected": true,
+      "name": "reject empty group",
+      "passed": true,
+      "suite": "schema"
+    }
+  ],
+  "engine": {
+    "build": "custom_build",
+    "hash": "a98fd89c1d46bc47857fbf81b1c8a4a4ccd03e28",
+    "hex": 264192,
+    "major": 4,
+    "minor": 8,
+    "patch": 0,
+    "status": "rc",
+    "string": "4.8-rc (custom_build)",
+    "timestamp": 1796241534
+  },
+  "failures": 0,
+  "passed": true,
+  "suites": 10
+}

@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "name": "free start step-end=false",
+      "observed": null,
+      "passed": true,
+      "topics": [
+        "timing"
+      ]
+    },
+    {
+      "name": "free start step-end=true",
+      "observed": null,
+      "passed": true,
+      "topics": [
+        "timing"
+      ]
+    },
+    {
+      "name": "on enter during hitstop=true",
+      "observed": null,
+      "passed": true,
+      "topics": [
+        "timing"
+      ]
+    },
+    {
+      "name": "on enter during hitstop=false",
+      "observed": null,
+      "passed": true,
+      "topics": [
+        "timing"
+      ]
+    },
+    {
+      "name": "variable graph revision",
+      "observed": "97810210108e19df53ae266abe3d680d30f13a60777a1ae28945fbe958b0d2ab",
+      "passed": true,
+      "topics": [
+        "timing"
+      ]
+    },
+    {
+      "name": "double jump graph revision",
+      "observed": "03fe1c1f416af92f38d225e18a651e16309a03123bae8d8906a4aea77f09f147",
+      "passed": true,
+      "topics": [
+        "timing"
+      ]
+    },
+    {
+      "name": "signed graph revision",
+      "observed": "583d4937104d081283ce263c60c3e1647355801102d681cb442bcc5ff0b8a31c",
+      "passed": true,
+      "topics": [
+        "timing"
+      ]
+    }
+  ],
+  "count": 7,
+  "passed": true
+}

@@ -1,0 +1,19 @@
+{
+  "archive_sha256": "5AB6C51209A5678AE434E049A3C22EB72F8B7661FD26AE6487EF0A41F713DEBC",
+  "pck_sha256": "7BF219D61B044D3060FBC45D4A9842334C3E058290405229F72DBA4CF875521A",
+  "engine_sha256": "91B5F57233C7DDBF10AD2BB7A68179E689CC6BC83E9DC5F5AE6A4AB0E40A9BD1",
+  "drivers": {
+    "verify_double_jump.gd": "C82EFC6F12FCC6EF78C6F0AA3922CBFBE266AECB9FA40DAE7ECEFA9432630BC9",
+    "air_variables.gd": "C45EACBAB643AF50EDDCE4436BFE0A7A8DB1238ED91B3C59133B5E5FC89D6A8C"
+  },
+  "air_cases": 13,
+  "air_checks": 68,
+  "source_jump_checks": 37,
+  "pack_jump_checks": 36,
+  "air_identical": true,
+  "jump_differences": [],
+  "source_only": [
+    "record_and_replay"
+  ],
+  "passed": true
+}

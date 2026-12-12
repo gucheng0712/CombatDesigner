@@ -1,0 +1,18 @@
+{
+  "checks": {
+    "actor and step switch": true,
+    "condition details": true,
+    "condition navigation": true,
+    "event bindings": true,
+    "false true zero roundtrip": true,
+    "find rejected rule": true,
+    "integer roundtrip": true,
+    "locate last write": true,
+    "references roundtrip": true,
+    "rule condition": true,
+    "text roundtrip": true,
+    "trace load": true
+  },
+  "passed": true,
+  "revision": "f49b26ff329ec513634860fc7f985319b722597a0990c052ea884442a92bf47c"
+}

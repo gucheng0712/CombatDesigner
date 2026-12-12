@@ -1,0 +1,145 @@
+{
+  "passed": true,
+  "raw_passed": false,
+  "reports": {
+    "fight/fight.json": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 0
+    },
+    "collision/collision.json": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 0
+    },
+    "gameplay/controls.json": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 0
+    },
+    "spatial/directional-motion.json": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 0
+    },
+    "ground/ground-chain.json": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 0
+    },
+    "air/air-rhythm.json": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 0
+    },
+    "pointer/pointer.json": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 0
+    },
+    "devices/equivalence/results.json": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 0
+    },
+    "devices/equivalence/intent-pairs.jsonl": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 0
+    },
+    "presentation/observations.json": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 28
+    },
+    "presentation/profile-trace.jsonl": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 300
+    },
+    "presentation/profile.json": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 0
+    },
+    "motion/pose-steps.jsonl.gz": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 1023
+    }
+  },
+  "routes": {
+    "far_attack-trace.json.gz": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 538,
+      "revision_fields": 541
+    },
+    "far_attack.json.gz": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 170,
+      "revision_fields": 0
+    },
+    "far_special-trace.json.gz": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 658,
+      "revision_fields": 661
+    },
+    "far_special.json.gz": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 170,
+      "revision_fields": 0
+    },
+    "interrupt-trace.json.gz": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 517,
+      "revision_fields": 520
+    },
+    "interrupt.json.gz": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 170,
+      "revision_fields": 0
+    },
+    "near_attack-trace.json.gz": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 372,
+      "revision_fields": 375
+    },
+    "near_attack.json.gz": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 170,
+      "revision_fields": 0
+    },
+    "near_special-trace.json.gz": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 347,
+      "revision_fields": 350
+    },
+    "near_special.json.gz": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 170,
+      "revision_fields": 0
+    },
+    "paused-trace.json.gz": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 372,
+      "revision_fields": 375
+    },
+    "paused.json.gz": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 170,
+      "revision_fields": 0
+    },
+    "silent-trace.json.gz": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 0,
+      "revision_fields": 3
+    },
+    "silent.json.gz": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 170,
+      "revision_fields": 0
+    },
+    "truncated-trace.json.gz": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 9,
+      "revision_fields": 12
+    },
+    "truncated.json.gz": {
+      "first_remaining_difference": null,
+      "variable_snapshots": 170,
+      "revision_fields": 0
+    }
+  },
+  "old_revision": "03fe1c1f416af92f38d225e18a651e16309a03123bae8d8906a4aea77f09f147",
+  "new_revision": "97810210108e19df53ae266abe3d680d30f13a60777a1ae28945fbe958b0d2ab",
+  "reference_sha256": "5FDB406986D057EDE9480EFC1CD7BA104EE870800238FCAC4446B90483E4A2C5",
+  "archive_sha256": "5AB6C51209A5678AE434E049A3C22EB72F8B7661FD26AE6487EF0A41F713DEBC",
+  "evidence_sha256": "126FA035B516B437B5B5F0AD8930DAF6FA535E3260F6901DEE6A5D0A82E49BE9"
+}
