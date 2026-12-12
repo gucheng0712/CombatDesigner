@@ -11,3 +11,7 @@ const Definition = preload("behavior_def.gd")
 @export var blocked_globals: Array[StringName] = []
 @export var end_target: StringName
 @export var landing_target: StringName
+
+
+func natural_end_target(default_node: StringName) -> StringName:
+	return default_node if end_target.is_empty() else end_target

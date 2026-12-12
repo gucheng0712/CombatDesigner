@@ -12,7 +12,7 @@ var traces: Dictionary = {}
 var failures := 0
 
 func _initialize() -> void:
-	for test: Callable in [_legacy, _overrides, _chords, _segments, _identity, _actor_frame_sources]:
+	for test: Callable in [_legacy, _default_return, _overrides, _chords, _segments, _identity, _actor_frame_sources]:
 		if test.call() != true:
 			check("case completed " + test.get_method(), false, true)
 	var path := ProjectSettings.globalize_path("user://phase4-core")
@@ -94,6 +94,49 @@ func _legacy() -> bool:
 		edited.step([F.input("hero","attack")] if idx == 15 else [])
 	check("saved graph owns only successor rules",edited.node_for(&"hero"),"light_attack")
 	return true
+
+func _default_return() -> bool:
+	var graph := old_graph()
+	var action := graph.node_for(&"light_attack")
+	action.end_target = &""
+	var alternate := graph.node_for(&"idle").duplicate() as BehaviorNode
+	alternate.node_id = &"alternate"
+	graph.nodes.append(alternate)
+
+	var world := World.new()
+	add(world, graph, &"hero", &"idle")
+	add(world, graph, &"partner", &"alternate")
+	world.step([F.input("hero", "attack"), F.input("partner", "attack")])
+	check("Both actors enter the same action", [world.node_for(&"hero"), world.node_for(&"partner")], ["light_attack", "light_attack"])
+	for frame: int in range(1, action.definition.frame_count - 1):
+		world.step()
+	check("Default return waits for the last frame", world.node_for(&"hero"), "light_attack")
+	var finished := world.step()
+	check("One graph returns each actor to its configured default", [world.node_for(&"hero"), world.node_for(&"partner")], ["idle", "alternate"])
+	check("Default return preserves the natural-end event", F.events([finished], "hero", "transition", "natural_end").size(), 1)
+
+	action.end_target = &"dodge"
+	var override_world := World.new()
+	add(override_world, graph, &"hero", &"idle")
+	override_world.step([F.input("hero", "attack")])
+	for frame: int in range(1, action.definition.frame_count):
+		override_world.step()
+	check("Explicit natural successor overrides the actor default", override_world.node_for(&"hero"), "dodge")
+	action.end_target = &"missing"
+	check("Explicit unknown successor is still rejected", graph.validation_errors().has("light_attack/end_target: missing destination missing"), true)
+
+	action.end_target = &""
+	var death := graph.node_for(&"dead")
+	death.definition = F.behavior("dead", 2)
+	death.end_target = &""
+	var defeated_world := World.new()
+	add(defeated_world, graph, &"hero", &"idle")
+	defeated_world.values.commit(&"hero", 0, -100)
+	for step: int in range(5):
+		defeated_world.step()
+	check("A finished death action stays in the terminal state", defeated_world.node_for(&"hero"), "dead")
+	return true
+
 
 func _overrides() -> bool:
 	var graph := old_graph()

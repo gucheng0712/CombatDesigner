@@ -573,7 +573,10 @@ func _end_request(actor: Actor, batch: Batch) -> Dictionary:
 	if not script_winner.is_empty():
 		return {"reason":"script", "target":script_winner.target, "source_track":script_winner.track}
 	if actor.frame + 1 >= actor.behavior.frame_count and not actor.behavior.loop:
-		return {"reason": "natural_end", "target": actor.node.end_target if actor.node != null else actor.behavior.end_behavior}
+		var target := actor.behavior.end_behavior
+		if actor.node != null:
+			target = actor.node.natural_end_target(_starts[actor.id].initial)
+		return {"reason": "natural_end", "target": target}
 	return {}
 
 

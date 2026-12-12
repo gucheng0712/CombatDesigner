@@ -70,7 +70,7 @@ func validation_errors(known_extensions: Dictionary = {}) -> PackedStringArray:
 				_validate_extension(track.extension, known_extensions, "%s/%s" % [node.node_id, track.track_id], errors)
 				if track.kind not in [&"event", &"effect"]:
 					errors.append("%s/%s: extension requires event or effect" % [node.node_id,track.track_id])
-		if not node.definition.loop and node_for(node.end_target) == null:
+		if not node.definition.loop and not node.end_target.is_empty() and node_for(node.end_target) == null:
 			errors.append("%s/end_target: missing destination %s" % [node.node_id, node.end_target])
 		if not node.landing_target.is_empty() and node_for(node.landing_target) == null:
 			errors.append("%s/landing_target: missing destination %s" % [node.node_id, node.landing_target])
