@@ -1,0 +1,166 @@
+[gd_resource type="Resource" script_class="CDBehaviorGraph" format=3]
+
+[ext_resource type="Resource" path="res://samples/phase2/actions/idle.tres" id="1_7ab10"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_transition.gd" id="2_o4phw"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_node.gd" id="3_ssbag"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/hurt.tres" id="4_bipm1"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/land.tres" id="5_oeo7j"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/fall.tres" id="6_fs4ld"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/dead.tres" id="7_g8jpb"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/dodge.tres" id="8_2dmaf"]
+[ext_resource type="Resource" path="res://samples/phase5/mixed/launcher.tres" id="9_f5plj"]
+[ext_resource type="Script" path="res://addons/combat_designer/extension_ref.gd" id="10_i0vu2"]
+[ext_resource type="Resource" path="res://samples/phase5/mixed/pursuit.tres" id="11_wf47r"]
+[ext_resource type="Resource" path="res://samples/phase5/mixed/air_first.tres" id="12_7dfns"]
+[ext_resource type="Resource" path="res://samples/phase5/air/air_second.tres" id="13_do0nm"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/playable/air_land.tres" id="14_ryu8r"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_graph.gd" id="15_w0ygs"]
+
+[sub_resource type="Resource" id="Resource_wnwo0"]
+script = ExtResource("2_o4phw")
+rule_id = &"launch"
+intent = &"attack"
+target = &"launcher"
+window_id = &"ready"
+priority = 10
+footing = 1
+
+[sub_resource type="Resource" id="Resource_a6r6p"]
+script = ExtResource("2_o4phw")
+rule_id = &"dodge"
+intent = &"dodge"
+target = &"dodge"
+window_id = &"ready"
+priority = 20
+cost = 8
+
+[sub_resource type="Resource" id="Resource_p407r"]
+script = ExtResource("3_ssbag")
+node_id = &"idle"
+display_name = "Default"
+definition = ExtResource("1_7ab10")
+rules = Array[Resource]([SubResource("Resource_wnwo0"), SubResource("Resource_a6r6p")])
+
+[sub_resource type="Resource" id="Resource_bjuoj"]
+script = ExtResource("3_ssbag")
+node_id = &"hurt"
+display_name = "受击"
+definition = ExtResource("4_bipm1")
+
+[sub_resource type="Resource" id="Resource_dpu5p"]
+script = ExtResource("3_ssbag")
+node_id = &"land"
+display_name = "落地恢复"
+definition = ExtResource("5_oeo7j")
+
+[sub_resource type="Resource" id="Resource_4pixu"]
+script = ExtResource("3_ssbag")
+node_id = &"fall"
+display_name = "下落"
+definition = ExtResource("6_fs4ld")
+landing_target = &"land"
+
+[sub_resource type="Resource" id="Resource_xswd0"]
+script = ExtResource("3_ssbag")
+node_id = &"dead"
+display_name = "倒地"
+definition = ExtResource("7_g8jpb")
+
+[sub_resource type="Resource" id="Resource_2enyx"]
+script = ExtResource("3_ssbag")
+node_id = &"dodge"
+display_name = "闪避"
+definition = ExtResource("8_2dmaf")
+
+[sub_resource type="Resource" id="Resource_j1dmj"]
+script = ExtResource("10_i0vu2")
+type_id = &"air_chase_target"
+parameters = {
+"segment": &"lift"
+}
+
+[sub_resource type="Resource" id="Resource_auau6"]
+script = ExtResource("2_o4phw")
+rule_id = &"chase"
+intent = &"special"
+target = &"pursuit"
+window_id = &"chase_window"
+priority = 20
+cost = 4
+required_hit = &"lift"
+extensions = Array[Resource]([SubResource("Resource_j1dmj")])
+
+[sub_resource type="Resource" id="Resource_xwhaw"]
+script = ExtResource("3_ssbag")
+node_id = &"launcher"
+display_name = "挑空斩"
+definition = ExtResource("9_f5plj")
+rules = Array[Resource]([SubResource("Resource_auau6")])
+
+[sub_resource type="Resource" id="Resource_ylh44"]
+script = ExtResource("2_o4phw")
+rule_id = &"first"
+intent = &"attack"
+target = &"air_first"
+window_id = &"first_window"
+priority = 10
+footing = 2
+
+[sub_resource type="Resource" id="Resource_vu6ap"]
+script = ExtResource("3_ssbag")
+node_id = &"pursuit"
+display_name = "追击起跳"
+definition = ExtResource("11_wf47r")
+rules = Array[Resource]([SubResource("Resource_ylh44")])
+end_target = &"fall"
+landing_target = &"land"
+grounded_end_target = &"land"
+
+[sub_resource type="Resource" id="Resource_i4j6e"]
+script = ExtResource("2_o4phw")
+rule_id = &"second"
+intent = &"attack"
+target = &"air_second"
+window_id = &"second_window"
+priority = 10
+footing = 2
+
+[sub_resource type="Resource" id="Resource_n8roq"]
+script = ExtResource("2_o4phw")
+rule_id = &"cancel"
+intent = &"dodge"
+target = &"fall"
+window_id = &"cancel_window"
+priority = 20
+cost = 4
+footing = 2
+
+[sub_resource type="Resource" id="Resource_w3yvs"]
+script = ExtResource("3_ssbag")
+node_id = &"air_first"
+display_name = "空中一刀"
+definition = ExtResource("12_7dfns")
+rules = Array[Resource]([SubResource("Resource_i4j6e"), SubResource("Resource_n8roq")])
+end_target = &"fall"
+landing_target = &"air_land"
+grounded_end_target = &"air_land"
+
+[sub_resource type="Resource" id="Resource_acys0"]
+script = ExtResource("3_ssbag")
+node_id = &"air_second"
+display_name = "空中二刀"
+definition = ExtResource("13_do0nm")
+end_target = &"fall"
+landing_target = &"air_land"
+grounded_end_target = &"air_land"
+
+[sub_resource type="Resource" id="Resource_6wxpe"]
+script = ExtResource("3_ssbag")
+node_id = &"air_land"
+display_name = "空斩落地"
+definition = ExtResource("14_ryu8r")
+
+[resource]
+script = ExtResource("15_w0ygs")
+graph_id = &"mixed_air_combo"
+nodes = Array[Resource]([SubResource("Resource_p407r"), SubResource("Resource_bjuoj"), SubResource("Resource_dpu5p"), SubResource("Resource_4pixu"), SubResource("Resource_xswd0"), SubResource("Resource_2enyx"), SubResource("Resource_xwhaw"), SubResource("Resource_vu6ap"), SubResource("Resource_w3yvs"), SubResource("Resource_acys0"), SubResource("Resource_6wxpe")])

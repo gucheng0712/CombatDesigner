@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Animation" path="res://samples/phase5/mixed/lunge.tres" id="1_0628c"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="2_jbxhg"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="3_2gfcb"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="4_oiy35"]
+
+[sub_resource type="Resource" id="Resource_iu3h6"]
+script = ExtResource("3_2gfcb")
+track_id = &"chase_window"
+kind = &"window"
+start_frame = 15
+end_frame = 38
+
+[sub_resource type="Resource" id="Resource_738pe"]
+script = ExtResource("3_2gfcb")
+track_id = &"lift_swing"
+start_frame = 13
+end_frame = 14
+
+[sub_resource type="Resource" id="Resource_2mdam"]
+script = ExtResource("4_oiy35")
+region_id = &"lift_edge"
+offset = Vector3(1.0648155, -0.024685577, 0.5882035)
+radius = 0.62
+damage = 8
+knockback = Vector3(0, 10.8, 0)
+reference_mode = 1
+socket_id = &"weapon_hand"
+
+[sub_resource type="Resource" id="Resource_f4sc4"]
+script = ExtResource("3_2gfcb")
+track_id = &"lift"
+kind = &"attack"
+start_frame = 13
+end_frame = 17
+regions = Array[Resource]([SubResource("Resource_2mdam")])
+
+[resource]
+script = ExtResource("2_jbxhg")
+behavior_id = &"launcher"
+pose_profile = &"light_attack"
+animation_clip = &"1H_Melee_Attack_Slice_Diagonal"
+frame_count = 45
+tracks = Array[Resource]([SubResource("Resource_iu3h6"), SubResource("Resource_738pe"), SubResource("Resource_f4sc4")])
+motion_source = 1
+root_animation = ExtResource("1_0628c")
+root_track = NodePath("Root:Origin")

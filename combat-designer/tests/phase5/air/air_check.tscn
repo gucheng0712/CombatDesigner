@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://tests/phase5/air/air_check.gd" id="check"]
+
+[node name="AirRoutes" type="Node"]
+script = ExtResource("check")

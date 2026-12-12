@@ -1,0 +1,46 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/motion_asset.gd" id="1_ayxed"]
+[ext_resource type="Animation" path="res://samples/phase5/mixed/lunge.tres" id="2_vr8au"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="3_3vmqk"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="4_w4r5g"]
+
+[sub_resource type="Curve" id="Curve_yq81e"]
+_limits = [-0.01, 0.16, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.345679, 1, 1, Vector2(0.035714287, 0.012345678), 0.345679, 0.345679, 1, 1, Vector2(0.071428575, 0.024691356), 0.345679, 0.34567907, 1, 1, Vector2(0.10714286, 0.037037037), 0.34567907, 0.34567887, 1, 1, Vector2(0.14285715, 0.049382713), 0.34567887, 0.34567913, 1, 1, Vector2(0.17857143, 0.061728396), 0.34567913, 0.34567901, 1, 1, Vector2(0.21428572, 0.074074075), 0.34567901, 0.34567901, 1, 1, Vector2(0.25, 0.086419754), 0.34567901, 0.3456787, 1, 1, Vector2(0.2857143, 0.098765425), 0.3456787, 0.22123472, 1, 1, Vector2(0.32142857, 0.10666666), 0.22123472, 0.20740746, 1, 1, Vector2(0.35714287, 0.114074074), 0.20740746, 0.20740743, 1, 1, Vector2(0.39285713, 0.12148148), 0.20740743, 0.20740746, 1, 1, Vector2(0.42857143, 0.12888889), 0.20740746, 0.20740722, 1, 1, Vector2(0.4642857, 0.13629629), 0.20740722, 0.20740746, 1, 1, Vector2(0.5, 0.1437037), 0.20740746, 0.20740722, 1, 1, Vector2(0.53571427, 0.1511111), 0.20740722, 0.20740728, 1, 1, Vector2(0.5714286, 0.15851851), 0.20740728, 0.041481692, 1, 1, Vector2(0.60714287, 0.16), 0.041481692, 0.0, 1, 1, Vector2(0.64285713, 0.16), 0.0, 0.0, 1, 1, Vector2(0.6785714, 0.16), 0.0, 0.0, 1, 1, Vector2(0.71428573, 0.16), 0.0, 0.0, 1, 1, Vector2(0.75, 0.16), 0.0, 0.0, 1, 1, Vector2(0.78571427, 0.16), 0.0, 0.0, 1, 1, Vector2(0.8214286, 0.16), 0.0, 0.0, 1, 1, Vector2(0.85714287, 0.16), 0.0, 0.0, 1, 1, Vector2(0.89285713, 0.16), 0.0, 0.0, 1, 1, Vector2(0.9285714, 0.16), 0.0, 0.0, 1, 1, Vector2(0.96428573, 0.16), 0.0, 0.0, 1, 1, Vector2(1, 0.16), 0.0, 0.0, 1, 1]
+point_count = 29
+
+[sub_resource type="Curve" id="Curve_d1xhh"]
+_limits = [-0.01, 0.01, 0.0, 1.0]
+_data = [Vector2(0, 0), 0.0, 0.0, 1, 1, Vector2(0.035714287, 0), 0.0, 0.0, 1, 1, Vector2(0.071428575, 0), 0.0, 0.0, 1, 1, Vector2(0.10714286, 0), 0.0, 0.0, 1, 1, Vector2(0.14285715, 0), 0.0, 0.0, 1, 1, Vector2(0.17857143, 0), 0.0, 0.0, 1, 1, Vector2(0.21428572, 0), 0.0, 0.0, 1, 1, Vector2(0.25, 0), 0.0, 0.0, 1, 1, Vector2(0.2857143, 0), 0.0, 0.0, 1, 1, Vector2(0.32142857, 0), 0.0, 0.0, 1, 1, Vector2(0.35714287, 0), 0.0, 0.0, 1, 1, Vector2(0.39285713, 0), 0.0, 0.0, 1, 1, Vector2(0.42857143, 0), 0.0, 0.0, 1, 1, Vector2(0.4642857, 0), 0.0, 0.0, 1, 1, Vector2(0.5, 0), 0.0, 0.0, 1, 1, Vector2(0.53571427, 0), 0.0, 0.0, 1, 1, Vector2(0.5714286, 0), 0.0, 0.0, 1, 1, Vector2(0.60714287, 0), 0.0, 0.0, 1, 1, Vector2(0.64285713, 0), 0.0, 0.0, 1, 1, Vector2(0.6785714, 0), 0.0, 0.0, 1, 1, Vector2(0.71428573, 0), 0.0, 0.0, 1, 1, Vector2(0.75, 0), 0.0, 0.0, 1, 1, Vector2(0.78571427, 0), 0.0, 0.0, 1, 1, Vector2(0.8214286, 0), 0.0, 0.0, 1, 1, Vector2(0.85714287, 0), 0.0, 0.0, 1, 1, Vector2(0.89285713, 0), 0.0, 0.0, 1, 1, Vector2(0.9285714, 0), 0.0, 0.0, 1, 1, Vector2(0.96428573, 0), 0.0, 0.0, 1, 1, Vector2(1, 0), 0.0, 0.0, 1, 1]
+point_count = 29
+
+[sub_resource type="Resource" id="Resource_t8g7f"]
+script = ExtResource("1_ayxed")
+right = SubResource("Curve_d1xhh")
+forward = SubResource("Curve_yq81e")
+source_path = "res://samples/phase5/mixed/lunge.tres"
+source_revision = "fd55e338312164769fce6d77e314bdce4b92d46a0729c3c0b61a5c4e99afd3c0"
+track_path = NodePath("Root:Origin")
+clip_end = 1.0
+frames = 28
+
+[sub_resource type="Resource" id="Resource_bt2eh"]
+script = ExtResource("4_w4r5g")
+track_id = &"first_window"
+kind = &"window"
+start_frame = 5
+end_frame = 27
+
+[resource]
+script = ExtResource("3_3vmqk")
+behavior_id = &"pursuit"
+pose_profile = &"jump"
+animation_clip = &"Jump_Start"
+frame_count = 28
+tracks = Array[Resource]([SubResource("Resource_bt2eh")])
+launch_speed = 10.8
+motion_source = 2
+root_animation = ExtResource("2_vr8au")
+root_track = NodePath("Root:Origin")
+extracted_motion = SubResource("Resource_t8g7f")

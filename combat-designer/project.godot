@@ -18,8 +18,11 @@ run/main_scene.phase1="res://samples/phase1/launch.tscn"
 
 [combat_designer]
 
+authoring/extensions={"air_chase_target": "res://samples/phase5/air/air_chase_target.gd"}
+timing/free_start_at_step_end=false
 authoring/graph="res://samples/phase4/playable_graph.tres"
 authoring/character="res://samples/phase4/fighter.tres"
+authoring/characters=PackedStringArray("res://samples/phase5/air/fighter.tres", "res://samples/phase5/mixed/fighter.tres", "res://samples/phase4/charge/trainee.tres")
 authoring/test_scene="res://samples/phase3/authoring_lab.tscn"
 playtest/target_relative_locked_movement=false
 authoring/preview_adapter="res://samples/phase2/fighter_view.gd"

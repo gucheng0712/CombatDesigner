@@ -1,0 +1,38 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+
+[sub_resource type="Resource" id="edge"]
+script = ExtResource("region")
+region_id = &"second_cut_edge"
+offset = Vector3(0, 0.96, -1.05)
+radius = 0.62
+damage = 13
+attacker_freeze = 3
+target_freeze = 4
+knockback = Vector3(0, -2, 0)
+
+[sub_resource type="Resource" id="second_swing"]
+script = ExtResource("track")
+track_id = &"second_swing"
+kind = &"event"
+start_frame = 11
+end_frame = 12
+
+[sub_resource type="Resource" id="second_cut"]
+script = ExtResource("track")
+track_id = &"second_cut"
+kind = &"attack"
+start_frame = 11
+end_frame = 17
+regions = Array[Resource]([SubResource("edge")])
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"air_second"
+pose_profile = &"air_attack"
+frame_count = 43
+animation_clip = &"1H_Melee_Attack_Chop"
+tracks = Array[Resource]([SubResource("second_swing"), SubResource("second_cut")])

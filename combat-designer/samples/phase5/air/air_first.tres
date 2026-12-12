@@ -1,0 +1,53 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+
+[sub_resource type="Resource" id="edge"]
+script = ExtResource("region")
+region_id = &"first_cut_edge"
+offset = Vector3(0, 1.02, -1.05)
+radius = 0.62
+damage = 9
+attacker_freeze = 3
+target_freeze = 4
+knockback = Vector3(0, 5, 0)
+
+[sub_resource type="Resource" id="second_window"]
+script = ExtResource("track")
+track_id = &"second_window"
+kind = &"window"
+start_frame = 14
+end_frame = 36
+
+[sub_resource type="Resource" id="cancel_window"]
+script = ExtResource("track")
+track_id = &"cancel_window"
+kind = &"window"
+start_frame = 19
+end_frame = 36
+
+[sub_resource type="Resource" id="first_swing"]
+script = ExtResource("track")
+track_id = &"first_swing"
+kind = &"event"
+start_frame = 10
+end_frame = 11
+
+[sub_resource type="Resource" id="first_cut"]
+script = ExtResource("track")
+track_id = &"first_cut"
+kind = &"attack"
+start_frame = 10
+end_frame = 15
+regions = Array[Resource]([SubResource("edge")])
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"air_first"
+pose_profile = &"air_attack"
+frame_count = 39
+gravity_scale = 0.83
+animation_clip = &"1H_Melee_Attack_Slice_Horizontal"
+tracks = Array[Resource]([SubResource("second_window"), SubResource("cancel_window"), SubResource("first_swing"), SubResource("first_cut")])

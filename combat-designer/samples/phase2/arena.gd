@@ -43,11 +43,21 @@ var profile_rows: Array[Dictionary] = []
 var profile_trace: FileAccess
 var demo_log: Array[Dictionary] = []
 var pad_seen: bool = false
+var has_air_lab := ResourceLoader.exists("res://samples/phase5/air/air_lab.tscn")
 
 func _ready() -> void:
 	for param in OS.get_cmdline_user_args():
+		if get_parent() == get_tree().root and param == "--phase5-air" and not _is_air_lab() and not get_tree().has_meta(&"phase5_air_launched"):
+			get_tree().set_meta(&"phase5_air_launched", true)
+			set_physics_process(false)
+			set_process_input(false)
+			get_tree().change_scene_to_file.call_deferred("res://samples/phase5/air/air_lab.tscn")
+			return
 		if get_parent() == get_tree().root and param.begins_with("--phase2-check="):
 			var suites := {"fight":"res://tests/phase2/fight_check.tscn",
+					"air-combo":"res://tests/phase5/air/air_check.tscn",
+					"motion-lab":"res://samples/phase5/motion/motion_lab.tscn",
+					"pose-regions":"res://tests/phase5/poses/pose_suite.tscn",
 					"graph-routes":"res://tests/phase2/graph_routes.tscn",
 					"collision":"res://tests/phase2/collision_suite.tscn",
 					"devices":"res://tests/phase2/device_probe.tscn",
@@ -105,14 +115,31 @@ func _ready() -> void:
 			hover_marker = Art.ring(markers[id], 0.51, 0.025, hover_material, 0.003)
 			hover_marker.hide()
 		space.register_actor(id, body)
+		var config := _config_for(id) if fighter_config != null else null
+		if config != null and config.pose_rig != null:
+			space.bind_pose_rig(id, config.pose_rig)
 		if id == &"rival":
 			space.set_hurt_region(id, rival_torso)
-		if fighter_config != null:
-			if not world.add_graph_actor(id, _config_for(id), 100, 100):
+		if config != null:
+			if not world.add_graph_actor(id, config, 100, 100):
 				set_physics_process(false)
 				return
 		else:
 			world.add_actor(id, &"idle", 100, 100)
+		if id == &"rival" and rival_torso.reference_mode != 0:
+			var definitions: Array[CDBehaviorDef] = []
+			if config != null:
+				for node: CDBehaviorNode in config.graph.nodes:
+					definitions.append(node.definition)
+			var issues := space.validate_hurt_regions(id, definitions)
+			if not issues.is_empty():
+				set_physics_process(false)
+				set_process_input(false)
+				var message := Label.new()
+				message.text = "\n".join(issues)
+				add_child(message)
+				push_error(message.text)
+				return
 	hud.bind_windows(world, fighter_config.graph if fighter_config != null else null)
 	world.spatial_step = space.advance
 	world.impact_step = space.set_velocity
@@ -137,6 +164,9 @@ func _ready() -> void:
 
 func _config_for(_id: StringName) -> CDCharacterConfig:
 	return fighter_config
+
+func _is_air_lab() -> bool:
+	return false
 
 func _restart() -> void:
 	world.reset()
@@ -170,6 +200,9 @@ func _exit_tree() -> void:
 func _input(event:InputEvent) -> void:
 	if not is_node_ready(): return
 	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_F4 and has_air_lab:
+			get_tree().change_scene_to_file.call_deferred("res://samples/phase2/arena.tscn" if _is_air_lab() else "res://samples/phase5/air/air_lab.tscn")
+			return
 		if event.keycode == KEY_F6:
 			world.set_paused(not world.paused)
 			return
@@ -341,6 +374,8 @@ func _draw_hud(states:Dictionary) -> void:
 	var msg := ("步 %d    " % world.world_step if debug or world.paused else "")+feedback
 	if world.paused: msg += "    F2 实机输入" + ("开" if pause_input else "关")
 	hud.refresh(states,MODES[preset],pad_seen,devices.locked or not demo_dir.is_empty(),third,debug,recorder.active,world.paused,msg,mouse_on_rival,devices.target_relative_locked_movement)
+	if has_air_lab and not _is_air_lab():
+		hud.arena_label.text += "    F4 空战"
 
 func _write(path:String, data:Variant) -> void:
 	var file := FileAccess.open(path,FileAccess.WRITE)

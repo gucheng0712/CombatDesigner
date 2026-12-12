@@ -1,0 +1,8 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://samples/phase5/air/air_lab.gd" id="lab"]
+[ext_resource type="Resource" path="res://samples/phase5/mixed/fighter.tres" id="fighter"]
+
+[node name="MixedAirLab" type="Node3D"]
+script = ExtResource("lab")
+mixed_fighter = ExtResource("fighter")

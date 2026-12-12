@@ -1,0 +1,11 @@
+[gd_resource type="Animation" format=3]
+
+[resource]
+resource_name = "LiftStep"
+length = 1.0
+tracks/0/type = "position_3d"
+tracks/0/path = NodePath("Root:Origin")
+tracks/0/interp = 1
+tracks/0/loop_wrap = false
+tracks/0/enabled = true
+tracks/0/keys = PackedFloat32Array(0, 1, 0, 0, 0, 0.3, 1, 0, 0, -0.10, 0.6, 1, 0, 0, -0.16, 1, 1, 0, 0, -0.16)

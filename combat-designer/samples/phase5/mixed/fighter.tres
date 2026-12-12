@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CDCharacterConfig" format=3]
+
+[ext_resource type="Resource" path="res://samples/phase5/mixed/air_graph.tres" id="1_hj6t6"]
+[ext_resource type="Resource" path="res://samples/phase5/poses/knight_pose.tres" id="2_rsru6"]
+[ext_resource type="Script" path="res://addons/combat_designer/character_config.gd" id="3_00k0m"]
+
+[resource]
+script = ExtResource("3_00k0m")
+graph = ExtResource("1_hj6t6")
+initial_node = &"idle"
+hurt_node = &"hurt"
+death_node = &"dead"
+pose_rig = ExtResource("2_rsru6")
