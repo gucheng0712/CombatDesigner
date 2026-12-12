@@ -1,0 +1,125 @@
+{
+  "archive_sha256": "943011446F87677530EF5F10AC9D060AB715718A1E95CBCA4805ACAF5423EA6F",
+  "driver_sha256": "71054BAC042E23A08E11F0FB5CC4506B32261FB45CEDE15C3ED6415C9537CD0C",
+  "engine_sha256": "91B5F57233C7DDBF10AD2BB7A68179E689CC6BC83E9DC5F5AE6A4AB0E40A9BD1",
+  "host": "GD-SNG headless, 60 Hz, external input driver",
+  "pck_sha256": "5938A1721211E29F7F0368AC252FDCE80F2C8D8AFFAB3DF16500AA859727DC75",
+  "world_steps": 4450,
+  "pace_physics_ticks": 305,
+  "traces": {
+    "cancel": {
+      "same_all_steps": true,
+      "steps": 210
+    },
+    "deep_chain": {
+      "same_all_steps": true,
+      "steps": 250
+    },
+    "deep_delay": {
+      "same_all_steps": true,
+      "steps": 250
+    },
+    "delay_edge": {
+      "same_all_steps": true,
+      "steps": 210
+    },
+    "delayed": {
+      "same_all_steps": true,
+      "steps": 210
+    },
+    "direct_slam": {
+      "same_all_steps": true,
+      "steps": 210
+    },
+    "drop": {
+      "same_all_steps": true,
+      "steps": 210
+    },
+    "early_edge": {
+      "same_all_steps": true,
+      "steps": 210
+    },
+    "far": {
+      "same_all_steps": true,
+      "steps": 210
+    },
+    "first_step": {
+      "same_all_steps": true,
+      "steps": 210
+    },
+    "grounded": {
+      "same_all_steps": true,
+      "steps": 210
+    },
+    "guard": {
+      "same_all_steps": true,
+      "steps": 210
+    },
+    "height": {
+      "same_all_steps": true,
+      "steps": 210
+    },
+    "limit": {
+      "same_all_steps": true,
+      "steps": 380
+    },
+    "lost_lock": {
+      "same_all_steps": true,
+      "steps": 210
+    },
+    "normal": {
+      "same_all_steps": true,
+      "steps": 210
+    },
+    "step_delay": {
+      "same_all_steps": true,
+      "steps": 210
+    },
+    "step_slam": {
+      "same_all_steps": true,
+      "steps": 210
+    },
+    "step_third": {
+      "same_all_steps": true,
+      "steps": 210
+    },
+    "whiff": {
+      "same_all_steps": true,
+      "steps": 210
+    },
+    "pace-steps": {
+      "same_all_steps": true,
+      "steps": 305
+    }
+  },
+  "engine": "4.8-rc (custom_build)",
+  "checks": {
+    "same_summary": true,
+    "complete_routes": true,
+    "same_pace": true,
+    "same_archive": true,
+    "same_driver": true,
+    "cancel": true,
+    "deep_chain": true,
+    "deep_delay": true,
+    "delay_edge": true,
+    "delayed": true,
+    "direct_slam": true,
+    "drop": true,
+    "early_edge": true,
+    "far": true,
+    "first_step": true,
+    "grounded": true,
+    "guard": true,
+    "height": true,
+    "limit": true,
+    "lost_lock": true,
+    "normal": true,
+    "step_delay": true,
+    "step_slam": true,
+    "step_third": true,
+    "whiff": true,
+    "pace-steps": true
+  },
+  "passed": true
+}

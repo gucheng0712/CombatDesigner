@@ -1,0 +1,505 @@
+{
+	"cases": {
+		"mixed_56": {
+			"checks": {
+				"air_land": false,
+				"both_airborne_at_hit": true,
+				"bounded_height": true,
+				"control_restored": true,
+				"fixed_inputs": true,
+				"held_during_hit_stop": true,
+				"no_early_drop": false,
+				"no_spatial_faults": true,
+				"rise": false,
+				"three_hits": true,
+				"window_frame": true
+			},
+			"commits": [
+				[
+					4,
+					"launch"
+				],
+				[
+					26,
+					"chase"
+				],
+				[
+					38,
+					"first"
+				],
+				[
+					56,
+					"second"
+				]
+			],
+			"entry_step": 56,
+			"entry_y_m": 2.97347402572632,
+			"first_action_input_frame": 14,
+			"frozen_steps": 9,
+			"hit_steps": [
+				17,
+				49,
+				68
+			],
+			"hit_y_m": 3.17330813407898,
+			"hits": [
+				"lift",
+				"first_cut",
+				"second_cut"
+			],
+			"idle_step": 110,
+			"impact_vy_m_s": -0.742496728897095,
+			"landed_step": 103,
+			"passed": false,
+			"pause_drift_m": 0.0,
+			"peak_m": 3.19459962844849,
+			"pre_hit_drop_m": 0.0212914943695068,
+			"rise_m": 0.199834108352661,
+			"step_file": "mixed_56.json",
+			"target_hit_y_m": 3.51476740837097,
+			"target_peak_m": 3.51476740837097
+		},
+		"mixed_64": {
+			"checks": {
+				"air_land": true,
+				"both_airborne_at_hit": true,
+				"bounded_height": true,
+				"control_restored": true,
+				"fixed_inputs": true,
+				"held_during_hit_stop": true,
+				"no_early_drop": false,
+				"no_spatial_faults": true,
+				"rise": false,
+				"three_hits": true,
+				"window_frame": true
+			},
+			"commits": [
+				[
+					4,
+					"launch"
+				],
+				[
+					26,
+					"chase"
+				],
+				[
+					38,
+					"first"
+				],
+				[
+					64,
+					"second"
+				]
+			],
+			"entry_step": 64,
+			"entry_y_m": 3.2234411239624,
+			"first_action_input_frame": 22,
+			"frozen_steps": 9,
+			"hit_steps": [
+				17,
+				49,
+				76
+			],
+			"hit_y_m": 3.00274157524109,
+			"hits": [
+				"lift",
+				"first_cut",
+				"second_cut"
+			],
+			"idle_step": 125,
+			"impact_vy_m_s": -2.84516358375549,
+			"landed_step": 105,
+			"passed": false,
+			"pause_drift_m": 0.0,
+			"peak_m": 3.23951625823975,
+			"pre_hit_drop_m": 0.236774682998657,
+			"rise_m": -0.220699548721313,
+			"step_file": "mixed_64.json",
+			"target_hit_y_m": 3.3581006526947,
+			"target_peak_m": 3.51476740837097
+		},
+		"mixed_74": {
+			"checks": {
+				"air_land": true,
+				"both_airborne_at_hit": true,
+				"bounded_height": true,
+				"control_restored": true,
+				"fixed_inputs": true,
+				"held_during_hit_stop": true,
+				"no_early_drop": false,
+				"no_spatial_faults": true,
+				"rise": false,
+				"three_hits": true,
+				"window_frame": true
+			},
+			"commits": [
+				[
+					4,
+					"launch"
+				],
+				[
+					26,
+					"chase"
+				],
+				[
+					38,
+					"first"
+				],
+				[
+					74,
+					"second"
+				]
+			],
+			"entry_step": 74,
+			"entry_y_m": 3.14164996147156,
+			"first_action_input_frame": 32,
+			"frozen_steps": 9,
+			"hit_steps": [
+				17,
+				49,
+				86
+			],
+			"hit_y_m": 2.39528369903564,
+			"hits": [
+				"lift",
+				"first_cut",
+				"second_cut"
+			],
+			"idle_step": 127,
+			"impact_vy_m_s": -5.47349643707275,
+			"landed_step": 107,
+			"passed": false,
+			"pause_drift_m": 0.0,
+			"peak_m": 3.24489974975586,
+			"pre_hit_drop_m": 0.746366262435913,
+			"rise_m": -0.746366262435913,
+			"step_file": "mixed_74.json",
+			"target_hit_y_m": 2.6872673034668,
+			"target_peak_m": 3.51476740837097
+		},
+		"mixed_77": {
+			"checks": {
+				"air_land": true,
+				"both_airborne_at_hit": true,
+				"bounded_height": true,
+				"control_restored": true,
+				"fixed_inputs": true,
+				"held_during_hit_stop": true,
+				"no_early_drop": false,
+				"no_spatial_faults": true,
+				"rise": false,
+				"three_hits": true,
+				"window_frame": true
+			},
+			"commits": [
+				[
+					4,
+					"launch"
+				],
+				[
+					26,
+					"chase"
+				],
+				[
+					38,
+					"first"
+				],
+				[
+					77,
+					"second"
+				]
+			],
+			"entry_step": 77,
+			"entry_y_m": 3.03169178962708,
+			"first_action_input_frame": 35,
+			"frozen_steps": 9,
+			"hit_steps": [
+				17,
+				49,
+				89
+			],
+			"hit_y_m": 2.12762594223022,
+			"hits": [
+				"lift",
+				"first_cut",
+				"second_cut"
+			],
+			"idle_step": 127,
+			"impact_vy_m_s": -6.26199626922607,
+			"landed_step": 107,
+			"passed": false,
+			"pause_drift_m": 0.0,
+			"peak_m": 3.24489974975586,
+			"pre_hit_drop_m": 0.904065847396851,
+			"rise_m": -0.904065847396851,
+			"step_file": "mixed_77.json",
+			"target_hit_y_m": 2.38310074806213,
+			"target_peak_m": 3.51476740837097
+		},
+		"standard_56": {
+			"checks": {
+				"air_land": false,
+				"both_airborne_at_hit": true,
+				"bounded_height": true,
+				"control_restored": true,
+				"fixed_inputs": true,
+				"held_during_hit_stop": true,
+				"no_early_drop": false,
+				"no_spatial_faults": true,
+				"rise": false,
+				"three_hits": true,
+				"window_frame": true
+			},
+			"commits": [
+				[
+					4,
+					"launch"
+				],
+				[
+					26,
+					"chase"
+				],
+				[
+					38,
+					"first"
+				],
+				[
+					56,
+					"second"
+				]
+			],
+			"entry_step": 56,
+			"entry_y_m": 2.97354364395142,
+			"first_action_input_frame": 14,
+			"frozen_steps": 9,
+			"hit_steps": [
+				17,
+				49,
+				68
+			],
+			"hit_y_m": 3.17337775230408,
+			"hits": [
+				"lift",
+				"first_cut",
+				"second_cut"
+			],
+			"idle_step": 110,
+			"impact_vy_m_s": -0.742496728897095,
+			"landed_step": 103,
+			"passed": false,
+			"pause_drift_m": 0.0,
+			"peak_m": 3.19466924667358,
+			"pre_hit_drop_m": 0.0212914943695068,
+			"rise_m": 0.199834108352661,
+			"step_file": "standard_56.json",
+			"target_hit_y_m": 3.51476740837097,
+			"target_peak_m": 3.51476740837097
+		},
+		"standard_64": {
+			"checks": {
+				"air_land": true,
+				"both_airborne_at_hit": true,
+				"bounded_height": true,
+				"control_restored": true,
+				"fixed_inputs": true,
+				"held_during_hit_stop": true,
+				"no_early_drop": false,
+				"no_spatial_faults": true,
+				"rise": false,
+				"three_hits": true,
+				"window_frame": true
+			},
+			"commits": [
+				[
+					4,
+					"launch"
+				],
+				[
+					26,
+					"chase"
+				],
+				[
+					38,
+					"first"
+				],
+				[
+					64,
+					"second"
+				]
+			],
+			"entry_step": 64,
+			"entry_y_m": 3.2235107421875,
+			"first_action_input_frame": 22,
+			"frozen_steps": 9,
+			"hit_steps": [
+				17,
+				49,
+				76
+			],
+			"hit_y_m": 3.00281119346619,
+			"hits": [
+				"lift",
+				"first_cut",
+				"second_cut"
+			],
+			"idle_step": 125,
+			"impact_vy_m_s": -2.84516358375549,
+			"landed_step": 105,
+			"passed": false,
+			"pause_drift_m": 0.0,
+			"peak_m": 3.23958587646484,
+			"pre_hit_drop_m": 0.236774682998657,
+			"rise_m": -0.220699548721313,
+			"step_file": "standard_64.json",
+			"target_hit_y_m": 3.3581006526947,
+			"target_peak_m": 3.51476740837097
+		},
+		"standard_74": {
+			"checks": {
+				"air_land": true,
+				"both_airborne_at_hit": true,
+				"bounded_height": true,
+				"control_restored": true,
+				"fixed_inputs": true,
+				"held_during_hit_stop": true,
+				"no_early_drop": false,
+				"no_spatial_faults": true,
+				"rise": false,
+				"three_hits": true,
+				"window_frame": true
+			},
+			"commits": [
+				[
+					4,
+					"launch"
+				],
+				[
+					26,
+					"chase"
+				],
+				[
+					38,
+					"first"
+				],
+				[
+					74,
+					"second"
+				]
+			],
+			"entry_step": 74,
+			"entry_y_m": 3.14171957969666,
+			"first_action_input_frame": 32,
+			"frozen_steps": 9,
+			"hit_steps": [
+				17,
+				49,
+				86
+			],
+			"hit_y_m": 2.39535331726074,
+			"hits": [
+				"lift",
+				"first_cut",
+				"second_cut"
+			],
+			"idle_step": 127,
+			"impact_vy_m_s": -5.47349643707275,
+			"landed_step": 107,
+			"passed": false,
+			"pause_drift_m": 0.0,
+			"peak_m": 3.24496936798096,
+			"pre_hit_drop_m": 0.746366262435913,
+			"rise_m": -0.746366262435913,
+			"step_file": "standard_74.json",
+			"target_hit_y_m": 2.6872673034668,
+			"target_peak_m": 3.51476740837097
+		},
+		"standard_77": {
+			"checks": {
+				"air_land": true,
+				"both_airborne_at_hit": true,
+				"bounded_height": true,
+				"control_restored": true,
+				"fixed_inputs": true,
+				"held_during_hit_stop": true,
+				"no_early_drop": false,
+				"no_spatial_faults": true,
+				"rise": false,
+				"three_hits": true,
+				"window_frame": true
+			},
+			"commits": [
+				[
+					4,
+					"launch"
+				],
+				[
+					26,
+					"chase"
+				],
+				[
+					38,
+					"first"
+				],
+				[
+					77,
+					"second"
+				]
+			],
+			"entry_step": 77,
+			"entry_y_m": 3.03176140785217,
+			"first_action_input_frame": 35,
+			"frozen_steps": 9,
+			"hit_steps": [
+				17,
+				49,
+				89
+			],
+			"hit_y_m": 2.12769556045532,
+			"hits": [
+				"lift",
+				"first_cut",
+				"second_cut"
+			],
+			"idle_step": 127,
+			"impact_vy_m_s": -6.26199626922607,
+			"landed_step": 107,
+			"passed": false,
+			"pause_drift_m": 0.0,
+			"peak_m": 3.24496936798096,
+			"pre_hit_drop_m": 0.904065847396851,
+			"rise_m": -0.904065847396851,
+			"step_file": "standard_77.json",
+			"target_hit_y_m": 2.38310074806213,
+			"target_peak_m": 3.51476740837097
+		}
+	},
+	"engine": "4.8-rc (custom_build)",
+	"failures": [
+		"standard_56: rise",
+		"standard_56: no_early_drop",
+		"standard_56: air_land",
+		"standard_64: rise",
+		"standard_64: no_early_drop",
+		"standard_74: rise",
+		"standard_74: no_early_drop",
+		"standard_77: rise",
+		"standard_77: no_early_drop",
+		"mixed_56: rise",
+		"mixed_56: no_early_drop",
+		"mixed_56: air_land",
+		"mixed_64: rise",
+		"mixed_64: no_early_drop",
+		"mixed_74: rise",
+		"mixed_74: no_early_drop",
+		"mixed_77: rise",
+		"mixed_77: no_early_drop"
+	],
+	"passed": false,
+	"source": "Air lab, fixed 60 Hz, generated keyboard and mouse events, measured body positions",
+	"steps_per_route": 165,
+	"thresholds_m": {
+		"max_height": 5.0,
+		"max_pre_hit_drop": 0.02,
+		"min_rise": 0.2
+	}
+}

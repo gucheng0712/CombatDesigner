@@ -1,0 +1,3052 @@
+[
+	{
+		"button": "T",
+		"expected": 0,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 1,
+		"speed_label": "演武庭",
+		"step": 0
+	},
+	{
+		"button": "",
+		"expected": 1,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 2,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 1
+	},
+	{
+		"button": "Q",
+		"expected": 1,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 3,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 1
+	},
+	{
+		"button": "",
+		"expected": 2,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 4,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 2
+	},
+	{
+		"button": "",
+		"expected": 2,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 5,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 2
+	},
+	{
+		"button": "",
+		"expected": 3,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 6,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 3
+	},
+	{
+		"button": "LMB",
+		"expected": 3,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 7,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 3
+	},
+	{
+		"button": "",
+		"expected": 4,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 8,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 4
+	},
+	{
+		"button": "",
+		"expected": 4,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 9,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 4
+	},
+	{
+		"button": "",
+		"expected": 5,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 10,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 5
+	},
+	{
+		"button": "",
+		"expected": 5,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 11,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 5
+	},
+	{
+		"button": "",
+		"expected": 6,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 12,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 6
+	},
+	{
+		"button": "",
+		"expected": 6,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 13,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 6
+	},
+	{
+		"button": "",
+		"expected": 7,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 14,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 7
+	},
+	{
+		"button": "",
+		"expected": 7,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 15,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 7
+	},
+	{
+		"button": "",
+		"expected": 8,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 16,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 8
+	},
+	{
+		"button": "",
+		"expected": 8,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 17,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 8
+	},
+	{
+		"button": "",
+		"expected": 9,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 18,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 9
+	},
+	{
+		"button": "",
+		"expected": 9,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 19,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 9
+	},
+	{
+		"button": "",
+		"expected": 10,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 20,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 10
+	},
+	{
+		"button": "",
+		"expected": 10,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 21,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 10
+	},
+	{
+		"button": "",
+		"expected": 11,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 22,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 11
+	},
+	{
+		"button": "",
+		"expected": 11,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 23,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 11
+	},
+	{
+		"button": "",
+		"expected": 12,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 24,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 12
+	},
+	{
+		"button": "",
+		"expected": 12,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 25,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 12
+	},
+	{
+		"button": "",
+		"expected": 13,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 26,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 13
+	},
+	{
+		"button": "",
+		"expected": 13,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 27,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 13
+	},
+	{
+		"button": "",
+		"expected": 14,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 28,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 14
+	},
+	{
+		"button": "",
+		"expected": 14,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 29,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 14
+	},
+	{
+		"button": "",
+		"expected": 15,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 30,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 15
+	},
+	{
+		"button": "",
+		"expected": 15,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 31,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 15
+	},
+	{
+		"button": "",
+		"expected": 16,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 32,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 16
+	},
+	{
+		"button": "",
+		"expected": 16,
+		"hits": "",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 33,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 16
+	},
+	{
+		"button": "",
+		"expected": 17,
+		"hits": "01  连击",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 34,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 17
+	},
+	{
+		"button": "",
+		"expected": 17,
+		"hits": "01  连击",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 35,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 17
+	},
+	{
+		"button": "",
+		"expected": 18,
+		"hits": "01  连击",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 36,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 18
+	},
+	{
+		"button": "",
+		"expected": 18,
+		"hits": "01  连击",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 37,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 18
+	},
+	{
+		"button": "",
+		"expected": 19,
+		"hits": "01  连击",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 38,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 19
+	},
+	{
+		"button": "",
+		"expected": 19,
+		"hits": "01  连击",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 39,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 19
+	},
+	{
+		"button": "",
+		"expected": 20,
+		"hits": "01  连击",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 40,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 20
+	},
+	{
+		"button": "",
+		"expected": 20,
+		"hits": "01  连击",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 41,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 20
+	},
+	{
+		"button": "",
+		"expected": 21,
+		"hits": "01  连击",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 42,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 21
+	},
+	{
+		"button": "",
+		"expected": 21,
+		"hits": "01  连击",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 43,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 21
+	},
+	{
+		"button": "",
+		"expected": 22,
+		"hits": "01  连击",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 44,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 22
+	},
+	{
+		"button": "",
+		"expected": 22,
+		"hits": "01  连击",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 45,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 22
+	},
+	{
+		"button": "",
+		"expected": 23,
+		"hits": "01  连击",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 46,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 23
+	},
+	{
+		"button": "",
+		"expected": 23,
+		"hits": "01  连击",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 47,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 23
+	},
+	{
+		"button": "",
+		"expected": 24,
+		"hits": "01  连击",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 48,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 24
+	},
+	{
+		"button": "",
+		"expected": 24,
+		"hits": "01  连击",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 49,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 24
+	},
+	{
+		"button": "",
+		"expected": 25,
+		"hits": "01  连击",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 50,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 25
+	},
+	{
+		"button": "E",
+		"expected": 25,
+		"hits": "01  连击",
+		"node": "launcher",
+		"paused": false,
+		"physics_tick": 51,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 25
+	},
+	{
+		"button": "",
+		"expected": 26,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 52,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 26
+	},
+	{
+		"button": "",
+		"expected": 26,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 53,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 26
+	},
+	{
+		"button": "",
+		"expected": 27,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 54,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 27
+	},
+	{
+		"button": "",
+		"expected": 27,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 55,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 27
+	},
+	{
+		"button": "",
+		"expected": 28,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 56,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 28
+	},
+	{
+		"button": "",
+		"expected": 28,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 57,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 28
+	},
+	{
+		"button": "",
+		"expected": 29,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 58,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 29
+	},
+	{
+		"button": "",
+		"expected": 29,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 59,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 29
+	},
+	{
+		"button": "",
+		"expected": 30,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 60,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 30
+	},
+	{
+		"button": "",
+		"expected": 30,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 61,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 30
+	},
+	{
+		"button": "",
+		"expected": 31,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 62,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 31
+	},
+	{
+		"button": "",
+		"expected": 31,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 63,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 31
+	},
+	{
+		"button": "",
+		"expected": 32,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 64,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 32
+	},
+	{
+		"button": "",
+		"expected": 32,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 65,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 32
+	},
+	{
+		"button": "",
+		"expected": 33,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 66,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 33
+	},
+	{
+		"button": "",
+		"expected": 33,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 67,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 33
+	},
+	{
+		"button": "",
+		"expected": 34,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 68,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 34
+	},
+	{
+		"button": "",
+		"expected": 34,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 69,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 34
+	},
+	{
+		"button": "",
+		"expected": 35,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 70,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 35
+	},
+	{
+		"button": "",
+		"expected": 35,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 71,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 35
+	},
+	{
+		"button": "",
+		"expected": 36,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 72,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 36
+	},
+	{
+		"button": "",
+		"expected": 36,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 73,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 36
+	},
+	{
+		"button": "",
+		"expected": 37,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 74,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 37
+	},
+	{
+		"button": "LMB",
+		"expected": 37,
+		"hits": "01  连击",
+		"node": "pursuit",
+		"paused": false,
+		"physics_tick": 75,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 37
+	},
+	{
+		"button": "",
+		"expected": 38,
+		"hits": "01  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 76,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 38
+	},
+	{
+		"button": "",
+		"expected": 38,
+		"hits": "01  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 77,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 38
+	},
+	{
+		"button": "",
+		"expected": 39,
+		"hits": "01  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 78,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 39
+	},
+	{
+		"button": "",
+		"expected": 39,
+		"hits": "01  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 79,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 39
+	},
+	{
+		"button": "",
+		"expected": 40,
+		"hits": "01  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 80,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 40
+	},
+	{
+		"button": "",
+		"expected": 40,
+		"hits": "01  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 81,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 40
+	},
+	{
+		"button": "",
+		"expected": 41,
+		"hits": "01  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 82,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 41
+	},
+	{
+		"button": "",
+		"expected": 41,
+		"hits": "01  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 83,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 41
+	},
+	{
+		"button": "",
+		"expected": 42,
+		"hits": "01  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 84,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 42
+	},
+	{
+		"button": "",
+		"expected": 42,
+		"hits": "01  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 85,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 42
+	},
+	{
+		"button": "",
+		"expected": 43,
+		"hits": "01  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 86,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 43
+	},
+	{
+		"button": "",
+		"expected": 43,
+		"hits": "01  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 87,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 43
+	},
+	{
+		"button": "",
+		"expected": 44,
+		"hits": "01  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 88,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 44
+	},
+	{
+		"button": "",
+		"expected": 44,
+		"hits": "01  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 89,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 44
+	},
+	{
+		"button": "",
+		"expected": 45,
+		"hits": "01  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 90,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 45
+	},
+	{
+		"button": "",
+		"expected": 45,
+		"hits": "01  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 91,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 45
+	},
+	{
+		"button": "",
+		"expected": 46,
+		"hits": "01  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 92,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 46
+	},
+	{
+		"button": "",
+		"expected": 46,
+		"hits": "01  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 93,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 46
+	},
+	{
+		"button": "",
+		"expected": 47,
+		"hits": "01  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 94,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 47
+	},
+	{
+		"button": "",
+		"expected": 47,
+		"hits": "01  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 95,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 47
+	},
+	{
+		"button": "",
+		"expected": 48,
+		"hits": "02  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 96,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 48
+	},
+	{
+		"button": "",
+		"expected": 48,
+		"hits": "02  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 97,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 48
+	},
+	{
+		"button": "",
+		"expected": 49,
+		"hits": "02  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 98,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 49
+	},
+	{
+		"button": "",
+		"expected": 49,
+		"hits": "02  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 99,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 49
+	},
+	{
+		"button": "",
+		"expected": 50,
+		"hits": "02  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 100,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 50
+	},
+	{
+		"button": "",
+		"expected": 50,
+		"hits": "02  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 101,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 50
+	},
+	{
+		"button": "",
+		"expected": 51,
+		"hits": "02  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 102,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 51
+	},
+	{
+		"button": "",
+		"expected": 51,
+		"hits": "02  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 103,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 51
+	},
+	{
+		"button": "",
+		"expected": 52,
+		"hits": "02  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 104,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 52
+	},
+	{
+		"button": "",
+		"expected": 52,
+		"hits": "02  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 105,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 52
+	},
+	{
+		"button": "",
+		"expected": 53,
+		"hits": "02  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 106,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 53
+	},
+	{
+		"button": "",
+		"expected": 53,
+		"hits": "02  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 107,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 53
+	},
+	{
+		"button": "",
+		"expected": 54,
+		"hits": "02  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 108,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 54
+	},
+	{
+		"button": "",
+		"expected": 54,
+		"hits": "02  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 109,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 54
+	},
+	{
+		"button": "",
+		"expected": 55,
+		"hits": "02  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 110,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 55
+	},
+	{
+		"button": "",
+		"expected": 55,
+		"hits": "02  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 111,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 55
+	},
+	{
+		"button": "",
+		"expected": 56,
+		"hits": "02  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 112,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 56
+	},
+	{
+		"button": "",
+		"expected": 56,
+		"hits": "02  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 113,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 56
+	},
+	{
+		"button": "",
+		"expected": 57,
+		"hits": "02  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 114,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 57
+	},
+	{
+		"button": "LMB",
+		"expected": 57,
+		"hits": "02  连击",
+		"node": "air_first",
+		"paused": false,
+		"physics_tick": 115,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 57
+	},
+	{
+		"button": "LMB",
+		"expected": 58,
+		"hits": "02  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 116,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 58
+	},
+	{
+		"button": "",
+		"expected": 58,
+		"hits": "02  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 117,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 58
+	},
+	{
+		"button": "",
+		"expected": 59,
+		"hits": "02  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 118,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 59
+	},
+	{
+		"button": "",
+		"expected": 59,
+		"hits": "02  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 119,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 59
+	},
+	{
+		"button": "",
+		"expected": 60,
+		"hits": "02  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 120,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 60
+	},
+	{
+		"button": "",
+		"expected": 60,
+		"hits": "02  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 121,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 60
+	},
+	{
+		"button": "",
+		"expected": 61,
+		"hits": "02  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 122,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 61
+	},
+	{
+		"button": "",
+		"expected": 61,
+		"hits": "02  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 123,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 61
+	},
+	{
+		"button": "",
+		"expected": 62,
+		"hits": "02  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 124,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 62
+	},
+	{
+		"button": "",
+		"expected": 62,
+		"hits": "02  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 125,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 62
+	},
+	{
+		"button": "",
+		"expected": 63,
+		"hits": "02  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 126,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 63
+	},
+	{
+		"button": "",
+		"expected": 63,
+		"hits": "02  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 127,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 63
+	},
+	{
+		"button": "",
+		"expected": 64,
+		"hits": "02  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 128,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 64
+	},
+	{
+		"button": "",
+		"expected": 64,
+		"hits": "02  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 129,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 64
+	},
+	{
+		"button": "",
+		"expected": 65,
+		"hits": "02  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 130,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 65
+	},
+	{
+		"button": "",
+		"expected": 65,
+		"hits": "02  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 131,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 65
+	},
+	{
+		"button": "",
+		"expected": 66,
+		"hits": "02  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 132,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 66
+	},
+	{
+		"button": "",
+		"expected": 66,
+		"hits": "02  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 133,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 66
+	},
+	{
+		"button": "",
+		"expected": 67,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 134,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 67
+	},
+	{
+		"button": "",
+		"expected": 67,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 135,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 67
+	},
+	{
+		"button": "",
+		"expected": 68,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 136,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 68
+	},
+	{
+		"button": "",
+		"expected": 68,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 137,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 68
+	},
+	{
+		"button": "",
+		"expected": 69,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 138,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 69
+	},
+	{
+		"button": "",
+		"expected": 69,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 139,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 69
+	},
+	{
+		"button": "",
+		"expected": 70,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 140,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 70
+	},
+	{
+		"button": "",
+		"expected": 70,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 141,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 70
+	},
+	{
+		"button": "",
+		"expected": 71,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 142,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 71
+	},
+	{
+		"button": "",
+		"expected": 71,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 143,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 71
+	},
+	{
+		"button": "",
+		"expected": 72,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 144,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 72
+	},
+	{
+		"button": "",
+		"expected": 72,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 145,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 72
+	},
+	{
+		"button": "",
+		"expected": 73,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 146,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 73
+	},
+	{
+		"button": "",
+		"expected": 73,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 147,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 73
+	},
+	{
+		"button": "",
+		"expected": 74,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 148,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 74
+	},
+	{
+		"button": "",
+		"expected": 74,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 149,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 74
+	},
+	{
+		"button": "",
+		"expected": 75,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 150,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 75
+	},
+	{
+		"button": "",
+		"expected": 75,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 151,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 75
+	},
+	{
+		"button": "",
+		"expected": 76,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 152,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 76
+	},
+	{
+		"button": "",
+		"expected": 76,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 153,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 76
+	},
+	{
+		"button": "",
+		"expected": 77,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 154,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 77
+	},
+	{
+		"button": "LMB",
+		"expected": 77,
+		"hits": "03  连击",
+		"node": "air_second",
+		"paused": false,
+		"physics_tick": 155,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 77
+	},
+	{
+		"button": "",
+		"expected": 78,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 156,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 78
+	},
+	{
+		"button": "",
+		"expected": 78,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 157,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 78
+	},
+	{
+		"button": "",
+		"expected": 79,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 158,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 79
+	},
+	{
+		"button": "",
+		"expected": 79,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 159,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 79
+	},
+	{
+		"button": "",
+		"expected": 80,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 160,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 80
+	},
+	{
+		"button": "",
+		"expected": 80,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 161,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 80
+	},
+	{
+		"button": "",
+		"expected": 81,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 162,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 81
+	},
+	{
+		"button": "",
+		"expected": 81,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 163,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 81
+	},
+	{
+		"button": "",
+		"expected": 82,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 164,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 82
+	},
+	{
+		"button": "",
+		"expected": 82,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 165,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 82
+	},
+	{
+		"button": "",
+		"expected": 83,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 166,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 83
+	},
+	{
+		"button": "",
+		"expected": 83,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 167,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 83
+	},
+	{
+		"button": "",
+		"expected": 84,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 168,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 84
+	},
+	{
+		"button": "",
+		"expected": 84,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 169,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 84
+	},
+	{
+		"button": "",
+		"expected": 85,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 170,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 85
+	},
+	{
+		"button": "",
+		"expected": 85,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 171,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 85
+	},
+	{
+		"button": "",
+		"expected": 86,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 172,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 86
+	},
+	{
+		"button": "",
+		"expected": 86,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 173,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 86
+	},
+	{
+		"button": "",
+		"expected": 87,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 174,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 87
+	},
+	{
+		"button": "",
+		"expected": 87,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 175,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 87
+	},
+	{
+		"button": "",
+		"expected": 88,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 176,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 88
+	},
+	{
+		"button": "",
+		"expected": 88,
+		"hits": "03  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 177,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 88
+	},
+	{
+		"button": "",
+		"expected": 89,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 178,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 89
+	},
+	{
+		"button": "F6",
+		"expected": 89,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": true,
+		"physics_tick": 179,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 89
+	},
+	{
+		"button": "",
+		"expected": 89,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": true,
+		"physics_tick": 180,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 89
+	},
+	{
+		"button": "F7",
+		"expected": 90,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": true,
+		"physics_tick": 181,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 90
+	},
+	{
+		"button": "",
+		"expected": 90,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": true,
+		"physics_tick": 182,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 90
+	},
+	{
+		"button": "",
+		"expected": 90,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": true,
+		"physics_tick": 183,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 90
+	},
+	{
+		"button": "F6",
+		"expected": 90,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 184,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 90
+	},
+	{
+		"button": "",
+		"expected": 91,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 185,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 91
+	},
+	{
+		"button": "",
+		"expected": 91,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 186,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 91
+	},
+	{
+		"button": "",
+		"expected": 92,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 187,
+		"speed_label": "自由空战  ·  半速    /    待机",
+		"step": 92
+	},
+	{
+		"button": "T",
+		"expected": 93,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 188,
+		"speed_label": "自由空战    /    待机",
+		"step": 93
+	},
+	{
+		"button": "",
+		"expected": 94,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 189,
+		"speed_label": "自由空战    /    待机",
+		"step": 94
+	},
+	{
+		"button": "",
+		"expected": 95,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 190,
+		"speed_label": "自由空战    /    待机",
+		"step": 95
+	},
+	{
+		"button": "",
+		"expected": 96,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 191,
+		"speed_label": "自由空战    /    待机",
+		"step": 96
+	},
+	{
+		"button": "",
+		"expected": 97,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 192,
+		"speed_label": "自由空战    /    待机",
+		"step": 97
+	},
+	{
+		"button": "",
+		"expected": 98,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 193,
+		"speed_label": "自由空战    /    待机",
+		"step": 98
+	},
+	{
+		"button": "",
+		"expected": 99,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 194,
+		"speed_label": "自由空战    /    待机",
+		"step": 99
+	},
+	{
+		"button": "",
+		"expected": 100,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 195,
+		"speed_label": "自由空战    /    待机",
+		"step": 100
+	},
+	{
+		"button": "",
+		"expected": 101,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 196,
+		"speed_label": "自由空战    /    待机",
+		"step": 101
+	},
+	{
+		"button": "",
+		"expected": 102,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 197,
+		"speed_label": "自由空战    /    待机",
+		"step": 102
+	},
+	{
+		"button": "",
+		"expected": 103,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 198,
+		"speed_label": "自由空战    /    待机",
+		"step": 103
+	},
+	{
+		"button": "",
+		"expected": 104,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 199,
+		"speed_label": "自由空战    /    待机",
+		"step": 104
+	},
+	{
+		"button": "",
+		"expected": 105,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 200,
+		"speed_label": "自由空战    /    待机",
+		"step": 105
+	},
+	{
+		"button": "",
+		"expected": 106,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 201,
+		"speed_label": "自由空战    /    待机",
+		"step": 106
+	},
+	{
+		"button": "",
+		"expected": 107,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 202,
+		"speed_label": "自由空战    /    待机",
+		"step": 107
+	},
+	{
+		"button": "",
+		"expected": 108,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 203,
+		"speed_label": "自由空战    /    待机",
+		"step": 108
+	},
+	{
+		"button": "",
+		"expected": 109,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 204,
+		"speed_label": "自由空战    /    待机",
+		"step": 109
+	},
+	{
+		"button": "",
+		"expected": 110,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 205,
+		"speed_label": "自由空战    /    待机",
+		"step": 110
+	},
+	{
+		"button": "",
+		"expected": 111,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 206,
+		"speed_label": "自由空战    /    待机",
+		"step": 111
+	},
+	{
+		"button": "",
+		"expected": 112,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 207,
+		"speed_label": "自由空战    /    待机",
+		"step": 112
+	},
+	{
+		"button": "",
+		"expected": 113,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 208,
+		"speed_label": "自由空战    /    待机",
+		"step": 113
+	},
+	{
+		"button": "",
+		"expected": 114,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 209,
+		"speed_label": "自由空战    /    待机",
+		"step": 114
+	},
+	{
+		"button": "",
+		"expected": 115,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 210,
+		"speed_label": "自由空战    /    待机",
+		"step": 115
+	},
+	{
+		"button": "",
+		"expected": 116,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 211,
+		"speed_label": "自由空战    /    待机",
+		"step": 116
+	},
+	{
+		"button": "",
+		"expected": 117,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 212,
+		"speed_label": "自由空战    /    待机",
+		"step": 117
+	},
+	{
+		"button": "",
+		"expected": 118,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 213,
+		"speed_label": "自由空战    /    待机",
+		"step": 118
+	},
+	{
+		"button": "",
+		"expected": 119,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 214,
+		"speed_label": "自由空战    /    待机",
+		"step": 119
+	},
+	{
+		"button": "",
+		"expected": 120,
+		"hits": "04  连击",
+		"node": "air_third",
+		"paused": false,
+		"physics_tick": 215,
+		"speed_label": "自由空战    /    待机",
+		"step": 120
+	},
+	{
+		"button": "",
+		"expected": 121,
+		"hits": "04  连击",
+		"node": "fall",
+		"paused": false,
+		"physics_tick": 216,
+		"speed_label": "自由空战    /    待机",
+		"step": 121
+	},
+	{
+		"button": "",
+		"expected": 122,
+		"hits": "04  连击",
+		"node": "fall",
+		"paused": false,
+		"physics_tick": 217,
+		"speed_label": "自由空战    /    待机",
+		"step": 122
+	},
+	{
+		"button": "",
+		"expected": 123,
+		"hits": "04  连击",
+		"node": "fall",
+		"paused": false,
+		"physics_tick": 218,
+		"speed_label": "自由空战    /    待机",
+		"step": 123
+	},
+	{
+		"button": "",
+		"expected": 124,
+		"hits": "04  连击",
+		"node": "fall",
+		"paused": false,
+		"physics_tick": 219,
+		"speed_label": "自由空战    /    待机",
+		"step": 124
+	},
+	{
+		"button": "",
+		"expected": 125,
+		"hits": "04  连击",
+		"node": "fall",
+		"paused": false,
+		"physics_tick": 220,
+		"speed_label": "自由空战    /    待机",
+		"step": 125
+	},
+	{
+		"button": "",
+		"expected": 126,
+		"hits": "04  连击",
+		"node": "fall",
+		"paused": false,
+		"physics_tick": 221,
+		"speed_label": "自由空战    /    待机",
+		"step": 126
+	},
+	{
+		"button": "",
+		"expected": 127,
+		"hits": "04  连击",
+		"node": "land",
+		"paused": false,
+		"physics_tick": 222,
+		"speed_label": "自由空战    /    待机",
+		"step": 127
+	},
+	{
+		"button": "",
+		"expected": 128,
+		"hits": "04  连击",
+		"node": "land",
+		"paused": false,
+		"physics_tick": 223,
+		"speed_label": "自由空战    /    待机",
+		"step": 128
+	},
+	{
+		"button": "",
+		"expected": 129,
+		"hits": "04  连击",
+		"node": "land",
+		"paused": false,
+		"physics_tick": 224,
+		"speed_label": "自由空战    /    待机",
+		"step": 129
+	},
+	{
+		"button": "",
+		"expected": 130,
+		"hits": "04  连击",
+		"node": "land",
+		"paused": false,
+		"physics_tick": 225,
+		"speed_label": "自由空战    /    待机",
+		"step": 130
+	},
+	{
+		"button": "",
+		"expected": 131,
+		"hits": "04  连击",
+		"node": "land",
+		"paused": false,
+		"physics_tick": 226,
+		"speed_label": "自由空战    /    待机",
+		"step": 131
+	},
+	{
+		"button": "",
+		"expected": 132,
+		"hits": "04  连击",
+		"node": "land",
+		"paused": false,
+		"physics_tick": 227,
+		"speed_label": "自由空战    /    待机",
+		"step": 132
+	},
+	{
+		"button": "",
+		"expected": 133,
+		"hits": "04  连击",
+		"node": "land",
+		"paused": false,
+		"physics_tick": 228,
+		"speed_label": "自由空战    /    待机",
+		"step": 133
+	},
+	{
+		"button": "",
+		"expected": 134,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 229,
+		"speed_label": "自由空战    /    待机",
+		"step": 134
+	},
+	{
+		"button": "",
+		"expected": 135,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 230,
+		"speed_label": "自由空战    /    待机",
+		"step": 135
+	},
+	{
+		"button": "",
+		"expected": 136,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 231,
+		"speed_label": "自由空战    /    待机",
+		"step": 136
+	},
+	{
+		"button": "",
+		"expected": 137,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 232,
+		"speed_label": "自由空战    /    待机",
+		"step": 137
+	},
+	{
+		"button": "",
+		"expected": 138,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 233,
+		"speed_label": "自由空战    /    待机",
+		"step": 138
+	},
+	{
+		"button": "",
+		"expected": 139,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 234,
+		"speed_label": "自由空战    /    待机",
+		"step": 139
+	},
+	{
+		"button": "",
+		"expected": 140,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 235,
+		"speed_label": "自由空战    /    待机",
+		"step": 140
+	},
+	{
+		"button": "",
+		"expected": 141,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 236,
+		"speed_label": "自由空战    /    待机",
+		"step": 141
+	},
+	{
+		"button": "",
+		"expected": 142,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 237,
+		"speed_label": "自由空战    /    待机",
+		"step": 142
+	},
+	{
+		"button": "",
+		"expected": 143,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 238,
+		"speed_label": "自由空战    /    待机",
+		"step": 143
+	},
+	{
+		"button": "",
+		"expected": 144,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 239,
+		"speed_label": "自由空战    /    待机",
+		"step": 144
+	},
+	{
+		"button": "",
+		"expected": 145,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 240,
+		"speed_label": "自由空战    /    待机",
+		"step": 145
+	},
+	{
+		"button": "",
+		"expected": 146,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 241,
+		"speed_label": "自由空战    /    待机",
+		"step": 146
+	},
+	{
+		"button": "",
+		"expected": 147,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 242,
+		"speed_label": "自由空战    /    待机",
+		"step": 147
+	},
+	{
+		"button": "",
+		"expected": 148,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 243,
+		"speed_label": "自由空战    /    待机",
+		"step": 148
+	},
+	{
+		"button": "",
+		"expected": 149,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 244,
+		"speed_label": "自由空战    /    待机",
+		"step": 149
+	},
+	{
+		"button": "",
+		"expected": 150,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 245,
+		"speed_label": "自由空战    /    待机",
+		"step": 150
+	},
+	{
+		"button": "",
+		"expected": 151,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 246,
+		"speed_label": "自由空战    /    待机",
+		"step": 151
+	},
+	{
+		"button": "",
+		"expected": 152,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 247,
+		"speed_label": "自由空战    /    待机",
+		"step": 152
+	},
+	{
+		"button": "",
+		"expected": 153,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 248,
+		"speed_label": "自由空战    /    待机",
+		"step": 153
+	},
+	{
+		"button": "",
+		"expected": 154,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 249,
+		"speed_label": "自由空战    /    待机",
+		"step": 154
+	},
+	{
+		"button": "",
+		"expected": 155,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 250,
+		"speed_label": "自由空战    /    待机",
+		"step": 155
+	},
+	{
+		"button": "",
+		"expected": 156,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 251,
+		"speed_label": "自由空战    /    待机",
+		"step": 156
+	},
+	{
+		"button": "",
+		"expected": 157,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 252,
+		"speed_label": "自由空战    /    待机",
+		"step": 157
+	},
+	{
+		"button": "",
+		"expected": 158,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 253,
+		"speed_label": "自由空战    /    待机",
+		"step": 158
+	},
+	{
+		"button": "",
+		"expected": 159,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 254,
+		"speed_label": "自由空战    /    待机",
+		"step": 159
+	},
+	{
+		"button": "",
+		"expected": 160,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 255,
+		"speed_label": "自由空战    /    待机",
+		"step": 160
+	},
+	{
+		"button": "",
+		"expected": 161,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 256,
+		"speed_label": "自由空战    /    待机",
+		"step": 161
+	},
+	{
+		"button": "",
+		"expected": 162,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 257,
+		"speed_label": "自由空战    /    待机",
+		"step": 162
+	},
+	{
+		"button": "",
+		"expected": 163,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 258,
+		"speed_label": "自由空战    /    待机",
+		"step": 163
+	},
+	{
+		"button": "",
+		"expected": 164,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 259,
+		"speed_label": "自由空战    /    待机",
+		"step": 164
+	},
+	{
+		"button": "",
+		"expected": 165,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 260,
+		"speed_label": "自由空战    /    待机",
+		"step": 165
+	},
+	{
+		"button": "",
+		"expected": 166,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 261,
+		"speed_label": "自由空战    /    待机",
+		"step": 166
+	},
+	{
+		"button": "",
+		"expected": 167,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 262,
+		"speed_label": "自由空战    /    待机",
+		"step": 167
+	},
+	{
+		"button": "",
+		"expected": 168,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 263,
+		"speed_label": "自由空战    /    待机",
+		"step": 168
+	},
+	{
+		"button": "",
+		"expected": 169,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 264,
+		"speed_label": "自由空战    /    待机",
+		"step": 169
+	},
+	{
+		"button": "",
+		"expected": 170,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 265,
+		"speed_label": "自由空战    /    待机",
+		"step": 170
+	},
+	{
+		"button": "",
+		"expected": 171,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 266,
+		"speed_label": "自由空战    /    待机",
+		"step": 171
+	},
+	{
+		"button": "",
+		"expected": 172,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 267,
+		"speed_label": "自由空战    /    待机",
+		"step": 172
+	},
+	{
+		"button": "",
+		"expected": 173,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 268,
+		"speed_label": "自由空战    /    待机",
+		"step": 173
+	},
+	{
+		"button": "",
+		"expected": 174,
+		"hits": "04  连击",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 269,
+		"speed_label": "自由空战    /    待机",
+		"step": 174
+	},
+	{
+		"button": "",
+		"expected": 175,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 270,
+		"speed_label": "自由空战    /    待机",
+		"step": 175
+	},
+	{
+		"button": "",
+		"expected": 176,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 271,
+		"speed_label": "自由空战    /    待机",
+		"step": 176
+	},
+	{
+		"button": "",
+		"expected": 177,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 272,
+		"speed_label": "自由空战    /    待机",
+		"step": 177
+	},
+	{
+		"button": "",
+		"expected": 178,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 273,
+		"speed_label": "自由空战    /    待机",
+		"step": 178
+	},
+	{
+		"button": "",
+		"expected": 179,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 274,
+		"speed_label": "自由空战    /    待机",
+		"step": 179
+	},
+	{
+		"button": "",
+		"expected": 180,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 275,
+		"speed_label": "自由空战    /    待机",
+		"step": 180
+	},
+	{
+		"button": "",
+		"expected": 181,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 276,
+		"speed_label": "自由空战    /    待机",
+		"step": 181
+	},
+	{
+		"button": "",
+		"expected": 182,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 277,
+		"speed_label": "自由空战    /    待机",
+		"step": 182
+	},
+	{
+		"button": "",
+		"expected": 183,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 278,
+		"speed_label": "自由空战    /    待机",
+		"step": 183
+	},
+	{
+		"button": "",
+		"expected": 184,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 279,
+		"speed_label": "自由空战    /    待机",
+		"step": 184
+	},
+	{
+		"button": "",
+		"expected": 185,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 280,
+		"speed_label": "自由空战    /    待机",
+		"step": 185
+	},
+	{
+		"button": "",
+		"expected": 186,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 281,
+		"speed_label": "自由空战    /    待机",
+		"step": 186
+	},
+	{
+		"button": "",
+		"expected": 187,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 282,
+		"speed_label": "自由空战    /    待机",
+		"step": 187
+	},
+	{
+		"button": "",
+		"expected": 188,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 283,
+		"speed_label": "自由空战    /    待机",
+		"step": 188
+	},
+	{
+		"button": "",
+		"expected": 189,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 284,
+		"speed_label": "自由空战    /    待机",
+		"step": 189
+	},
+	{
+		"button": "",
+		"expected": 190,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 285,
+		"speed_label": "自由空战    /    待机",
+		"step": 190
+	},
+	{
+		"button": "",
+		"expected": 191,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 286,
+		"speed_label": "自由空战    /    待机",
+		"step": 191
+	},
+	{
+		"button": "",
+		"expected": 192,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 287,
+		"speed_label": "自由空战    /    待机",
+		"step": 192
+	},
+	{
+		"button": "",
+		"expected": 193,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 288,
+		"speed_label": "自由空战    /    待机",
+		"step": 193
+	},
+	{
+		"button": "",
+		"expected": 194,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 289,
+		"speed_label": "自由空战    /    待机",
+		"step": 194
+	},
+	{
+		"button": "",
+		"expected": 195,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 290,
+		"speed_label": "自由空战    /    待机",
+		"step": 195
+	},
+	{
+		"button": "",
+		"expected": 196,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 291,
+		"speed_label": "自由空战    /    待机",
+		"step": 196
+	},
+	{
+		"button": "",
+		"expected": 197,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 292,
+		"speed_label": "自由空战    /    待机",
+		"step": 197
+	},
+	{
+		"button": "",
+		"expected": 198,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 293,
+		"speed_label": "自由空战    /    待机",
+		"step": 198
+	},
+	{
+		"button": "",
+		"expected": 199,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 294,
+		"speed_label": "自由空战    /    待机",
+		"step": 199
+	},
+	{
+		"button": "",
+		"expected": 200,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 295,
+		"speed_label": "自由空战    /    待机",
+		"step": 200
+	},
+	{
+		"button": "",
+		"expected": 201,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 296,
+		"speed_label": "自由空战    /    待机",
+		"step": 201
+	},
+	{
+		"button": "",
+		"expected": 202,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 297,
+		"speed_label": "自由空战    /    待机",
+		"step": 202
+	},
+	{
+		"button": "",
+		"expected": 203,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 298,
+		"speed_label": "自由空战    /    待机",
+		"step": 203
+	},
+	{
+		"button": "",
+		"expected": 204,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 299,
+		"speed_label": "自由空战    /    待机",
+		"step": 204
+	},
+	{
+		"button": "",
+		"expected": 205,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 300,
+		"speed_label": "自由空战    /    待机",
+		"step": 205
+	},
+	{
+		"button": "",
+		"expected": 206,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 301,
+		"speed_label": "自由空战    /    待机",
+		"step": 206
+	},
+	{
+		"button": "",
+		"expected": 207,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 302,
+		"speed_label": "自由空战    /    待机",
+		"step": 207
+	},
+	{
+		"button": "",
+		"expected": 208,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 303,
+		"speed_label": "自由空战    /    待机",
+		"step": 208
+	},
+	{
+		"button": "",
+		"expected": 209,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 304,
+		"speed_label": "自由空战    /    待机",
+		"step": 209
+	},
+	{
+		"button": "",
+		"expected": 210,
+		"hits": "",
+		"node": "idle",
+		"paused": false,
+		"physics_tick": 305,
+		"speed_label": "自由空战    /    待机",
+		"step": 210
+	}
+]

@@ -1,0 +1,11 @@
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+
+standard_56 [&"lift", &"first_cut", &"second_cut"] rise 0.19983410835266 impact velocity -0.74249672889709 landed 103 idle 110
+standard_64 [&"lift", &"first_cut", &"second_cut"] rise -0.22069954872131 impact velocity -2.84516358375549 landed 105 idle 125
+standard_74 [&"lift", &"first_cut", &"second_cut"] rise -0.74636626243591 impact velocity -5.47349643707275 landed 107 idle 127
+standard_77 [&"lift", &"first_cut", &"second_cut"] rise -0.90406584739685 impact velocity -6.26199626922607 landed 107 idle 127
+mixed_56 [&"lift", &"first_cut", &"second_cut"] rise 0.19983410835266 impact velocity -0.74249672889709 landed 103 idle 110
+mixed_64 [&"lift", &"first_cut", &"second_cut"] rise -0.22069954872131 impact velocity -2.84516358375549 landed 105 idle 125
+mixed_74 [&"lift", &"first_cut", &"second_cut"] rise -0.74636626243591 impact velocity -5.47349643707275 landed 107 idle 127
+mixed_77 [&"lift", &"first_cut", &"second_cut"] rise -0.90406584739685 impact velocity -6.26199626922607 landed 107 idle 127
+["standard_56: rise", "standard_56: no_early_drop", "standard_56: air_land", "standard_64: rise", "standard_64: no_early_drop", "standard_74: rise", "standard_74: no_early_drop", "standard_77: rise", "standard_77: no_early_drop", "mixed_56: rise", "mixed_56: no_early_drop", "mixed_56: air_land", "mixed_64: rise", "mixed_64: no_early_drop", "mixed_74: rise", "mixed_74: no_early_drop", "mixed_77: rise", "mixed_77: no_early_drop"]

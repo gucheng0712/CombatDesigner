@@ -1,0 +1,10 @@
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+
+standard_56 [&"lift", &"first_cut", &"second_cut"] rise 0.73783349990845 impact velocity 0.38000085949898 landed 99 idle 119
+standard_64 [&"lift", &"first_cut", &"second_cut"] rise 0.73783373832703 impact velocity 0.38000085949898 landed 108 idle 128
+standard_74 [&"lift", &"first_cut", &"second_cut"] rise 0.73783373832703 impact velocity 0.38000085949898 landed 118 idle 138
+standard_77 [&"lift", &"first_cut", &"second_cut"] rise 0.73783349990845 impact velocity 0.38000085949898 landed 121 idle 141
+mixed_56 [&"lift", &"first_cut", &"second_cut"] rise 0.73783349990845 impact velocity 0.38000085949898 landed 99 idle 119
+mixed_64 [&"lift", &"first_cut", &"second_cut"] rise 0.73783373832703 impact velocity 0.38000085949898 landed 108 idle 128
+mixed_74 [&"lift", &"first_cut", &"second_cut"] rise 0.73783373832703 impact velocity 0.38000085949898 landed 118 idle 138
+mixed_77 [&"lift", &"first_cut", &"second_cut"] rise 0.73783349990845 impact velocity 0.38000085949898 landed 121 idle 141

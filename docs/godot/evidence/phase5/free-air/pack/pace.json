@@ -1,0 +1,61 @@
+{
+	"checks": {
+		"click_edges": true,
+		"four_hits": true,
+		"one_move_per_batch": true,
+		"pause_count": true,
+		"physical_cadence_and_label": true,
+		"recovery": true
+	},
+	"failures": [],
+	"hits": [
+		[
+			17,
+			"lift"
+		],
+		[
+			48,
+			"first_cut"
+		],
+		[
+			67,
+			"second_cut"
+		],
+		[
+			89,
+			"third_cut"
+		]
+	],
+	"moves": [
+		[
+			4,
+			"launch"
+		],
+		[
+			26,
+			"chase"
+		],
+		[
+			38,
+			"first"
+		],
+		[
+			58,
+			"second"
+		],
+		[
+			78,
+			"third"
+		]
+	],
+	"passed": true,
+	"physical_ticks": 305,
+	"presses": [
+		4,
+		38,
+		58,
+		58,
+		78
+	],
+	"world_steps": 210
+}

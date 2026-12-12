@@ -1,0 +1,216 @@
+{
+  "source": "Windows SendInput to the foreground x64 release, software-generated keyboard and mouse",
+  "archive": "CombatDesigner-phase5-win64.zip",
+  "archive_sha256": "943011446F87677530EF5F10AC9D060AB715718A1E95CBCA4805ACAF5423EA6F",
+  "passed": true,
+  "screens": {
+    "01-courtyard": {
+      "method": "Windows composed desktop, launched topmost HWND client rectangle",
+      "foreground_at_capture": true,
+      "screen_client_origin": [
+        105,
+        0
+      ],
+      "client_size_px": [
+        960,
+        540
+      ],
+      "capture_size_px": [
+        960,
+        540
+      ],
+      "file": "01-courtyard.png",
+      "sha256": "EE9D76C70052C0E1CF936E875848FE1EC717D6FE7409A6D8E4C1E4744F0E0186",
+      "captured_at": "2026-12-12T14:07:43.937+08:00"
+    },
+    "02-free-air": {
+      "method": "Windows composed desktop, launched topmost HWND client rectangle",
+      "foreground_at_capture": true,
+      "screen_client_origin": [
+        105,
+        0
+      ],
+      "client_size_px": [
+        960,
+        540
+      ],
+      "capture_size_px": [
+        960,
+        540
+      ],
+      "file": "02-free-air.png",
+      "sha256": "73D84F73FA99B04906F88CCB6AA38407A214758E16DA746127DE54CBCE7B6B79",
+      "captured_at": "2026-12-12T14:07:44.458+08:00"
+    },
+    "03-step": {
+      "method": "Foreground client capture during play",
+      "foreground_at_capture": true,
+      "file": "03-step.png",
+      "sample_interval": [
+        109,
+        115
+      ],
+      "sha256": "58D6C9EC453F2306E81B229D08C7FB5AB66B891A6F8967F80946EF4371327EAC"
+    },
+    "04-slam": {
+      "method": "Foreground client capture during play",
+      "foreground_at_capture": true,
+      "file": "04-slam.png",
+      "sample_interval": [
+        141,
+        146
+      ],
+      "sha256": "DE10044BB11210F521A94CF88B4BB62C637B16E56C83DDDC1DED0B88F48119C2"
+    },
+    "05-recovered": {
+      "method": "Windows composed desktop, launched topmost HWND client rectangle",
+      "foreground_at_capture": true,
+      "screen_client_origin": [
+        105,
+        0
+      ],
+      "client_size_px": [
+        960,
+        540
+      ],
+      "capture_size_px": [
+        960,
+        540
+      ],
+      "file": "05-recovered.png",
+      "sha256": "47FC53915242CCF28291AB6B3D5B4B1384657255032CE82F3FE2455B8F50230D",
+      "captured_at": "2026-12-12T14:07:47.304+08:00"
+    }
+  },
+  "input": [
+    "F10",
+    "R",
+    "Q",
+    "LMB",
+    "E",
+    "LMB",
+    "LMB",
+    "Space",
+    "LMB",
+    "E",
+    "F8"
+  ],
+  "pid": 58068,
+  "session": "session-1797055664-041",
+  "chain": {
+    "passed": true,
+    "checks": {
+      "sequence": true,
+      "five_hits": true,
+      "intent_commits": true,
+      "stamina": true,
+      "landed": true,
+      "no_spatial_faults": true
+    },
+    "hits": [
+      [
+        18,
+        "lift"
+      ],
+      [
+        49,
+        "first_cut"
+      ],
+      [
+        68,
+        "second_cut"
+      ],
+      [
+        93,
+        "first_cut"
+      ],
+      [
+        106,
+        "slam_cut"
+      ]
+    ],
+    "player_transitions": [
+      [
+        5,
+        "launcher"
+      ],
+      [
+        27,
+        "pursuit"
+      ],
+      [
+        39,
+        "air_first"
+      ],
+      [
+        59,
+        "air_second"
+      ],
+      [
+        74,
+        "enemy_step"
+      ],
+      [
+        83,
+        "air_first"
+      ],
+      [
+        99,
+        "dive_start"
+      ],
+      [
+        105,
+        "air_slam"
+      ],
+      [
+        125,
+        "air_land"
+      ],
+      [
+        145,
+        "idle"
+      ]
+    ],
+    "consumed_inputs": [
+      [
+        5,
+        "launch"
+      ],
+      [
+        27,
+        "chase"
+      ],
+      [
+        39,
+        "first"
+      ],
+      [
+        59,
+        "second"
+      ],
+      [
+        74,
+        "step"
+      ],
+      [
+        83,
+        "reprise"
+      ],
+      [
+        99,
+        "plunge"
+      ]
+    ],
+    "end_stamina": 80,
+    "end_rival_health": 59,
+    "landing_step": 125,
+    "idle_step": 145,
+    "samples": [
+      37,
+      178
+    ]
+  },
+  "graph_path": "res://samples/phase5/free_air/free_graph.tres",
+  "graph_sha256": "A4632F3BB4C7FF14A536AB308BEDBB29CA834EC639A1F90F49D861342F1223C3",
+  "exit_code": 0
+}

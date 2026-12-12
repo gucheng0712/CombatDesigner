@@ -1,0 +1,338 @@
+{
+  "source": "Same GD-SNG headless game host, original release PCKs and external input driver",
+  "engine_sha256": "91B5F57233C7DDBF10AD2BB7A68179E689CC6BC83E9DC5F5AE6A4AB0E40A9BD1",
+  "driver_sha256": "95DD553AA1341361A9C473C9AD5ED17CE00AC3C7EE2939D6BD061BEE5FFE37EE",
+  "before": {
+    "archive_sha256": "E79F920D16A183A812A1A8D9B62DF58AFC000A380BAC034D2FE5D5702438F13A",
+    "pck_sha256": "1CE95760044B4A48F3E0265C802AC24F1A5EBFD1C2B0A16A23BEC75ECF36280A",
+    "engine": "4.8-rc (custom_build)",
+    "exit_code": 1,
+    "timing_passed": false,
+    "report": "before/timing.json",
+    "report_sha256": "45EC5B90A45E78B66A540DA10293398A8412E7B2523D858739C16DC5878DCC21"
+  },
+  "after": {
+    "archive_sha256": "943011446F87677530EF5F10AC9D060AB715718A1E95CBCA4805ACAF5423EA6F",
+    "pck_sha256": "5938A1721211E29F7F0368AC252FDCE80F2C8D8AFFAB3DF16500AA859727DC75",
+    "engine": "4.8-rc (custom_build)",
+    "exit_code": 0,
+    "timing_passed": true,
+    "report": "after/timing.json",
+    "report_sha256": "680C37265316298A27C64115E3A99C371BB23F6F4B107715AA6F1A1F78DE5B26"
+  },
+  "cases": {
+    "mixed_56": {
+      "passed": true,
+      "checks": {
+        "same_inputs": true,
+        "same_hits": true,
+        "old_hit_descends": true,
+        "new_hit_rises": true,
+        "full_records": true,
+        "new_timing": true
+      },
+      "hit_steps": [
+        17,
+        49,
+        68
+      ],
+      "first_action_input_frame": 14,
+      "before": {
+        "entry_y_m": 2.97347402572632,
+        "hit_y_m": 3.17330813407898,
+        "target_hit_y_m": 3.51476740837097,
+        "impact_vy_m_s": -0.742496728897095,
+        "rise_m": 0.199834108352661,
+        "pre_hit_drop_m": 0.0212914943695068,
+        "peak_m": 3.19459962844849,
+        "landed_step": 103,
+        "idle_step": 110
+      },
+      "after": {
+        "entry_y_m": 3.00513982772827,
+        "hit_y_m": 3.74297332763672,
+        "target_hit_y_m": 3.86476707458496,
+        "impact_vy_m_s": 0.380000859498978,
+        "rise_m": 0.737833499908447,
+        "pre_hit_drop_m": 0.0,
+        "peak_m": 3.74297332763672,
+        "landed_step": 99,
+        "idle_step": 119
+      }
+    },
+    "mixed_64": {
+      "passed": true,
+      "checks": {
+        "same_inputs": true,
+        "same_hits": true,
+        "old_hit_descends": true,
+        "new_hit_rises": true,
+        "full_records": true,
+        "new_timing": true
+      },
+      "hit_steps": [
+        17,
+        49,
+        76
+      ],
+      "first_action_input_frame": 22,
+      "before": {
+        "entry_y_m": 3.2234411239624,
+        "hit_y_m": 3.00274157524109,
+        "target_hit_y_m": 3.3581006526947,
+        "impact_vy_m_s": -2.84516358375549,
+        "rise_m": -0.220699548721313,
+        "pre_hit_drop_m": 0.236774682998657,
+        "peak_m": 3.23951625823975,
+        "landed_step": 105,
+        "idle_step": 125
+      },
+      "after": {
+        "entry_y_m": 3.29627299308777,
+        "hit_y_m": 4.03410673141479,
+        "target_hit_y_m": 3.89476728439331,
+        "impact_vy_m_s": 0.380000859498978,
+        "rise_m": 0.737833738327026,
+        "pre_hit_drop_m": 0.0,
+        "peak_m": 4.03410673141479,
+        "landed_step": 108,
+        "idle_step": 128
+      }
+    },
+    "mixed_74": {
+      "passed": true,
+      "checks": {
+        "same_inputs": true,
+        "same_hits": true,
+        "old_hit_descends": true,
+        "new_hit_rises": true,
+        "full_records": true,
+        "new_timing": true
+      },
+      "hit_steps": [
+        17,
+        49,
+        86
+      ],
+      "first_action_input_frame": 32,
+      "before": {
+        "entry_y_m": 3.14164996147156,
+        "hit_y_m": 2.39528369903564,
+        "target_hit_y_m": 2.6872673034668,
+        "impact_vy_m_s": -5.47349643707275,
+        "rise_m": -0.746366262435913,
+        "pre_hit_drop_m": 0.746366262435913,
+        "peak_m": 3.24489974975586,
+        "landed_step": 107,
+        "idle_step": 127
+      },
+      "after": {
+        "entry_y_m": 3.28968930244446,
+        "hit_y_m": 4.02752304077148,
+        "target_hit_y_m": 3.45726752281189,
+        "impact_vy_m_s": 0.380000859498978,
+        "rise_m": 0.737833738327026,
+        "pre_hit_drop_m": 0.0,
+        "peak_m": 4.02752304077148,
+        "landed_step": 118,
+        "idle_step": 138
+      }
+    },
+    "mixed_77": {
+      "passed": true,
+      "checks": {
+        "same_inputs": true,
+        "same_hits": true,
+        "old_hit_descends": true,
+        "new_hit_rises": true,
+        "full_records": true,
+        "new_timing": true
+      },
+      "hit_steps": [
+        17,
+        49,
+        89
+      ],
+      "first_action_input_frame": 35,
+      "before": {
+        "entry_y_m": 3.03169178962708,
+        "hit_y_m": 2.12762594223022,
+        "target_hit_y_m": 2.38310074806213,
+        "impact_vy_m_s": -6.26199626922607,
+        "rise_m": -0.904065847396851,
+        "pre_hit_drop_m": 0.904065847396851,
+        "peak_m": 3.24489974975586,
+        "landed_step": 107,
+        "idle_step": 127
+      },
+      "after": {
+        "entry_y_m": 3.20743942260742,
+        "hit_y_m": 3.94527292251587,
+        "target_hit_y_m": 3.22310090065002,
+        "impact_vy_m_s": 0.380000859498978,
+        "rise_m": 0.737833499908447,
+        "pre_hit_drop_m": 0.0,
+        "peak_m": 3.94527292251587,
+        "landed_step": 121,
+        "idle_step": 141
+      }
+    },
+    "standard_56": {
+      "passed": true,
+      "checks": {
+        "same_inputs": true,
+        "same_hits": true,
+        "old_hit_descends": true,
+        "new_hit_rises": true,
+        "full_records": true,
+        "new_timing": true
+      },
+      "hit_steps": [
+        17,
+        49,
+        68
+      ],
+      "first_action_input_frame": 14,
+      "before": {
+        "entry_y_m": 2.97354364395142,
+        "hit_y_m": 3.17337775230408,
+        "target_hit_y_m": 3.51476740837097,
+        "impact_vy_m_s": -0.742496728897095,
+        "rise_m": 0.199834108352661,
+        "pre_hit_drop_m": 0.0212914943695068,
+        "peak_m": 3.19466924667358,
+        "landed_step": 103,
+        "idle_step": 110
+      },
+      "after": {
+        "entry_y_m": 3.00520944595337,
+        "hit_y_m": 3.74304294586182,
+        "target_hit_y_m": 3.86476707458496,
+        "impact_vy_m_s": 0.380000859498978,
+        "rise_m": 0.737833499908447,
+        "pre_hit_drop_m": 0.0,
+        "peak_m": 3.74304294586182,
+        "landed_step": 99,
+        "idle_step": 119
+      }
+    },
+    "standard_64": {
+      "passed": true,
+      "checks": {
+        "same_inputs": true,
+        "same_hits": true,
+        "old_hit_descends": true,
+        "new_hit_rises": true,
+        "full_records": true,
+        "new_timing": true
+      },
+      "hit_steps": [
+        17,
+        49,
+        76
+      ],
+      "first_action_input_frame": 22,
+      "before": {
+        "entry_y_m": 3.2235107421875,
+        "hit_y_m": 3.00281119346619,
+        "target_hit_y_m": 3.3581006526947,
+        "impact_vy_m_s": -2.84516358375549,
+        "rise_m": -0.220699548721313,
+        "pre_hit_drop_m": 0.236774682998657,
+        "peak_m": 3.23958587646484,
+        "landed_step": 105,
+        "idle_step": 125
+      },
+      "after": {
+        "entry_y_m": 3.29634261131287,
+        "hit_y_m": 4.03417634963989,
+        "target_hit_y_m": 3.89476728439331,
+        "impact_vy_m_s": 0.380000859498978,
+        "rise_m": 0.737833738327026,
+        "pre_hit_drop_m": 0.0,
+        "peak_m": 4.03417634963989,
+        "landed_step": 108,
+        "idle_step": 128
+      }
+    },
+    "standard_74": {
+      "passed": true,
+      "checks": {
+        "same_inputs": true,
+        "same_hits": true,
+        "old_hit_descends": true,
+        "new_hit_rises": true,
+        "full_records": true,
+        "new_timing": true
+      },
+      "hit_steps": [
+        17,
+        49,
+        86
+      ],
+      "first_action_input_frame": 32,
+      "before": {
+        "entry_y_m": 3.14171957969666,
+        "hit_y_m": 2.39535331726074,
+        "target_hit_y_m": 2.6872673034668,
+        "impact_vy_m_s": -5.47349643707275,
+        "rise_m": -0.746366262435913,
+        "pre_hit_drop_m": 0.746366262435913,
+        "peak_m": 3.24496936798096,
+        "landed_step": 107,
+        "idle_step": 127
+      },
+      "after": {
+        "entry_y_m": 3.28975892066956,
+        "hit_y_m": 4.02759265899658,
+        "target_hit_y_m": 3.45726752281189,
+        "impact_vy_m_s": 0.380000859498978,
+        "rise_m": 0.737833738327026,
+        "pre_hit_drop_m": 0.0,
+        "peak_m": 4.02759265899658,
+        "landed_step": 118,
+        "idle_step": 138
+      }
+    },
+    "standard_77": {
+      "passed": true,
+      "checks": {
+        "same_inputs": true,
+        "same_hits": true,
+        "old_hit_descends": true,
+        "new_hit_rises": true,
+        "full_records": true,
+        "new_timing": true
+      },
+      "hit_steps": [
+        17,
+        49,
+        89
+      ],
+      "first_action_input_frame": 35,
+      "before": {
+        "entry_y_m": 3.03176140785217,
+        "hit_y_m": 2.12769556045532,
+        "target_hit_y_m": 2.38310074806213,
+        "impact_vy_m_s": -6.26199626922607,
+        "rise_m": -0.904065847396851,
+        "pre_hit_drop_m": 0.904065847396851,
+        "peak_m": 3.24496936798096,
+        "landed_step": 107,
+        "idle_step": 127
+      },
+      "after": {
+        "entry_y_m": 3.20750904083252,
+        "hit_y_m": 3.94534254074097,
+        "target_hit_y_m": 3.22310090065002,
+        "impact_vy_m_s": 0.380000859498978,
+        "rise_m": 0.737833499908447,
+        "pre_hit_drop_m": 0.0,
+        "peak_m": 3.94534254074097,
+        "landed_step": 121,
+        "idle_step": 141
+      }
+    }
+  },
+  "passed": true
+}

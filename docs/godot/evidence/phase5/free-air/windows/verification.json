@@ -1,0 +1,310 @@
+{
+  "archive_sha256": "943011446F87677530EF5F10AC9D060AB715718A1E95CBCA4805ACAF5423EA6F",
+  "source": "Windows release on a separate desktop. PostMessage keyboard and mouse to its own HWND, Movie Maker 60 Hz.",
+  "cases": {
+    "deep_chain": {
+      "session": "session-1797056870-943",
+      "hits": [
+        [
+          28,
+          "lift"
+        ],
+        [
+          59,
+          "first_cut"
+        ],
+        [
+          78,
+          "second_cut"
+        ],
+        [
+          102,
+          "first_cut"
+        ],
+        [
+          121,
+          "second_cut"
+        ],
+        [
+          145,
+          "first_cut"
+        ],
+        [
+          164,
+          "second_cut"
+        ],
+        [
+          186,
+          "third_cut"
+        ],
+        [
+          199,
+          "slam_cut"
+        ]
+      ],
+      "inputs": [
+        [
+          15,
+          "launch"
+        ],
+        [
+          36,
+          "chase"
+        ],
+        [
+          49,
+          "first"
+        ],
+        [
+          69,
+          "second"
+        ],
+        [
+          84,
+          "step"
+        ],
+        [
+          92,
+          "reprise"
+        ],
+        [
+          112,
+          "second"
+        ],
+        [
+          127,
+          "step"
+        ],
+        [
+          135,
+          "reprise"
+        ],
+        [
+          155,
+          "second"
+        ],
+        [
+          175,
+          "third"
+        ],
+        [
+          192,
+          "plunge"
+        ]
+      ],
+      "requested_render_frames": [
+        [
+          15,
+          "LMB"
+        ],
+        [
+          37,
+          "E"
+        ],
+        [
+          49,
+          "LMB"
+        ],
+        [
+          69,
+          "LMB"
+        ],
+        [
+          84,
+          "Space"
+        ],
+        [
+          92,
+          "LMB"
+        ],
+        [
+          112,
+          "LMB"
+        ],
+        [
+          127,
+          "Space"
+        ],
+        [
+          135,
+          "LMB"
+        ],
+        [
+          155,
+          "LMB"
+        ],
+        [
+          175,
+          "LMB"
+        ],
+        [
+          192,
+          "E"
+        ]
+      ],
+      "checks": {
+        "nine_hits": true,
+        "manual_inputs": true,
+        "two_steps": true,
+        "airborne": true,
+        "health_and_stamina": true,
+        "recovered": true,
+        "clean": true
+      },
+      "passed": true
+    },
+    "deep_delay": {
+      "session": "session-1797056878-341",
+      "hits": [
+        [
+          28,
+          "lift"
+        ],
+        [
+          59,
+          "first_cut"
+        ],
+        [
+          90,
+          "delay_cut"
+        ],
+        [
+          114,
+          "first_cut"
+        ],
+        [
+          133,
+          "second_cut"
+        ],
+        [
+          157,
+          "first_cut"
+        ],
+        [
+          176,
+          "second_cut"
+        ],
+        [
+          198,
+          "third_cut"
+        ],
+        [
+          211,
+          "slam_cut"
+        ]
+      ],
+      "inputs": [
+        [
+          15,
+          "launch"
+        ],
+        [
+          37,
+          "chase"
+        ],
+        [
+          49,
+          "first"
+        ],
+        [
+          79,
+          "delay"
+        ],
+        [
+          96,
+          "step"
+        ],
+        [
+          104,
+          "reprise"
+        ],
+        [
+          124,
+          "second"
+        ],
+        [
+          139,
+          "step"
+        ],
+        [
+          147,
+          "reprise"
+        ],
+        [
+          167,
+          "second"
+        ],
+        [
+          187,
+          "third"
+        ],
+        [
+          204,
+          "plunge"
+        ]
+      ],
+      "requested_render_frames": [
+        [
+          278,
+          "LMB"
+        ],
+        [
+          300,
+          "E"
+        ],
+        [
+          312,
+          "LMB"
+        ],
+        [
+          342,
+          "LMB"
+        ],
+        [
+          359,
+          "Space"
+        ],
+        [
+          367,
+          "LMB"
+        ],
+        [
+          387,
+          "LMB"
+        ],
+        [
+          402,
+          "Space"
+        ],
+        [
+          410,
+          "LMB"
+        ],
+        [
+          430,
+          "LMB"
+        ],
+        [
+          450,
+          "LMB"
+        ],
+        [
+          467,
+          "E"
+        ]
+      ],
+      "checks": {
+        "nine_hits": true,
+        "manual_inputs": true,
+        "two_steps": true,
+        "airborne": true,
+        "health_and_stamina": true,
+        "recovered": true,
+        "clean": true
+      },
+      "passed": true
+    }
+  },
+  "passed": true,
+  "recording_sha256": "4C9B6404E93F9C4A5FCE321BA1449115E401A73286D8B787276EE5803B54677F"
+}
