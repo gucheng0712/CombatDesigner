@@ -1,5 +1,6 @@
 @tool
 extends VBoxContainer
+## Compact icon-first combat decision trace viewer & locator.
 
 const UI = preload("graph_inspector.gd")
 
@@ -16,36 +17,77 @@ var dialog := EditorFileDialog.new()
 
 
 func _ready() -> void:
-	var bar := HFlowContainer.new()
+	add_theme_constant_override("separation", 4)
+
+	var bar := HBoxContainer.new()
+	bar.add_theme_constant_override("separation", 2)
 	add_child(bar)
-	UI.button(bar, UI.t("Latest trace","最近实战记录"), load_latest, "LatestTrace")
-	UI.button(bar, UI.t("Open…","打开…"), pick_file.bind(false))
-	UI.button(bar, UI.t("Export…","导出…"), pick_file.bind(true))
-	UI.button(bar, UI.t("Locate rule","定位规则"), _locate.bind(false), "TraceRule")
-	UI.button(bar, UI.t("Locate window","定位窗口"), _locate.bind(true), "TraceWindow")
+	UI.icon_button(bar, "Reload", UI.t("Latest", "最近"), UI.t("Load latest combat trace", "载入最近实战记录"), load_latest, "LatestTrace")
+	UI.icon_button(bar, "Load", UI.t("Open", "打开"), UI.t("Open trace report JSON…", "打开实战记录文件…"), pick_file.bind(false), "OpenTrace")
+	UI.icon_button(bar, "Save", UI.t("Export", "导出"), UI.t("Export trace report JSON…", "导出实战记录文件…"), pick_file.bind(true), "ExportTrace")
+	bar.add_child(VSeparator.new())
+	UI.icon_button(bar, "GraphEdit", UI.t("Rule", "规则"), UI.t("Locate selected decision's rule in Combo Graph", "在连招图中定位所选记录的规则"), _locate.bind(false), "TraceRule")
+	UI.icon_button(bar, "Animation", UI.t("Window", "窗口"), UI.t("Locate selected decision's window in Combat Timeline", "在战斗时间轴中定位所选记录的窗口"), _locate.bind(true), "TraceWindow")
+
+	range_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	range_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+	range_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	if has_theme_color("font_color", "Editor"):
+		var fc := get_theme_color("font_color", "Editor")
+		range_label.add_theme_color_override("font_color", Color(fc.r, fc.g, fc.b, 0.68))
+	bar.add_child(range_label)
+
+	UI.icon_button(bar, "Clear", "×", UI.t("Clear all filters", "清空筛选条件"), _clear_filters, "ClearTraceFilters")
+
 	var filterbar := HFlowContainer.new()
+	filterbar.add_theme_constant_override("h_separation", 4)
+	filterbar.add_theme_constant_override("v_separation", 3)
 	add_child(filterbar)
-	for pair: Array in [["actor","Actor","角色"],["world_step","Step","世界步"],["execution","Execution","执行编号"],["rule","Rule","规则"],["input_sequence","Input","输入序号"]]:
+	for pair: Array in [
+		["actor", "Actor", "角色"],
+		["world_step", "Step", "步"],
+		["execution", "Exec", "执行"],
+		["rule", "Rule", "规则"],
+		["input_sequence", "Input", "输入"],
+	]:
 		var field := LineEdit.new()
-		field.placeholder_text = UI.t(pair[1],pair[2])
+		field.placeholder_text = UI.t(pair[1], pair[2])
 		field.tooltip_text = field.placeholder_text
-		field.custom_minimum_size.x = 85
+		field.custom_minimum_size.x = 68
+		field.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		field.text_changed.connect(func(_s: String) -> void: refresh())
 		filterbar.add_child(field)
 		filters[pair[0]] = field
-	add_child(range_label)
+
 	rows.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	rows.item_selected.connect(_select)
 	rows.item_activated.connect(func(i: int) -> void: _select(i); _locate(false))
+	var list_st := StyleBoxFlat.new()
+	list_st.bg_color = get_theme_color("dark_color_2", "Editor") if has_theme_color("dark_color_2", "Editor") else Color("#1c1e21")
+	list_st.border_color = Color(1, 1, 1, 0.10)
+	list_st.set_border_width_all(1)
+	list_st.set_corner_radius_all(2)
+	rows.add_theme_stylebox_override("panel", list_st)
 	add_child(rows)
+
 	detail.editable = false
 	detail.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
-	detail.custom_minimum_size.y = 90
+	detail.custom_minimum_size.y = 92
+	if has_theme_font("source", "EditorFonts"):
+		detail.add_theme_font_override("font", get_theme_font("source", "EditorFonts"))
 	add_child(detail)
+
 	dialog.access = EditorFileDialog.ACCESS_FILESYSTEM
 	dialog.filters = PackedStringArray(["*.json ; JSON"])
 	dialog.file_selected.connect(_file_chosen)
 	add_child(dialog)
+	refresh()
+
+
+func _clear_filters() -> void:
+	for key: String in filters:
+		(filters[key] as LineEdit).text = ""
+	refresh()
 
 
 func pick_file(save: bool) -> void:
@@ -71,11 +113,11 @@ func load_latest() -> void:
 
 func open_report(path: String) -> bool:
 	if not FileAccess.file_exists(path):
-		message.emit(UI.t("No trace file · ","找不到实战记录 · ") + path)
+		message.emit(UI.t("No trace file · ", "找不到实战记录 · ") + path)
 		return false
 	var parsed: Variant = JSON.parse_string(FileAccess.get_file_as_string(path))
 	if not parsed is Dictionary or not parsed.get("records") is Array:
-		message.emit(UI.t("Invalid trace report","记录格式无效"))
+		message.emit(UI.t("Invalid trace report", "记录格式无效"))
 		return false
 	report = parsed
 	refresh()
@@ -86,7 +128,23 @@ func refresh() -> void:
 	rows.clear()
 	detail.text = ""
 	selected = {}
-	range_label.text = "%s %s – %s  ·  %s" % [UI.t("World steps","世界步"), report.get("first_step","—"), report.get("last_step","—"), UI.t("Truncated","已截断") if report.get("truncated",false) else UI.t("Complete","完整")]
+	if report.is_empty():
+		range_label.text = UI.t("No trace loaded", "未载入记录")
+		range_label.tooltip_text = range_label.text
+		return
+	var first_s := str(report.get("first_step", "—"))
+	var last_s := str(report.get("last_step", "—"))
+	var trunc := UI.t("Truncated", "已截断") if report.get("truncated", false) else UI.t("Complete", "完整")
+	range_label.text = "%s–%s · %s" % [first_s, last_s, trunc]
+	range_label.tooltip_text = "%s %s – %s · %s" % [UI.t("World steps", "世界步"), first_s, last_s, trunc]
+
+	var ok_ic := get_theme_icon("StatusSuccess", "EditorIcons") if has_theme_icon("StatusSuccess", "EditorIcons") else null
+	var warn_ic := get_theme_icon("StatusWarning", "EditorIcons") if has_theme_icon("StatusWarning", "EditorIcons") else null
+	var err_ic := get_theme_icon("StatusError", "EditorIcons") if has_theme_icon("StatusError", "EditorIcons") else null
+	var ok_col := get_theme_color("success_color", "Editor") if has_theme_color("success_color", "Editor") else Color("#7ac789")
+	var warn_col := get_theme_color("warning_color", "Editor") if has_theme_color("warning_color", "Editor") else Color("#d9b45b")
+	var err_col := get_theme_color("error_color", "Editor") if has_theme_color("error_color", "Editor") else Color("#d96b6b")
+
 	for record: Dictionary in report.get("records", []):
 		var include := true
 		for key: String in filters:
@@ -101,7 +159,29 @@ func refresh() -> void:
 				include = false
 				break
 		if include:
-			var idx := rows.add_item("%s · %s · %s / %s · %s" % [record.get("world_step",""),record.get("actor",""),record.get("phase",""),record.get("rule",""),record.get("reason","")])
+			var reason := str(record.get("reason", ""))
+			var low := reason.to_lower()
+			var ic: Texture2D = null
+			var col := Color.TRANSPARENT
+			if low.contains("selected") or low.contains("applied") or low.contains("entered") or low.contains("win"):
+				ic = ok_ic
+				col = ok_col
+			elif low.contains("reject") or low.contains("fail") or low.contains("missing") or low.contains("required") or low.contains("block"):
+				ic = err_ic
+				col = err_col
+			elif not reason.is_empty():
+				ic = warn_ic
+				col = warn_col
+			var label := "#%s · %s · %s · %s" % [
+				record.get("world_step", ""),
+				record.get("actor", ""),
+				record.get("rule", record.get("phase", "")),
+				reason,
+			]
+			var idx := rows.add_item(label, ic)
+			if col != Color.TRANSPARENT:
+				rows.set_item_custom_fg_color(idx, col)
+			rows.set_item_tooltip(idx, "%s / %s · %s" % [record.get("phase", ""), record.get("rule", ""), reason])
 			rows.set_item_metadata(idx, record)
 
 
@@ -112,6 +192,6 @@ func _select(i: int) -> void:
 
 func _locate(timeline: bool) -> void:
 	if selected.is_empty():
-		message.emit(UI.t("Select a recorded decision first","请先选择一条实战记录"))
+		message.emit(UI.t("Select a recorded decision first", "请先选择一条实战记录"))
 	else:
 		locate.emit(selected, timeline)

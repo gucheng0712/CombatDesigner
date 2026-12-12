@@ -6,6 +6,7 @@ extends RefCounted
 const STRINGS := {
 	# Plugin & dock
 	"dock_title": ["Combat Timeline", "战斗时间轴"],
+	"combo_graph": ["Combo Graph", "连招图"],
 
 	# Top command bar
 	"picker_empty": ["Select…", "选择…"],

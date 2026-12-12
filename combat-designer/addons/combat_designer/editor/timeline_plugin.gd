@@ -32,7 +32,7 @@ func _enter_tree() -> void:
 	add_dock(dock)
 	add_tool_menu_item(_menu_title, dock.make_visible)
 	graph_dock = EditorDock.new()
-	graph_dock.title = "行为图" if I18n.is_zh() else "Behavior Graph"
+	graph_dock.title = I18n.t("combo_graph")
 	graph_dock.layout_key = "CombatDesignerGraph"
 	graph_dock.allow_switch_screen = true
 	graph_dock.icon_name = "GraphEdit"
@@ -94,7 +94,7 @@ func _validate_timeline(path: String, def: Def) -> String:
 			if not errors.is_empty():
 				return "\n".join(errors)
 			if session.dirty():
-				return "Save linked changes from Behavior Graph / 请从行为图保存关联改动"
+				return "Save linked changes from Combo Graph / 请从连招图保存关联改动"
 	return ""
 
 
@@ -109,7 +109,7 @@ func _linked_test_error(path: String) -> String:
 	if path != linked_behavior or not graph_workspace.doc.definition_revisions.has(path):
 		return ""
 	if graph_workspace.doc.dirty():
-		return "Save the linked graph / 请先保存关联的行为图"
+		return "Save the linked graph / 请先保存关联的连招图"
 	var problem := graph_workspace.doc.saved_test_error()
 	return graph_workspace.doc.dependency_error() if problem.is_empty() else problem
 

@@ -111,7 +111,7 @@ func _ready() -> void:
 
 	bar.add_child(VSeparator.new())
 
-	_icon_only_btn(bar, "BehaviorGraph", "GraphEdit", "Graph", "行为图 / Behavior Graph", func() -> void:
+	_icon_only_btn(bar, "BehaviorGraph", "GraphEdit", I18n.t("combo_graph"), I18n.t("combo_graph"), func() -> void:
 		if doc == null or not doc.draft is Def: return
 		var def := doc.draft as Def
 		var window := StringName(def.tracks[selection].track_id) if selection >= 0 and selection < def.tracks.size() else &""

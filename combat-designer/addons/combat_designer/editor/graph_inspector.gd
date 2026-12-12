@@ -1,5 +1,6 @@
 @tool
 extends VBoxContainer
+## Collapsible native-Godot property inspector for Combo Graph nodes and transition rules.
 
 const I18n = preload("timeline_i18n.gd")
 const Rule = preload("../behavior_transition.gd")
@@ -10,29 +11,15 @@ const Extension = preload("../extension_ref.gd")
 signal applied
 signal timeline_requested
 signal definition_requested
-
-const NODE_FIELDS := [
-	["node_id","Stable node ID","稳定节点标识"], ["display_name","Display name","显示名"],
-	["definition","Behavior resource","行为资源"], ["end_target","Natural end","自然结束去向"],
-	["landing_target","Landing","落地去向"], ["blocked_globals","Blocked global IDs","屏蔽全局标识"]
-]
-const RULE_FIELDS := [
-	["rule_id","Stable rule ID","稳定规则标识"], ["target","Target node","目标节点"],
-	["window_id","Window","窗口"], ["intent","Input intent","操作意图"],
-	["required_hit","Required normal hit","正常命中攻击段"], ["priority","Priority","优先级"],
-	["order","Tie-break order","显式次序"], ["cost","Stamina cost","精力费用"],
-	["cooldown_steps","Cooldown steps","冷却步数"], ["consume_same_batch","Consume input batch","消费同批输入"],
-	["on_release","Trigger on release","松开触发"], ["pair_with_entry","Pair with entry press","匹配进入时的按下"],
-	["required_direction","Direction filter","方向条件"], ["direction_at_decision","Sample at decision","裁决时取方向"],
-	["footing","Footing  0 / 1 / 2","地面条件  任意0／地面1／空中2"],
-	["chord_intent","Chord intent","组合意图"], ["chord_steps","Chord interval","组合步差"],
-	["wait_steps","Wait for chord","组合等待步数"], ["overrides_global","Named global override","覆盖的全局规则"],
-	["replace_global","Fully replace","完全替换"], ["extensions","Extension conditions (JSON)","扩展条件（JSON）"]
-]
+signal fold_state_changed
 
 var fields: Dictionary = {}
 var active: Resource
 var form_error := ""
+
+var _collapsed: Dictionary = {}
+var _section_defs: Array[Dictionary] = []
+var _target: VBoxContainer
 
 
 static func t(en: String, zh: String) -> String:
@@ -49,86 +36,416 @@ static func button(parent: Control, title: String, action: Callable, key: String
 	return value
 
 
-func present(resource: Resource, node_ids: Array, source: NodeDef) -> void:
+static func icon_button(parent: Control, icon_name: String, fallback: String, tip: String,
+		action: Callable, key: String = "", no_focus: bool = true) -> Button:
+	var b := Button.new()
+	if not key.is_empty():
+		b.name = key
+	b.flat = true
+	b.theme_type_variation = &"FlatButton"
+	b.tooltip_text = tip
+	if no_focus:
+		b.focus_mode = Control.FOCUS_NONE
+	if parent.has_theme_icon(icon_name, "EditorIcons"):
+		b.icon = parent.get_theme_icon(icon_name, "EditorIcons")
+	else:
+		b.text = fallback
+	b.pressed.connect(action)
+	parent.add_child(b)
+	return b
+
+
+static func node_label(node: NodeDef, default_node: StringName) -> String:
+	if not node.display_name.is_empty():
+		return "%s · %s" % [node.display_name, node.node_id] if node.display_name != str(node.node_id) else node.display_name
+	return "Default" if node.node_id == default_node else str(node.node_id)
+
+
+func _ready() -> void:
+	add_theme_constant_override("separation", 4)
+
+
+func _editor_color(name_key: String, fallback: Color) -> Color:
+	if has_theme_color(name_key, "Editor"):
+		return get_theme_color(name_key, "Editor")
+	return fallback
+
+
+func _muted_color() -> Color:
+	var c := _editor_color("font_color", Color("#e0e0e0"))
+	return Color(c.r, c.g, c.b, 0.68)
+
+
+func _label(caption: String, muted: bool = false, wrap: bool = false) -> Label:
+	var lbl := Label.new()
+	lbl.text = caption
+	if wrap:
+		lbl.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	if muted:
+		lbl.add_theme_color_override("font_color", _muted_color())
+	return lbl
+
+
+func _is_collapsed(sec_id: String, default_collapsed: bool = false) -> bool:
+	return bool(_collapsed.get(sec_id, default_collapsed))
+
+
+func any_collapsed() -> bool:
+	for entry: Dictionary in _section_defs:
+		if _is_collapsed(str(entry.id), bool(entry.default_collapsed)):
+			return true
+	return false
+
+
+func toggle_fold_all() -> void:
+	var expand_mode := any_collapsed()
+	for entry: Dictionary in _section_defs:
+		var sid := str(entry.id)
+		var next_collapsed := false if expand_mode else bool(entry.default_collapsed)
+		_set_section_collapsed(entry, next_collapsed)
+	fold_state_changed.emit()
+
+
+func _set_section_collapsed(entry: Dictionary, collapsed: bool) -> void:
+	var sid := str(entry.id)
+	_collapsed[sid] = collapsed
+	var body_wrap: Control = entry.body_wrap
+	var toggle: Button = entry.toggle
+	var sum_lbl: Label = entry.sum_lbl
+	if is_instance_valid(body_wrap):
+		body_wrap.visible = not collapsed
+	if is_instance_valid(toggle):
+		var arrow_name := "GuiTreeArrowRight" if collapsed else "GuiTreeArrowDown"
+		if has_theme_icon(arrow_name, "EditorIcons"):
+			toggle.icon = get_theme_icon(arrow_name, "EditorIcons")
+	if is_instance_valid(sum_lbl):
+		sum_lbl.visible = collapsed and not sum_lbl.text.is_empty()
+
+
+func _begin_section(sec_id: String, title: String, default_collapsed: bool = false, summary: String = "") -> void:
+	var collapsed := _is_collapsed(sec_id, default_collapsed)
+
+	var header := PanelContainer.new()
+	header.name = "Section_" + sec_id
+	var st := StyleBoxFlat.new()
+	st.bg_color = _editor_color("dark_color_1", Color("#252525"))
+	st.content_margin_left = 4
+	st.content_margin_right = 6
+	st.content_margin_top = 1
+	st.content_margin_bottom = 1
+	st.set_corner_radius_all(2)
+	header.add_theme_stylebox_override("panel", st)
+
+	var hbox := HBoxContainer.new()
+	hbox.add_theme_constant_override("separation", 4)
+	header.add_child(hbox)
+
+	var toggle := Button.new()
+	toggle.name = "Toggle_" + sec_id
+	toggle.flat = true
+	toggle.theme_type_variation = &"FlatButton"
+	toggle.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	toggle.text = title
+	toggle.size_flags_horizontal = SIZE_EXPAND_FILL
+	toggle.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	toggle.focus_mode = Control.FOCUS_NONE
+	if has_theme_font("bold", "EditorFonts"):
+		toggle.add_theme_font_override("font", get_theme_font("bold", "EditorFonts"))
+	var arrow_name := "GuiTreeArrowRight" if collapsed else "GuiTreeArrowDown"
+	if has_theme_icon(arrow_name, "EditorIcons"):
+		toggle.icon = get_theme_icon(arrow_name, "EditorIcons")
+	hbox.add_child(toggle)
+
+	var sum_lbl := _label(summary, true)
+	sum_lbl.visible = collapsed and not summary.is_empty()
+	hbox.add_child(sum_lbl)
+
+	add_child(header)
+
+	var body_wrap := PanelContainer.new()
+	body_wrap.name = "Body_" + sec_id
+	body_wrap.visible = not collapsed
+	var body_st := StyleBoxFlat.new()
+	body_st.bg_color = Color.TRANSPARENT
+	body_st.border_color = Color(1, 1, 1, 0.08)
+	body_st.border_width_left = 1
+	body_st.content_margin_left = 10
+	body_st.content_margin_right = 2
+	body_st.content_margin_top = 2
+	body_st.content_margin_bottom = 4
+	body_wrap.add_theme_stylebox_override("panel", body_st)
+	add_child(body_wrap)
+
+	var body := VBoxContainer.new()
+	body.size_flags_horizontal = SIZE_EXPAND_FILL
+	body.add_theme_constant_override("separation", 4)
+	body_wrap.add_child(body)
+	_target = body
+
+	var entry := {
+		"id": sec_id,
+		"default_collapsed": default_collapsed,
+		"body_wrap": body_wrap,
+		"toggle": toggle,
+		"sum_lbl": sum_lbl,
+	}
+	_section_defs.append(entry)
+	toggle.pressed.connect(func() -> void:
+		_set_section_collapsed(entry, not _is_collapsed(sec_id, default_collapsed))
+		fold_state_changed.emit())
+
+
+func _row(caption: String, control: Control) -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	_target.add_child(row)
+	var lbl := _label(caption, true)
+	lbl.size_flags_horizontal = SIZE_EXPAND_FILL
+	lbl.size_flags_stretch_ratio = 0.65
+	lbl.size_flags_vertical = SIZE_SHRINK_CENTER
+	lbl.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	row.add_child(lbl)
+	control.custom_minimum_size.x = 92
+	control.size_flags_horizontal = SIZE_EXPAND_FILL
+	control.size_flags_stretch_ratio = 1.0
+	row.add_child(control)
+
+
+func _spin_control(key: String, initial: int, min_v: int, max_v: int, suffix: String = "") -> SpinBox:
+	var num := SpinBox.new()
+	num.name = key
+	num.min_value = min_v
+	num.max_value = max_v
+	num.rounded = true
+	if not suffix.is_empty():
+		num.suffix = suffix
+	num.value = initial
+	num.custom_minimum_size.x = 64
+	num.size_flags_horizontal = SIZE_EXPAND_FILL
+	fields[key] = num
+	return num
+
+
+func _pair_ints(t1: String, k1: String, v1: int, min1: int, t2: String, k2: String, v2: int, min2: int, suffix: String = "") -> void:
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 6)
+	_target.add_child(row)
+	for spec: Array in [[t1, k1, v1, min1], [t2, k2, v2, min2]]:
+		var lbl := _label(str(spec[0]), true)
+		lbl.size_flags_vertical = SIZE_SHRINK_CENTER
+		row.add_child(lbl)
+		row.add_child(_spin_control(str(spec[1]), int(spec[2]), int(spec[3]), 100000, suffix))
+
+
+func _line_field(caption: String, key: String, initial: String, placeholder: String = "") -> void:
+	var entry := LineEdit.new()
+	entry.name = key
+	entry.text = initial
+	if not placeholder.is_empty():
+		entry.placeholder_text = placeholder
+	fields[key] = entry
+	_row(caption, entry)
+
+
+func _bool_field(caption: String, key: String, initial: bool) -> void:
+	var toggle := CheckButton.new()
+	toggle.name = key
+	toggle.button_pressed = initial
+	toggle.size_flags_horizontal = SIZE_SHRINK_BEGIN
+	fields[key] = toggle
+	var wrap := HBoxContainer.new()
+	wrap.add_child(toggle)
+	_row(caption, wrap)
+
+
+func _option_field(caption: String, key: String, items: Array, selected_meta: Variant) -> void:
+	var choices := OptionButton.new()
+	choices.name = key
+	choices.fit_to_longest_item = false
+	choices.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
+	var match_idx := 0
+	for item: Array in items:
+		choices.add_item(str(item[0]))
+		var idx := choices.item_count - 1
+		choices.set_item_metadata(idx, item[1])
+		if str(item[1]) == str(selected_meta):
+			match_idx = idx
+	if choices.item_count > 0:
+		choices.select(match_idx)
+	fields[key] = choices
+	_row(caption, choices)
+
+
+func _node_ref_items(node_labels: Dictionary, current_id: String, empty_label: String) -> Array:
+	var ids: Array[String] = [""]
+	for k: Variant in node_labels.keys():
+		ids.append(str(k))
+	if not ids.has(current_id):
+		ids.append(current_id)
+	var items: Array = []
+	for id: String in ids:
+		var caption := empty_label if id.is_empty() else str(node_labels.get(id, id))
+		items.append([caption, id])
+	return items
+
+
+func _track_ref_field(caption: String, key: String, current_id: String, source: NodeDef, kind: String) -> void:
+	if source != null and source.definition != null:
+		var ids: Array[String] = [""]
+		for track: Resource in source.definition.tracks:
+			if str(track.kind) == kind:
+				ids.append(str(track.track_id))
+		if not ids.has(current_id):
+			ids.append(current_id)
+		var items: Array = []
+		for id: String in ids:
+			items.append(["—" if id.is_empty() else id, id])
+		_option_field(caption, key, items, current_id)
+	else:
+		_line_field(caption, key, current_id, t("Shared track ID", "共享轨道标识"))
+
+
+func present(resource: Resource, node_labels: Dictionary, source: NodeDef) -> void:
 	for child: Node in get_children():
 		remove_child(child)
 		child.queue_free()
 	active = resource
 	fields.clear()
+	_section_defs.clear()
+	_target = self
 	if resource == null:
+		add_child(_label(t("Select a node or rule to edit its properties.", "选择一个节点或规则以编辑属性。"), true, true))
+		fold_state_changed.emit()
 		return
-	var actions := HBoxContainer.new()
-	add_child(actions)
-	button(actions, t("Apply", "应用"), func() -> void: applied.emit(), "Apply")
-	button(actions, t("Timeline", "定位时间轴"), func() -> void: timeline_requested.emit(), "Timeline")
-	var grid := GridContainer.new()
-	grid.columns = 2
-	grid.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-	add_child(grid)
-	for spec: Array in RULE_FIELDS if resource is Rule else NODE_FIELDS:
-		var key := str(spec[0])
-		var label := Label.new()
-		label.text = t(spec[1], spec[2])
-		grid.add_child(label)
-		var value: Variant = resource.get(key)
-		var control: Control
-		if key == "extensions":
-			var refs: Array = []
-			for ref: Extension in value:
-				refs.append({"type_id":str(ref.type_id), "parameters":ref.parameters})
-			var edit := TextEdit.new()
-			edit.text = JSON.stringify(refs)
-			edit.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
-			edit.custom_minimum_size = Vector2(140, 65)
-			control = edit
-		elif key == "definition":
-			var picker := button(grid, value.resource_path.get_file() if value != null else t("Choose…","选择…"), func() -> void: definition_requested.emit())
-			picker.tooltip_text = value.resource_path if value != null else ""
-			fields[key] = picker
-			continue
-		elif key in ["target","end_target","landing_target","required_hit","window_id"]:
-			var choices := OptionButton.new()
-			choices.fit_to_longest_item = false
-			var ids := [""]
-			if key in ["target","end_target","landing_target"]:
-				ids.append_array(node_ids)
-			elif source != null and source.definition != null:
-				for track: Resource in source.definition.tracks:
-					if str(track.kind) == ("window" if key == "window_id" else "attack"):
-						ids.append(str(track.track_id))
-			elif key in ["required_hit","window_id"]:
-				# Global edges may refer to a track common to more than one source.
-				var typed := LineEdit.new()
-				typed.text = str(value)
-				control = typed
-			if control == null:
-				if not ids.has(str(value)):
-					ids.append(str(value))
-				for id: String in ids:
-					choices.add_item("—" if id.is_empty() else id)
-					choices.set_item_metadata(choices.item_count - 1, id)
-				choices.select(ids.find(str(value)))
-				control = choices
-			else:
-				choices.free()
-		elif value is bool:
-			var flag := CheckBox.new()
-			flag.button_pressed = value
-			control = flag
-		elif value is int:
-			var num := SpinBox.new()
-			num.min_value = -100000 if key in ["order","priority"] else 0
-			num.max_value = 2 if key == "footing" else 100000
-			num.value = value
-			control = num
-		else:
-			var entry := LineEdit.new()
-			entry.text = ", ".join(value) if key == "blocked_globals" else str(value)
-			control = entry
-		control.name = key
-		control.size_flags_horizontal = Control.SIZE_EXPAND_FILL
-		grid.add_child(control)
-		fields[key] = control
+
+	if resource is Rule:
+		_present_rule(resource as Rule, node_labels, source)
+	elif resource is NodeDef:
+		_present_node(resource as NodeDef, node_labels)
+	fold_state_changed.emit()
+
+
+func _present_node(node: NodeDef, node_labels: Dictionary) -> void:
+	var def_name := node.definition.resource_path.get_file().get_basename() if node.definition != null else t("None", "未绑定")
+	_begin_section("node_basic", t("Node Identity", "节点基础"), false, "%s · %s" % [node.node_id, def_name])
+	_line_field(t("Stable ID", "稳定标识"), "node_id", str(node.node_id))
+	_line_field(t("Display Name", "显示名"), "display_name", node.display_name, t("Optional label (uses ID)", "可选显示名（留空用标识）"))
+
+	var def_btn := Button.new()
+	def_btn.name = "definition"
+	def_btn.alignment = HORIZONTAL_ALIGNMENT_LEFT
+	def_btn.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
+	if node.definition != null:
+		def_btn.text = node.definition.resource_path.get_file()
+		def_btn.tooltip_text = node.definition.resource_path + "\n" + t("Click to replace behavior resource", "点击更换行为资源")
+	else:
+		def_btn.text = t("Choose…", "选择…")
+		def_btn.tooltip_text = t("Assign a behavior resource", "绑定行为资源")
+	if has_theme_icon("Animation", "EditorIcons"):
+		def_btn.icon = get_theme_icon("Animation", "EditorIcons")
+	def_btn.pressed.connect(func() -> void: definition_requested.emit())
+	fields["definition"] = def_btn
+	_row(t("Behavior", "行为资源"), def_btn)
+
+	var end_desc := str(node_labels.get(str(node.end_target), node.end_target)) if not node.end_target.is_empty() else t("Default", "默认")
+	var block_cnt := node.blocked_globals.size()
+	var fall_sum := end_desc if block_cnt == 0 else ("%s · %d %s" % [end_desc, block_cnt, t("blocked", "屏蔽")])
+	_begin_section("node_fallback", t("Fallback & Globals", "自然去向与全局屏蔽"), false, fall_sum)
+	_option_field(t("Natural End", "自然结束"), "end_target", _node_ref_items(node_labels, str(node.end_target), t("Use character default", "跟随角色默认节点")), str(node.end_target))
+	_option_field(t("Landing", "触地去向"), "landing_target", _node_ref_items(node_labels, str(node.landing_target), "—"), str(node.landing_target))
+	_line_field(t("Blocked Globals", "屏蔽全局"), "blocked_globals", ", ".join(node.blocked_globals), t("Comma-separated IDs", "逗号分隔全局规则标识"))
+
+
+func _present_rule(rule: Rule, node_labels: Dictionary, source: NodeDef) -> void:
+	# 1. Core Route (expanded by default)
+	var core_sum := "%s → %s" % [rule.intent, rule.target]
+	_begin_section("rule_core", t("Core Route", "核心路由"), false, core_sum)
+	_line_field(t("Rule ID", "规则标识"), "rule_id", str(rule.rule_id))
+	_option_field(t("Target", "目标节点"), "target", _node_ref_items(node_labels, str(rule.target), "—"), str(rule.target))
+	_track_ref_field(t("Window", "触发窗口"), "window_id", str(rule.window_id), source, "window")
+	_line_field(t("Intent", "操作意图"), "intent", str(rule.intent), t("e.g. attack, dodge", "例如 attack、dodge"))
+	_track_ref_field(t("Hit Confirm", "需命中段"), "required_hit", str(rule.required_hit), source, "attack")
+
+	# 2. Priority & Cost (expanded by default, compact pairs)
+	var pc_parts := PackedStringArray(["P%d" % rule.priority])
+	if rule.cost > 0:
+		pc_parts.append("-%d" % rule.cost)
+	if rule.cooldown_steps > 0:
+		pc_parts.append("CD %d" % rule.cooldown_steps)
+	_begin_section("rule_cost", t("Priority & Cost", "优先级与消耗"), false, " · ".join(pc_parts))
+	_pair_ints(t("Priority", "优先级"), "priority", rule.priority, -100000, t("Order", "次序"), "order", rule.order, -100000)
+	_pair_ints(t("Cost", "精力"), "cost", rule.cost, 0, t("Cooldown", "冷却"), "cooldown_steps", rule.cooldown_steps, 0, t("st", "步"))
+
+	# 3. Input & Footing (collapsed by default with live summary)
+	var in_parts := PackedStringArray()
+	if rule.on_release:
+		in_parts.append(t("Release", "松开"))
+	if rule.pair_with_entry:
+		in_parts.append(t("Paired", "配对"))
+	if not rule.required_direction.is_empty():
+		in_parts.append(str(rule.required_direction))
+	if rule.footing == 1:
+		in_parts.append(t("Grounded", "地面"))
+	elif rule.footing == 2:
+		in_parts.append(t("Airborne", "空中"))
+	var in_sum := " · ".join(in_parts) if not in_parts.is_empty() else t("Default", "默认")
+	_begin_section("input_footing", t("Input & Footing", "输入与站位条件"), true, in_sum)
+	_bool_field(t("Consume Batch", "消费同批输入"), "consume_same_batch", rule.consume_same_batch)
+	_bool_field(t("On Release", "松开触发"), "on_release", rule.on_release)
+	_bool_field(t("Pair w/ Entry", "匹配进入按下"), "pair_with_entry", rule.pair_with_entry)
+	var dir_items := [
+		[t("Any", "任意"), ""],
+		[t("Forward", "前"), "forward"],
+		[t("Back", "后"), "back"],
+	]
+	if not str(rule.required_direction).is_empty() and str(rule.required_direction) not in ["forward", "back"]:
+		dir_items.append([str(rule.required_direction), str(rule.required_direction)])
+	_option_field(t("Direction", "方向条件"), "required_direction", dir_items, str(rule.required_direction))
+	_bool_field(t("Sample at Decision", "裁决时取方向"), "direction_at_decision", rule.direction_at_decision)
+	_option_field(t("Footing", "地面条件"), "footing", [
+		[t("Any", "任意"), 0],
+		[t("Grounded", "在地面"), 1],
+		[t("Airborne", "在空中"), 2],
+	], rule.footing)
+
+	# 4. Chord & Hold (collapsed by default)
+	var chord_parts := PackedStringArray()
+	if not rule.chord_intent.is_empty():
+		chord_parts.append("+%s (≤%d)" % [rule.chord_intent, rule.chord_steps])
+	if rule.wait_steps > 0:
+		chord_parts.append("W%d" % rule.wait_steps)
+	var chord_sum := " · ".join(chord_parts) if not chord_parts.is_empty() else t("Off", "关闭")
+	_begin_section("chord", t("Chord & Wait", "组合键与等待"), true, chord_sum)
+	_line_field(t("Chord Intent", "组合意图"), "chord_intent", str(rule.chord_intent), t("Optional second intent", "可选第二意图"))
+	_pair_ints(t("Interval", "步差"), "chord_steps", rule.chord_steps, 0, t("Wait", "等待"), "wait_steps", rule.wait_steps, 0, t("st", "步"))
+
+	# 5. Global Override & Extensions (auto-shown if populated, otherwise collapsed by default)
+	var ext_parts := PackedStringArray()
+	if not rule.overrides_global.is_empty():
+		ext_parts.append((t("Replaces ", "替换 ") if rule.replace_global else t("Overrides ", "覆盖 ")) + str(rule.overrides_global))
+	if not rule.extensions.is_empty():
+		ext_parts.append(t("%d ext", "%d 项扩展") % rule.extensions.size())
+	var ext_sum := " · ".join(ext_parts) if not ext_parts.is_empty() else t("None", "无")
+	var has_override_data := not rule.overrides_global.is_empty() or not rule.extensions.is_empty()
+	_begin_section("override_ext", t("Override & Extensions", "全局覆盖与扩展"), not has_override_data, ext_sum)
+	_line_field(t("Overrides Global", "覆盖全局"), "overrides_global", str(rule.overrides_global), t("Global rule ID", "全局规则标识"))
+	_bool_field(t("Fully Replace", "完全替换"), "replace_global", rule.replace_global)
+
+	var refs: Array = []
+	for ref: Extension in rule.extensions:
+		if ref != null:
+			refs.append({"type_id": str(ref.type_id), "parameters": ref.parameters})
+	_target.add_child(_label(t("Extension Conditions (JSON)", "扩展条件（JSON）"), true))
+	var edit := TextEdit.new()
+	edit.name = "extensions"
+	edit.text = JSON.stringify(refs)
+	edit.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
+	edit.custom_minimum_size = Vector2(140, 68)
+	edit.size_flags_horizontal = SIZE_EXPAND_FILL
+	if has_theme_font("source", "EditorFonts"):
+		edit.add_theme_font_override("font", get_theme_font("source", "EditorFonts"))
+	fields["extensions"] = edit
+	_target.add_child(edit)
 
 
 func write_into(target: Resource) -> bool:
@@ -137,11 +454,15 @@ func write_into(target: Resource) -> bool:
 		var c: Control = fields[key]
 		if c is OptionButton:
 			var opt := c as OptionButton
-			target.set(key, StringName(opt.get_item_metadata(opt.selected)))
+			var meta: Variant = opt.get_item_metadata(opt.selected)
+			if typeof(target.get(key)) == TYPE_INT:
+				target.set(key, int(meta))
+			else:
+				target.set(key, StringName(str(meta)))
 		elif c is SpinBox:
 			target.set(key, int((c as SpinBox).value))
-		elif c is CheckBox:
-			target.set(key, (c as CheckBox).button_pressed)
+		elif c is BaseButton and (c is CheckButton or c is CheckBox):
+			target.set(key, (c as BaseButton).button_pressed)
 		elif c is TextEdit:
 			var parsed: Variant = JSON.parse_string((c as TextEdit).text)
 			if not parsed is Array:
@@ -149,7 +470,7 @@ func write_into(target: Resource) -> bool:
 				return false
 			var refs: Array[Resource] = []
 			for row: Variant in parsed:
-				if not row is Dictionary or not row.get("parameters", {}) is Dictionary or str(row.get("type_id","")).is_empty():
+				if not row is Dictionary or not row.get("parameters", {}) is Dictionary or str(row.get("type_id", "")).is_empty():
 					form_error = t("Each condition needs type_id and parameters", "每项需要 type_id 和 parameters")
 					return false
 				var ref := Extension.new()
@@ -164,6 +485,8 @@ func write_into(target: Resource) -> bool:
 				for id: String in content.split(",", false):
 					ids.append(StringName(id.strip_edges()))
 				target.set(key, ids)
+			elif typeof(target.get(key)) == TYPE_STRING_NAME:
+				target.set(key, StringName(content))
 			else:
 				target.set(key, content)
 	return true

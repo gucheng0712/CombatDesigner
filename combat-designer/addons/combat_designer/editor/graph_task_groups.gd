@@ -30,29 +30,58 @@ var _group_error := Label.new()
 
 
 func _ready() -> void:
+	add_theme_constant_override("separation", 3)
 	var bar := HBoxContainer.new()
+	bar.add_theme_constant_override("separation", 2)
 	add_child(bar)
 	var title := Label.new()
-	title.text = UI.t("Task groups", "制作分组")
+	title.text = UI.t("Groups", "制作分组")
 	title.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	title.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if has_theme_font("bold", "EditorFonts"):
+		title.add_theme_font_override("font", get_theme_font("bold", "EditorFonts"))
 	bar.add_child(title)
 	_new_button.name = "NewTaskGroup"
-	_new_button.text = "+"
+	_new_button.flat = true
+	_new_button.theme_type_variation = &"FlatButton"
+	_new_button.focus_mode = Control.FOCUS_NONE
+	if has_theme_icon("Add", "EditorIcons"):
+		_new_button.icon = get_theme_icon("Add", "EditorIcons")
+		_new_button.text = ""
+	else:
+		_new_button.text = "+"
 	_new_button.tooltip_text = UI.t("Create a task group", "新建制作分组")
 	_new_button.pressed.connect(_open_new)
 	bar.add_child(_new_button)
 	_move_button.name = "MoveToTaskGroup"
-	_move_button.text = UI.t("Move to…", "移至组…")
+	_move_button.flat = true
+	_move_button.focus_mode = Control.FOCUS_NONE
+	if has_theme_icon("MoveRight", "EditorIcons"):
+		_move_button.icon = get_theme_icon("MoveRight", "EditorIcons")
+		_move_button.text = ""
+	else:
+		_move_button.text = UI.t("Move…", "移至…")
 	_move_button.tooltip_text = UI.t("Assign the selected node to a group", "将选中节点归入制作分组")
 	_move_button.about_to_popup.connect(_refresh_menu)
 	_move_button.get_popup().id_pressed.connect(_move_chosen)
 	bar.add_child(_move_button)
 	tree.name = "TaskGroupsTree"
+	tree.auto_translate_mode = Node.AUTO_TRANSLATE_MODE_DISABLED
 	tree.hide_root = true
 	tree.allow_reselect = true
 	tree.size_flags_vertical = Control.SIZE_EXPAND_FILL
 	tree.item_selected.connect(_on_selected)
 	tree.item_collapsed.connect(_on_collapsed)
+	var tree_st := StyleBoxFlat.new()
+	tree_st.bg_color = get_theme_color("dark_color_2", "Editor") if has_theme_color("dark_color_2", "Editor") else Color("#1c1e21")
+	tree_st.border_color = Color(1, 1, 1, 0.10)
+	tree_st.set_border_width_all(1)
+	tree_st.set_corner_radius_all(2)
+	tree_st.content_margin_left = 2
+	tree_st.content_margin_right = 2
+	tree_st.content_margin_top = 2
+	tree_st.content_margin_bottom = 2
+	tree.add_theme_stylebox_override("panel", tree_st)
 	add_child(tree)
 	_name_dialog.title = UI.t("New task group", "新建制作分组")
 	_name_dialog.dialog_hide_on_ok = false
@@ -96,7 +125,7 @@ func group_title(key: String) -> String:
 	return UI.t(str(english.get(key, key)), key)
 
 
-func present(next_doc: Document, node_id: StringName) -> void:
+func present(next_doc: Document, node_id: StringName, default_node: StringName = &"") -> void:
 	if doc != next_doc:
 		active_group = ""
 		_model.clear()
@@ -111,11 +140,11 @@ func present(next_doc: Document, node_id: StringName) -> void:
 	var folded := _folded()
 	if active_group != "" and active_group != UNGROUPED and active_group not in names:
 		active_group = ""
-	var model := [graph, names, members]
+	var model := [graph, names, members, default_node]
 	_updating = true
 	if model != _model or _all_item == null:
 		_model = model
-		_build_tree(graph, names)
+		_build_tree(graph, names, default_node)
 	for key: String in _group_items:
 		var item: TreeItem = _group_items[key]
 		item.collapsed = key in folded
@@ -134,7 +163,7 @@ func present(next_doc: Document, node_id: StringName) -> void:
 	_updating = false
 
 
-func _build_tree(graph: Graph, names: PackedStringArray) -> void:
+func _build_tree(graph: Graph, names: PackedStringArray, default_node: StringName) -> void:
 	_group_items.clear()
 	_node_items.clear()
 	tree.clear()
@@ -142,10 +171,13 @@ func _build_tree(graph: Graph, names: PackedStringArray) -> void:
 	_all_item = tree.create_item(root)
 	_all_item.set_metadata(0, {"kind":"group", "id":""})
 	_all_item.set_text(0, "%s (%d)" % [group_title(""), graph.nodes.size() if graph != null else 0])
+	if has_theme_icon("Groups", "EditorIcons"):
+		_all_item.set_icon(0, get_theme_icon("Groups", "EditorIcons"))
 	_all_item.set_tooltip_text(0, UI.t("Show all expanded groups", "在画布中显示所有已展开的分组"))
 	if graph == null: return
 	for key: String in names:
 		_create_group(root, key)
+	var node_ic := get_theme_icon("Animation", "EditorIcons") if has_theme_icon("Animation", "EditorIcons") else null
 	for node: GraphNodeDef in graph.nodes:
 		if node == null: continue
 		var key := group_for(node.node_id)
@@ -153,7 +185,9 @@ func _build_tree(graph: Graph, names: PackedStringArray) -> void:
 			_create_group(root, key)
 		var child := tree.create_item(_group_items[key])
 		child.set_metadata(0, {"kind":"node", "id":node.node_id})
-		child.set_text(0, str(node.node_id) if node.display_name.is_empty() else node.display_name)
+		child.set_text(0, UI.node_label(node, default_node))
+		if node_ic != null:
+			child.set_icon(0, node_ic)
 		child.set_tooltip_text(0, str(node.node_id))
 		_node_items[node.node_id] = child
 	for key: String in _group_items:
@@ -164,6 +198,8 @@ func _build_tree(graph: Graph, names: PackedStringArray) -> void:
 func _create_group(root: TreeItem, key: String) -> void:
 	var item := tree.create_item(root)
 	item.set_metadata(0, {"kind":"group", "id":key})
+	if has_theme_icon("Folder", "EditorIcons"):
+		item.set_icon(0, get_theme_icon("Folder", "EditorIcons"))
 	item.set_tooltip_text(0, UI.t("Select to focus this group. Its arrow folds or unfolds its nodes on the canvas.",
 			"点组名聚焦该组，点箭头收起或展开画布上的这组节点。"))
 	_group_items[key] = item

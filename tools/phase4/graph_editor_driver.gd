@@ -55,7 +55,20 @@ func finish(code := 0) -> void:
 	var f := FileAccess.open(out.path_join("observations.json"),FileAccess.WRITE)
 	f.store_string(JSON.stringify({"pid":OS.get_process_id(),"mode":mode,"checks":checks,"frames":frames}, "  "))
 	f.close()
+	if mode == "trace" and code == 0:
+		# The native graph and timeline docks still own a focused control.
+		# Let the editor close them before the viewport exits.
+		_close_trace_editor()
+		return
 	get_tree().quit(code)
+
+
+func _close_trace_editor() -> void:
+	var close := InputEventKey.new()
+	close.keycode = KEY_Q
+	close.ctrl_pressed = true
+	close.pressed = true
+	Input.parse_input_event(close)
 
 
 func click(control: Control) -> void:
