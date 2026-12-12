@@ -1,0 +1,1843 @@
+{
+	"events": [
+		{
+			"actor": "hero",
+			"id": "attack",
+			"kind": "input_consume",
+			"rule": "launch",
+			"step": 4
+		},
+		{
+			"actor": "dummy",
+			"id": "lift",
+			"kind": "hit",
+			"rule": "",
+			"step": 17
+		},
+		{
+			"actor": "hero",
+			"id": "special",
+			"kind": "input_consume",
+			"rule": "chase",
+			"step": 26
+		},
+		{
+			"actor": "hero",
+			"id": "attack",
+			"kind": "input_consume",
+			"rule": "first",
+			"step": 38
+		},
+		{
+			"actor": "dummy",
+			"id": "first_cut",
+			"kind": "hit",
+			"rule": "",
+			"step": 49
+		},
+		{
+			"actor": "hero",
+			"id": "attack",
+			"kind": "input_consume",
+			"rule": "second",
+			"step": 64
+		},
+		{
+			"actor": "dummy",
+			"id": "second_cut",
+			"kind": "hit",
+			"rule": "",
+			"step": 76
+		}
+	],
+	"passed": true,
+	"revision": "41c31d8157d67da7231a3c4e608ac0aae0ef4f18bb3cb2435993ee4fd6323027",
+	"socket": "Wrist",
+	"steps": [
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.65, 0.002722, 0.0)",
+			"step": 1,
+			"target": "(0.65, 0.002722, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.65, 0.000145, 0.0)",
+			"step": 2,
+			"target": "(0.65, 0.000145, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.65, 0.000052, 0.0)",
+			"step": 3,
+			"target": "(0.65, 0.000052, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "launcher",
+			"position": "(-0.65, 0.000071, 0.0)",
+			"step": 4,
+			"target": "(0.65, 0.000071, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "launcher",
+			"position": "(-0.65, 0.000104, 0.0)",
+			"step": 5,
+			"target": "(0.65, 0.000104, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "launcher",
+			"position": "(-0.65, 0.000078, 0.0)",
+			"step": 6,
+			"target": "(0.65, 0.000078, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "launcher",
+			"position": "(-0.65, 0.000074, 0.0)",
+			"step": 7,
+			"target": "(0.65, 0.000074, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "launcher",
+			"position": "(-0.65, 0.000043, 0.0)",
+			"step": 8,
+			"target": "(0.65, 0.000043, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "launcher",
+			"position": "(-0.65, 0.000039, 0.0)",
+			"step": 9,
+			"target": "(0.65, 0.000039, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "launcher",
+			"position": "(-0.65, 0.0001, 0.0)",
+			"step": 10,
+			"target": "(0.65, 0.0001, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "launcher",
+			"position": "(-0.65, 0.000108, 0.0)",
+			"step": 11,
+			"target": "(0.65, 0.000108, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "launcher",
+			"position": "(-0.65, 0.000047, 0.0)",
+			"step": 12,
+			"target": "(0.65, 0.000047, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "launcher",
+			"position": "(-0.65, 0.00007, 0.0)",
+			"step": 13,
+			"target": "(0.65, 0.00007, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "launcher",
+			"position": "(-0.65, 0.000104, 0.0)",
+			"step": 14,
+			"target": "(0.65, 0.000104, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "launcher",
+			"position": "(-0.65, 0.000078, 0.0)",
+			"step": 15,
+			"target": "(0.65, 0.000078, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "launcher",
+			"position": "(-0.65, 0.000074, 0.0)",
+			"step": 16,
+			"target": "(0.65, 0.000074, 0.0)"
+		},
+		{
+			"contacts": [
+				{
+					"attack_instance": "hero/2",
+					"attacker_freeze": 3,
+					"block_cost": 3,
+					"damage": 8,
+					"execution": 2,
+					"guard_front": true,
+					"impact_velocity": "(0.0, 10.8, 0.0)",
+					"interrupt": true,
+					"part": "torso",
+					"priority": 0,
+					"region": "lift_edge",
+					"segment": "lift",
+					"source": "hero",
+					"step": 17,
+					"target": "dummy",
+					"target_freeze": 4,
+					"time": 1.0
+				}
+			],
+			"faults": [],
+			"mount": "(0.271563, 1.100043, 0.503211)",
+			"node": "launcher",
+			"position": "(-0.65, 0.000043, 0.0)",
+			"step": 17,
+			"target": "(0.65, 0.000043, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "launcher",
+			"position": "(-0.65, 0.000043, 0.0)",
+			"step": 18,
+			"target": "(0.65, 0.000043, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "launcher",
+			"position": "(-0.65, 0.000043, 0.0)",
+			"step": 19,
+			"target": "(0.65, 0.000043, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "launcher",
+			"position": "(-0.65, 0.000043, 0.0)",
+			"step": 20,
+			"target": "(0.65, 0.000043, 0.0)"
+		},
+		{
+			"contacts": [
+				{
+					"attack_instance": "hero/2",
+					"attacker_freeze": 3,
+					"block_cost": 3,
+					"damage": 8,
+					"execution": 2,
+					"guard_front": true,
+					"impact_velocity": "(0.0, 10.8, 0.0)",
+					"interrupt": true,
+					"part": "torso",
+					"priority": 0,
+					"region": "lift_edge",
+					"segment": "lift",
+					"source": "hero",
+					"step": 21,
+					"target": "dummy",
+					"target_freeze": 4,
+					"time": 1.0
+				}
+			],
+			"faults": [],
+			"mount": "(0.298073, 1.100039, 0.451284)",
+			"node": "launcher",
+			"position": "(-0.65, 0.000039, 0.0)",
+			"step": 21,
+			"target": "(0.65, 0.000043, 0.0)"
+		},
+		{
+			"contacts": [
+				{
+					"attack_instance": "hero/2",
+					"attacker_freeze": 3,
+					"block_cost": 3,
+					"damage": 8,
+					"execution": 2,
+					"guard_front": true,
+					"impact_velocity": "(0.0, 10.8, 0.0)",
+					"interrupt": true,
+					"part": "torso",
+					"priority": 0,
+					"region": "lift_edge",
+					"segment": "lift",
+					"source": "hero",
+					"step": 22,
+					"target": "dummy",
+					"target_freeze": 4,
+					"time": 1.0
+				}
+			],
+			"faults": [],
+			"mount": "(0.32166, 1.1001, 0.397966)",
+			"node": "launcher",
+			"position": "(-0.65, 0.0001, 0.0)",
+			"step": 22,
+			"target": "(0.65, 0.175555, 0.0)"
+		},
+		{
+			"contacts": [
+				{
+					"attack_instance": "hero/2",
+					"attacker_freeze": 3,
+					"block_cost": 3,
+					"damage": 8,
+					"execution": 2,
+					"guard_front": true,
+					"impact_velocity": "(0.0, 10.8, 0.0)",
+					"interrupt": true,
+					"part": "torso",
+					"priority": 0,
+					"region": "lift_edge",
+					"segment": "lift",
+					"source": "hero",
+					"step": 23,
+					"target": "dummy",
+					"target_freeze": 4,
+					"time": 1.0
+				}
+			],
+			"faults": [],
+			"mount": "(0.342251, 1.100108, 0.343421)",
+			"node": "launcher",
+			"position": "(-0.65, 0.000108, 0.0)",
+			"step": 23,
+			"target": "(0.65, 0.344999, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "launcher",
+			"position": "(-0.65, 0.000047, 0.0)",
+			"step": 24,
+			"target": "(0.65, 0.509166, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "launcher",
+			"position": "(-0.65, 0.00007, 0.0)",
+			"step": 25,
+			"target": "(0.65, 0.668055, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "pursuit",
+			"position": "(-0.65, 0.000104, 0.0)",
+			"step": 26,
+			"target": "(0.65, 0.821666, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "pursuit",
+			"position": "(-0.643252, 0.175562, 0.0)",
+			"step": 27,
+			"target": "(0.65, 0.969999, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "pursuit",
+			"position": "(-0.625012, 0.345006, 0.0)",
+			"step": 28,
+			"target": "(0.65, 1.113055, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "pursuit",
+			"position": "(-0.598132, 0.509173, 0.0)",
+			"step": 29,
+			"target": "(0.65, 1.250833, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "pursuit",
+			"position": "(-0.565492, 0.668062, 0.0)",
+			"step": 30,
+			"target": "(0.65, 1.383333, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "pursuit",
+			"position": "(-0.529972, 0.821673, 0.0)",
+			"step": 31,
+			"target": "(0.65, 1.510555, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "pursuit",
+			"position": "(-0.494452, 0.970006, 0.0)",
+			"step": 32,
+			"target": "(0.65, 1.632499, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "pursuit",
+			"position": "(-0.461812, 1.113062, 0.0)",
+			"step": 33,
+			"target": "(0.65, 1.749166, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "pursuit",
+			"position": "(-0.434932, 1.250839, 0.0)",
+			"step": 34,
+			"target": "(0.65, 1.860555, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "pursuit",
+			"position": "(-0.416692, 1.38334, 0.0)",
+			"step": 35,
+			"target": "(0.65, 1.966666, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "pursuit",
+			"position": "(-0.409972, 1.510562, 0.0)",
+			"step": 36,
+			"target": "(0.65, 2.067499, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "pursuit",
+			"position": "(-0.409972, 1.632506, 0.0)",
+			"step": 37,
+			"target": "(0.65, 2.163055, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_first",
+			"position": "(-0.409972, 1.749173, 0.0)",
+			"step": 38,
+			"target": "(0.65, 2.253333, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_first",
+			"position": "(-0.409972, 1.861723, 0.0)",
+			"step": 39,
+			"target": "(0.65, 2.338333, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_first",
+			"position": "(-0.409972, 1.970156, 0.0)",
+			"step": 40,
+			"target": "(0.65, 2.418055, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_first",
+			"position": "(-0.409972, 2.074473, 0.0)",
+			"step": 41,
+			"target": "(0.65, 2.4925, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_first",
+			"position": "(-0.409972, 2.174673, 0.0)",
+			"step": 42,
+			"target": "(0.65, 2.561666, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_first",
+			"position": "(-0.409972, 2.270756, 0.0)",
+			"step": 43,
+			"target": "(0.65, 2.625555, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_first",
+			"position": "(-0.409972, 2.362723, 0.0)",
+			"step": 44,
+			"target": "(0.65, 2.684166, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_first",
+			"position": "(-0.409972, 2.450573, 0.0)",
+			"step": 45,
+			"target": "(0.65, 2.7375, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_first",
+			"position": "(-0.409972, 2.534306, 0.0)",
+			"step": 46,
+			"target": "(0.65, 2.785555, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_first",
+			"position": "(-0.409972, 2.613923, 0.0)",
+			"step": 47,
+			"target": "(0.65, 2.828333, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_first",
+			"position": "(-0.409972, 2.689423, 0.0)",
+			"step": 48,
+			"target": "(0.65, 2.865833, 0.0)"
+		},
+		{
+			"contacts": [
+				{
+					"attack_instance": "hero/4",
+					"attacker_freeze": 3,
+					"block_cost": 3,
+					"damage": 9,
+					"execution": 4,
+					"guard_front": true,
+					"impact_velocity": "(0.0, 6.4, 0.0)",
+					"interrupt": true,
+					"part": "torso",
+					"priority": 0,
+					"region": "first_cut_edge",
+					"segment": "first_cut",
+					"source": "hero",
+					"step": 49,
+					"target": "dummy",
+					"target_freeze": 4,
+					"time": 1.0
+				}
+			],
+			"faults": [],
+			"mount": "(0.640028, 3.780806, 0.0)",
+			"node": "air_first",
+			"position": "(-0.409972, 2.760806, 0.0)",
+			"step": 49,
+			"target": "(0.65, 2.898056, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_first",
+			"position": "(-0.409972, 2.760806, 0.0)",
+			"step": 50,
+			"target": "(0.65, 2.898056, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_first",
+			"position": "(-0.409972, 2.760806, 0.0)",
+			"step": 51,
+			"target": "(0.65, 2.898056, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_first",
+			"position": "(-0.409972, 2.760806, 0.0)",
+			"step": 52,
+			"target": "(0.65, 2.898056, 0.0)"
+		},
+		{
+			"contacts": [
+				{
+					"attack_instance": "hero/4",
+					"attacker_freeze": 3,
+					"block_cost": 3,
+					"damage": 9,
+					"execution": 4,
+					"guard_front": true,
+					"impact_velocity": "(0.0, 6.4, 0.0)",
+					"interrupt": true,
+					"part": "torso",
+					"priority": 0,
+					"region": "first_cut_edge",
+					"segment": "first_cut",
+					"source": "hero",
+					"step": 53,
+					"target": "dummy",
+					"target_freeze": 4,
+					"time": 1.0
+				}
+			],
+			"faults": [],
+			"mount": "(0.640028, 3.848073, 0.0)",
+			"node": "air_first",
+			"position": "(-0.409972, 2.828073, 0.0)",
+			"step": 53,
+			"target": "(0.65, 2.898056, 0.0)"
+		},
+		{
+			"contacts": [
+				{
+					"attack_instance": "hero/4",
+					"attacker_freeze": 3,
+					"block_cost": 3,
+					"damage": 9,
+					"execution": 4,
+					"guard_front": true,
+					"impact_velocity": "(0.0, 6.4, 0.0)",
+					"interrupt": true,
+					"part": "torso",
+					"priority": 0,
+					"region": "first_cut_edge",
+					"segment": "first_cut",
+					"source": "hero",
+					"step": 54,
+					"target": "dummy",
+					"target_freeze": 4,
+					"time": 1.0
+				}
+			],
+			"faults": [],
+			"mount": "(0.640028, 3.911223, 0.0)",
+			"node": "air_first",
+			"position": "(-0.409972, 2.891223, 0.0)",
+			"step": 54,
+			"target": "(0.65, 2.999444, 0.0)"
+		},
+		{
+			"contacts": [
+				{
+					"attack_instance": "hero/4",
+					"attacker_freeze": 3,
+					"block_cost": 3,
+					"damage": 9,
+					"execution": 4,
+					"guard_front": true,
+					"impact_velocity": "(0.0, 6.4, 0.0)",
+					"interrupt": true,
+					"part": "torso",
+					"priority": 0,
+					"region": "first_cut_edge",
+					"segment": "first_cut",
+					"source": "hero",
+					"step": 55,
+					"target": "dummy",
+					"target_freeze": 4,
+					"time": 1.0
+				}
+			],
+			"faults": [],
+			"mount": "(0.640028, 3.970256, 0.0)",
+			"node": "air_first",
+			"position": "(-0.409972, 2.950256, 0.0)",
+			"step": 55,
+			"target": "(0.65, 3.095556, 0.0)"
+		},
+		{
+			"contacts": [
+				{
+					"attack_instance": "hero/4",
+					"attacker_freeze": 3,
+					"block_cost": 3,
+					"damage": 9,
+					"execution": 4,
+					"guard_front": true,
+					"impact_velocity": "(0.0, 6.4, 0.0)",
+					"interrupt": true,
+					"part": "torso",
+					"priority": 0,
+					"region": "first_cut_edge",
+					"segment": "first_cut",
+					"source": "hero",
+					"step": 56,
+					"target": "dummy",
+					"target_freeze": 4,
+					"time": 1.0
+				}
+			],
+			"faults": [],
+			"mount": "(0.640028, 4.025173, 0.0)",
+			"node": "air_first",
+			"position": "(-0.409972, 3.005173, 0.0)",
+			"step": 56,
+			"target": "(0.65, 3.186389, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_first",
+			"position": "(-0.409972, 3.055973, 0.0)",
+			"step": 57,
+			"target": "(0.65, 3.271945, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_first",
+			"position": "(-0.409972, 3.102656, 0.0)",
+			"step": 58,
+			"target": "(0.65, 3.352222, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_first",
+			"position": "(-0.409972, 3.145223, 0.0)",
+			"step": 59,
+			"target": "(0.65, 3.427222, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_first",
+			"position": "(-0.409972, 3.183673, 0.0)",
+			"step": 60,
+			"target": "(0.65, 3.496944, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_first",
+			"position": "(-0.409972, 3.218006, 0.0)",
+			"step": 61,
+			"target": "(0.65, 3.561389, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_first",
+			"position": "(-0.409972, 3.248223, 0.0)",
+			"step": 62,
+			"target": "(0.65, 3.620556, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_first",
+			"position": "(-0.409972, 3.274323, 0.0)",
+			"step": 63,
+			"target": "(0.65, 3.674444, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 3.296306, 0.0)",
+			"step": 64,
+			"target": "(0.65, 3.723056, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 3.412945, 0.0)",
+			"step": 65,
+			"target": "(0.65, 3.766389, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 3.519556, 0.0)",
+			"step": 66,
+			"target": "(0.65, 3.804445, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 3.616139, 0.0)",
+			"step": 67,
+			"target": "(0.65, 3.837222, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 3.702695, 0.0)",
+			"step": 68,
+			"target": "(0.65, 3.864722, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 3.779222, 0.0)",
+			"step": 69,
+			"target": "(0.65, 3.886945, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 3.845722, 0.0)",
+			"step": 70,
+			"target": "(0.65, 3.903889, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 3.902195, 0.0)",
+			"step": 71,
+			"target": "(0.65, 3.915556, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 3.948639, 0.0)",
+			"step": 72,
+			"target": "(0.65, 3.921945, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 3.985056, 0.0)",
+			"step": 73,
+			"target": "(0.65, 3.923056, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 4.011445, 0.0)",
+			"step": 74,
+			"target": "(0.65, 3.918889, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 4.027806, 0.0)",
+			"step": 75,
+			"target": "(0.65, 3.909445, 0.0)"
+		},
+		{
+			"contacts": [
+				{
+					"attack_instance": "hero/5",
+					"attacker_freeze": 3,
+					"block_cost": 3,
+					"damage": 13,
+					"execution": 5,
+					"guard_front": true,
+					"impact_velocity": "(0.0, -5.4, 0.0)",
+					"interrupt": true,
+					"part": "torso",
+					"priority": 0,
+					"region": "second_cut_edge",
+					"segment": "second_cut",
+					"source": "hero",
+					"step": 76,
+					"target": "dummy",
+					"target_freeze": 4,
+					"time": 1.0
+				}
+			],
+			"faults": [],
+			"mount": "(0.640028, 4.99414, 0.0)",
+			"node": "air_second",
+			"position": "(-0.409972, 4.03414, 0.0)",
+			"step": 76,
+			"target": "(0.65, 3.894722, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 4.03414, 0.0)",
+			"step": 77,
+			"target": "(0.65, 3.894722, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 4.03414, 0.0)",
+			"step": 78,
+			"target": "(0.65, 3.894722, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 4.03414, 0.0)",
+			"step": 79,
+			"target": "(0.65, 3.894722, 0.0)"
+		},
+		{
+			"contacts": [
+				{
+					"attack_instance": "hero/5",
+					"attacker_freeze": 3,
+					"block_cost": 3,
+					"damage": 13,
+					"execution": 5,
+					"guard_front": true,
+					"impact_velocity": "(0.0, -5.4, 0.0)",
+					"interrupt": true,
+					"part": "torso",
+					"priority": 0,
+					"region": "second_cut_edge",
+					"segment": "second_cut",
+					"source": "hero",
+					"step": 80,
+					"target": "dummy",
+					"target_freeze": 4,
+					"time": 1.0
+				}
+			],
+			"faults": [],
+			"mount": "(0.640028, 4.990445, 0.0)",
+			"node": "air_second",
+			"position": "(-0.409972, 4.030445, 0.0)",
+			"step": 80,
+			"target": "(0.65, 3.894722, 0.0)"
+		},
+		{
+			"contacts": [
+				{
+					"attack_instance": "hero/5",
+					"attacker_freeze": 3,
+					"block_cost": 3,
+					"damage": 13,
+					"execution": 5,
+					"guard_front": true,
+					"impact_velocity": "(0.0, -5.4, 0.0)",
+					"interrupt": true,
+					"part": "torso",
+					"priority": 0,
+					"region": "second_cut_edge",
+					"segment": "second_cut",
+					"source": "hero",
+					"step": 81,
+					"target": "dummy",
+					"target_freeze": 4,
+					"time": 1.0
+				}
+			],
+			"faults": [],
+			"mount": "(0.640028, 4.976723, 0.0)",
+			"node": "air_second",
+			"position": "(-0.409972, 4.016723, 0.0)",
+			"step": 81,
+			"target": "(0.65, 3.799445, 0.0)"
+		},
+		{
+			"contacts": [
+				{
+					"attack_instance": "hero/5",
+					"attacker_freeze": 3,
+					"block_cost": 3,
+					"damage": 13,
+					"execution": 5,
+					"guard_front": true,
+					"impact_velocity": "(0.0, -5.4, 0.0)",
+					"interrupt": true,
+					"part": "torso",
+					"priority": 0,
+					"region": "second_cut_edge",
+					"segment": "second_cut",
+					"source": "hero",
+					"step": 82,
+					"target": "dummy",
+					"target_freeze": 4,
+					"time": 1.0
+				}
+			],
+			"faults": [],
+			"mount": "(0.640028, 4.952972, 0.0)",
+			"node": "air_second",
+			"position": "(-0.409972, 3.992973, 0.0)",
+			"step": 82,
+			"target": "(0.65, 3.698889, 0.0)"
+		},
+		{
+			"contacts": [
+				{
+					"attack_instance": "hero/5",
+					"attacker_freeze": 3,
+					"block_cost": 3,
+					"damage": 13,
+					"execution": 5,
+					"guard_front": true,
+					"impact_velocity": "(0.0, -5.4, 0.0)",
+					"interrupt": true,
+					"part": "torso",
+					"priority": 0,
+					"region": "second_cut_edge",
+					"segment": "second_cut",
+					"source": "hero",
+					"step": 83,
+					"target": "dummy",
+					"target_freeze": 4,
+					"time": 1.0
+				}
+			],
+			"faults": [],
+			"mount": "(0.640028, 4.919195, 0.0)",
+			"node": "air_second",
+			"position": "(-0.409972, 3.959195, 0.0)",
+			"step": 83,
+			"target": "(0.65, 3.593056, 0.0)"
+		},
+		{
+			"contacts": [
+				{
+					"attack_instance": "hero/5",
+					"attacker_freeze": 3,
+					"block_cost": 3,
+					"damage": 13,
+					"execution": 5,
+					"guard_front": true,
+					"impact_velocity": "(0.0, -5.4, 0.0)",
+					"interrupt": true,
+					"part": "torso",
+					"priority": 0,
+					"region": "second_cut_edge",
+					"segment": "second_cut",
+					"source": "hero",
+					"step": 84,
+					"target": "dummy",
+					"target_freeze": 4,
+					"time": 1.0
+				}
+			],
+			"faults": [],
+			"mount": "(0.640028, 4.875389, 0.0)",
+			"node": "air_second",
+			"position": "(-0.409972, 3.915389, 0.0)",
+			"step": 84,
+			"target": "(0.65, 3.481945, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 3.861556, 0.0)",
+			"step": 85,
+			"target": "(0.65, 3.365556, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 3.797695, 0.0)",
+			"step": 86,
+			"target": "(0.65, 3.243889, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 3.723806, 0.0)",
+			"step": 87,
+			"target": "(0.65, 3.116945, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 3.639889, 0.0)",
+			"step": 88,
+			"target": "(0.65, 2.984722, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 3.545945, 0.0)",
+			"step": 89,
+			"target": "(0.65, 2.847222, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 3.441973, 0.0)",
+			"step": 90,
+			"target": "(0.65, 2.704445, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 3.327973, 0.0)",
+			"step": 91,
+			"target": "(0.65, 2.556389, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 3.203945, 0.0)",
+			"step": 92,
+			"target": "(0.65, 2.403056, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 3.06989, 0.0)",
+			"step": 93,
+			"target": "(0.65, 2.244445, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 2.925806, 0.0)",
+			"step": 94,
+			"target": "(0.65, 2.080556, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 2.771695, 0.0)",
+			"step": 95,
+			"target": "(0.65, 1.911389, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 2.607556, 0.0)",
+			"step": 96,
+			"target": "(0.65, 1.736945, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 2.43339, 0.0)",
+			"step": 97,
+			"target": "(0.65, 1.557222, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 2.249195, 0.0)",
+			"step": 98,
+			"target": "(0.65, 1.372222, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 2.054973, 0.0)",
+			"step": 99,
+			"target": "(0.65, 1.181945, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 1.850723, 0.0)",
+			"step": 100,
+			"target": "(0.65, 0.986389, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 1.636445, 0.0)",
+			"step": 101,
+			"target": "(0.65, 0.785556, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 1.41214, 0.0)",
+			"step": 102,
+			"target": "(0.65, 0.579445, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 1.177807, 0.0)",
+			"step": 103,
+			"target": "(0.65, 0.368056, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 0.933446, 0.0)",
+			"step": 104,
+			"target": "(0.65, 0.151389, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 0.679057, 0.0)",
+			"step": 105,
+			"target": "(0.65, 0.000536, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 0.41464, 0.0)",
+			"step": 106,
+			"target": "(0.65, 0.000103, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_second",
+			"position": "(-0.409972, 0.140196, 0.0)",
+			"step": 107,
+			"target": "(0.65, 0.000108, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_land",
+			"position": "(-0.409972, 0.000182, 0.0)",
+			"step": 108,
+			"target": "(0.65, 0.000047, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_land",
+			"position": "(-0.409972, 0.000088, 0.0)",
+			"step": 109,
+			"target": "(0.65, 0.00007, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_land",
+			"position": "(-0.409972, 0.000045, 0.0)",
+			"step": 110,
+			"target": "(0.65, 0.000104, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_land",
+			"position": "(-0.409972, 0.000039, 0.0)",
+			"step": 111,
+			"target": "(0.65, 0.000078, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_land",
+			"position": "(-0.409972, -0.000714, 0.0)",
+			"step": 112,
+			"target": "(0.65, 0.000074, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_land",
+			"position": "(-0.409972, -0.000626, 0.0)",
+			"step": 113,
+			"target": "(0.65, 0.000043, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_land",
+			"position": "(-0.409972, 0.000107, 0.0)",
+			"step": 114,
+			"target": "(0.65, 0.000039, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_land",
+			"position": "(-0.409972, -0.000644, 0.0)",
+			"step": 115,
+			"target": "(0.65, 0.0001, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_land",
+			"position": "(-0.409972, 0.000043, 0.0)",
+			"step": 116,
+			"target": "(0.65, 0.000108, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_land",
+			"position": "(-0.409972, -0.000714, 0.0)",
+			"step": 117,
+			"target": "(0.65, 0.000047, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_land",
+			"position": "(-0.409972, -0.000626, 0.0)",
+			"step": 118,
+			"target": "(0.65, 0.00007, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_land",
+			"position": "(-0.409972, 0.000107, 0.0)",
+			"step": 119,
+			"target": "(0.65, 0.000104, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_land",
+			"position": "(-0.409972, -0.000644, 0.0)",
+			"step": 120,
+			"target": "(0.65, 0.000078, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_land",
+			"position": "(-0.409972, 0.000042, 0.0)",
+			"step": 121,
+			"target": "(0.65, 0.000074, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_land",
+			"position": "(-0.409972, -0.000714, 0.0)",
+			"step": 122,
+			"target": "(0.65, 0.000043, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_land",
+			"position": "(-0.409972, -0.000626, 0.0)",
+			"step": 123,
+			"target": "(0.65, 0.000039, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_land",
+			"position": "(-0.409972, 0.000107, 0.0)",
+			"step": 124,
+			"target": "(0.65, 0.0001, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_land",
+			"position": "(-0.409972, -0.000644, 0.0)",
+			"step": 125,
+			"target": "(0.65, 0.000108, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_land",
+			"position": "(-0.409972, 0.000043, 0.0)",
+			"step": 126,
+			"target": "(0.65, 0.000047, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "air_land",
+			"position": "(-0.409972, -0.000714, 0.0)",
+			"step": 127,
+			"target": "(0.65, 0.00007, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000626, 0.0)",
+			"step": 128,
+			"target": "(0.65, 0.000104, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, 0.000107, 0.0)",
+			"step": 129,
+			"target": "(0.65, 0.000078, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000623, 0.0)",
+			"step": 130,
+			"target": "(0.65, 0.000074, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000718, 0.0)",
+			"step": 131,
+			"target": "(0.65, 0.000043, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000627, 0.0)",
+			"step": 132,
+			"target": "(0.65, 0.000039, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, 0.000107, 0.0)",
+			"step": 133,
+			"target": "(0.65, 0.0001, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000623, 0.0)",
+			"step": 134,
+			"target": "(0.65, 0.000108, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000718, 0.0)",
+			"step": 135,
+			"target": "(0.65, 0.000047, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000627, 0.0)",
+			"step": 136,
+			"target": "(0.65, 0.00007, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, 0.000107, 0.0)",
+			"step": 137,
+			"target": "(0.65, 0.000104, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000623, 0.0)",
+			"step": 138,
+			"target": "(0.65, 0.000078, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000718, 0.0)",
+			"step": 139,
+			"target": "(0.65, 0.000074, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000627, 0.0)",
+			"step": 140,
+			"target": "(0.65, 0.000043, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, 0.000107, 0.0)",
+			"step": 141,
+			"target": "(0.65, 0.000039, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000623, 0.0)",
+			"step": 142,
+			"target": "(0.65, 0.0001, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000718, 0.0)",
+			"step": 143,
+			"target": "(0.65, 0.000108, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000627, 0.0)",
+			"step": 144,
+			"target": "(0.65, 0.000047, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, 0.000107, 0.0)",
+			"step": 145,
+			"target": "(0.65, 0.00007, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000623, 0.0)",
+			"step": 146,
+			"target": "(0.65, 0.000104, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000718, 0.0)",
+			"step": 147,
+			"target": "(0.65, 0.000078, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000627, 0.0)",
+			"step": 148,
+			"target": "(0.65, 0.000074, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, 0.000107, 0.0)",
+			"step": 149,
+			"target": "(0.65, 0.000043, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000623, 0.0)",
+			"step": 150,
+			"target": "(0.65, 0.000039, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000718, 0.0)",
+			"step": 151,
+			"target": "(0.65, 0.0001, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000627, 0.0)",
+			"step": 152,
+			"target": "(0.65, 0.000108, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, 0.000107, 0.0)",
+			"step": 153,
+			"target": "(0.65, 0.000047, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000623, 0.0)",
+			"step": 154,
+			"target": "(0.65, 0.00007, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000718, 0.0)",
+			"step": 155,
+			"target": "(0.65, 0.000104, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000627, 0.0)",
+			"step": 156,
+			"target": "(0.65, 0.000078, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, 0.000107, 0.0)",
+			"step": 157,
+			"target": "(0.65, 0.000074, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000623, 0.0)",
+			"step": 158,
+			"target": "(0.65, 0.000043, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000718, 0.0)",
+			"step": 159,
+			"target": "(0.65, 0.000039, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000627, 0.0)",
+			"step": 160,
+			"target": "(0.65, 0.0001, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, 0.000107, 0.0)",
+			"step": 161,
+			"target": "(0.65, 0.000108, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000623, 0.0)",
+			"step": 162,
+			"target": "(0.65, 0.000047, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000718, 0.0)",
+			"step": 163,
+			"target": "(0.65, 0.00007, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, -0.000627, 0.0)",
+			"step": 164,
+			"target": "(0.65, 0.000104, 0.0)"
+		},
+		{
+			"contacts": [],
+			"faults": [],
+			"mount": null,
+			"node": "idle",
+			"position": "(-0.409972, 0.000107, 0.0)",
+			"step": 165,
+			"target": "(0.65, 0.000078, 0.0)"
+		}
+	]
+}

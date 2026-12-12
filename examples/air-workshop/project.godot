@@ -1,0 +1,12 @@
+config_version=5
+
+[application]
+config/name="CombatDesigner · 空战接入样例"
+run/main_scene="res://workshop.tscn"
+
+[display]
+window/size/viewport_width=800
+window/size/viewport_height=450
+
+[rendering]
+renderer/rendering_method="gl_compatibility"
