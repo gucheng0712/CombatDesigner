@@ -1,0 +1,1315 @@
+{
+	"checks": [
+		{
+			"case": "lock_axes_switch_and_reset",
+			"observations": {
+				"kept_on_reset": true,
+				"pad_switched_back": true,
+				"screen_default": true,
+				"single_toggle": true
+			},
+			"passed": true
+		},
+		{
+			"case": "move_top_lock_keyboard_foe_left_(0, -1)",
+			"observations": {
+				"distance_m": 1.75999999791384,
+				"max_step_heading_error_deg": 0.0000407483391800543,
+				"min_facing_dot": 0.999999463558197,
+				"player_screen_delta_px": [
+					-17.3291015625,
+					49.5362243652344
+				],
+				"rival_screen_delta_px": [
+					17.3291320800781,
+					-59.7582397460938
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_top_lock_keyboard_foe_right_(0, -1)",
+			"observations": {
+				"distance_m": 1.75999976694584,
+				"max_step_heading_error_deg": 0.0000407483391800543,
+				"min_facing_dot": 0.999999165534973,
+				"player_screen_delta_px": [
+					-1.4144287109375,
+					63.8950500488281
+				],
+				"rival_screen_delta_px": [
+					1.41448974609375,
+					-63.0610656738281
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_top_lock_keyboard_foe_left_(0, 1)",
+			"observations": {
+				"distance_m": 1.76000007241964,
+				"max_step_heading_error_deg": 0.0000844072549397686,
+				"min_facing_dot": 0.99999862909317,
+				"player_screen_delta_px": [
+					1.278076171875,
+					-63.105712890625
+				],
+				"rival_screen_delta_px": [
+					-1.27801513671875,
+					63.8593139648438
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_top_lock_keyboard_foe_right_(0, 1)",
+			"observations": {
+				"distance_m": 1.75999992340803,
+				"max_step_heading_error_deg": 0.0000844072549397686,
+				"min_facing_dot": 0.999998211860657,
+				"player_screen_delta_px": [
+					17.3890380859375,
+					-59.6452026367188
+				],
+				"rival_screen_delta_px": [
+					-17.3890380859375,
+					49.3943481445312
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_top_lock_keyboard_foe_left_(-1, 0)",
+			"observations": {
+				"distance_m": 1.75999993085861,
+				"max_step_heading_error_deg": 0.0000407483391800543,
+				"min_facing_dot": 0.999997735023499,
+				"player_screen_delta_px": [
+					-95.372802734375,
+					0.6429443359375
+				],
+				"rival_screen_delta_px": [
+					95.372802734375,
+					0.11114501953125
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_top_lock_keyboard_foe_right_(-1, 0)",
+			"observations": {
+				"distance_m": 1.75999993830919,
+				"max_step_heading_error_deg": 0.0000320165084775468,
+				"min_facing_dot": 0.999997198581696,
+				"player_screen_delta_px": [
+					-47.4486694335938,
+					-3.08004760742188
+				],
+				"rival_screen_delta_px": [
+					47.44873046875,
+					-16.5222778320312
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_top_lock_keyboard_foe_left_(1, 0)",
+			"observations": {
+				"distance_m": 1.76000014692545,
+				"max_step_heading_error_deg": 0.0000130976589320075,
+				"min_facing_dot": 0.999996840953827,
+				"player_screen_delta_px": [
+					47.4472045898438,
+					-16.4568786621094
+				],
+				"rival_screen_delta_px": [
+					-47.4471130371094,
+					-3.17926025390625
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_top_lock_keyboard_foe_right_(1, 0)",
+			"observations": {
+				"distance_m": 1.76000012457371,
+				"max_step_heading_error_deg": 0.0000130976589320075,
+				"min_facing_dot": 0.999996364116669,
+				"player_screen_delta_px": [
+					95.2363586425781,
+					0.146759033203125
+				],
+				"rival_screen_delta_px": [
+					-95.236328125,
+					0.687286376953125
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_top_lock_keyboard_foe_left_(1, -1)",
+			"observations": {
+				"distance_m": 1.76000007241964,
+				"max_step_heading_error_deg": 0.0000145529626920554,
+				"min_facing_dot": 0.999995708465576,
+				"player_screen_delta_px": [
+					25.85546875,
+					22.2978515625
+				],
+				"rival_screen_delta_px": [
+					-25.8554077148438,
+					-41.0190734863281
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_top_lock_keyboard_foe_right_(1, -1)",
+			"observations": {
+				"distance_m": 1.76000007987022,
+				"max_step_heading_error_deg": 0.0000174635522992673,
+				"min_facing_dot": 0.999995172023773,
+				"player_screen_delta_px": [
+					66.9279479980469,
+					45.2234497070312
+				],
+				"rival_screen_delta_px": [
+					-66.927978515625,
+					-44.3897094726562
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "dodge_top_screen_keyboard_(0, -1)",
+			"observations": {
+				"clip": "Dodge_Right",
+				"end": [
+					0.144911020994186,
+					-0.000179647584445775,
+					2.60528588294983
+				],
+				"expected_direction": [
+					0.292504340410233,
+					0.0,
+					0.956264197826385
+				],
+				"max_course_error_deg": 0.0000144882776396102,
+				"min_facing_dot": 0.999995172023773,
+				"range_gain_m": 0.785488843917847,
+				"start": [
+					-0.557099401950836,
+					0.000681524630635977,
+					0.310252070426941
+				],
+				"travel_m": 2.39999985694885
+			},
+			"passed": true
+		},
+		{
+			"case": "dodge_top_screen_keyboard_(1, -1)",
+			"observations": {
+				"clip": "Dodge_Right",
+				"end": [
+					1.64873909950256,
+					-0.000179650145582855,
+					1.36527562141418
+				],
+				"expected_direction": [
+					0.883012712001801,
+					0.0,
+					0.469349086284637
+				],
+				"max_course_error_deg": 0.0000124185302048704,
+				"min_facing_dot": 0.999995112419128,
+				"range_gain_m": -0.97259259223938,
+				"start": [
+					-0.470491468906403,
+					0.000681572360917926,
+					0.238837867975235
+				],
+				"travel_m": 2.40000009536743
+			},
+			"passed": true
+		},
+		{
+			"case": "move_top_lock_pad_foe_left_(0, -1)",
+			"observations": {
+				"distance_m": 1.15902478992939,
+				"max_step_heading_error_deg": 0.0000110494729100088,
+				"min_facing_dot": 0.999994814395905,
+				"player_screen_delta_px": [
+					-10.48046875,
+					34.4490051269531
+				],
+				"rival_screen_delta_px": [
+					10.4804382324219,
+					-40.6310119628906
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_top_lock_pad_foe_right_(0, -1)",
+			"observations": {
+				"distance_m": 1.1590245552361,
+				"max_step_heading_error_deg": 0.0000320435080790155,
+				"min_facing_dot": 0.999994277954102,
+				"player_screen_delta_px": [
+					-1.41452026367188,
+					42.1204833984375
+				],
+				"rival_screen_delta_px": [
+					1.41448974609375,
+					-41.2865600585938
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_top_lock_pad_foe_left_(0, 1)",
+			"observations": {
+				"distance_m": 1.1590244024992,
+				"max_step_heading_error_deg": 0.0000110494729100088,
+				"min_facing_dot": 0.999993681907654,
+				"player_screen_delta_px": [
+					1.278076171875,
+					-41.3445739746094
+				],
+				"rival_screen_delta_px": [
+					-1.278076171875,
+					42.0984497070312
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_top_lock_pad_foe_right_(0, 1)",
+			"observations": {
+				"distance_m": 1.15902452170849,
+				"max_step_heading_error_deg": 0.0000110494729100088,
+				"min_facing_dot": 0.999993324279785,
+				"player_screen_delta_px": [
+					10.5292663574219,
+					-40.5650634765625
+				],
+				"rival_screen_delta_px": [
+					-10.5292358398438,
+					34.3579406738281
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_top_lock_pad_foe_left_(-1, 0)",
+			"observations": {
+				"distance_m": 1.15902494266629,
+				"max_step_heading_error_deg": 0.0000430928979383805,
+				"min_facing_dot": 0.999992370605469,
+				"player_screen_delta_px": [
+					-62.3700561523438,
+					0.635986328125
+				],
+				"rival_screen_delta_px": [
+					62.3700866699219,
+					0.117889404296875
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_top_lock_pad_foe_right_(-1, 0)",
+			"observations": {
+				"distance_m": 1.159024938941,
+				"max_step_heading_error_deg": 0.0000430928979383805,
+				"min_facing_dot": 0.999992072582245,
+				"player_screen_delta_px": [
+					-33.1426391601562,
+					-2.13946533203125
+				],
+				"rival_screen_delta_px": [
+					33.1426391601562,
+					-11.4680480957031
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_top_lock_pad_foe_left_(1, 0)",
+			"observations": {
+				"distance_m": 1.15902452915907,
+				"max_step_heading_error_deg": 0.0000165742004085713,
+				"min_facing_dot": 0.999991476535797,
+				"player_screen_delta_px": [
+					33.141845703125,
+					-11.4281616210938
+				],
+				"rival_screen_delta_px": [
+					-33.1418762207031,
+					-2.20443725585938
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_top_lock_pad_foe_right_(1, 0)",
+			"observations": {
+				"distance_m": 1.15902452915907,
+				"max_step_heading_error_deg": 0.0000165742004085713,
+				"min_facing_dot": 0.999990940093994,
+				"player_screen_delta_px": [
+					62.233642578125,
+					0.13983154296875
+				],
+				"rival_screen_delta_px": [
+					-62.233642578125,
+					0.694061279296875
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_top_lock_pad_foe_left_(1, -1)",
+			"observations": {
+				"distance_m": 1.15902438387275,
+				"max_step_heading_error_deg": 0.0000397781122466958,
+				"min_facing_dot": 0.999990582466125,
+				"player_screen_delta_px": [
+					18.2076416015625,
+					15.615478515625
+				],
+				"rival_screen_delta_px": [
+					-18.2076110839844,
+					-28.4991149902344
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_top_lock_pad_foe_right_(1, -1)",
+			"observations": {
+				"distance_m": 1.15902435779572,
+				"max_step_heading_error_deg": 0.0000397780894484798,
+				"min_facing_dot": 0.999990046024323,
+				"player_screen_delta_px": [
+					43.5915222167969,
+					29.8246154785156
+				],
+				"rival_screen_delta_px": [
+					-43.5914916992188,
+					-28.99072265625
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "dodge_top_screen_pad_(0, -1)",
+			"observations": {
+				"clip": "Dodge_Right",
+				"end": [
+					0.130262151360512,
+					-0.000179832160938531,
+					2.55739521980286
+				],
+				"expected_direction": [
+					0.292504340410233,
+					0.0,
+					0.956264197826385
+				],
+				"max_course_error_deg": 0.00000931389032565485,
+				"min_facing_dot": 0.99998950958252,
+				"range_gain_m": 0.757474660873413,
+				"start": [
+					-0.571748375892639,
+					0.000699576456099749,
+					0.262361139059067
+				],
+				"travel_m": 2.40000009536743
+			},
+			"passed": true
+		},
+		{
+			"case": "dodge_top_screen_pad_(1, -1)",
+			"observations": {
+				"clip": "Dodge_Forward",
+				"end": [
+					1.60451686382294,
+					-0.000179790076799691,
+					1.34176993370056
+				],
+				"expected_direction": [
+					0.883012712001801,
+					0.0,
+					0.469349086284637
+				],
+				"max_course_error_deg": 0.00000674586426874279,
+				"min_facing_dot": 0.99998939037323,
+				"range_gain_m": -1.00778222084045,
+				"start": [
+					-0.514713943004608,
+					0.00069959950633347,
+					0.215332254767418
+				],
+				"travel_m": 2.40000009536743
+			},
+			"passed": true
+		},
+		{
+			"case": "dodge_top_target_keyboard_(0, -1)",
+			"observations": {
+				"clip": "Dodge_Backward",
+				"end": [
+					-3.05021595954895,
+					-0.00017970334738493,
+					0.864227890968323
+				],
+				"expected_direction": [
+					-0.962126731872559,
+					0.0,
+					0.272602587938309
+				],
+				"max_course_error_deg": 0.00000341509458500638,
+				"min_facing_dot": 0.999989449977875,
+				"range_gain_m": 2.39999985694885,
+				"start": [
+					-0.741111874580383,
+					0.000681523699313402,
+					0.209981724619865
+				],
+				"travel_m": 2.39999985694885
+			},
+			"passed": true
+		},
+		{
+			"case": "move_top_free_keyboard_foe_right_(1, 0)",
+			"observations": {
+				"distance_m": 1.76000012457371,
+				"max_step_heading_error_deg": 0.0000160082493534414,
+				"min_facing_dot": 0.887029945850372,
+				"player_screen_delta_px": [
+					95.2363586425781,
+					0.14654541015625
+				],
+				"rival_screen_delta_px": [
+					-95.236328125,
+					0.6871337890625
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "aim_top_head",
+			"observations": {
+				"cursor_over_rival": true,
+				"facing_error_deg": 0.00000170756540894265,
+				"hits": 1,
+				"locked": false,
+				"pixel": [
+					644.0,
+					259.0
+				],
+				"rival_health": 92
+			},
+			"passed": true
+		},
+		{
+			"case": "aim_top_chest",
+			"observations": {
+				"cursor_over_rival": true,
+				"facing_error_deg": 0.00000170756540894265,
+				"hits": 1,
+				"locked": false,
+				"pixel": [
+					644.0,
+					313.0
+				],
+				"rival_health": 92
+			},
+			"passed": true
+		},
+		{
+			"case": "aim_top_ground",
+			"observations": {
+				"cursor_over_rival": false,
+				"facing_error_deg": 0.0,
+				"hits": 0,
+				"locked": false,
+				"pixel": [
+					285.0,
+					483.0
+				],
+				"rival_health": 100
+			},
+			"passed": true
+		},
+		{
+			"case": "move_follow_lock_keyboard_foe_left_(0, -1)",
+			"observations": {
+				"distance_m": 1.76000040024519,
+				"max_step_heading_error_deg": 0.0000451140770309125,
+				"min_facing_dot": 0.999989032745361,
+				"player_screen_delta_px": [
+					-5.46551513671875,
+					34.8723449707031
+				],
+				"rival_screen_delta_px": [
+					-12.4586791992188,
+					-79.4756164550781
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_follow_lock_keyboard_foe_right_(0, -1)",
+			"observations": {
+				"distance_m": 1.76000040024519,
+				"max_step_heading_error_deg": 0.0000451140770309125,
+				"min_facing_dot": 0.999988734722137,
+				"player_screen_delta_px": [
+					17.2716064453125,
+					111.052856445312
+				],
+				"rival_screen_delta_px": [
+					4.46734619140625,
+					-28.73095703125
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_follow_lock_keyboard_foe_left_(0, 1)",
+			"observations": {
+				"distance_m": 1.76000130176544,
+				"max_step_heading_error_deg": 0.000659237537752075,
+				"min_facing_dot": 0.999988317489624,
+				"player_screen_delta_px": [
+					4.50732421875,
+					-28.7355651855469
+				],
+				"rival_screen_delta_px": [
+					17.3782348632812,
+					110.808044433594
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_follow_lock_keyboard_foe_right_(0, 1)",
+			"observations": {
+				"distance_m": 1.76000143587589,
+				"max_step_heading_error_deg": 0.000630132006451411,
+				"min_facing_dot": 0.999987483024597,
+				"player_screen_delta_px": [
+					-12.3829956054688,
+					-79.5688171386719
+				],
+				"rival_screen_delta_px": [
+					-5.4185791015625,
+					34.8094482421875
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_follow_lock_keyboard_foe_left_(-1, 0)",
+			"observations": {
+				"distance_m": 1.76000011712313,
+				"max_step_heading_error_deg": 0.0000392929824955765,
+				"min_facing_dot": 0.999987065792084,
+				"player_screen_delta_px": [
+					-75.8317260742188,
+					0.0101318359375
+				],
+				"rival_screen_delta_px": [
+					129.975646972656,
+					-0.0145263671875
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_follow_lock_keyboard_foe_right_(-1, 0)",
+			"observations": {
+				"distance_m": 1.75999999791384,
+				"max_step_heading_error_deg": 0.0000392929824955765,
+				"min_facing_dot": 0.999986827373505,
+				"player_screen_delta_px": [
+					-130.08154296875,
+					0.02069091796875
+				],
+				"rival_screen_delta_px": [
+					75.7957153320312,
+					-0.014312744140625
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_follow_lock_keyboard_foe_left_(1, 0)",
+			"observations": {
+				"distance_m": 1.76000007241964,
+				"max_step_heading_error_deg": 0.0000407482805560705,
+				"min_facing_dot": 0.999986171722412,
+				"player_screen_delta_px": [
+					75.8324584960938,
+					0.010101318359375
+				],
+				"rival_screen_delta_px": [
+					-129.973571777344,
+					-0.01470947265625
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_follow_lock_keyboard_foe_right_(1, 0)",
+			"observations": {
+				"distance_m": 1.76000007241964,
+				"max_step_heading_error_deg": 0.0000407482805560705,
+				"min_facing_dot": 0.999985575675964,
+				"player_screen_delta_px": [
+					130.07861328125,
+					0.02069091796875
+				],
+				"rival_screen_delta_px": [
+					-75.7967224121094,
+					-0.014312744140625
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_follow_lock_keyboard_foe_left_(1, -1)",
+			"observations": {
+				"distance_m": 1.75999977439642,
+				"max_step_heading_error_deg": 0.000087317551427061,
+				"min_facing_dot": 0.999985098838806,
+				"player_screen_delta_px": [
+					53.7855224609375,
+					23.91650390625
+				],
+				"rival_screen_delta_px": [
+					-91.5032348632812,
+					-58.6311950683594
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_follow_lock_keyboard_foe_right_(1, -1)",
+			"observations": {
+				"distance_m": 1.75999992340803,
+				"max_step_heading_error_deg": 0.000087317551427061,
+				"min_facing_dot": 0.999984323978424,
+				"player_screen_delta_px": [
+					115.669677734375,
+					74.2383422851562
+				],
+				"rival_screen_delta_px": [
+					-46.9432983398438,
+					-20.8552856445312
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "dodge_follow_screen_keyboard_(0, -1)",
+			"observations": {
+				"clip": "Dodge_Backward",
+				"end": [
+					-3.03271460533142,
+					-0.000179749156814069,
+					-0.583268344402313
+				],
+				"expected_direction": [
+					-0.955254256725311,
+					0.0,
+					-0.295785993337631
+				],
+				"max_course_error_deg": 0.00000413950708280949,
+				"min_facing_dot": 0.999983966350555,
+				"range_gain_m": 2.17978119850159,
+				"start": [
+					-0.740103960037231,
+					0.000681524164974689,
+					0.126618072390556
+				],
+				"travel_m": 2.40000033378601
+			},
+			"passed": true
+		},
+		{
+			"case": "dodge_follow_screen_keyboard_(1, -1)",
+			"observations": {
+				"clip": "Dodge_Backward",
+				"end": [
+					-2.85282969474792,
+					-0.000179679307620972,
+					1.35754752159119
+				],
+				"expected_direction": [
+					-0.884619057178497,
+					0.0,
+					0.466314524412155
+				],
+				"max_course_error_deg": 0.0000144882760111662,
+				"min_facing_dot": 0.999983668327332,
+				"range_gain_m": 2.37089467048645,
+				"start": [
+					-0.72974419593811,
+					0.000681547680869699,
+					0.238392814993858
+				],
+				"travel_m": 2.39999985694885
+			},
+			"passed": true
+		},
+		{
+			"case": "move_follow_lock_pad_foe_left_(0, -1)",
+			"observations": {
+				"distance_m": 1.15902429819107,
+				"max_step_heading_error_deg": 0.0000364632907292431,
+				"min_facing_dot": 0.999983191490173,
+				"player_screen_delta_px": [
+					-3.47320556640625,
+					22.1566162109375
+				],
+				"rival_screen_delta_px": [
+					-8.6212158203125,
+					-54.9903564453125
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_follow_lock_pad_foe_right_(0, -1)",
+			"observations": {
+				"distance_m": 1.1590242870152,
+				"max_step_heading_error_deg": 0.0000364632907292431,
+				"min_facing_dot": 0.999982714653015,
+				"player_screen_delta_px": [
+					10.655517578125,
+					68.50927734375
+				],
+				"rival_screen_delta_px": [
+					3.03277587890625,
+					-19.5028076171875
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_follow_lock_pad_foe_left_(0, 1)",
+			"observations": {
+				"distance_m": 1.15902456268668,
+				"max_step_heading_error_deg": 0.000038673108774377,
+				"min_facing_dot": 0.999982118606567,
+				"player_screen_delta_px": [
+					3.059814453125,
+					-19.5106201171875
+				],
+				"rival_screen_delta_px": [
+					10.7213745117188,
+					68.3687744140625
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_follow_lock_pad_foe_right_(0, 1)",
+			"observations": {
+				"distance_m": 1.15902450680733,
+				"max_step_heading_error_deg": 0.000038673108774377,
+				"min_facing_dot": 0.999981760978699,
+				"player_screen_delta_px": [
+					-8.56890869140625,
+					-55.0635070800781
+				],
+				"rival_screen_delta_px": [
+					-3.4432373046875,
+					22.1217346191406
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_follow_lock_pad_foe_left_(-1, 0)",
+			"observations": {
+				"distance_m": 1.159024477005,
+				"max_step_heading_error_deg": 0.0000541424050457133,
+				"min_facing_dot": 0.99998140335083,
+				"player_screen_delta_px": [
+					-49.9382934570312,
+					0.003662109375
+				],
+				"rival_screen_delta_px": [
+					85.5928344726562,
+					-0.00531005859375
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_follow_lock_pad_foe_right_(-1, 0)",
+			"observations": {
+				"distance_m": 1.159024477005,
+				"max_step_heading_error_deg": 0.0000541424050457133,
+				"min_facing_dot": 0.999981105327606,
+				"player_screen_delta_px": [
+					-85.6639404296875,
+					0.0113525390625
+				],
+				"rival_screen_delta_px": [
+					49.9140625,
+					-0.007843017578125
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_follow_lock_pad_foe_left_(1, 0)",
+			"observations": {
+				"distance_m": 1.15902411192656,
+				"max_step_heading_error_deg": 0.0000563522914854951,
+				"min_facing_dot": 0.999980568885803,
+				"player_screen_delta_px": [
+					49.9385375976562,
+					0.003631591796875
+				],
+				"rival_screen_delta_px": [
+					-85.5919799804688,
+					-0.00531005859375
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_follow_lock_pad_foe_right_(1, 0)",
+			"observations": {
+				"distance_m": 1.15902442857623,
+				"max_step_heading_error_deg": 0.0000718214867933035,
+				"min_facing_dot": 0.999980449676514,
+				"player_screen_delta_px": [
+					85.6622924804688,
+					0.0113525390625
+				],
+				"rival_screen_delta_px": [
+					-49.9146728515625,
+					-0.0078125
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_follow_lock_pad_foe_left_(1, -1)",
+			"observations": {
+				"distance_m": 1.15902398526669,
+				"max_step_heading_error_deg": 0.0000508275183905007,
+				"min_facing_dot": 0.999979794025421,
+				"player_screen_delta_px": [
+					34.5588989257812,
+					15.3639221191406
+				],
+				"rival_screen_delta_px": [
+					-62.485107421875,
+					-40.0335388183594
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "move_follow_lock_pad_foe_right_(1, -1)",
+			"observations": {
+				"distance_m": 1.15902409702539,
+				"max_step_heading_error_deg": 0.0000817661402451653,
+				"min_facing_dot": 0.999979674816132,
+				"player_screen_delta_px": [
+					72.8873901367188,
+					46.7774047851562
+				],
+				"rival_screen_delta_px": [
+					-31.6003112792969,
+					-14.0374755859375
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "dodge_follow_screen_pad_(0, -1)",
+			"observations": {
+				"clip": "Dodge_Backward",
+				"end": [
+					-2.98487448692322,
+					-0.000179599621333182,
+					-0.56845498085022
+				],
+				"expected_direction": [
+					-0.955254256725311,
+					0.0,
+					-0.295785993337631
+				],
+				"max_course_error_deg": 0.00000627049581805201,
+				"min_facing_dot": 0.999979496002197,
+				"range_gain_m": 2.17499136924744,
+				"start": [
+					-0.692263603210449,
+					0.000699791708029807,
+					0.141431406140327
+				],
+				"travel_m": 2.40000081062317
+			},
+			"passed": true
+		},
+		{
+			"case": "dodge_follow_screen_pad_(1, -1)",
+			"observations": {
+				"clip": "Dodge_Backward",
+				"end": [
+					-2.80852675437927,
+					-0.000179624708835036,
+					1.33419394493103
+				],
+				"expected_direction": [
+					-0.884619057178497,
+					0.0,
+					0.466314524412155
+				],
+				"max_course_error_deg": 0.0000144882857818302,
+				"min_facing_dot": 0.999979138374329,
+				"range_gain_m": 2.37024569511414,
+				"start": [
+					-0.685441315174103,
+					0.000699791125953197,
+					0.215039178729057
+				],
+				"travel_m": 2.39999985694885
+			},
+			"passed": true
+		},
+		{
+			"case": "dodge_follow_target_keyboard_(0, -1)",
+			"observations": {
+				"clip": "Dodge_Backward",
+				"end": [
+					1.85021615028381,
+					-0.000179579539690167,
+					-0.524227857589722
+				],
+				"expected_direction": [
+					0.962126731872559,
+					0.0,
+					-0.272602528333664
+				],
+				"max_course_error_deg": 0.00000517438446417836,
+				"min_facing_dot": 0.999979138374329,
+				"range_gain_m": 2.40000057220459,
+				"start": [
+					-0.45888814330101,
+					0.000681667937897146,
+					0.130018293857574
+				],
+				"travel_m": 2.40000009536743
+			},
+			"passed": true
+		},
+		{
+			"case": "move_follow_free_keyboard_foe_right_(1, 0)",
+			"observations": {
+				"distance_m": 1.7600000873208,
+				"max_step_heading_error_deg": 0.0000407482805560705,
+				"min_facing_dot": 0.962106645107269,
+				"player_screen_delta_px": [
+					130.07861328125,
+					0.0206298828125
+				],
+				"rival_screen_delta_px": [
+					-75.7967224121094,
+					-0.014312744140625
+				],
+				"screen_direction_and_travel_pass": true,
+				"steps": 24
+			},
+			"passed": true
+		},
+		{
+			"case": "aim_follow_head",
+			"observations": {
+				"cursor_over_rival": true,
+				"facing_error_deg": 0.0,
+				"hits": 1,
+				"locked": false,
+				"pixel": [
+					538.0,
+					217.0
+				],
+				"rival_health": 92
+			},
+			"passed": true
+		},
+		{
+			"case": "aim_follow_chest",
+			"observations": {
+				"cursor_over_rival": true,
+				"facing_error_deg": 0.0,
+				"hits": 1,
+				"locked": false,
+				"pixel": [
+					539.0,
+					284.0
+				],
+				"rival_health": 92
+			},
+			"passed": true
+		},
+		{
+			"case": "aim_follow_ground",
+			"observations": {
+				"cursor_over_rival": false,
+				"facing_error_deg": 0.00000512275098325736,
+				"hits": 0,
+				"locked": false,
+				"pixel": [
+					929.0,
+					499.0
+				],
+				"rival_health": 100
+			},
+			"passed": true
+		},
+		{
+			"case": "dodge_top_screen_keyboard_(0, -1)_front",
+			"observations": {
+				"clip": "Dodge_Backward",
+				"end": [
+					0.144911020994186,
+					-0.000179601716808975,
+					2.60528588294983
+				],
+				"expected_direction": [
+					0.292504340410233,
+					0.0,
+					0.956264197826385
+				],
+				"max_course_error_deg": 0.0000144882776396102,
+				"min_facing_dot": 0.99997878074646,
+				"range_gain_m": 2.40000009536743,
+				"start": [
+					-0.557099401950836,
+					0.000681620556861162,
+					0.310252070426941
+				],
+				"travel_m": 2.39999985694885
+			},
+			"passed": true
+		},
+		{
+			"case": "dodge_top_screen_keyboard_(1, 0)",
+			"observations": {
+				"clip": "Dodge_Forward",
+				"end": [
+					1.83528649806976,
+					-0.000179603230208158,
+					-0.574911057949066
+				],
+				"expected_direction": [
+					0.956264197826385,
+					0.0,
+					-0.292504340410233
+				],
+				"max_course_error_deg": 0.00000620926225265823,
+				"min_facing_dot": 0.999978363513947,
+				"range_gain_m": -2.3980228304863,
+				"start": [
+					-0.459747910499573,
+					0.000681596575304866,
+					0.127099350094795
+				],
+				"travel_m": 2.40000033378601
+			},
+			"passed": true
+		},
+		{
+			"case": "dodge_top_screen_keyboard_(-1, 0)",
+			"observations": {
+				"clip": "Dodge_Backward",
+				"end": [
+					-3.03528666496277,
+					-0.00017955619841814,
+					0.914911091327667
+				],
+				"expected_direction": [
+					-0.956264197826385,
+					0.0,
+					0.292504340410233
+				],
+				"max_course_error_deg": 0.00000766898357415878,
+				"min_facing_dot": 0.999978005886078,
+				"range_gain_m": 2.39971351623535,
+				"start": [
+					-0.740252137184143,
+					0.000681644422002137,
+					0.212900653481483
+				],
+				"travel_m": 2.40000033378601
+			},
+			"passed": true
+		},
+		{
+			"case": "dodge_top_screen_keyboard_(0, 1)",
+			"observations": {
+				"clip": "Dodge_Left",
+				"end": [
+					-1.34491121768951,
+					-0.000179577618837357,
+					-2.2652862071991
+				],
+				"expected_direction": [
+					-0.292504340410233,
+					0.0,
+					-0.956264197826385
+				],
+				"max_course_error_deg": 0.0000165580332165699,
+				"min_facing_dot": 0.999977827072144,
+				"range_gain_m": 0.864855766296387,
+				"start": [
+					-0.64290064573288,
+					0.000681596575304866,
+					0.0297479219734669
+				],
+				"travel_m": 2.40000009536743
+			},
+			"passed": true
+		},
+		{
+			"case": "aim_top_head_same_step_flick",
+			"observations": {
+				"cursor_over_rival": false,
+				"facing_error_deg": 0.0,
+				"hits": 1,
+				"locked": false,
+				"pixel": [
+					644.0,
+					259.0
+				],
+				"rival_health": 92
+			},
+			"passed": true
+		},
+		{
+			"case": "aim_top_ground_same_step_flick",
+			"observations": {
+				"cursor_over_rival": true,
+				"facing_error_deg": 0.00000170758495027062,
+				"hits": 0,
+				"locked": false,
+				"pixel": [
+					285.0,
+					483.0
+				],
+				"rival_health": 100
+			},
+			"passed": true
+		},
+		{
+			"case": "aim_top_ground_lock",
+			"observations": {
+				"cursor_over_rival": true,
+				"facing_error_deg": 0.0,
+				"hits": 1,
+				"locked": true,
+				"pixel": [
+					285.0,
+					483.0
+				],
+				"rival_health": 92
+			},
+			"passed": true
+		}
+	],
+	"editor_build": false,
+	"executable": "C:/Users/Administrator/AppData/Local/Temp/CombatDesigner-P2-ti8fvynx/release/CombatDesigner.exe",
+	"input": "constructed Godot key, mouse and gamepad events",
+	"passed": true
+}

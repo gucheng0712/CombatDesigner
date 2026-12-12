@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "sample_steps": 89,
+  "max_root_curve_difference_m": 1.0000000001952891e-06,
+  "max_wall_intent_difference_m": 0.05439800000919149,
+  "held_during_freeze": true,
+  "frozen_steps": [
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25
+  ]
+}

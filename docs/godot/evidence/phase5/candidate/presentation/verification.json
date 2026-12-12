@@ -1,0 +1,141 @@
+{
+  "passed": true,
+  "archive_sha256": "943011446f87677530ef5f10ac9d060ab715718a1e95cbca4805acaf5423ea6f",
+  "host": "Windows-11-10.0.26300-SP0",
+  "input_source": "fixed world intentions for camera and CPU comparison",
+  "runs": {
+    "cameras": {
+      "args": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CD-P2-visual-pd9usb3i\\release\\CombatDesigner.exe",
+        "--fixed-fps",
+        "60",
+        "--resolution",
+        "1152x648",
+        "--log-file",
+        "D:\\GitRepo\\CombatDesigner\\docs\\godot\\evidence\\phase5\\candidate\\presentation\\cameras.log",
+        "--",
+        "--arena-capture=D:/GitRepo/CombatDesigner/docs/godot/evidence/phase5/candidate/presentation"
+      ],
+      "cwd": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\CD-P2-visual-pd9usb3i\\release",
+      "exit_code": 0,
+      "errors": []
+    },
+    "profile": {
+      "args": [
+        "C:\\Users\\Administrator\\AppData\\Local\\Temp\\CD-P2-visual-pd9usb3i\\release\\CombatDesigner.exe",
+        "--fixed-fps",
+        "60",
+        "--resolution",
+        "1152x648",
+        "--log-file",
+        "D:\\GitRepo\\CombatDesigner\\docs\\godot\\evidence\\phase5\\candidate\\presentation\\profile.log",
+        "--",
+        "--arena-profile=D:/GitRepo/CombatDesigner/docs/godot/evidence/phase5/candidate/presentation/profile.json"
+      ],
+      "cwd": "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\CD-P2-visual-pd9usb3i\\release",
+      "exit_code": 0,
+      "errors": []
+    }
+  },
+  "cameras": {
+    "world_steps_each": [
+      5,
+      19,
+      25,
+      38,
+      60,
+      99,
+      112
+    ],
+    "matching_states": true,
+    "pictures": 14,
+    "position_tolerance_m": 0.001,
+    "max_position_error_m": 0.00013118701929979614
+  },
+  "profile_us": {
+    "normal": {
+      "warmup_steps": 30,
+      "sample_steps": 120,
+      "actors": 2,
+      "shapes_max": 3,
+      "total_queries": 14,
+      "world_us": {
+        "median": 213,
+        "p95": 361,
+        "max": 561
+      },
+      "rules_and_world_report_us": {
+        "median": 109,
+        "p95": 189,
+        "max": 233
+      },
+      "movement_us": {
+        "median": 89,
+        "p95": 164,
+        "max": 233
+      },
+      "query_us": {
+        "median": 8,
+        "p95": 49,
+        "max": 95
+      },
+      "pose_us": {
+        "median": 84,
+        "p95": 174,
+        "max": 237
+      },
+      "overlay_us": {
+        "median": 3,
+        "p95": 8,
+        "max": 29
+      },
+      "serialize_and_buffer_write_us": {
+        "median": 0,
+        "p95": 0,
+        "max": 0
+      }
+    },
+    "detailed": {
+      "warmup_steps": 30,
+      "sample_steps": 120,
+      "actors": 2,
+      "shapes_max": 3,
+      "total_queries": 14,
+      "world_us": {
+        "median": 232,
+        "p95": 415,
+        "max": 530
+      },
+      "rules_and_world_report_us": {
+        "median": 116,
+        "p95": 224,
+        "max": 282
+      },
+      "movement_us": {
+        "median": 96,
+        "p95": 183,
+        "max": 228
+      },
+      "query_us": {
+        "median": 12,
+        "p95": 40,
+        "max": 108
+      },
+      "pose_us": {
+        "median": 87,
+        "p95": 179,
+        "max": 229
+      },
+      "overlay_us": {
+        "median": 120,
+        "p95": 193,
+        "max": 324
+      },
+      "serialize_and_buffer_write_us": {
+        "median": 98,
+        "p95": 165,
+        "max": 226
+      }
+    }
+  }
+}
