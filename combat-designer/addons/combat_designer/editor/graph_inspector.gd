@@ -352,7 +352,8 @@ func _present_node(node: NodeDef, node_labels: Dictionary) -> void:
 	var fall_sum := end_desc if block_cnt == 0 else ("%s · %d %s" % [end_desc, block_cnt, t("blocked", "屏蔽")])
 	_begin_section("node_fallback", t("Fallback & Globals", "自然去向与全局屏蔽"), false, fall_sum)
 	_option_field(t("Natural End", "自然结束"), "end_target", _node_ref_items(node_labels, str(node.end_target), t("Use character default", "跟随角色默认节点")), str(node.end_target))
-	_option_field(t("Landing", "触地去向"), "landing_target", _node_ref_items(node_labels, str(node.landing_target), "—"), str(node.landing_target))
+	_option_field(t("Landing", "触地去向"), "landing_target", _node_ref_items(node_labels, str(node.landing_target), t("Continue this action", "继续当前招式")), str(node.landing_target))
+	_option_field(t("End on ground", "在地面结束时"), "grounded_end_target", _node_ref_items(node_labels, str(node.grounded_end_target), t("Use natural end", "沿用自然结束去向")), str(node.grounded_end_target))
 	_line_field(t("Blocked Globals", "屏蔽全局"), "blocked_globals", ", ".join(node.blocked_globals), t("Comma-separated IDs", "逗号分隔全局规则标识"))
 
 

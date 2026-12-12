@@ -143,14 +143,13 @@ func _collect(source: NodeDef) -> void:
 			_input_row(source, rule, true, fallback_rules.get(rule.rule_id, PackedStringArray()))
 	if def != null and not def.loop and source.node_id != _death_node:
 		var target := source.natural_end_target(_default_node)
-		if not target.is_empty() and (source.node_id == _selected or target == _selected):
-			var last := def.frame_count - 1
-			var finished := UI.t("End after frame %d", "第 %d 帧结束") % last
-			var row := _row("end", source.node_id, target, finished)
-			if target != _default_node:
-				_append(row)
-			elif source.node_id == _selected:
-				_rows.outgoing.append(row)
+		var grounded := source.natural_end_target(_default_node, true)
+		var last := def.frame_count - 1
+		if grounded == target:
+			_end_row(source, target, UI.t("End after frame %d", "第 %d 帧结束") % last)
+		else:
+			_end_row(source, target, UI.t("End airborne after frame %d", "第 %d 帧结束时仍在空中") % last)
+			_end_row(source, grounded, UI.t("End grounded after frame %d", "第 %d 帧结束时已接地") % last)
 	if not source.landing_target.is_empty() and (source.node_id == _selected or source.landing_target == _selected):
 		_append(_row("landing", source.node_id, source.landing_target, UI.t("Ground contact from air", "空中接触地面时")))
 	if source.node_id == _selected and def != null:
@@ -159,6 +158,16 @@ func _collect(source: NodeDef) -> void:
 			if track != null and track.kind == &"event" and track.extension != null:
 				var event := UI.t("F%d · %s runtime route", "第 %d 帧 · 事件 %s 运行时申请去向")
 				_append(_row("script", source.node_id, &"", event % [track.start_frame, track.track_id]))
+
+
+func _end_row(source: NodeDef, target: StringName, reason: String) -> void:
+	if target.is_empty() or (source.node_id != _selected and target != _selected):
+		return
+	var row := _row("end", source.node_id, target, reason)
+	if target != _default_node:
+		_append(row)
+	elif source.node_id == _selected:
+		_rows.outgoing.append(row)
 
 
 func _input_row(source: NodeDef, rule: Rule, inherited: bool, fallbacks: PackedStringArray = []) -> void:

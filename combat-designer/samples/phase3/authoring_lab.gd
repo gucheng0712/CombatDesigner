@@ -8,11 +8,14 @@ var revision := ""
 var selected_path := ""
 var graph_path := ""
 var character_path := ""
+var reference_path := ""
+var rig_path := ""
 var trace_path := "user://combat_designer_graph_trace.json"
 var charge_pending: Array[Dictionary] = []
 var opponent_config: CDCharacterConfig
 const CHARGE_CONFIG := preload("res://samples/phase4/charge/trainee.tres")
 const SPARRING_CONFIG := preload("res://samples/phase4/charge/sparring.tres")
+const AirChase = preload("res://samples/phase5/air/air_chase_target.gd")
 var trial := {}
 var playback_packets: Array[Dictionary] = []
 var playing := false
@@ -29,11 +32,15 @@ func _ready() -> void:
 		selected_path = str(request.get("resource_path",""))
 		graph_path = str(request.get("graph_path", ""))
 		character_path = str(request.get("character_path", ""))
+		reference_path = str(request.get("reference_path", ""))
+		rig_path = str(request.get("rig_path", ""))
 	for option in OS.get_cmdline_user_args():
 		if option.begins_with("--review-resource="):
 			selected_path = option.trim_prefix("--review-resource=")
 			graph_path = ""
 			character_path = ""
+			reference_path = ""
+			rig_path = ""
 		if option.begins_with("--review-graph="):
 			graph_path = option.trim_prefix("--review-graph=")
 	var error := _load_selection()
@@ -54,27 +61,29 @@ func _ready() -> void:
 
 func _load_selection() -> String:
 	if graph_path.is_empty():
-		for config: CDCharacterConfig in [FIGHTER_CONFIG, CHARGE_CONFIG]:
-			for node: CDBehaviorNode in config.graph.nodes:
-				if node.definition.resource_path == selected_path:
-					graph_path = config.graph.resource_path
-					break
-			if not graph_path.is_empty(): break
+		var config := CDCharacterConfig.for_action(selected_path)
+		if config != null:
+			graph_path = config.graph.resource_path
 	if not graph_path.is_empty():
 		if not graph_path.begins_with("res://") or not ResourceLoader.exists(graph_path):
 			return "找不到已保存的行为图：" + graph_path
 		var graph := ResourceLoader.load(graph_path) as CDBehaviorGraph
 		if graph == null:
 			return "所选文件必须是行为图：" + graph_path
-		var charge := graph.graph_id == CHARGE_CONFIG.graph.graph_id
-		var role := CHARGE_CONFIG if charge else FIGHTER_CONFIG
+		var role := CDCharacterConfig.for_graph(graph_path)
 		if not character_path.is_empty():
 			role = ResourceLoader.load(character_path) as CDCharacterConfig
 			if role == null: return "找不到已保存的角色配置：" + character_path
+		if role == null:
+			role = FIGHTER_CONFIG
 		fighter_config = role.duplicate() as CDCharacterConfig
 		fighter_config.graph = graph
-		opponent_config = SPARRING_CONFIG.duplicate() as CDCharacterConfig if charge else fighter_config
-		opponent_config.graph = graph
+		opponent_config = fighter_config
+		if graph.resource_path == CHARGE_CONFIG.graph.resource_path:
+			opponent_config = SPARRING_CONFIG.duplicate() as CDCharacterConfig
+			opponent_config.graph = graph
+		elif role != FIGHTER_CONFIG:
+			opponent_config = FIGHTER_CONFIG
 		world = World.new()
 		var extensions := {}
 		var scripts: Dictionary = ProjectSettings.get_setting("combat_designer/authoring/extensions", {})
@@ -82,6 +91,9 @@ func _load_selection() -> String:
 			var script := ResourceLoader.load(str(scripts[key])) as Script
 			if script != null and script.can_instantiate():
 				var implementation := script.new() as CDExtensionType
+				if implementation is AirChase:
+					implementation.lock_for_actor = func(id: StringName) -> StringName:
+						return &"rival" if id == &"player" and devices.locked else &""
 				if world.register_extension(key, implementation):
 					extensions[key] = implementation
 		var issues := fighter_config.validation_errors(extensions)
@@ -104,6 +116,8 @@ func _load_selection() -> String:
 		if selected.part == &"" or selected.radius <= 0:
 			return "受击部位需要有效标识及正半径。"
 		rival_torso = selected
+		if rival_torso.reference_mode != 0:
+			return _setup_hurt_trial()
 	else:
 		var behavior := selected as CDBehaviorDef
 		var existing := false
@@ -129,6 +143,40 @@ func _load_selection() -> String:
 	data.append(_stored(rival_torso))
 	revision = JSON.stringify(data).sha256_text()
 	return world.configuration_error()
+
+## A training target repeats the selected pose without firing the original attack or its events.
+func _setup_hurt_trial() -> String:
+	if reference_path.is_empty() or not ResourceLoader.exists(reference_path):
+		return "受击区试招需要已保存的参考行为"
+	var reference := ResourceLoader.load(reference_path) as CDBehaviorDef
+	if reference == null:
+		return "受击区参考资源必须是招式"
+	var rig := ResourceLoader.load(rig_path) as CDPoseRig if ResourceLoader.exists(rig_path) else null
+	var problem := rival_torso.binding_error(reference, rig)
+	if not problem.is_empty():
+		return "%s/%s: %s" % [reference.behavior_id, rival_torso.part, problem]
+	var pose := reference.duplicate() as CDBehaviorDef
+	pose.tracks = []
+	pose.transitions = []
+	var target := CDBehaviorNode.new()
+	target.node_id = pose.behavior_id
+	target.definition = pose
+	opponent_config = CDCharacterConfig.new()
+	opponent_config.pose_rig = rig
+	opponent_config.graph = CDBehaviorGraph.new()
+	opponent_config.graph.graph_id = &"hurt_preview"
+	opponent_config.graph.nodes.append(target)
+	opponent_config.initial_node = target.node_id
+	opponent_config.hurt_node = target.node_id
+	opponent_config.death_node = target.node_id
+	var issues := opponent_config.validation_errors()
+	if not issues.is_empty():
+		return "\n".join(issues)
+	fighter_config = FIGHTER_CONFIG
+	revision = JSON.stringify([fighter_config.graph.revision(), opponent_config.graph.revision(),
+			FileAccess.get_sha256(selected_path), FileAccess.get_sha256(rig_path) if rig != null else ""]).sha256_text()
+	return ""
+
 
 func _config_for(id: StringName) -> CDCharacterConfig:
 	return opponent_config if id == &"rival" and opponent_config != null else fighter_config
@@ -159,9 +207,16 @@ func _stored(value: Variant) -> Variant:
 		var result := {"type": script.resource_path if script != null else value.get_class()}
 		for field: Dictionary in value.get_property_list():
 			var key := String(field.name)
+			if key == "trajectories_by_behavior" and value.trajectories_by_behavior.is_empty():
+				continue
 			if int(field.usage) & PROPERTY_USAGE_STORAGE and key not in ["script","resource_name","resource_local_to_scene","resource_scene_unique_id"]:
 				result[key] = _stored(value.get(key))
 		return result
+	if value is Dictionary:
+		var entries := {}
+		for key: Variant in value:
+			entries[key] = _stored(value[key])
+		return entries
 	if value is Array:
 		var items := []
 		for item: Variant in value: items.append(_stored(item))

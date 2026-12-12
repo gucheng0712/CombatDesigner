@@ -515,13 +515,8 @@ func open_path(path: String) -> void:
 		if next.draft != null:
 			documents[target] = next
 	doc = next
-	config = opened_config
-	if config == null:
-		var host_config := str(ProjectSettings.get_setting("combat_designer/authoring/character", ""))
-		if not host_config.is_empty() and ResourceLoader.exists(host_config):
-			var c := ResourceLoader.load(host_config) as Config
-			if c != null and c.graph != null and c.graph.resource_path == target:
-				config = c
+	config = opened_config if opened_config != null else Config.for_graph(target)
+	doc.character = config
 	selected_node = &""
 	selected_rule = &""
 	global_mode = false
@@ -1057,11 +1052,7 @@ func refresh_diagnostics() -> void:
 		tabs.set_tab_title(TAB_DIAGNOSTICS, "%s (%d)" % [UI.t("Issues", "诊断"), diagnostics.item_count])
 		return
 
-	var errs := graph.validation_errors(Doc.extension_registry())
-	if config != null:
-		for role: String in ["initial_node", "hurt_node", "death_node"]:
-			if graph.node_for(config.get(role)) == null:
-				errs.append("%s: %s" % [role, config.get(role)])
+	var errs := doc.validation_errors(graph)
 	for error: String in errs:
 		var idx := diagnostics.add_item(error, err_ic)
 		diagnostics.set_item_custom_fg_color(idx, err_col)
@@ -1074,7 +1065,7 @@ func refresh_diagnostics() -> void:
 	for n: NodeDef in graph.nodes:
 		if n == null:
 			continue
-		for id: StringName in [n.end_target, n.landing_target]:
+		for id: StringName in [n.end_target, n.landing_target, n.grounded_end_target]:
 			referenced[id] = true
 		for r: Rule in n.rules:
 			if r != null:

@@ -9,6 +9,7 @@ const Region = preload("../spatial/attack_region.gd")
 const Hurt = preload("../spatial/hurt_region.gd")
 const CurveEditor = preload("motion_curve_editor.gd")
 const I18n = preload("timeline_i18n.gd")
+const AnimationTools = preload("animation_tools.gd")
 
 const AXIS_PREFIXES := ["X ", "Y ", "Z "]
 const KIND_KEYS := {
@@ -335,6 +336,7 @@ func _hurt_form(hurt: Hurt) -> void:
 		_line(I18n.t("f_part"), "part", hurt, [])
 		_vec(I18n.t("f_offset"), "offset", hurt, [], 0.05)
 		_number(I18n.t("f_radius"), "radius", hurt, [], false, 0.05, "m")
+		AnimationTools.region(self, hurt, [], workspace.last_def)
 		if workspace.last_def != null:
 			var ref_def: Def = workspace.last_def
 			_target.add_child(_muted_label(I18n.t("hurt_ref_note", [ref_def.behavior_id, workspace.tick]), true))
@@ -818,6 +820,7 @@ func _track(def: Def) -> void:
 		_line(I18n.t("f_display_name"), "resource_name", r, rp, I18n.t("ph_display_name"))
 		_vec(I18n.t("f_offset"), "offset", r, rp, 0.05)
 		_number(I18n.t("f_radius"), "radius", r, rp, false, 0.05, "m")
+		AnimationTools.region(self, r, rp, def)
 
 	if t.regions.is_empty():
 		return
@@ -832,7 +835,15 @@ func _track(def: Def) -> void:
 		_number_pair(I18n.t("f_damage"), "damage", I18n.t("f_block_cost"), "block_cost", active_r, active_rp, true, 1.0)
 		_number_pair(I18n.t("f_atk_freeze"), "attacker_freeze", I18n.t("f_tgt_freeze"), "target_freeze", active_r, active_rp, true, 1.0, "f")
 		_bool(I18n.t("f_interrupt"), "interrupt", active_r, active_rp)
-		_vec(I18n.t("f_knockback"), "knockback", active_r, active_rp, 0.25)
+		var speed_mode := OptionButton.new()
+		speed_mode.name = "Field_impact_mode"
+		for key: String in ["impact_auto", "impact_set", "impact_keep"]:
+			speed_mode.add_item(I18n.t(key))
+		speed_mode.select(active_r.impact_mode)
+		speed_mode.item_selected.connect(func(i: int) -> void: _set_value(active_rp, "impact_mode", i))
+		_row(I18n.t("f_impact_mode"), speed_mode)
+		if active_r.impact_mode != CDAttackRegion.ImpactMode.KEEP:
+			_vec(I18n.t("f_knockback"), "knockback", active_r, active_rp, 0.25)
 
 	# Collapsible Sweep & Path Check with live summary.
 	var sweep_sum := I18n.t("sum_sweep_on") if active_r.sweep else I18n.t("sum_sweep_off")
@@ -867,6 +878,10 @@ func _region_change(add: bool) -> void:
 
 
 func _motion(def: Def) -> void:
+	if _begin_section("animation_motion", "动画位移与进入速度 / Animation motion", true):
+		AnimationTools.motion(self, def)
+	if def.motion_source != 0:
+		return
 	var curve_tools := HBoxContainer.new()
 	curve_tools.add_theme_constant_override("separation", 2)
 

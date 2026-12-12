@@ -184,6 +184,10 @@ const STRINGS := {
 	"f_block_cost": ["Block Cost", "格挡消耗"],
 	"f_interrupt": ["Interrupt", "强制打断"],
 	"f_knockback": ["Knockback", "击退速度"],
+	"f_impact_mode": ["Hit velocity", "受击速度"],
+	"impact_auto": ["Auto (zero adds no impulse)", "自动（零向量不施加击退）"],
+	"impact_set": ["Set (zero clears velocity)", "指定（零向量清除原速度）"],
+	"impact_keep": ["Keep current velocity", "继承受击前速度"],
 
 	# Motion tab & curve editor
 	"sec_curve": ["Motion Curve", "累计位移曲线"],
@@ -274,6 +278,7 @@ const EXACT_DIAG_EN := {
 	"同段区域标识不能为空或重复": "Region ID cannot be empty or duplicated within a track",
 	"攻击球需要有限的几何与正半径": "Attack sphere requires finite geometry and positive radius",
 	"区域角度和击退速度必须为有限数值": "Region yaw and knockback must be finite",
+	"受击速度模式无效": "Invalid hit velocity mode",
 	"转移规则缺失或类型无效": "Missing or invalid transition rule",
 	"规则标识缺失或重复": "Missing or duplicate rule_id",
 	"转移必须有目标和操作意图": "Transition requires both intent and target",

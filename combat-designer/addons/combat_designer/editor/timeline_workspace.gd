@@ -76,6 +76,7 @@ var region_index := 0
 var tick := 0
 var stamp := 0
 var last_def: Def
+var last_def_path := ""
 var last_hurt: Hurt
 var issues: Array[Dictionary] = []
 
@@ -552,6 +553,8 @@ func _return_to_last_behavior() -> void:
 		if d != null and d.draft == last_def:
 			_activate(d)
 			return
+	if not last_def_path.is_empty():
+		open_path(last_def_path)
 
 
 func _normalize_path(p: String) -> String:
@@ -678,6 +681,9 @@ func _choose_resource(i: int) -> void:
 
 func open_path(path: String) -> void:
 	if doc != null and doc.path == path:
+		# The same action may now be reached from a different character or graph.
+		_bind_context()
+		refresh()
 		return
 	var next: Doc = documents.get(path)
 	if next == null:
@@ -703,10 +709,20 @@ func _reload() -> void:
 	open_path(path)
 
 
+func _bind_context() -> void:
+	if doc.draft is Hurt:
+		return
+	var context: Dictionary = graph_context.call(doc.path) if graph_context.is_valid() else {}
+	var character_path := str(context.get("character_path", ProjectSettings.get_setting("combat_designer/authoring/character", "")))
+	var character := load(character_path) as CDCharacterConfig if ResourceLoader.exists(character_path) else null
+	preview.set_rig(character.pose_rig if character != null else null)
+	doc.validate_legacy_rules = not graph_rules.is_valid() or not graph_rules.call(doc.path) is Array
+
+
 func _activate(next: Doc) -> void:
 	_stop_play()
 	doc = next
-	doc.validate_legacy_rules = not graph_rules.is_valid() or not graph_rules.call(doc.path) is Array
+	_bind_context()
 	selection = 0
 	region_index = 0
 	tick = 0
@@ -799,6 +815,35 @@ func _blocked() -> bool:
 	return false
 
 
+func trial_request() -> Dictionary:
+	var request := {"resource_path":doc.path, "project_path":ProjectSettings.globalize_path("res://")}
+	if doc.draft is Hurt:
+		if doc.draft.reference_mode != 0:
+			request["reference_path"] = last_def_path
+			if preview.pose_rig != null:
+				request["rig_path"] = preview.pose_rig.resource_path
+	elif graph_context.is_valid():
+		request.merge(graph_context.call(doc.path))
+	return request
+
+
+func _hurt_trial_error(hurt: Hurt) -> String:
+	if hurt.reference_mode == 0:
+		return ""
+	if last_def == null or last_def_path.is_empty() or not ResourceLoader.exists(last_def_path):
+		return "请先选择已保存的受击参考行为"
+	var target := documents.get(last_def_path) as Doc
+	if target != null:
+		if target.get_meta("timeline_version") != target.get_meta("timeline_saved"):
+			return "请先保存受击参考行为"
+		var problem := target.saved_test_error()
+		if not problem.is_empty():
+			return problem
+	if hurt.reference_mode == 1 and (preview.pose_rig == null or preview.pose_rig.resource_path.is_empty()):
+		return "请先选择已保存的受击角色骨骼映射"
+	return hurt.binding_error(last_def, preview.pose_rig)
+
+
 func _retest() -> void:
 	if doc == null or _blocked():
 		return
@@ -806,6 +851,8 @@ func _retest() -> void:
 		_set_status(I18n.t("st_save_first"), _editor_color("warning_color", Color("#d9b45b")))
 		return
 	var problem: String = doc.saved_test_error()
+	if problem.is_empty() and doc.draft is Hurt:
+		problem = _hurt_trial_error(doc.draft)
 	if problem.is_empty() and graph_test_error.is_valid():
 		problem = str(graph_test_error.call(doc.path))
 	if not problem.is_empty():
@@ -819,10 +866,7 @@ func _retest() -> void:
 	if f == null:
 		_set_status(I18n.t("st_req_fail"), _editor_color("error_color", Color("#d96b6b")))
 		return
-	var request := {"resource_path": doc.path, "project_path": ProjectSettings.globalize_path("res://")}
-	if graph_context.is_valid():
-		request.merge(graph_context.call(doc.path))
-	f.store_string(JSON.stringify(request))
+	f.store_string(JSON.stringify(trial_request()))
 	f.close()
 	if EditorInterface.is_playing_scene():
 		EditorInterface.stop_playing_scene()
@@ -980,6 +1024,7 @@ func refresh(rebuild: bool = true) -> void:
 	var is_hurt := doc != null and doc.draft is Hurt
 	if def != null:
 		last_def = def
+		last_def_path = doc.path
 		selection = clampi(selection, 0, def.tracks.size() - 1) if not def.tracks.is_empty() else -1
 		tick = clampi(tick, 0, maxi(0, def.frame_count - 1))
 	elif is_hurt:

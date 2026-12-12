@@ -7,6 +7,7 @@ const Def = preload("res://addons/combat_designer/behavior_def.gd")
 const Track = preload("res://addons/combat_designer/behavior_track.gd")
 const Region = preload("res://addons/combat_designer/spatial/attack_region.gd")
 const Hurt = preload("res://addons/combat_designer/spatial/hurt_region.gd")
+const Rig = preload("../spatial/pose_rig.gd")
 const I18n = preload("res://addons/combat_designer/editor/timeline_i18n.gd")
 
 const ATTACK_COLOR := Color("#df8554")
@@ -24,6 +25,12 @@ const DEFAULT_ZOOM := 1.0
 var viewport: SubViewport
 var view_camera: Camera3D
 var model: Node3D
+var pose_rig: Rig
+var _sampler: RefCounted
+var _mount_warning := ""
+var recorded_motion := PackedVector3Array()
+var recorded_behavior: StringName
+var _capture_dialog: EditorFileDialog
 var status: Label
 var _lines := ImmediateMesh.new()
 var _material := StandardMaterial3D.new()
@@ -103,6 +110,12 @@ func _ready() -> void:
 	_apply_icon_or_text(reset_btn, "RotateLeft", "Reset")
 	reset_btn.pressed.connect(_reset_camera)
 	toolbar.add_child(reset_btn)
+
+	var capture_button := Button.new()
+	capture_button.text = "实测轨迹"
+	capture_button.tooltip_text = "打开 F8 录制的 steps.jsonl，对照当前招式预期（青色）与实际运动（绿色）"
+	capture_button.pressed.connect(_open_capture)
+	toolbar.add_child(capture_button)
 
 	status = Label.new()
 	status.size_flags_horizontal = SIZE_EXPAND_FILL
@@ -441,7 +454,54 @@ func show_frame(definition: Def, frame: int, target_hurt: Resource = null,
 		_refresh()
 
 
+func set_rig(value: Rig) -> void:
+	if pose_rig != value:
+		pose_rig = value
+		_sampler = value.create_sampler() if value != null else null
+
+
+func _open_capture() -> void:
+	if _definition == null:
+		return
+	if _capture_dialog == null:
+		_capture_dialog = EditorFileDialog.new()
+		_capture_dialog.file_mode = EditorFileDialog.FILE_MODE_OPEN_FILE
+		_capture_dialog.access = EditorFileDialog.ACCESS_FILESYSTEM
+		_capture_dialog.add_filter("*.jsonl", "逐步实战记录")
+		add_child(_capture_dialog)
+		_capture_dialog.file_selected.connect(load_capture)
+	_capture_dialog.popup_centered_ratio(0.6)
+
+
+func load_capture(path: String) -> void:
+	if _definition == null:
+		return
+	recorded_behavior = _definition.behavior_id
+	recorded_motion = preload("movement_capture.gd").read(path, recorded_behavior)
+	_refresh()
+	if recorded_motion.is_empty():
+		status.text = "记录中没有从第 0 帧开始的该招式运动"
+
+
+func _mount(area: Resource) -> Variant:
+	if area.reference_mode == 0:
+		return Transform3D.IDENTITY
+	if area.reference_mode == 2:
+		var trajectory: Resource = area.trajectory_for(_definition) if area is Hurt else area.trajectory
+		if trajectory != null and trajectory.validation_error().is_empty():
+			return trajectory.pose_at(_frame)
+	if area.reference_mode == 1 and _sampler != null and _definition != null:
+		var sample: Dictionary = _sampler.call("sample", _definition, area.socket_id, _frame)
+		if sample.has("transform"):
+			return sample.transform
+		_mount_warning = str(sample.error)
+	else:
+		_mount_warning = "检查骨骼映射、关联招式和判定轨迹"
+	return null
+
+
 func _refresh() -> void:
+	_mount_warning = ""
 	_visible_areas.clear()
 	_target_area.clear()
 	_pose_state.clear()
@@ -467,7 +527,7 @@ func _refresh() -> void:
 
 	if _definition != null:
 		var axis := _definition.motion_local_direction.normalized()
-		_endpoint = axis * _definition.motion_at_boundary(_frame + 1)
+		_endpoint = _definition.local_motion_at_boundary(_frame + 1)
 		var stride := maxi(1, ceili(_definition.frame_count / 120.0))
 		var ticks := range(0, _definition.frame_count, stride)
 		ticks.append(_definition.frame_count)
@@ -475,7 +535,7 @@ func _refresh() -> void:
 		var previous := Vector3.ZERO
 		var tick_width := axis.cross(Vector3.UP).normalized() * 0.042
 		for tick_i: int in ticks:
-			var point := axis * _definition.motion_at_boundary(tick_i)
+			var point := _definition.local_motion_at_boundary(tick_i)
 			path_bounds = path_bounds.expand(point)
 			if _show_path:
 				var raised := point + Vector3.UP * 0.025
@@ -483,12 +543,12 @@ func _refresh() -> void:
 				_line(raised - tick_width, raised + tick_width, PATH_COLOR)
 			previous = point
 
-		if _show_path and not is_zero_approx(_definition.motion_distance):
+		if _show_path and (_definition.motion_source != 0 or not is_zero_approx(_definition.motion_distance)):
 			var cur_p := _endpoint + Vector3.UP * 0.025
 			_line(cur_p, cur_p + Vector3.UP * 0.22, CURSOR_MARKER_COLOR)
 			_line(cur_p - Vector3(0.06, 0, 0), cur_p + Vector3(0.06, 0, 0), CURSOR_MARKER_COLOR)
 			_line(cur_p - Vector3(0, 0, 0.06), cur_p + Vector3(0, 0, 0.06), CURSOR_MARKER_COLOR)
-			var final_p := axis * _definition.motion_at_boundary(_definition.frame_count) + Vector3.UP * 0.025
+			var final_p := _definition.local_motion_at_boundary(_definition.frame_count) + Vector3.UP * 0.025
 			_line(final_p + Vector3(-0.07, 0, 0), final_p + Vector3(0, 0, -0.07), PATH_COLOR)
 			_line(final_p + Vector3(0, 0, -0.07), final_p + Vector3(0.07, 0, 0), PATH_COLOR)
 			_line(final_p + Vector3(0.07, 0, 0), final_p + Vector3(0, 0, 0.07), PATH_COLOR)
@@ -502,29 +562,39 @@ func _refresh() -> void:
 				var region := item as Region
 				if region == null:
 					continue
-				bounds = bounds.merge(_region_bounds(region))
+				var sampled: Variant = _mount(region)
+				if sampled == null:
+					continue
+				var mount: Transform3D = sampled
+				bounds = bounds.merge(mount * _region_bounds(region))
 				var is_sel_region := (track.track_id == _selected_track and (region.region_id == _selected_region or _selected_region.is_empty()))
 				var active := _frame >= track.start_frame and _frame < track.end_frame
 				if not active:
 					if _show_attack and _show_ghost_selected and is_sel_region:
-						var ghost_center := _endpoint + region.local_center(0.5)
+						var ghost_center := _endpoint + mount * region.local_center(0.5)
 						_wire_sphere(ghost_center, region.radius, ATTACK_GHOST_COLOR)
 					continue
 				var progress := float(_frame + 1 - track.start_frame) / float(track.end_frame - track.start_frame)
-				var center := _endpoint + region.local_center(progress)
+				var center := _endpoint + mount * region.local_center(progress)
 				_visible_areas.append({"track": track.track_id, "region": region.region_id, "center": center, "radius": region.radius})
 				if _show_attack:
 					var wire_col := ATTACK_SELECTED_COLOR if is_sel_region else ATTACK_COLOR
 					_wire_sphere(center, region.radius, wire_col)
 					_add_volume_sphere(center, region.radius, _attack_selected_fill_mat if is_sel_region else _attack_fill_mat)
 					if not region.motion.is_zero_approx() or not is_zero_approx(region.yaw_travel_degrees):
-						_draw_sweep_trail(region)
+						_draw_sweep_trail(region, mount)
 
 		bounds = AABB(bounds.position + path_bounds.position, bounds.size + path_bounds.size)
+		if _show_path and _definition.behavior_id == recorded_behavior:
+			for i in range(1, recorded_motion.size()):
+				_line(recorded_motion[i-1], recorded_motion[i], Color("#a2df67"))
+				bounds = bounds.expand(recorded_motion[i])
 
-	if _hurt != null:
+	var hurt_mount: Variant = _mount(_hurt) if _hurt != null else null
+	if hurt_mount != null:
 		var target_origin := Vector3.ZERO if _definition == null else Vector3.FORWARD * 1.25
-		var center := target_origin + _hurt.offset
+		var mount: Transform3D = hurt_mount
+		var center := target_origin + mount * _hurt.offset
 		_target_area = {"part": _hurt.part, "center": center, "radius": _hurt.radius}
 		bounds = bounds.merge(AABB(center - Vector3.ONE * _hurt.radius, Vector3.ONE * _hurt.radius * 2.0))
 		if _show_hurt:
@@ -557,13 +627,16 @@ func _refresh() -> void:
 			var label_info := warn if not warn.is_empty() else I18n.t("preview_no_adapter")
 			status.text = I18n.t("preview_status_no_clip", [_frame, label_info, _endpoint.length(), _visible_areas.size()])
 			status.tooltip_text = status.text
+	if not _mount_warning.is_empty():
+		status.text = _mount_warning
+		status.tooltip_text = _mount_warning
 	_request_render(2)
 
 
-func _draw_sweep_trail(region: Region) -> void:
-	var prev := _endpoint + region.local_center(0.0)
+func _draw_sweep_trail(region: Region, mount: Transform3D) -> void:
+	var prev := _endpoint + mount * region.local_center(0.0)
 	for step: int in range(1, 13):
-		var cur := _endpoint + region.local_center(float(step) / 12.0)
+		var cur := _endpoint + mount * region.local_center(float(step) / 12.0)
 		_line(prev, cur, SWEEP_TRAIL_COLOR)
 		prev = cur
 

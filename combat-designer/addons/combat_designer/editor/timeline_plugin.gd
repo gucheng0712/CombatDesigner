@@ -87,14 +87,23 @@ func _open_graph(path: String, window: StringName) -> void:
 
 
 func _validate_timeline(path: String, def: Def) -> String:
+	var linked := false
 	for session: RefCounted in graph_workspace.documents.values():
 		if session.definition_revisions.has(path):
+			linked = true
 			var graph: Graph = session.with_behavior(def, path)
-			var errors := graph.validation_errors(session.extension_registry())
+			var errors: PackedStringArray = session.validation_errors(graph)
 			if not errors.is_empty():
 				return "\n".join(errors)
 			if session.dirty():
 				return "Save linked changes from Combo Graph / 请从连招图保存关联改动"
+	if not linked:
+		var role := Character.for_action(path)
+		if role != null:
+			var reference := GraphWorkspace.Doc.new()
+			reference.draft = role.graph
+			reference.character = role
+			return "\n".join(reference.validation_errors(reference.with_behavior(def, path)))
 	return ""
 
 
@@ -102,6 +111,9 @@ func _graph_context(path: String) -> Dictionary:
 	var session := graph_workspace.doc
 	if session != null and session.definition_revisions.has(path):
 		return graph_workspace.test_context()
+	var role := Character.for_action(path)
+	if role != null:
+		return {"graph_path": role.graph.resource_path, "character_path": role.resource_path}
 	return {}
 
 
@@ -115,12 +127,21 @@ func _linked_test_error(path: String) -> String:
 
 
 func _graph_rules(path: String) -> Variant:
-	if path != linked_behavior or graph_workspace.doc.draft == null:
-		return null
 	var graph := graph_workspace.doc.draft as Graph
-	var node := graph.node_for(graph_workspace.selected_node)
+	var node := graph.node_for(graph_workspace.selected_node) if graph != null and path == linked_behavior else null
 	if node == null or node.definition == null or node.definition.resource_path != path:
-		return null
+		var role := Character.for_action(path)
+		if role == null:
+			return null
+		graph = role.graph
+		node = null
+		for candidate: Graph.BehaviorNode in graph.nodes:
+			if candidate != null and candidate.definition != null and candidate.definition.resource_path == path:
+				if not candidate.definition.loop and candidate.definition.end_behavior.is_empty():
+					node = candidate
+				break
+		if node == null:
+			return null
 	var result: Array[Resource] = node.rules.duplicate()
 	var masked: Array[StringName] = node.blocked_globals.duplicate()
 	for rule: Resource in node.rules:
@@ -138,7 +159,7 @@ func _graph_issues(path: String, def: Def) -> Array[Dictionary]:
 		if not session.definition_revisions.has(path):
 			continue
 		var graph: Graph = session.with_behavior(def, path)
-		for problem: String in graph.validation_errors(session.extension_registry()):
+		for problem: String in session.validation_errors(graph):
 			var location := problem.get_slice(":", 0).split("/")
 			if location.size() >= 2:
 				issues.append({"severity":"error","field":problem.get_slice(":",0),"message":problem,"graph_path":session.path,

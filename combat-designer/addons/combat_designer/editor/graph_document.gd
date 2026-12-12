@@ -4,6 +4,7 @@ extends "timeline_document.gd"
 const Graph = preload("../behavior_graph.gd")
 const NodeDef = preload("../behavior_node.gd")
 
+var character: CDCharacterConfig
 var layout := ConfigFile.new()
 var _loaded_layout_path := ""
 var saved_revision := ""
@@ -27,12 +28,19 @@ static func extension_registry() -> Dictionary:
 	return registry
 
 
+func validation_errors(candidate: Graph) -> PackedStringArray:
+	var extensions := extension_registry()
+	if character != null:
+		return character.validation_errors(extensions, candidate)
+	return candidate.validation_errors(extensions)
+
+
 func _issues(value: Resource) -> Array[Dictionary]:
 	var issues: Array[Dictionary] = []
 	if not value is Graph:
 		issues.append({"severity":"error", "field":"graph", "message":"Missing graph", "rule_id":&"", "track_id":&""})
 		return issues
-	for problem: String in (value as Graph).validation_errors(extension_registry()):
+	for problem: String in validation_errors(value as Graph):
 		issues.append({"severity":"error", "field":"graph", "message":problem, "rule_id":&"", "track_id":&""})
 	return issues
 
