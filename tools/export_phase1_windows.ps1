@@ -4,7 +4,7 @@ param(
     [Parameter(Mandatory)][string] $EngineBin,
     [Parameter(Mandatory)][string] $OutputDirectory,
     [string] $ProjectDirectory = (Join-Path $PSScriptRoot '../combat-designer'),
-    [ValidateSet(1,2,3,4)][int] $Phase = 1,
+    [ValidateSet(1,2,3,4,5)][int] $Phase = 1,
     [ValidatePattern('^[A-Za-z0-9_-]+\.zip$')][string] $ArchiveName
 )
 

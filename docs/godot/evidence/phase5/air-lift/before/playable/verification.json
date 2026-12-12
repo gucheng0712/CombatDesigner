@@ -1,0 +1,317 @@
+{
+  "source": "Windows SendInput to the foreground release HWND, software-generated keyboard and mouse events",
+  "archive": "CombatDesigner-phase5-win64.zip",
+  "archive_sha256": "E79F920D16A183A812A1A8D9B62DF58AFC000A380BAC034D2FE5D5702438F13A",
+  "passed": true,
+  "screens": {
+    "01-courtyard": {
+      "method": "Windows composed desktop, launched topmost HWND client rectangle",
+      "foreground_at_capture": true,
+      "screen_client_origin": [
+        105,
+        0
+      ],
+      "client_size_px": [
+        960,
+        540
+      ],
+      "capture_size_px": [
+        960,
+        540
+      ],
+      "file": "01-courtyard.png",
+      "sha256": "ED2F612F24F9ADF194E61225C8D844B7DFA19C177606ACC14488B1F68CB2DE99",
+      "captured_at": "2026-12-12T11:37:27.136+08:00"
+    },
+    "02-air": {
+      "method": "Windows composed desktop, launched topmost HWND client rectangle",
+      "foreground_at_capture": true,
+      "screen_client_origin": [
+        105,
+        0
+      ],
+      "client_size_px": [
+        960,
+        540
+      ],
+      "capture_size_px": [
+        960,
+        540
+      ],
+      "file": "02-air.png",
+      "sha256": "94AB45E1660ED551B3142DD3ACE0D339F3C42E43A9360F9566C3244DFC0A6691",
+      "captured_at": "2026-12-12T11:37:27.801+08:00"
+    },
+    "03-mixed": {
+      "method": "Windows composed desktop, launched topmost HWND client rectangle",
+      "foreground_at_capture": true,
+      "screen_client_origin": [
+        105,
+        0
+      ],
+      "client_size_px": [
+        960,
+        540
+      ],
+      "capture_size_px": [
+        960,
+        540
+      ],
+      "file": "03-mixed.png",
+      "sha256": "EC28364D08C1B4E0C1C2780E98C390D84BFBA53CC9CB5860FE1FA2066D9D22CA",
+      "captured_at": "2026-12-12T11:37:30.521+08:00"
+    },
+    "06-blocked": {
+      "method": "Windows composed desktop, launched topmost HWND client rectangle",
+      "foreground_at_capture": true,
+      "screen_client_origin": [
+        105,
+        0
+      ],
+      "client_size_px": [
+        960,
+        540
+      ],
+      "capture_size_px": [
+        960,
+        540
+      ],
+      "file": "06-blocked.png",
+      "sha256": "059C9A331C5B3EF9AF9FAF7542985165BA34CC3FD48D1CF96201529F197DA3E7",
+      "captured_at": "2026-12-12T11:37:33.932+08:00"
+    },
+    "07-mixed-lift-frame13": {
+      "method": "Windows composed desktop, launched topmost HWND client rectangle",
+      "foreground_at_capture": true,
+      "screen_client_origin": [
+        105,
+        0
+      ],
+      "client_size_px": [
+        960,
+        540
+      ],
+      "capture_size_px": [
+        960,
+        540
+      ],
+      "file": "07-mixed-lift-frame13.png",
+      "sha256": "99142211E13C2356F60D38E729552F826B4E7B16349CBB67D9683901DED8B2AB",
+      "captured_at": "2026-12-12T11:37:35.733+08:00"
+    },
+    "04-motion": {
+      "method": "Windows composed desktop, launched topmost HWND client rectangle",
+      "foreground_at_capture": true,
+      "screen_client_origin": [
+        105,
+        0
+      ],
+      "client_size_px": [
+        960,
+        540
+      ],
+      "capture_size_px": [
+        960,
+        540
+      ],
+      "file": "04-motion.png",
+      "sha256": "BD43E45CC730C74A699820D2BC6375CC1EBC0A27765283D9353E5029982BED5E",
+      "captured_at": "2026-12-12T11:37:37.083+08:00"
+    },
+    "05-return": {
+      "method": "Windows composed desktop, launched topmost HWND client rectangle",
+      "foreground_at_capture": true,
+      "screen_client_origin": [
+        105,
+        0
+      ],
+      "client_size_px": [
+        960,
+        540
+      ],
+      "capture_size_px": [
+        960,
+        540
+      ],
+      "file": "05-return.png",
+      "sha256": "B8587F215C5546B54AF552EA378A7D4464468ECE35D6AE3BE67BEEAE634A5214",
+      "captured_at": "2026-12-12T11:37:37.526+08:00"
+    }
+  },
+  "pid": 5448,
+  "standard": {
+    "player_transitions": [
+      [
+        5,
+        "launcher"
+      ],
+      [
+        27,
+        "pursuit"
+      ],
+      [
+        39,
+        "air_first"
+      ],
+      [
+        65,
+        "air_second"
+      ],
+      [
+        106,
+        "air_land"
+      ],
+      [
+        126,
+        "idle"
+      ]
+    ],
+    "hits": [
+      [
+        18,
+        "lift"
+      ],
+      [
+        50,
+        "first_cut"
+      ],
+      [
+        77,
+        "second_cut"
+      ]
+    ],
+    "last_health": 70,
+    "session": "session-1797046647-258"
+  },
+  "mixed": {
+    "player_transitions": [
+      [
+        5,
+        "launcher"
+      ],
+      [
+        27,
+        "pursuit"
+      ],
+      [
+        39,
+        "air_first"
+      ],
+      [
+        65,
+        "air_second"
+      ],
+      [
+        106,
+        "air_land"
+      ],
+      [
+        126,
+        "idle"
+      ]
+    ],
+    "hits": [
+      [
+        18,
+        "lift"
+      ],
+      [
+        50,
+        "first_cut"
+      ],
+      [
+        77,
+        "second_cut"
+      ]
+    ],
+    "last_health": 70,
+    "session": "session-1797046650-043"
+  },
+  "guard": {
+    "source": "Windows SendInput, R then Tab, Q, left mouse, E and F8 to save trace",
+    "block_world_step": 36,
+    "rejected_record": {
+      "actor": "player",
+      "execution": 2,
+      "frame": 18,
+      "input_order": 0,
+      "input_sequence": 4,
+      "input_state": "buffered",
+      "intent": "special",
+      "outcome": {
+        "outcome": "block",
+        "segment": "lift",
+        "source_execution": 2,
+        "target_actor": "rival",
+        "world_step": 36
+      },
+      "phase": "candidate",
+      "reason": "required_hit",
+      "revision": "dc1d60dbc36e9e830bfd62221ff14ad3499a787ec09563a21fb36eaf82471d6e",
+      "rule": "chase",
+      "sampled_step": 44,
+      "segment": "lift",
+      "source": "launcher",
+      "stage": "end_arbitration",
+      "target": "pursuit",
+      "window": "chase_window",
+      "world_step": 44
+    },
+    "consumed_rules": [
+      "launch"
+    ],
+    "final_player_stamina": 100,
+    "final_rival_health": 100,
+    "final_player_behavior": "idle",
+    "video": "blocked-chase.mp4",
+    "video_sample_rate_hz": 3,
+    "video_samples": [
+      20,
+      40,
+      60,
+      80,
+      100,
+      120
+    ],
+    "session": "session-1797046652-743"
+  },
+  "active_region": {
+    "world_step": 19,
+    "event": {
+      "actor": "player",
+      "behavior": "launcher",
+      "execution": 2,
+      "frame": 13,
+      "id": "launcher",
+      "kind": "frame"
+    },
+    "contacts": [
+      {
+        "attack_instance": "player/2",
+        "attacker_freeze": 3,
+        "block_cost": 3,
+        "damage": 8,
+        "execution": 2,
+        "guard_front": true,
+        "impact_velocity": [
+          0.0,
+          10.8000001907349,
+          0.0
+        ],
+        "interrupt": true,
+        "part": "torso",
+        "priority": 0,
+        "region": "lift_edge",
+        "segment": "lift",
+        "source": "player",
+        "step": 19,
+        "target": "rival",
+        "target_freeze": 4,
+        "time": 1.0
+      }
+    ],
+    "input": "Windows SendInput Q and left mouse. WM_KEYDOWN/UP for F3, F6, F2 and F7 addressed to the foreground game HWND.",
+    "session": "session-1797046654-931"
+  },
+  "exit_code": 0
+}
