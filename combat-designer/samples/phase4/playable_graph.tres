@@ -18,6 +18,45 @@
 [ext_resource type="Resource" path="res://samples/phase2/actions/playable/air_attack.tres" id="def_air_attack"]
 [ext_resource type="Resource" path="res://samples/phase2/actions/playable/air_land.tres" id="def_air_land"]
 
+[ext_resource type="Resource" path="res://samples/phase2/actions/playable/double_jump.tres" id="double_jump"]
+
+[sub_resource type="Resource" id="jump_r_double"]
+script = ExtResource("rule")
+rule_id = &"double_jump"
+intent = &"air_jump"
+target = &"double_jump"
+window_id = &"air_window"
+priority = 5
+footing = 2
+
+[sub_resource type="Resource" id="fall_r_double"]
+script = ExtResource("rule")
+rule_id = &"double_jump"
+intent = &"air_jump"
+target = &"double_jump"
+window_id = &"air_window"
+priority = 5
+footing = 2
+
+[sub_resource type="Resource" id="double_jump_r_attack"]
+script = ExtResource("rule")
+rule_id = &"air"
+intent = &"attack"
+target = &"air_attack"
+window_id = &"air_window"
+priority = 10
+footing = 2
+
+[sub_resource type="Resource" id="n_double_jump"]
+script = ExtResource("node")
+node_id = &"double_jump"
+display_name = "二段跳"
+definition = ExtResource("double_jump")
+rules = Array[Resource]([SubResource("double_jump_r_attack")])
+end_target = &"fall"
+landing_target = &"land"
+grounded_end_target = &"land"
+
 [sub_resource type="Resource" id="idle_r_start"]
 script = ExtResource("rule")
 rule_id = &"start"
@@ -109,7 +148,7 @@ footing = 2
 script = ExtResource("node")
 node_id = &"jump"
 definition = ExtResource("def_jump")
-rules = Array[Resource]([SubResource("jump_r_air")])
+rules = Array[Resource]([SubResource("jump_r_air"), SubResource("jump_r_double")])
 end_target = &"fall"
 landing_target = &"land"
 
@@ -126,7 +165,7 @@ footing = 2
 script = ExtResource("node")
 node_id = &"fall"
 definition = ExtResource("def_fall")
-rules = Array[Resource]([SubResource("fall_r_air")])
+rules = Array[Resource]([SubResource("fall_r_air"), SubResource("fall_r_double")])
 landing_target = &"land"
 
 [sub_resource type="Resource" id="node_land"]
@@ -217,4 +256,4 @@ end_target = &"idle"
 [resource]
 script = ExtResource("graph")
 graph_id = &"courtyard"
-nodes = Array[Resource]([SubResource("node_idle"), SubResource("node_special"), SubResource("node_guard"), SubResource("node_dodge"), SubResource("node_jump"), SubResource("node_fall"), SubResource("node_land"), SubResource("node_hurt"), SubResource("node_dead"), SubResource("node_light_attack"), SubResource("node_light_follow"), SubResource("node_light_third"), SubResource("node_air_attack"), SubResource("node_air_land")])
+nodes = Array[Resource]([SubResource("node_idle"), SubResource("node_special"), SubResource("node_guard"), SubResource("node_dodge"), SubResource("node_jump"), SubResource("node_fall"), SubResource("node_land"), SubResource("node_hurt"), SubResource("node_dead"), SubResource("node_light_attack"), SubResource("node_light_follow"), SubResource("node_light_third"), SubResource("node_air_attack"), SubResource("node_air_land"), SubResource("n_double_jump")])

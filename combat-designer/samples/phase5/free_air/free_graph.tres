@@ -22,6 +22,92 @@
 [ext_resource type="Resource" path="res://samples/phase5/free_air/dive_start.tres" id="dive_start"]
 [ext_resource type="Resource" path="res://samples/phase5/free_air/air_slam.tres" id="air_slam"]
 
+[ext_resource type="Resource" path="res://samples/phase2/actions/playable/double_jump.tres" id="double_jump"]
+[ext_resource type="Resource" path="res://samples/phase2/actions/jump.tres" id="jump"]
+
+[sub_resource type="Resource" id="jump_r_double"]
+script = ExtResource("rule")
+rule_id = &"double_jump"
+intent = &"air_jump"
+target = &"double_jump"
+window_id = &"air_window"
+priority = 5
+footing = 2
+
+[sub_resource type="Resource" id="fall_r_double"]
+script = ExtResource("rule")
+rule_id = &"double_jump"
+intent = &"air_jump"
+target = &"double_jump"
+window_id = &"air_window"
+priority = 5
+footing = 2
+
+[sub_resource type="Resource" id="double_jump_r_attack"]
+script = ExtResource("rule")
+rule_id = &"first"
+intent = &"attack"
+target = &"air_first"
+window_id = &"air_window"
+priority = 10
+footing = 2
+
+[sub_resource type="Resource" id="idle_r_jump"]
+script = ExtResource("rule")
+rule_id = &"jump"
+intent = &"jump"
+target = &"jump"
+window_id = &"ready"
+priority = 30
+footing = 1
+
+[sub_resource type="Resource" id="pursuit_r_double"]
+script = ExtResource("rule")
+rule_id = &"double_jump"
+intent = &"air_jump"
+target = &"double_jump"
+window_id = &"first_window"
+priority = 5
+footing = 2
+
+[sub_resource type="Resource" id="jump_r_attack"]
+script = ExtResource("rule")
+rule_id = &"first"
+intent = &"attack"
+target = &"air_first"
+window_id = &"air_window"
+priority = 10
+footing = 2
+
+[sub_resource type="Resource" id="fall_r_attack"]
+script = ExtResource("rule")
+rule_id = &"first"
+intent = &"attack"
+target = &"air_first"
+window_id = &"air_window"
+priority = 10
+footing = 2
+
+[sub_resource type="Resource" id="n_jump"]
+script = ExtResource("node")
+node_id = &"jump"
+display_name = "起跳"
+definition = ExtResource("jump")
+rules = Array[Resource]([SubResource("jump_r_attack"), SubResource("jump_r_double")])
+end_target = &"fall"
+landing_target = &"land"
+grounded_end_target = &"land"
+
+[sub_resource type="Resource" id="n_double_jump"]
+script = ExtResource("node")
+node_id = &"double_jump"
+display_name = "二段跳"
+definition = ExtResource("double_jump")
+rules = Array[Resource]([SubResource("double_jump_r_attack")])
+end_target = &"fall"
+landing_target = &"land"
+grounded_end_target = &"land"
+
 [sub_resource type="Resource" id="chase_condition"]
 script = ExtResource("ext")
 type_id = &"air_chase_target"
@@ -70,7 +156,7 @@ script = ExtResource("node")
 node_id = &"idle"
 display_name = "Default"
 definition = ExtResource("idle")
-rules = Array[Resource]([SubResource("idle_r_launch"), SubResource("idle_r_dodge")])
+rules = Array[Resource]([SubResource("idle_r_launch"), SubResource("idle_r_dodge"), SubResource("idle_r_jump")])
 
 [sub_resource type="Resource" id="n_hurt"]
 script = ExtResource("node")
@@ -90,6 +176,7 @@ node_id = &"fall"
 display_name = "下落"
 definition = ExtResource("fall")
 landing_target = &"land"
+rules = Array[Resource]([SubResource("fall_r_attack"), SubResource("fall_r_double")])
 
 [sub_resource type="Resource" id="n_dead"]
 script = ExtResource("node")
@@ -115,7 +202,7 @@ script = ExtResource("node")
 node_id = &"pursuit"
 display_name = "追击起跳"
 definition = ExtResource("pursuit")
-rules = Array[Resource]([SubResource("pursuit_r_first")])
+rules = Array[Resource]([SubResource("pursuit_r_first"), SubResource("pursuit_r_double")])
 end_target = &"fall"
 landing_target = &"land"
 grounded_end_target = &"land"
@@ -395,4 +482,4 @@ definition = ExtResource("air_land")
 [resource]
 script = ExtResource("graph")
 graph_id = &"free_air"
-nodes = Array[Resource]([SubResource("n_idle"), SubResource("n_hurt"), SubResource("n_land"), SubResource("n_fall"), SubResource("n_dead"), SubResource("n_dodge"), SubResource("n_launcher"), SubResource("n_pursuit"), SubResource("n_air_first"), SubResource("n_air_second"), SubResource("n_air_delay"), SubResource("n_air_third"), SubResource("n_enemy_step"), SubResource("n_dive_start"), SubResource("n_air_slam"), SubResource("n_air_land")])
+nodes = Array[Resource]([SubResource("n_idle"), SubResource("n_hurt"), SubResource("n_land"), SubResource("n_fall"), SubResource("n_dead"), SubResource("n_dodge"), SubResource("n_launcher"), SubResource("n_pursuit"), SubResource("n_air_first"), SubResource("n_air_second"), SubResource("n_air_delay"), SubResource("n_air_third"), SubResource("n_enemy_step"), SubResource("n_dive_start"), SubResource("n_air_slam"), SubResource("n_air_land"), SubResource("n_jump"), SubResource("n_double_jump")])

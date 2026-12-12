@@ -46,6 +46,8 @@ var pad_seen: bool = false
 var has_air_lab := ResourceLoader.exists("res://samples/phase5/air/air_lab.tscn")
 const FREE_AIR_SCENE := "res://samples/phase5/free_air/free_air.tscn"
 var has_free_air := ResourceLoader.exists(FREE_AIR_SCENE)
+var _air_jump_used := false
+var _jump_press_intent: StringName = &"jump"
 
 func _ready() -> void:
 	for param in OS.get_cmdline_user_args():
@@ -172,6 +174,8 @@ func _is_air_lab() -> bool:
 
 func _restart() -> void:
 	world.reset()
+	_air_jump_used = false
+	_jump_press_intent = &"jump"
 	follow_camera_back = Vector3.ZERO
 	mouse_on_rival = false
 	guard_requested = false
@@ -280,8 +284,34 @@ func _commands(commands:Array) -> bool:
 				else: recorder.start()
 	return false
 
+func _accepts_air_jump() -> bool:
+	if fighter_config == null or fighter_config.graph == null:
+		return false
+	var node := fighter_config.graph.node_for(world.node_for(&"player"))
+	if node == null: return false
+	for rule: CDBehaviorTransition in node.rules:
+		if rule.intent == &"air_jump": return true
+	return false
+
+func has_air_jump() -> bool:
+	return not _air_jump_used and _accepts_air_jump()
+
 func _player_packet(next: int, player: Vector3, rival: Vector3) -> Dictionary:
-	return devices.sample(&"player", camera, player, rival, &"rival", next)
+	var packet := devices.sample(&"player", camera, player, rival, &"rival", next)
+	# Resolve a press once, before recording. Attack nodes keep the original
+	# jump intent for stepping, even when the hit test subsequently fails.
+	for edge: Dictionary in packet.inputs:
+		if edge.intent != &"jump": continue
+		if edge.pressed:
+			_jump_press_intent = &"jump"
+			if _accepts_air_jump() or world.node_for(&"player") == &"double_jump":
+				_jump_press_intent = &"" if _air_jump_used else &"air_jump"
+		edge.intent = _jump_press_intent
+		if not edge.pressed: _jump_press_intent = &"jump"
+	# A rejected third press must not buffer a fresh takeoff on landing.
+	for i in range(packet.inputs.size() - 1, -1, -1):
+		if packet.inputs[i].intent == &"": packet.inputs.remove_at(i)
+	return packet
 
 func _physics_process(_delta:float) -> void:
 	var next := world.world_step + 1
@@ -319,6 +349,10 @@ func _physics_process(_delta:float) -> void:
 	var rules_us := Time.get_ticks_usec()-start
 	var pose_start := Time.get_ticks_usec()
 	var states:Dictionary = report.actors
+	if report.spatial.movement[&"player"].grounded:
+		_air_jump_used = false
+	elif world.node_for(&"player") == &"double_jump":
+		_air_jump_used = true
 	for event:Dictionary in report.events:
 		if event.kind == "frame":
 			var actor_id := StringName(event.actor)

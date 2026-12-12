@@ -278,7 +278,8 @@ func jump_session() -> bool:
 	if not check("Natural exit explains the final zero-based frame of the 21-frame action", end_text.contains("20"), true): return false
 	var air_text: String = relation("outgoing", "input", "jump", "air_attack", "air").find_child("TriggerLabel", true, false).text
 	if not check("Aerial attack requires attack, airborne footing and the full window", air_text.contains("attack") and air_text.contains("在空中") and air_text.contains("[0, 21)"), true): return false
-	var expected: Array[String] = ["air_attack", "air_land", "fall", "jump", "land"]
+	if not row_check("outgoing", "input", "jump", "double_jump", "double_jump"): return false
+	var expected: Array[String] = ["air_attack", "air_land", "double_jump", "fall", "jump", "land"]
 	if not check("Air task filters canvas", canvas_nodes(), expected): return false
 	screenshot("jump.png")
 	if not await link(relation("outgoing", "end", "jump", "fall"), "NodeLink"): return false

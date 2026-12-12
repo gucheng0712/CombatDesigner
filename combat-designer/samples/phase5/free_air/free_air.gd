@@ -158,11 +158,13 @@ func _draw_hud(states: Dictionary) -> void:
 	_show_tempo(node, states[&"player"].frame)
 	hud.arena_label.text = ("自由空战  ·  半速" if _practice else "自由空战") + "    /    " + MODES[preset]
 	if hud.page_open:
-		hud.controls.text = "左键挑空 → E 追击 → 左键连斩    青色接斜掠，橙色接突刺    Q 手动锁定"
+		hud.controls.text = "左键挑空 → E 追击 → 左键连斩    青色接斜掠，橙色接突刺    Q 手动锁定    空格 起跳 / 二段跳"
 		hud.assists.text = "空格 踩敌续招    E 下砸    Shift 中止    T 半速    R 重置    Tab 陪练    C 机位    F4 演武庭    F6 暂停    F7 单步"
 	if TITLES.has(node): hud.play.state.text = TITLES[node]
 	if node == &"idle":
 		hud.feedback.text = "左键  挑空" if devices.locked else "左键  挑空  ·  命中后可直接按 E"
+	elif node in [&"jump", &"double_jump", &"fall"]:
+		hud.feedback.text = "左键 横斩" + ("    ·    空格 二段跳" if has_air_jump() else "")
 	elif node != &"launcher" and TITLES.has(node):
 		var options := _options(node, states[&"player"])
 		hud.feedback.text = options if not options.is_empty() else TITLES[node]

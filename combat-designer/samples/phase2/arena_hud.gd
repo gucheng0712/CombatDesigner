@@ -6,16 +6,18 @@ const INK := Color("#121d21e8")
 const MUTED := Color("#b0c0bd")
 const WHITE := Color("#f0eee3")
 const NAMES := {"idle":"自由","light_attack":"一段 · 横斩","light_follow":"二段 · 下劈","light_third":"三段 · 斜斩","special":"派生 · 突刺",
-	"guard":"举盾","jump":"起跳","fall":"下落","air_attack":"空中斩","land":"落地恢复",
+	"guard":"举盾","jump":"起跳","double_jump":"二段跳","fall":"下落","air_attack":"空中斩","land":"落地恢复",
 	"air_land":"空斩落地","hurt":"受击","dead":"倒地","dodge":"闪避"}
 
 const World = preload("res://addons/combat_designer/world.gd")
 var combo_windows: Dictionary[StringName, CDBehaviorTrack] = {}
 var next_cuts: Dictionary[StringName, String] = {}
+var _double_jump := false
 
 func bind_windows(world: World, graph: CDBehaviorGraph = null) -> void:
 	combo_windows.clear()
 	next_cuts.clear()
+	_double_jump = graph != null and graph.node_for(&"double_jump") != null
 	if graph != null:
 		for node: CDBehaviorNode in graph.nodes:
 			for rule: CDBehaviorTransition in node.rules:
@@ -166,6 +168,7 @@ func refresh(states:Dictionary, mode:String, pad:bool, locked:bool, third:bool, 
 	else:
 		hint="WASD 移动    鼠标 瞄准    左键 轻攻／空斩    E 命中派生    右键 举盾    Shift 闪避    空格 跳跃    Q 锁定"
 		utility="V 锁定移动方式    R 复位    Tab 陪练    C 机位    F3 判定    F1 提示    F8 录制    F6 暂停    F7 单步"
+	if _double_jump: hint = hint.replace("跳跃", "跳跃／二段跳")
 	controls.text=hint if page_open else ("返回 显示操作" if pad else "F1 显示操作")
 	assists.text=utility if page_open else ""
 	assists.visible=page_open

@@ -8,7 +8,7 @@ const Space = preload("res://addons/combat_designer/spatial/arena_space.gd")
 const Actor = preload("res://addons/combat_designer/actor_state.gd")
 const Region = preload("res://addons/combat_designer/spatial/attack_region.gd")
 const ROOT_MOVE = preload("res://samples/phase5/motion/stride_root.tres")
-const SignedGraph = preload("res://samples/phase4/playable_graph.tres")
+const PlayableGraph = preload("res://samples/phase4/playable_graph.tres")
 const SignedRevision = "583d4937104d081283ce263c60c3e1647355801102d681cb442bcc5ff0b8a31c"
 
 var out := ""
@@ -49,7 +49,21 @@ func store_json(file_name: String, value: Variant) -> void:
 func _run() -> void:
 	topics = PackedStringArray(["timing"])
 	_timing()
-	check("signed graph revision", SignedGraph.revision() == SignedRevision, SignedGraph.revision())
+	# The two new exits and double jump must be the only graph changes
+	# since phase 4. Compare the remaining graph with the original signature.
+	var original := PlayableGraph.duplicate_deep(Resource.DEEP_DUPLICATE_ALL) as CDBehaviorGraph
+	var addition := original.node_for(&"double_jump")
+	var exits := 0
+	for source: StringName in [&"jump", &"fall"]:
+		var node := original.node_for(source)
+		for rule: Resource in node.rules.duplicate():
+			if rule.rule_id == &"double_jump" and rule.intent == &"air_jump" and rule.target == &"double_jump":
+				node.rules.erase(rule)
+				exits += 1
+	if addition != null: original.nodes.erase(addition)
+	check("double jump graph revision", addition != null and exits == 2 and
+			PlayableGraph.revision() == "03fe1c1f416af92f38d225e18a651e16309a03123bae8d8906a4aea77f09f147", PlayableGraph.revision())
+	check("signed graph revision", original.revision() == SignedRevision, original.revision())
 	var output := root
 	body = CharacterBody3D.new()
 	var shape := CollisionShape3D.new()

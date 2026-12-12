@@ -82,11 +82,14 @@ func _draw_hud(states: Dictionary) -> void:
 	hud.arena_label.text = ("混合空战    F5 标准配置" if fighter_config.pose_rig != null else "空战试验场    F5 混合配置") + "    /    " + MODES[preset]
 	hud.play.state.text = AIR_NAMES.get(node, hud.play.state.text)
 	if hud.page_open:
-		hud.controls.text = "左键 挑空 → E 追击命中目标 → 左键 空一 → 左键 空二    Q 手动锁定"
+		hud.controls.text = "左键 挑空 → E 追击命中目标 → 左键 空一 → 左键 空二    Q 手动锁定    空格 起跳 / 二段跳"
 		hud.assists.text = "WASD 移动    Shift 闪避    R 复位    Tab 陪练    C 机位    F3 判定    F4 演武庭    F5 混合配置    F6 暂停    F7 单步    F9 位移对照"
 	if node == &"launcher":
 		var hint := _chase_hint(state.frame)
 		if not hint.is_empty(): hud.feedback.text = hint
+		return
+	if node in [&"jump", &"double_jump", &"fall"]:
+		hud.feedback.text = "左键 空中一刀" + ("    ·    空格 二段跳" if has_air_jump() else "")
 		return
 	var bindings := {&"pursuit":[&"first_window", "左键 空中一刀"], &"air_first":[&"second_window", "左键 空中二刀"]}
 	if bindings.has(node):
