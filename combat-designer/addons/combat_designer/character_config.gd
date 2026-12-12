@@ -3,17 +3,70 @@ class_name CDCharacterConfig
 extends Resource
 
 const Graph = preload("behavior_graph.gd")
+const Rig = preload("spatial/pose_rig.gd")
+const Attack = preload("spatial/attack_region.gd")
 
 @export var graph: Graph
 @export var initial_node: StringName
 @export var hurt_node: StringName
 @export var death_node: StringName
+@export var pose_rig: Rig
 
-func validation_errors(known_extensions: Dictionary = {}) -> PackedStringArray:
-	if graph == null:
+## Projects can register one default character per additional graph for direct graph editing.
+static func configured_characters() -> Array[CDCharacterConfig]:
+	var paths := PackedStringArray([str(ProjectSettings.get_setting("combat_designer/authoring/character", ""))])
+	paths.append_array(ProjectSettings.get_setting("combat_designer/authoring/characters", PackedStringArray()))
+	var roles: Array[CDCharacterConfig] = []
+	for path in paths:
+		if path.is_empty() or not ResourceLoader.exists(path):
+			continue
+		var role := ResourceLoader.load(path) as CDCharacterConfig
+		if role != null and role.graph != null:
+			roles.append(role)
+	return roles
+
+
+static func for_graph(path: String) -> CDCharacterConfig:
+	for role in configured_characters():
+		if role.graph.resource_path == path:
+			return role
+	return null
+
+
+static func for_action(path: String) -> CDCharacterConfig:
+	if path.is_empty():
+		return null
+	for role in configured_characters():
+		for node: Graph.BehaviorNode in role.graph.nodes:
+			if node != null and node.definition != null and node.definition.resource_path == path:
+				return role
+	return null
+
+
+func validation_errors(known_extensions: Dictionary = {}, candidate: Graph = null) -> PackedStringArray:
+	var selected := candidate if candidate != null else graph
+	if selected == null:
 		return PackedStringArray(["graph: missing"])
-	var errors := graph.validation_errors(known_extensions)
+	var errors := selected.validation_errors(known_extensions)
 	for field: String in ["initial_node", "hurt_node", "death_node"]:
-		if graph.node_for(get(field)) == null:
+		if selected.node_for(get(field)) == null:
 			errors.append("%s: unknown node '%s'" % [field, get(field)])
+	var sampler: Rig.Sampler
+	for resource: Resource in selected.nodes:
+		var node := resource as Graph.BehaviorNode
+		if node == null or node.definition == null:
+			continue
+		for item: Resource in node.definition.tracks:
+			var track := item as Graph.Track
+			if track == null:
+				continue
+			for entry: Resource in track.regions:
+				var region := entry as Attack
+				if region == null or region.reference_mode != 1:
+					continue
+				if pose_rig != null and sampler == null:
+					sampler = pose_rig.create_sampler()
+				var result: Dictionary = sampler.sample(node.definition, region.socket_id, track.start_frame) if sampler else {"error":"缺少角色骨架配置"}
+				if result.has("error"):
+					errors.append("%s/%s/%s/%s: %s" % [node.node_id, track.track_id, region.region_id, region.socket_id, result.error])
 	return errors

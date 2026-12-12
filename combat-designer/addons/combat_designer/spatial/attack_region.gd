@@ -1,6 +1,6 @@
 @tool
 class_name CDAttackRegion
-extends Resource
+extends "region_reference.gd"
 
 ## Spherical local volume. motion is the local travel over the owning track.
 @export var region_id: StringName = &"weapon"
@@ -19,8 +19,22 @@ extends Resource
 @export var attacker_freeze: int = 3
 @export var target_freeze: int = 4
 @export var priority: int = 0
-## Optional local velocity applied by the winning hit reaction (-Z is forward).
+## Legacy resources did not distinguish an unset impulse from a zero vector.
+## SET replaces even a pending impulse with zero. KEEP ignores the stored vector.
+enum ImpactMode { AUTO, SET, KEEP }
+@export var impact_mode: ImpactMode = ImpactMode.AUTO
+## Local velocity set by the winning hit reaction (-Z is forward).
 @export var knockback := Vector3.ZERO
+
+
+func sets_impact_velocity() -> bool:
+	return impact_mode == ImpactMode.SET or (impact_mode == ImpactMode.AUTO and not knockback.is_zero_approx())
+
+
+func revision_default_fields() -> Dictionary:
+	var defaults := super.revision_default_fields()
+	defaults[&"impact_mode"] = ImpactMode.AUTO
+	return defaults
 
 
 func local_center(progress: float) -> Vector3:

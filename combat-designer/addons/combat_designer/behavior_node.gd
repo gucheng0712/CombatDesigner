@@ -11,7 +11,16 @@ const Definition = preload("behavior_def.gd")
 @export var blocked_globals: Array[StringName] = []
 @export var end_target: StringName
 @export var landing_target: StringName
+## After a landing that allowed this action to finish, the next node can differ
+## from the airborne successor. Leave empty to use the ordinary natural end.
+@export var grounded_end_target: StringName
 
 
-func natural_end_target(default_node: StringName) -> StringName:
+func natural_end_target(default_node: StringName, grounded: bool = false) -> StringName:
+	if grounded and not grounded_end_target.is_empty():
+		return grounded_end_target
 	return default_node if end_target.is_empty() else end_target
+
+
+func revision_default_fields() -> Dictionary:
+	return {"grounded_end_target": &""}

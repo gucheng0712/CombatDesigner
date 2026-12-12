@@ -10,6 +10,7 @@ var reactions: Dictionary = {}
 var freezes: Dictionary[StringName, int] = {}
 var spent: Dictionary[StringName, int] = {}
 var damage: Dictionary[StringName, int] = {}
+var implicit_zero_impact := false
 
 
 func collect(contacts: Array, actors: Dictionary, values: ValueRules) -> void:
@@ -44,6 +45,16 @@ func collect(contacts: Array, actors: Dictionary, values: ValueRules) -> void:
 		_merge_freeze(target.id, int(contact.get("target_freeze", 0)))
 		if result.interrupt:
 			_select_reaction(target.id, contact)
+
+
+func has_replacement_velocity(contact: Dictionary) -> bool:
+	if not contact.has("impact_velocity"):
+		return false
+	# Older spatial reports include a zero vector even for unconfigured areas.
+	# A direct host request with an explicit vector is always authoritative.
+	if not implicit_zero_impact or not contact.has("region") or contact.get("explicit_impact", false):
+		return true
+	return not Vector3(contact.impact_velocity).is_zero_approx()
 
 
 func _merge_freeze(id: StringName, duration: int) -> void:

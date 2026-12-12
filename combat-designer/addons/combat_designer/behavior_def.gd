@@ -5,6 +5,7 @@ extends Resource
 ## Execution state belongs to the combat world.
 
 const Track = preload("behavior_track.gd")
+const Motion = preload("motion_asset.gd")
 
 @export var behavior_id: StringName
 ## An optional host pose profile survives copying a behavior under a new ID.
@@ -37,6 +38,23 @@ const Track = preload("behavior_track.gd")
 @export var motion_uses_input: bool = false
 @export var exit_speed: float = 0.0
 @export var gravity_scale: float = 1.0
+@export_group("进入速度")
+@export var override_horizontal_speed: bool = false
+## Local right and forward in metres per second.
+@export var entry_horizontal_velocity := Vector2.ZERO
+@export var override_vertical_speed: bool = false
+@export var entry_vertical_speed: float = 0.0
+@export_group("动画位移")
+@export_enum("时间轴曲线", "动画根运动", "提取位移曲线") var motion_source: int = 0
+@export var root_animation: Animation
+@export var root_track: NodePath
+@export var extracted_motion: Motion
+
+
+func revision_default_fields() -> Dictionary:
+	return {"override_horizontal_speed":false, "entry_horizontal_velocity":Vector2.ZERO,
+		"override_vertical_speed":false, "entry_vertical_speed":0.0, "motion_source":0,
+		"root_animation":null, "root_track":NodePath(), "extracted_motion":null}
 
 
 func motion_fraction_at(boundary: int) -> float:
@@ -52,6 +70,18 @@ func motion_fraction_at(boundary: int) -> float:
 
 func motion_at_boundary(boundary: int) -> float:
 	return motion_distance * (motion_fraction_at(boundary) - motion_fraction_at(0))
+
+
+## Displacement from entry through the first 'boundary' executed frames.
+func local_motion_at_boundary(boundary: int) -> Vector3:
+	if motion_source == 0:
+		return motion_axis(Vector3.FORWARD) * motion_at_boundary(boundary)
+	var sample := clampi(boundary - 1, 0, frame_count - 1)
+	if motion_source == 1:
+		return Motion.root_offset(self, sample)
+	if extracted_motion != null and extracted_motion.right != null and extracted_motion.forward != null:
+		return extracted_motion.position(sample, frame_count) - extracted_motion.position(0, frame_count)
+	return Vector3.ZERO
 
 
 func motion_axis(forward: Vector3) -> Vector3:

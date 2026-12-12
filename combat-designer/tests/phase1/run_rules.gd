@@ -55,6 +55,11 @@ func _initialize() -> void:
 	quit(0 if failure_count == 0 else 1)
 
 
+# Preserve the actor schedule observed in the signed T1-T9 step traces.
+func _signed_world(extra: Array = []) -> World:
+	return F.new_world(extra, [&"ally", &"opponent", &"hero", &"dummy", &"first", &"second"])
+
+
 func _begin(name: String, game: World) -> void:
 	variant = name
 	world = game
@@ -127,7 +132,7 @@ func _input_ids(actor: String, kind: String, intent: String) -> Array:
 
 
 func _t1() -> bool:
-	_begin("basic_asset", F.new_world())
+	_begin("basic_asset", _signed_world())
 	world.add_actor("hero", "light_attack")
 	for n in range(40):
 		_advance()
@@ -152,7 +157,7 @@ func _t2() -> bool:
 	var instant := F.behavior("instant", 3)
 	instant.tracks.append(F.track("flash", "event", 0, 1))
 	instant.tracks.append(F.track("instant_segment", "attack", 0, 1))
-	_begin("free_to_active", F.new_world([free, instant]))
+	_begin("free_to_active", _signed_world([free, instant]))
 	world.add_actor("hero", "free_start")
 	_advance([F.input("hero", "attack")])
 	_expect("single active frame at input step", F.frames(rows, "hero", "frame", "instant"), [0])
@@ -172,7 +177,7 @@ func _t3() -> bool:
 	cancel.tracks.append(F.track("last_spark", "event", 20, 21))
 	cancel.tracks.append(F.track("cancel_window", "window", 20, 40))
 	F.add_rule(cancel, "cancel", "dodge", "dodge", "cancel_window", 8)
-	_begin("frame_twenty", F.new_world([cancel, F.emitter()]))
+	_begin("frame_twenty", _signed_world([cancel, F.emitter()]))
 	world.add_actor("hero", "cancel_case")
 	world.add_actor("opponent", "emitter")
 	for step in range(1, 23):
@@ -203,7 +208,7 @@ func _t4() -> bool:
 	strike.tracks.append(F.track("late_event", "event", 5, 6))
 	strike.tracks.append(F.track("follow_window", "window", 1, 7))
 	F.add_rule(strike, "follow", "attack", "light_follow", "follow_window", 3)
-	_begin("forced_before_follow", F.new_world([strike, F.emitter()]))
+	_begin("forced_before_follow", _signed_world([strike, F.emitter()]))
 	world.add_actor("hero", "interrupt_case")
 	world.add_actor("opponent", "emitter")
 	_advance()
@@ -236,7 +241,7 @@ func _t5() -> bool:
 	strike.tracks.append(F.track("cancel_window", "window", 0, 6))
 	F.add_rule(strike, "expensive", "dodge", "dodge", "cancel_window", 8, 10, 4)
 	var request := F.input("hero", "dodge", 8)
-	_begin("insufficient", F.new_world([strike]))
+	_begin("insufficient", _signed_world([strike]))
 	world.add_actor("hero", "fee_case", 5)
 	_advance([request])
 	_expect("insufficient leaves behavior running",
@@ -251,7 +256,7 @@ func _t5() -> bool:
 	competition.tracks.append(F.track("shared_window", "window", 0, 6))
 	F.add_rule(competition, "secondary", "dodge", "light_follow", "shared_window", 8, 1, 4)
 	F.add_rule(competition, "winner", "dodge", "dodge", "shared_window", 8, 10, 4)
-	_begin("two_eligible", F.new_world([competition]))
+	_begin("two_eligible", _signed_world([competition]))
 	world.add_actor("hero", "competition", 10)
 	_advance([request])
 	_expect("higher priority only, same input id",
@@ -267,7 +272,7 @@ func _t5() -> bool:
 			[_state().cooldowns.has("winner"), _state().cooldowns.has("secondary")],
 			[true, false])
 
-	_begin("projected_balance", F.new_world([strike, F.emitter()]))
+	_begin("projected_balance", _signed_world([strike, F.emitter()]))
 	world.add_actor("hero", "fee_case", 10)
 	world.add_actor("opponent", "emitter")
 	_advance([request], [F.touch("opponent", "hero", "pulse", {"blocked": true, "block_cost": 6})])
@@ -287,7 +292,7 @@ func _t6() -> bool:
 	last.tracks.append(F.track("last_window", "window", 39, 40))
 	F.add_rule(last, "chain", "attack", "light_follow", "last_window")
 	for early: bool in [true, false]:
-		_begin("on_time" if early else "late", F.new_world([last]))
+		_begin("on_time" if early else "late", _signed_world([last]))
 		world.add_actor("hero", "last_frame")
 		world.add_actor("dummy", "idle")
 		for step in range(1, 46):
@@ -330,7 +335,7 @@ func _t6() -> bool:
 
 func _t7() -> bool:
 	for incoming: int in [2, 6]:
-		_begin("renew_%d" % incoming, F.new_world([F.emitter()]))
+		_begin("renew_%d" % incoming, _signed_world([F.emitter()]))
 		world.add_actor("hero", "idle")
 		world.add_actor("first", "emitter")
 		world.add_actor("second", "emitter")
@@ -344,7 +349,7 @@ func _t7() -> bool:
 			_advance()
 		_expect("first recovery tick after max", _step_numbers("hero", "frame", "idle"), [1, recovery])
 		_expect("world continued through freezes", rows.size(), recovery)
-	_begin("separate_attacker_and_target", F.new_world([F.emitter()]))
+	_begin("separate_attacker_and_target", _signed_world([F.emitter()]))
 	world.add_actor("hero", "idle")
 	world.add_actor("first", "emitter")
 	_advance([], [F.touch("first", "hero", "pulse", {"attacker_freeze": 2, "target_freeze": 5})])
@@ -371,7 +376,7 @@ func _definition_fields(definition: Behavior) -> Dictionary:
 
 
 func _t8() -> bool:
-	_begin("asset_identity", F.new_world())
+	_begin("asset_identity", _signed_world())
 	var shared: Behavior = F.sample("light_attack")
 	_expect("two resource lookups share a definition", shared == F.sample("light_attack"), true)
 	var pristine: Dictionary = _definition_fields(shared)
@@ -389,7 +394,7 @@ func _t8() -> bool:
 		var baseline: Array = []
 		var enhanced_initial: Dictionary = _definition_fields(with_effect)
 		for reversed: bool in [false, true]:
-			_begin("%s_%s" % ["trail" if amplified else "basic", "reverse" if reversed else "forward"], F.new_world([free, with_effect, F.emitter()]))
+			_begin("%s_%s" % ["trail" if amplified else "basic", "reverse" if reversed else "forward"], _signed_world([free, with_effect, F.emitter()]))
 			var actor_ids: Array = ["opponent", "ally", "hero"] if reversed else ["hero", "ally", "opponent"]
 			for actor: String in actor_ids:
 				var initial: String = "shared_idle" if amplified else "idle"
@@ -434,7 +439,7 @@ func _t9() -> bool:
 	var paid := F.behavior("paid", 5)
 	paid.tracks.append(F.track("paid_hit", "attack", 0, 4))
 	paid.tracks.append(F.track("persistent", "effect", 0, 4))
-	_begin("manual", F.new_world([free, paid]))
+	_begin("manual", _signed_world([free, paid]))
 	world.add_actor("hero", "pause_ready")
 	world.add_actor("dummy", "idle")
 	var press: Array = [F.input("hero", "jump", 8)]

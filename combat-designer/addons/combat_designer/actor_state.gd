@@ -5,6 +5,8 @@ const Graph = preload("behavior_graph.gd")
 const BehaviorNode = preload("behavior_node.gd")
 
 var id: StringName
+## A scenario may declare a simulation order. Unlisted actors use stable ID text.
+var schedule_rank: int = 0x7fffffff
 var behavior: Definition
 var graph: Graph
 var node: BehaviorNode
@@ -15,7 +17,10 @@ var release_pairs: Dictionary = {}
 var extension_tokens: Dictionary = {}
 var script_requests: Array[Dictionary] = []
 var segment_results: Dictionary = {}
+var normal_hit_targets: Dictionary = {}
 var execution: int = 0
+var entered_from_impact: bool = false
+var keep_impact_velocity: bool = false
 var frame: int = 0
 var freeze: int = 0
 var reaction: StringName
@@ -47,6 +52,14 @@ var attack_segments: Dictionary[StringName, bool] = {}
 var new_cooldowns: Dictionary[StringName, bool] = {}
 
 
+func precedes(other: RefCounted) -> bool:
+	if schedule_rank != other.schedule_rank:
+		return schedule_rank < other.schedule_rank
+	# Descending text preserves the signed arena's rival-before-player order.
+	# Godot sorts StringName values by their process-local intern address.
+	return String(id) > String(other.id)
+
+
 func begin_step() -> void:
 	script_requests.clear()
 	just_landed = false
@@ -58,8 +71,11 @@ func begin_step() -> void:
 
 func begin_behavior(definition: Definition) -> void:
 	behavior = definition
+	entered_from_impact = false
+	keep_impact_velocity = false
 	entry_press = 0
 	segment_results.clear()
+	normal_hit_targets.clear()
 	execution += 1
 	execution_move_direction = Vector3.ZERO
 	execution_aim_direction = Vector3.ZERO

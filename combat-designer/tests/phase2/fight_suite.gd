@@ -49,7 +49,9 @@ func run() -> Dictionary:
 func _start(label:String, starts:Dictionary, extra:Array = [], positions:Dictionary = {}, health:int = 100, stamina:int = 50, reversed:bool = false) -> void:
 	if is_instance_valid(arena):
 		arena.free()
-	world = Catalog.new_world(Catalog.MULTI_HIT_EXAMPLE)
+	# The signed three-party scenarios schedule the third attacker after the duellists.
+	world = World.new(null, [&"rival", &"player", &"third"])
+	Catalog.register(world, Catalog.MULTI_HIT_EXAMPLE)
 	space = Space.new()
 	arena = Node3D.new()
 	add_child(arena)

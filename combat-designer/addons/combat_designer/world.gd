@@ -27,6 +27,8 @@ var _extensions: Dictionary = {}
 var _graph_definitions: Dictionary = {}
 var _graph_versions: Dictionary = {}
 var _decision_stage := "initial"
+const FREE_START_SETTING := "combat_designer/timing/free_start_at_step_end"
+var free_start_at_step_end: bool
 
 func register_extension(id: StringName, implementation: ExtensionType) -> bool:
 	if id.is_empty() or implementation == null or _extensions.has(id):
@@ -65,8 +67,8 @@ func add_graph_actor(id: StringName, config: Config, stamina: int = 10, health: 
 	_starts[id] = {"initial":config.initial_node, "stamina":stamina, "health":health,
 			"reaction":config.hurt_node, "death":config.death_node, "graph":graph, "revision":revision}
 	_ids.append(id)
-	_ids.sort()
 	_spawn(id)
+	_ids.sort_custom(_actor_precedes)
 	return true
 
 var values: ValueRules
@@ -85,14 +87,22 @@ var _definitions: Dictionary[StringName, Definition] = {}
 var _starts: Dictionary = {}
 var _actors: Dictionary[StringName, Actor] = {}
 var _ids: Array[StringName] = []
+var _schedule_ranks: Dictionary[StringName, int] = {}
 var _events: Array[Dictionary] = []
 var _input_sequence: int = 0
 var _graph_dirty: bool = true
 var _graph_error: String = ""
 
 
-func _init(project_values: ValueRules = null) -> void:
+func _init(project_values: ValueRules = null, actor_order: Array[StringName] = []) -> void:
 	values = project_values if project_values != null else ValueRules.new()
+	free_start_at_step_end = ProjectSettings.get_setting(FREE_START_SETTING, false)
+	for index in actor_order.size():
+		_schedule_ranks[actor_order[index]] = index
+
+
+func _actor_precedes(left: StringName, right: StringName) -> bool:
+	return _actors[left].precedes(_actors[right])
 
 ## Legacy catalog lookup. For a graph actor use its node in the pinned revision.
 func definition_for(id: StringName) -> Definition:
@@ -139,8 +149,8 @@ func add_actor(id: StringName, initial: StringName, stamina: int = 10, health: i
 	_starts[id] = {"initial": initial, "stamina": stamina, "health": health,
 			"reaction": reaction, "death": death}
 	_ids.append(id)
-	_ids.sort()
 	_spawn(id)
+	_ids.sort_custom(_actor_precedes)
 	_graph_dirty = true
 	return true
 
@@ -179,6 +189,7 @@ func _spawn(id: StringName) -> void:
 	var setup: Dictionary = _starts[id]
 	var actor := Actor.new()
 	actor.id = id
+	actor.schedule_rank = _schedule_ranks.get(id, actor.schedule_rank)
 	actor.graph = setup.get("graph")
 	actor.revision = setup.get("revision", "legacy")
 	actor.reaction = setup.reaction
@@ -247,7 +258,7 @@ func _advance(inputs: Array, contacts: Array, movement: Dictionary) -> Dictionar
 	_decision_stage = "free_start"
 	for id: StringName in _ids:
 		var actor := _actors[id]
-		if actor.frozen_this_step or actor.defeated or not actor.behavior.free_action:
+		if free_start_at_step_end or actor.frozen_this_step or actor.defeated or not actor.behavior.free_action:
 			continue
 		var candidate := _choose_rule(actor, values.stamina(id))
 		if not candidate.is_empty():
@@ -280,10 +291,14 @@ func _advance(inputs: Array, contacts: Array, movement: Dictionary) -> Dictionar
 				actor.just_landed = pose.landed
 				actor.grounded = pose.grounded
 	var batch := Batch.new()
+	batch.implicit_zero_impact = spatial.get("implicit_zero_impact", false)
 	batch.collect(contacts, _actors, values)
 	_decision_stage = "contact_trial"
 	for item: Dictionary in batch.results:
 		var source := _actors[StringName(item.contact.source)]
+		if item.result.kind == "hit":
+			var targets: Dictionary = source.normal_hit_targets.get_or_add(item.contact.segment, {})
+			targets[item.contact.target] = true
 		if source.graph != null or trace_capacity > 0:
 			var hit_record := {"outcome":item.result.kind, "target_actor":item.contact.target, "world_step":world_step,
 					"segment":item.contact.segment, "source_execution":item.source_execution}
@@ -309,7 +324,11 @@ func _advance(inputs: Array, contacts: Array, movement: Dictionary) -> Dictionar
 	var report := snapshot()
 	report["events"] = _events
 	if spatial_step.is_valid():
-		report["spatial"] = spatial
+		# Adapter negotiation is not a measured fact. Keep the public step
+		# record compatible without modifying a host's own result dictionary.
+		var recorded := spatial.duplicate() if spatial.has("implicit_zero_impact") else spatial
+		recorded.erase("implicit_zero_impact")
+		report["spatial"] = recorded
 	return report
 
 
@@ -455,7 +474,7 @@ func _condition_failure(actor: Actor, rule: Transition, input: Dictionary, batch
 	if rule.chord_intent.is_empty() and input.pressed and world_step - int(input.sampled_step) < maxi(chord_wait,rule.wait_steps):
 		return "chord_wait"
 	for descriptor: ExtensionRef in rule.extensions:
-		var context := _context(actor)
+		var context := _target_context(actor, batch)
 		context["target"] = rule.target
 		context["input"] = input.duplicate(true)
 		var result: Dictionary = _extensions[descriptor.type_id].evaluate(context, descriptor.parameters.duplicate(true))
@@ -536,15 +555,18 @@ func _end_request(actor: Actor, batch: Batch) -> Dictionary:
 		forced = {"reason": "death", "target": actor.death}
 	elif batch.reactions.has(actor.id):
 		var contact: Dictionary = batch.reactions[actor.id]
-		forced = {"reason": "forced_hit", "target": contact.get("reaction", actor.reaction),
-				"impact":contact.get("impact_velocity",Vector3.ZERO)}
+		forced = {"reason": "forced_hit", "target": contact.get("reaction", actor.reaction)}
+		if batch.has_replacement_velocity(contact):
+			forced["impact"] = contact.impact_velocity
+		elif not contact.has("impact_velocity"):
+			forced["keep_velocity"] = true
 	if actor.frozen_this_step:
 		return forced
 	var landing: StringName = actor.node.landing_target if actor.node != null else actor.behavior.landing_behavior
 	if forced.is_empty() and actor.just_landed and not landing.is_empty():
 		forced = {"reason": "landing", "target": landing}
 	var candidate: Dictionary = {}
-	if not actor.started_this_step and not actor.behavior.free_action:
+	if not actor.started_this_step and (free_start_at_step_end or not actor.behavior.free_action):
 		var available: int = values.stamina(actor.id) - batch.spent.get(actor.id, 0)
 		candidate = _choose_rule(actor, available, batch)
 	var script_winner: Dictionary = {}
@@ -575,7 +597,7 @@ func _end_request(actor: Actor, batch: Batch) -> Dictionary:
 	if actor.frame + 1 >= actor.behavior.frame_count and not actor.behavior.loop:
 		var target := actor.behavior.end_behavior
 		if actor.node != null:
-			target = actor.node.natural_end_target(_starts[actor.id].initial)
+			target = actor.node.natural_end_target(_starts[actor.id].initial, actor.grounded)
 		return {"reason": "natural_end", "target": target}
 	return {}
 
@@ -624,14 +646,15 @@ func _finish_actor(actor: Actor, request: Dictionary) -> void:
 		return
 	if reason == "forced_hit" or reason == "death":
 		_discard_interrupted(actor)
-	if reason == "forced_hit" and impact_step.is_valid():
-		var impulse: Vector3 = request.get("impact",Vector3.ZERO)
-		if not impulse.is_zero_approx():
-			impact_step.call(actor.id,impulse)
+	# Omission retains the previous velocity. An explicit zero must replace even
+	# an impulse from an earlier hit whose first movement step is still frozen.
+	if reason == "forced_hit" and request.has("impact") and impact_step.is_valid():
+		impact_step.call(actor.id, request.impact)
 	actor.defeated = reason == "death"
 	if trace_capacity > 0:
 		_detail(actor, "commit", reason, null, {}, {"target":request.target, "track":request.get("source_track",&"")})
 	_switch(actor, request.target, reason, reason)
+	actor.keep_impact_velocity = request.get("keep_velocity", false)
 
 
 func _commit_rule(actor: Actor, candidate: Dictionary, reason: String) -> void:
@@ -707,6 +730,7 @@ func _switch(actor: Actor, target: StringName, id: StringName, reason: String) -
 	if record_steps:
 		_note(actor, "exit", actor.behavior.behavior_id, {"reason": reason})
 	_enter(actor, target)
+	actor.entered_from_impact = reason == "forced_hit" or reason == "death"
 
 
 func _finish_segments(actor: Actor, exiting: bool) -> void:
@@ -786,6 +810,31 @@ func _has_target(actor: Actor, target: StringName) -> bool:
 
 static func _request_before(priority: int, order: int, other_priority: int, other_order: int) -> bool:
 	return priority > other_priority or (priority == other_priority and order < other_order)
+
+
+## Read-only copy of committed target and hit data for presentation. Does not
+## enqueue a request, run an extension or append a decision to the trace.
+func condition_snapshot(id: StringName) -> Dictionary:
+	if not _actors.has(id):
+		return {}
+	var actor := _actors[id]
+	var context := _target_context(actor, null)
+	context["segment_results"] = actor.segment_results.duplicate(true)
+	context["finished_segments"] = actor.finished_segments.duplicate()
+	context["cooldowns"] = actor.cooldowns.duplicate()
+	return context
+
+
+func _target_context(actor: Actor, batch: Batch) -> Dictionary:
+	var context := _context(actor)
+	var target_states: Dictionary = {}
+	for id: StringName in _ids:
+		var other := _actors[id]
+		var damage := 0 if batch == null else int(batch.damage.get(id, 0))
+		target_states[id] = {"grounded":other.grounded, "defeated":other.defeated or values.health(id) <= damage}
+	context["target_states"] = target_states
+	context["normal_hit_targets"] = actor.normal_hit_targets.duplicate(true)
+	return context
 
 
 func _context(actor: Actor) -> Dictionary:

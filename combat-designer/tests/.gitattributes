@@ -1,4 +1,5 @@
 # Keep the exact bytes recorded in the accepted Windows source manifests.
+phase1/run_rules.gd -text !eol
 phase2/collision_plot.py -text !eol
 phase2/collision_suite.gd -text !eol
 phase2/collision_suite.tscn -text !eol

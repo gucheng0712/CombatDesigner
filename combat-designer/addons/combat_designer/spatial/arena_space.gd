@@ -8,6 +8,8 @@ const Track = preload("../behavior_track.gd")
 const Definition = preload("../behavior_def.gd")
 const Actor = preload("../actor_state.gd")
 const TORSO = preload("torso.tres")
+const Rig = preload("pose_rig.gd")
+const PoseState = preload("region_poses.gd")
 const DT: float = 1.0 / 60.0
 const GRAVITY: float = 19.0
 const SLIDES: int = 5
@@ -29,6 +31,11 @@ var _motion: Dictionary = {}
 var _paths: Dictionary = {}
 var _step: int = 0
 var _floor_probe := KinematicCollision3D.new()
+var _poses := PoseState.new()
+
+
+func bind_pose_rig(id: StringName, rig: Rig) -> void:
+	_poses.bind(id, rig)
 
 
 func register_actor(id: StringName, body: CharacterBody3D) -> void:
@@ -38,12 +45,58 @@ func register_actor(id: StringName, body: CharacterBody3D) -> void:
 
 
 func set_hurt_region(id: StringName, region: HurtRegion) -> void:
-	set_hurtboxes(id, [{"part":region.part, "offset":region.offset, "radius":region.radius,
-			"layer":region.layer, "mask":region.mask}])
+	set_hurt_regions(id, [region])
+
+
+func set_hurt_regions(id: StringName, regions: Array) -> void:
+	var parts: Array = []
+	for region: HurtRegion in regions:
+		var part := {"part":region.part, "offset":region.offset, "radius":region.radius,
+				"layer":region.layer, "mask":region.mask}
+		if region.reference_mode != 0:
+			part["reference"] = region
+		parts.append(part)
+	set_hurtboxes(id, parts)
 
 
 func set_hurtboxes(id: StringName, parts: Array) -> void:
 	hurtboxes[id] = parts.duplicate(true)
+
+
+## Validate the target's playable actions, including its forced-reaction actions,
+## after binding the rig and regions and before admitting it to a trial.
+func validate_hurt_regions(id: StringName, definitions: Array) -> PackedStringArray:
+	var errors := PackedStringArray()
+	if not hurtboxes.has(id):
+		errors.append("%s 缺少受击区配置" % id)
+		return errors
+	var sampler: Rig.Sampler = _poses.bindings.get(id, {}).get("sampler")
+	for part: Dictionary in hurtboxes[id]:
+		var region := part.get("reference") as HurtRegion
+		if region == null:
+			continue
+		if definitions.is_empty():
+			errors.append("%s/%s 缺少受击参考行为" % [id, region.part])
+		for action: Definition in definitions:
+			var error: String
+			if region.reference_mode == HurtRegion.Mode.SOCKET and sampler != null and action != null:
+				error = sampler.sample(action, region.socket_id, 0).get("error", "")
+			else:
+				error = region.binding_error(action)
+			if not error.is_empty():
+				errors.append("%s/%s/%s · %s" % [id, action.behavior_id if action else "?", region.part, error])
+	return errors
+
+
+func _hurt_mounts(id: StringName, hurt: Dictionary) -> Dictionary:
+	var mounts := _poses.endpoints(id, hurt.get("reference"), false)
+	if not mounts.has("error"):
+		return mounts
+	# Unvalidated hosts must not become immune if a binding is missing.
+	# Retain part, radius and collision layers at the local torso until fixed.
+	_fault(id, hurt.part, "%s: %s · 已临时回退至角色躯干" % [_poses.frames[id].definition.behavior_id, mounts.error])
+	var fallback := Transform3D(Basis.IDENTITY, TORSO.offset - Vector3(hurt.offset))
+	return {"first":fallback, "last":fallback}
 
 
 func teleport(id: StringName, foot_position: Vector3, facing: Vector3 = Vector3.FORWARD) -> void:
@@ -57,6 +110,7 @@ func teleport(id: StringName, foot_position: Vector3, facing: Vector3 = Vector3.
 			"execution":-1, "prior":null, "curve_direction":Vector3.ZERO,
 			"exit_inertia":false, "impulse_pending":false, "discontinuity":true}
 	_paths.erase(id)
+	_poses.frames.erase(id)
 
 
 func set_velocity(id: StringName, velocity: Vector3) -> void:
@@ -80,7 +134,9 @@ func advance(step: int, actors: Dictionary) -> Dictionary:
 			"batches":0,"peak_batch":0,"batch_capacity":query_batch_size}
 	var start := Time.get_ticks_usec()
 	var ids := actors.keys()
-	ids.sort()
+	ids.sort_custom(func(left: StringName, right: StringName) -> bool:
+		var actor: Actor = actors[left]
+		return actor.precedes(actors[right]))
 	# A buffered click on a character resolves against everyone's pose at the
 	# start of this step, before the first movement body gets advanced.
 	var aim_positions: Dictionary[StringName, Vector3] = {}
@@ -90,6 +146,7 @@ func advance(step: int, actors: Dictionary) -> Dictionary:
 	var movement: Dictionary = {}
 	for id: StringName in ids:
 		movement[id] = _move(id, actors[id], aim_positions)
+		_poses.update(id, actors[id])
 	stats.movement_us = Time.get_ticks_usec() - start
 	start = Time.get_ticks_usec()
 	var contacts: Array[Dictionary] = []
@@ -108,15 +165,21 @@ func advance(step: int, actors: Dictionary) -> Dictionary:
 	for id: StringName in ids:
 		for hurt: Dictionary in hurtboxes[id]:
 			stats.shapes += 1
+			var mounts := _hurt_mounts(id, hurt)
 			if trace_enabled:
+				var center: Vector3 = hurt.offset
+				if not mounts.is_empty():
+					center = Transform3D(mounts.last) * center
 				debug_shapes.append({"kind":"hurt","actor":id,"region":hurt.part,
-						"pos":bodies[id].global_transform * Vector3(hurt.offset), "radius":hurt.radius})
+						"pos":bodies[id].global_transform * center, "radius":hurt.radius})
 	stats.query_us = Time.get_ticks_usec() - start
 	last_details = {"step":step,"faults":faults.duplicate(),"stats":stats.duplicate()}
 	if trace_enabled:
 		last_details["paths"] = _paths.duplicate(true)
 		last_details["contacts"] = contacts.duplicate(true)
-	return {"movement":movement,"contacts":contacts}
+	# Historical area reports always include a measured vector, even for an
+	# unconfigured reaction. Keep that wire format for recordings and replay.
+	return {"movement":movement,"contacts":contacts,"implicit_zero_impact":true}
 
 
 func _move(id: StringName, actor: Actor, aim_positions: Dictionary[StringName, Vector3]) -> Dictionary:
@@ -132,7 +195,8 @@ func _move(id: StringName, actor: Actor, aim_positions: Dictionary[StringName, V
 		var definition := actor.behavior
 		var entering: bool = state.execution != actor.execution
 		var old: Definition = state.prior
-		var carry_exit := entering and old != null and old.exit_speed != 0.0
+		var voluntary_entry := entering and not actor.entered_from_impact
+		var carry_exit := voluntary_entry and old != null and old.exit_speed != 0.0
 		var wanted: Vector3 = ctrl.facing
 		if entering:
 			if not actor.execution_aim_direction.is_zero_approx():
@@ -151,10 +215,14 @@ func _move(id: StringName, actor: Actor, aim_positions: Dictionary[StringName, V
 		if entering and definition.motion_uses_input:
 			var direction := actor.execution_move_direction
 			state.curve_direction = forward if direction.is_zero_approx() else direction
-		if state.impulse_pending:
+		var external_impulse: bool = state.impulse_pending
+		if external_impulse:
 			state.exit_inertia = true
 			state.impulse_pending = false
 			carry_exit = false
+		elif entering and actor.keep_impact_velocity:
+			# Explicit inheritance also preserves a grounded slide.
+			state.exit_inertia = true
 		elif entering or (definition.ground_speed > 0.0 and not Vector3(ctrl.move).is_zero_approx()):
 			state.exit_inertia = carry_exit
 		if state.grounded and not state.exit_inertia:
@@ -165,11 +233,25 @@ func _move(id: StringName, actor: Actor, aim_positions: Dictionary[StringName, V
 			exit_direction = old.motion_axis(exit_direction)
 			body.velocity.x = exit_direction.x * old.exit_speed
 			body.velocity.z = exit_direction.z * old.exit_speed
-		if entering and definition.launch_speed > 0.0 and state.grounded:
+		if voluntary_entry and definition.launch_speed > 0.0 and state.grounded and not external_impulse:
 			body.velocity.y = definition.launch_speed
+		if voluntary_entry and not external_impulse:
+			if definition.override_horizontal_speed:
+				var entry_velocity := forward.cross(Vector3.UP) * definition.entry_horizontal_velocity.x + forward * definition.entry_horizontal_velocity.y
+				body.velocity.x = entry_velocity.x
+				body.velocity.z = entry_velocity.z
+				state.exit_inertia = true
+			if definition.override_vertical_speed:
+				body.velocity.y = definition.entry_vertical_speed
 		body.velocity.y -= GRAVITY * definition.gravity_scale * DT
 		var request := body.velocity * DT
-		if definition.motion_curve != null and definition.motion_distance != 0.0:
+		var wrap := not entering and definition.loop and actor.frame == 0
+		if definition.motion_source == 1:
+			var root_delta := definition.Motion.root_delta(definition, actor.frame, wrap)
+			request += body.global_basis * root_delta
+		elif definition.motion_source == 2:
+			request += body.global_basis * definition.extracted_motion.delta(actor.frame, definition.frame_count, wrap)
+		elif definition.motion_curve != null and definition.motion_distance != 0.0:
 			var a := definition.motion_fraction_at(actor.frame)
 			var b := definition.motion_fraction_at(actor.frame + 1)
 			var axis: Vector3 = state.curve_direction if definition.motion_uses_input else forward
@@ -247,7 +329,13 @@ func _foot(path: Dictionary, time: float) -> Vector3:
 	return points.back()
 
 
-func _point(path: Dictionary, local0: Vector3, local1: Vector3, time: float, spin: Vector2 = Vector2.ZERO) -> Vector3:
+func _point(path: Dictionary, local0: Vector3, local1: Vector3, time: float, spin: Vector2 = Vector2.ZERO, mounts: Dictionary = {}) -> Vector3:
+	if not mounts.is_empty():
+		var first: Transform3D = mounts.first
+		var last: Transform3D = mounts.last
+		var pose := first.interpolate_with(last, time)
+		var local := local0.lerp(local1, time).rotated(Vector3.UP, lerpf(spin.x, spin.y, time))
+		return _foot(path, time) + (pose * local).rotated(Vector3.UP, lerp_angle(path.yaw0, path.yaw1, time))
 	var yaw := lerp_angle(path.yaw0,path.yaw1,time) + lerpf(spin.x,spin.y,time)
 	return _foot(path,time) + local0.lerp(local1,time).rotated(Vector3.UP,yaw)
 
@@ -267,17 +355,21 @@ func _query_region(source: StringName, actor: Actor, track: Track, region: Regio
 	var local0 := region.local_offset(start)
 	var local1 := region.local_offset(end)
 	var spin := Vector2(region.yaw_at(start), region.yaw_at(end))
-	var endpoint := _point(path,local0,local1,1.0,spin)
+	var mounts := _poses.endpoints(source, region, actor.frame == track.start_frame)
+	if mounts.has("error"):
+		_fault(source,region.region_id,"%s: %s" % [actor.behavior.behavior_id, mounts.error])
+		return
+	var endpoint := _point(path,local0,local1,1.0,spin,mounts)
 	stats.shapes += 1
 	if trace_enabled:
 		debug_shapes.append({"kind":"attack", "actor":source, "region":region.region_id, "pos":endpoint,"radius":region.radius})
 		if region.sweep:
-			_draw_sweep(source,region,path,local0,local1,spin)
+			_draw_sweep(source,region,path,local0,local1,spin,mounts)
 		if actor.frame == track.start_frame:
-			var start_point := _point(path,local0,local1,0.0,spin)
+			var start_point := _point(path,local0,local1,0.0,spin,mounts)
 			debug_shapes.append({"kind":"break","actor":source,"region":region.region_id,"pos":start_point,
 					"from":start_point,"to":start_point})
-	var broad := _bounds(path,maxf(local0.length(),local1.length()) + region.radius)
+	var broad := _bounds(path,_reach(mounts,maxf(local0.length(),local1.length())) + region.radius)
 	for target: StringName in ids:
 		if target == source:
 			continue
@@ -294,25 +386,29 @@ func _query_region(source: StringName, actor: Actor, track: Track, region: Regio
 				stats.broad_pairs += 1
 				var target_path: Dictionary = _paths[target]
 				var offset: Vector3 = hurt.offset
-				if not broad.grow(EPS).intersects(_bounds(target_path,offset.length()+float(hurt.radius))):
+				var defender := _hurt_mounts(target, hurt)
+				if not broad.grow(EPS).intersects(_bounds(target_path,_reach(defender,offset.length())+float(hurt.radius))):
 					continue
 				stats.candidates += 1
 				if stats.candidates > max_candidates:
-					_fault(source,region.region_id,"candidate budget")
+					_fault(source,region.region_id,"candidate budget" if mounts.is_empty() and defender.is_empty() else "candidate budget [0,1]")
 					return
-				var time := _first_contact(path,target_path,region,local0,local1,hurt,source,spin)
+				var time := _first_contact(path,target_path,region,local0,local1,hurt,source,spin,mounts,defender)
 				if time < 0.0:
 					continue
 				var direction: Vector3 = _foot(path,time) - _foot(target_path,time)
 				direction.y = 0
 				var defender_forward := Vector3.FORWARD.rotated(Vector3.UP,lerp_angle(target_path.yaw0,target_path.yaw1,time))
-				var impact := region.knockback.rotated(Vector3.UP,lerp_angle(path.yaw0,path.yaw1,time))
-				contacts.append({"source":source,"target":target,"execution":actor.execution,"segment":track.track_id,
+				var contact := {"source":source,"target":target,"execution":actor.execution,"segment":track.track_id,
 						"region":region.region_id,"part":hurt.part,"step":_step,"attack_instance":"%s/%d" % [source,actor.execution],
 						"time":time,"damage":region.damage,"block_cost":region.block_cost,"interrupt":region.interrupt,
 						"priority":region.priority,"attacker_freeze":region.attacker_freeze,"target_freeze":region.target_freeze,
-						"impact_velocity":impact,
-						"guard_front": defender_forward.dot(direction.normalized()) >= 0.0})
+						"guard_front": defender_forward.dot(direction.normalized()) >= 0.0}
+				if region.impact_mode != Region.ImpactMode.KEEP:
+					contact["impact_velocity"] = region.knockback.rotated(Vector3.UP,lerp_angle(path.yaw0,path.yaw1,time))
+					if region.impact_mode == Region.ImpactMode.SET:
+						contact["explicit_impact"] = true
+				contacts.append(contact)
 
 
 func _fault(actor: StringName, region: StringName, message: String) -> void:
@@ -321,26 +417,25 @@ func _fault(actor: StringName, region: StringName, message: String) -> void:
 		faults.append(detail)
 
 
-func _first_contact(a: Dictionary,b: Dictionary,region: Region,local0: Vector3,local1: Vector3,hurt: Dictionary,source: StringName,spin: Vector2) -> float:
+func _first_contact(a: Dictionary,b: Dictionary,region: Region,local0: Vector3,local1: Vector3,hurt: Dictionary,source: StringName,spin: Vector2,mounts: Dictionary,defender: Dictionary) -> float:
 	var offset: Vector3 = hurt.offset
 	var radii: float = region.radius + hurt.radius
 	if not region.sweep:
 		stats.queries += 1
-		return 1.0 if _point(a,local0,local1,1.0,spin).distance_squared_to(_point(b,offset,offset,1.0)) <= radii*radii else -1.0
-	var curvature := _curvature(a,local0,local1,spin)
-	var target_turn := angle_difference(b.yaw0,b.yaw1)
-	curvature += offset.length() * target_turn * target_turn
+		return 1.0 if _point(a,local0,local1,1.0,spin,mounts).distance_squared_to(_point(b,offset,offset,1.0,Vector2.ZERO,defender)) <= radii*radii else -1.0
+	var curvature := _curvature(a,local0,local1,spin,mounts)
+	curvature += _curvature(b,offset,offset,Vector2.ZERO,defender)
 	var knots := _knots(a.times,b.times,curvature)
 	if knots.is_empty():
-		_fault(source,region.region_id,"subdivision budget")
+		_fault(source,region.region_id,"subdivision budget" if mounts.is_empty() and defender.is_empty() else "subdivision budget [0,1]")
 		return -1.0
 	for i in range(1,knots.size()):
 		var t0 := knots[i-1]
 		var t1 := knots[i]
-		var a0 := _point(a,local0,local1,t0,spin)
-		var a1 := _point(a,local0,local1,t1,spin)
-		var h0 := _point(b,offset,offset,t0)
-		var h1 := _point(b,offset,offset,t1)
+		var a0 := _point(a,local0,local1,t0,spin,mounts)
+		var a1 := _point(a,local0,local1,t1,spin,mounts)
+		var h0 := _point(b,offset,offset,t0,Vector2.ZERO,defender)
+		var h1 := _point(b,offset,offset,t1,Vector2.ZERO,defender)
 		stats.queries += 1
 		var tolerance := curvature * (t1-t0)*(t1-t0) / 8.0
 		var fraction := _segment_sphere(a0-h0,(a1-h1)-(a0-h0),radii+tolerance)
@@ -351,7 +446,36 @@ func _first_contact(a: Dictionary,b: Dictionary,region: Region,local0: Vector3,l
 
 # The second derivative of a rotating, linearly extending offset is bounded by
 # radius*yaw^2 + 2*travel*abs(yaw). A chord deviates by at most M*h^2/8.
-func _curvature(path: Dictionary, local0: Vector3, local1: Vector3, spin: Vector2) -> float:
+func _reach(mounts: Dictionary, local_reach: float) -> float:
+	if mounts.is_empty():
+		return local_reach
+	var first: Transform3D = mounts.first
+	var last: Transform3D = mounts.last
+	return maxf(first.origin.length(),last.origin.length()) + local_reach * maxf(_max_scale(first),_max_scale(last))
+
+
+func _max_scale(pose: Transform3D) -> float:
+	var scale := pose.basis.get_scale().abs()
+	return scale[scale.max_axis_index()]
+
+
+func _curvature(path: Dictionary, local0: Vector3, local1: Vector3, spin: Vector2, mounts: Dictionary = {}) -> float:
+	if not mounts.is_empty():
+		# Bound the second derivative of the nested rotations (actor, socket,
+		# region) and the linearly changing offset and socket scale.
+		var first: Transform3D = mounts.first
+		var last: Transform3D = mounts.last
+		var yaw_speed := absf(angle_difference(path.yaw0,path.yaw1))
+		var angle := first.basis.get_rotation_quaternion().angle_to(last.basis.get_rotation_quaternion())
+		var angular_speed := yaw_speed + angle + absf(spin.y-spin.x)
+		var reach := maxf(local0.length(), local1.length())
+		var scale := maxf(_max_scale(first),_max_scale(last))
+		var scale_rate := first.basis.get_scale().distance_to(last.basis.get_scale())
+		var travel := local0.distance_to(local1)
+		return (maxf(first.origin.length(), last.origin.length()) * yaw_speed * yaw_speed
+				+ 2.0 * first.origin.distance_to(last.origin) * yaw_speed
+				+ reach * scale * angular_speed * angular_speed + 2.0 * (travel * scale + reach * scale_rate) * angular_speed
+				+ 2.0 * travel * scale_rate)
 	var yaw := angle_difference(path.yaw0,path.yaw1) + spin.y-spin.x
 	return maxf(local0.length(),local1.length())*yaw*yaw + 2.0*local0.distance_to(local1)*absf(yaw)
 
@@ -375,12 +499,12 @@ func _knots(owner_times: Array, target_times: Array, curvature: float) -> Array[
 	return result
 
 
-func _draw_sweep(source: StringName, region: Region, path: Dictionary, local0: Vector3, local1: Vector3, spin: Vector2) -> void:
-	var knots := _knots(path.times,[],_curvature(path,local0,local1,spin))
+func _draw_sweep(source: StringName, region: Region, path: Dictionary, local0: Vector3, local1: Vector3, spin: Vector2,mounts: Dictionary) -> void:
+	var knots := _knots(path.times,[],_curvature(path,local0,local1,spin,mounts))
 	for i: int in range(1,knots.size()):
 		debug_shapes.append({"kind":"sweep","actor":source,"region":region.region_id,
-				"from":_point(path,local0,local1,knots[i-1],spin),
-				"to":_point(path,local0,local1,knots[i],spin)})
+				"from":_point(path,local0,local1,knots[i-1],spin,mounts),
+				"to":_point(path,local0,local1,knots[i],spin,mounts)})
 
 
 static func _segment_sphere(start: Vector3, displacement: Vector3, radius: float) -> float:

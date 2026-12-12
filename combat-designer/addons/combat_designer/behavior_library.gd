@@ -40,6 +40,9 @@ static func diagnostics(value: Resource, legacy_rules: bool = true) -> Array[Dic
 			issues.append(_issue("part", "缺少受击部位标识"))
 		if not hurt.offset.is_finite() or not is_finite(hurt.radius) or hurt.radius <= 0.0:
 			issues.append(_issue("radius / offset", "受击球需要有限的中心和正半径"))
+		var reference_error := hurt.reference_error(-1)
+		if not reference_error.is_empty():
+			issues.append(_issue("reference_mode", reference_error))
 		return issues
 	var definition := value as BehaviorDef
 	if definition == null:
@@ -60,6 +63,17 @@ static func diagnostics(value: Resource, legacy_rules: bool = true) -> Array[Dic
 		issues.append(_issue("motion_local_direction", "位移方向须为非零的水平向量"))
 	if not is_finite(definition.motion_distance):
 		issues.append(_issue("motion_distance", "位移距离必须为有限值"))
+	if not definition.entry_horizontal_velocity.is_finite() or not is_finite(definition.entry_vertical_speed):
+		issues.append(_issue("entry_horizontal_velocity / entry_vertical_speed", "进入速度必须为有限值"))
+	if definition.motion_source == 1:
+		for message in definition.Motion.errors(definition):
+			issues.append(_issue("root_track", message))
+	elif definition.motion_source == 2:
+		var extracted := definition.extracted_motion
+		if extracted == null or extracted.right == null or extracted.forward == null or extracted.right.point_count < 2 or extracted.forward.point_count < 2:
+			issues.append(_issue("extracted_motion", "缺少可用的水平累计位移曲线"))
+	elif definition.motion_source != 0:
+		issues.append(_issue("motion_source", "未知位移来源"))
 	var first := definition.animation_start
 	var last := definition.animation_end
 	if not is_finite(first) or not is_finite(last) or first < 0.0 or (last != -1.0 and last < first):
@@ -97,8 +111,13 @@ static func diagnostics(value: Resource, legacy_rules: bool = true) -> Array[Dic
 			if region.region_id.is_empty() or region_ids.has(region.region_id):
 				issues.append(_issue(location + ".region_id", "同段区域标识不能为空或重复", track.track_id))
 			region_ids[region.region_id] = true
+			var ref_error := region.reference_error(definition.frame_count)
+			if not ref_error.is_empty():
+				issues.append(_issue(location + ".reference_mode", ref_error, track.track_id))
 			if not region.offset.is_finite() or not region.motion.is_finite() or region.radius <= 0.0 or not is_finite(region.radius):
 				issues.append(_issue(location + ".radius / offset", "攻击球需要有限的几何与正半径", track.track_id))
+			if region.impact_mode < Region.ImpactMode.AUTO or region.impact_mode > Region.ImpactMode.KEEP:
+				issues.append(_issue(location + ".impact_mode", "受击速度模式无效", track.track_id))
 			if not is_finite(region.yaw_start_degrees) or not is_finite(region.yaw_travel_degrees) or not region.knockback.is_finite():
 				issues.append(_issue(location + ".yaw / knockback", "区域角度和击退速度必须为有限数值", track.track_id))
 	if not legacy_rules:

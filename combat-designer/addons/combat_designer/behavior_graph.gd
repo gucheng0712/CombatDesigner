@@ -74,6 +74,8 @@ func validation_errors(known_extensions: Dictionary = {}) -> PackedStringArray:
 			errors.append("%s/end_target: missing destination %s" % [node.node_id, node.end_target])
 		if not node.landing_target.is_empty() and node_for(node.landing_target) == null:
 			errors.append("%s/landing_target: missing destination %s" % [node.node_id, node.landing_target])
+		if not node.grounded_end_target.is_empty() and node_for(node.grounded_end_target) == null:
+			errors.append("%s/grounded_end_target: missing destination %s" % [node.node_id, node.grounded_end_target])
 		_validate_rules(node, globals, known_extensions, errors)
 	return errors
 
@@ -165,6 +167,8 @@ func reachability_warnings(entry_and_reaction_ids: Array) -> PackedStringArray:
 			continue
 		queue.append(node.end_target)
 		queue.append(node.landing_target)
+		if node.definition != null and not node.definition.loop:
+			queue.append(node.grounded_end_target)
 		var masked: Array[StringName] = node.blocked_globals.duplicate()
 		for resource: Resource in node.rules:
 			var rule := resource as Rule
@@ -194,8 +198,13 @@ static func _content(value: Variant) -> Variant:
 		var result: Dictionary = {"class":resource.get_class()}
 		if resource.get_script() != null:
 			result["script"] = resource.get_script().resource_path
+		# Older saved graphs predate these optional fields. Include them in
+		# the revision only when their effective value differs from that baseline.
+		var defaults: Dictionary = resource.call("revision_default_fields") if resource.has_method("revision_default_fields") else {}
 		for property: Dictionary in resource.get_property_list():
 			var key: String = property.name
+			if defaults.has(key) and resource.get(key) == defaults[key]:
+				continue
 			if int(property.usage) & PROPERTY_USAGE_STORAGE and key not in ["resource_local_to_scene","resource_name","resource_path","resource_scene_unique_id","script"]:
 				result[key] = _content(resource.get(key))
 		return result

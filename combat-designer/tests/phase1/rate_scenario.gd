@@ -13,7 +13,8 @@ func _init() -> void:
 
 
 func reset() -> void:
-	world = Fixtures.new_world()
+	# Preserve the signed T10 scenario's order across executables.
+	world = Fixtures.new_world([], [&"dummy", &"hero"])
 	world.add_actor("hero", "idle")
 	world.add_actor("dummy", "idle")
 	tick = 0

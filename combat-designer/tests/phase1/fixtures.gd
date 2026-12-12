@@ -43,8 +43,8 @@ static func add_rule(definition: Behavior, id: String, intent: String, target: S
 	definition.transitions.append(value)
 
 
-static func new_world(extra: Array = []) -> World:
-	var world := World.new()
+static func new_world(extra: Array = [], actor_order: Array[StringName] = []) -> World:
+	var world := World.new(null, actor_order)
 	for id in SAMPLE_IDS:
 		world.add_behavior(sample(id))
 	for definition: Resource in extra:
