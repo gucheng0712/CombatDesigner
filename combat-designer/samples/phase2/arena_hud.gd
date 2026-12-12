@@ -10,6 +10,8 @@ const NAMES := {"idle":"自由","light_attack":"一段 · 横斩","light_follow"
 	"air_land":"空斩落地","hurt":"受击","dead":"倒地","dodge":"闪避"}
 
 const World = preload("res://addons/combat_designer/world.gd")
+const VariableMonitor = preload("variable_monitor.gd")
+var monitor := VariableMonitor.new()
 var combo_windows: Dictionary[StringName, CDBehaviorTrack] = {}
 var next_cuts: Dictionary[StringName, String] = {}
 var _double_jump := false
@@ -142,6 +144,8 @@ func _ready() -> void:
 	feedback.horizontal_alignment=HORIZONTAL_ALIGNMENT_CENTER
 	feedback.add_theme_color_override("font_outline_color",Color("#172227"))
 	feedback.add_theme_constant_override("outline_size",4)
+	root.add_child(monitor)
+	monitor.setup(_style())
 
 func _update_card(card:Dictionary, state:Dictionary) -> void:
 	if state.is_empty(): return
@@ -178,6 +182,7 @@ func refresh(states:Dictionary, mode:String, pad:bool, locked:bool, third:bool, 
 	elif mouse_on_rival:
 		aim_label = "指向陪练"
 	var tags:=PackedStringArray([aim_label,"跟随机位" if third else "斜俯视"])
+	if player_state.has("variables") and not monitor.visible: tags.append("M 变量")
 	if debug: tags.append("判定显示")
 	if paused: tags.append("暂停")
 	if rec: tags.append("● 正在录制")

@@ -49,10 +49,16 @@ func store_json(file_name: String, value: Variant) -> void:
 func _run() -> void:
 	topics = PackedStringArray(["timing"])
 	_timing()
-	# The two new exits and double jump must be the only graph changes
-	# since phase 4. Compare the remaining graph with the original signature.
+	# Recover each previous revision in memory, leaving both resources intact.
 	var original := PlayableGraph.duplicate_deep(Resource.DEEP_DUPLICATE_ALL) as CDBehaviorGraph
 	var addition := original.node_for(&"double_jump")
+	check("variable graph revision", PlayableGraph.revision() == "97810210108e19df53ae266abe3d680d30f13a60777a1ae28945fbe958b0d2ab", PlayableGraph.revision())
+	original.variables.clear()
+	addition.entry_conditions = null
+	addition.variable_events.clear()
+	for rule: Resource in addition.rules.duplicate():
+		if rule.rule_id == &"double_jump" and rule.target == &"double_jump": addition.rules.erase(rule)
+	check("double jump graph revision", original.revision() == "03fe1c1f416af92f38d225e18a651e16309a03123bae8d8906a4aea77f09f147", original.revision())
 	var exits := 0
 	for source: StringName in [&"jump", &"fall"]:
 		var node := original.node_for(source)
@@ -61,9 +67,7 @@ func _run() -> void:
 				node.rules.erase(rule)
 				exits += 1
 	if addition != null: original.nodes.erase(addition)
-	check("double jump graph revision", addition != null and exits == 2 and
-			PlayableGraph.revision() == "03fe1c1f416af92f38d225e18a651e16309a03123bae8d8906a4aea77f09f147", PlayableGraph.revision())
-	check("signed graph revision", original.revision() == SignedRevision, original.revision())
+	check("signed graph revision", addition != null and exits == 2 and original.revision() == SignedRevision, original.revision())
 	var output := root
 	body = CharacterBody3D.new()
 	var shape := CollisionShape3D.new()

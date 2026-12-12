@@ -46,8 +46,10 @@ var pad_seen: bool = false
 var has_air_lab := ResourceLoader.exists("res://samples/phase5/air/air_lab.tscn")
 const FREE_AIR_SCENE := "res://samples/phase5/free_air/free_air.tscn"
 var has_free_air := ResourceLoader.exists(FREE_AIR_SCENE)
-var _air_jump_used := false
 var _jump_press_intent: StringName = &"jump"
+# Older sample graphs lack both the counter and the double-jump self edge.
+# Keep this empty if the graph owns the jump count.
+var _legacy_jump: Dictionary = {}
 
 func _ready() -> void:
 	for param in OS.get_cmdline_user_args():
@@ -145,6 +147,9 @@ func _ready() -> void:
 				push_error(message.text)
 				return
 	hud.bind_windows(world, fighter_config.graph if fighter_config != null else null)
+	if fighter_config != null and fighter_config.graph.node_for(&"double_jump") != null \
+			and world.variable_value(&"player", &"air_jumps_left") == null:
+		_legacy_jump.used = false
 	world.spatial_step = space.advance
 	world.impact_step = space.set_velocity
 	devices.bind_pointer_scene(views[&"player"], views[&"rival"], terrain)
@@ -174,7 +179,7 @@ func _is_air_lab() -> bool:
 
 func _restart() -> void:
 	world.reset()
-	_air_jump_used = false
+	if not _legacy_jump.is_empty(): _legacy_jump.used = false
 	_jump_press_intent = &"jump"
 	follow_camera_back = Vector3.ZERO
 	mouse_on_rival = false
@@ -206,6 +211,9 @@ func _exit_tree() -> void:
 func _input(event:InputEvent) -> void:
 	if not is_node_ready(): return
 	if event is InputEventKey and event.pressed and not event.echo:
+		if hud.monitor.handle_key(event.keycode):
+			get_viewport().set_input_as_handled()
+			return
 		if event.keycode == KEY_F10 and has_free_air:
 			get_tree().change_scene_to_file.call_deferred(FREE_AIR_SCENE)
 			get_viewport().set_input_as_handled()
@@ -284,17 +292,18 @@ func _commands(commands:Array) -> bool:
 				else: recorder.start()
 	return false
 
-func _accepts_air_jump() -> bool:
+func _air_rule(intent: StringName, check_conditions: bool) -> bool:
 	if fighter_config == null or fighter_config.graph == null:
 		return false
 	var node := fighter_config.graph.node_for(world.node_for(&"player"))
 	if node == null: return false
 	for rule: CDBehaviorTransition in node.rules:
-		if rule.intent == &"air_jump": return true
+		if rule.intent == intent and (not check_conditions or world.variable_check(&"player", rule)):
+			return true
 	return false
 
 func has_air_jump() -> bool:
-	return not _air_jump_used and _accepts_air_jump()
+	return not _legacy_jump.get("used", false) and _air_rule(&"air_jump", true)
 
 func _player_packet(next: int, player: Vector3, rival: Vector3) -> Dictionary:
 	var packet := devices.sample(&"player", camera, player, rival, &"rival", next)
@@ -303,14 +312,16 @@ func _player_packet(next: int, player: Vector3, rival: Vector3) -> Dictionary:
 	for edge: Dictionary in packet.inputs:
 		if edge.intent != &"jump": continue
 		if edge.pressed:
-			_jump_press_intent = &"jump"
-			if _accepts_air_jump() or world.node_for(&"player") == &"double_jump":
-				_jump_press_intent = &"" if _air_jump_used else &"air_jump"
+			# A rejected air_jump never becomes a grounded jump. Only the
+			# world checks / consumes the configured remaining jumps.
+			_jump_press_intent = &"air_jump" if _air_rule(&"air_jump", false) else &"jump"
+			if _legacy_jump.get("used", false) and (_jump_press_intent == &"air_jump" or world.node_for(&"player") == &"double_jump"):
+				_jump_press_intent = &""
 		edge.intent = _jump_press_intent
 		if not edge.pressed: _jump_press_intent = &"jump"
-	# A rejected third press must not buffer a fresh takeoff on landing.
-	for i in range(packet.inputs.size() - 1, -1, -1):
-		if packet.inputs[i].intent == &"": packet.inputs.remove_at(i)
+	if not _legacy_jump.is_empty():
+		for i in range(packet.inputs.size() - 1, -1, -1):
+			if packet.inputs[i].intent == &"": packet.inputs.remove_at(i)
 	return packet
 
 func _physics_process(_delta:float) -> void:
@@ -349,10 +360,9 @@ func _physics_process(_delta:float) -> void:
 	var rules_us := Time.get_ticks_usec()-start
 	var pose_start := Time.get_ticks_usec()
 	var states:Dictionary = report.actors
-	if report.spatial.movement[&"player"].grounded:
-		_air_jump_used = false
-	elif world.node_for(&"player") == &"double_jump":
-		_air_jump_used = true
+	if not _legacy_jump.is_empty():
+		if report.spatial.movement[&"player"].grounded: _legacy_jump.used = false
+		elif world.node_for(&"player") == &"double_jump": _legacy_jump.used = true
 	for event:Dictionary in report.events:
 		if event.kind == "frame":
 			var actor_id := StringName(event.actor)
@@ -414,6 +424,8 @@ func _draw_hud(states:Dictionary) -> void:
 	var msg := ("步 %d    " % world.world_step if debug or world.paused else "")+feedback
 	if world.paused: msg += "    F2 实机输入" + ("开" if pause_input else "关")
 	hud.refresh(states,MODES[preset],pad_seen,devices.locked or not demo_dir.is_empty(),third,debug,recorder.active,world.paused,msg,mouse_on_rival,devices.target_relative_locked_movement)
+	if hud.monitor.visible:
+		hud.monitor.refresh(world, states, _config_for(hud.monitor.actor_id))
 	if has_air_lab and not _is_air_lab():
 		hud.arena_label.text += "    F4 空战"
 		if has_free_air: hud.arena_label.text += "    F10 自由空战"

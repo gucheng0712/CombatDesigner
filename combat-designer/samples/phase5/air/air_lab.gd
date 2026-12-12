@@ -54,6 +54,7 @@ func _chase_hint(frame: int) -> String:
 		var window := launcher.definition.find_window(rule.window_id)
 		if window != null and (frame < window.start_frame or frame >= window.end_frame):
 			return ""
+		if not world.variable_check(&"player", rule): return ""
 		var context := world.condition_snapshot(&"player")
 		for condition: CDExtensionRef in rule.extensions:
 			if condition.type_id != &"air_chase_target": continue
@@ -75,6 +76,12 @@ func _chase_hint(frame: int) -> String:
 			return "E 追击" if result.manual_lock else "E 追击 · 软锁定"
 	return ""
 
+func _jump_hint(label: String) -> String:
+	var options := PackedStringArray()
+	if _air_rule(&"attack", true): options.append(label)
+	if has_air_jump(): options.append("空格 二段跳")
+	return "    ·    ".join(options)
+
 func _draw_hud(states: Dictionary) -> void:
 	super._draw_hud(states)
 	var state: Dictionary = states[&"player"]
@@ -89,7 +96,7 @@ func _draw_hud(states: Dictionary) -> void:
 		if not hint.is_empty(): hud.feedback.text = hint
 		return
 	if node in [&"jump", &"double_jump", &"fall"]:
-		hud.feedback.text = "左键 空中一刀" + ("    ·    空格 二段跳" if has_air_jump() else "")
+		hud.feedback.text = _jump_hint("左键 空中一刀")
 		return
 	var bindings := {&"pursuit":[&"first_window", "左键 空中一刀"], &"air_first":[&"second_window", "左键 空中二刀"]}
 	if bindings.has(node):
@@ -97,4 +104,7 @@ func _draw_hud(states: Dictionary) -> void:
 		var action := world.definition_for_node(&"player", node)
 		var window := action.find_window(instruction[0])
 		if window != null and state.frame >= window.start_frame and state.frame < window.end_frame:
-			hud.feedback.text = str(instruction[1])
+			for rule: CDBehaviorTransition in fighter_config.graph.node_for(node).rules:
+				if rule.window_id == instruction[0] and rule.intent == &"attack" and world.variable_check(&"player", rule):
+					hud.feedback.text = str(instruction[1])
+					break

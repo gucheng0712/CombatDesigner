@@ -98,7 +98,7 @@ func _caption(top: int, size: int, color: Color) -> Label:
 
 func _restart() -> void:
 	super._restart()
-	step_gate.reset()
+	if world.variable_value(&"player", &"air_steps_left") == null: step_gate.reset()
 	_previous = &""
 	_last_step = -1
 	_clear_chain()
@@ -142,14 +142,32 @@ func _options(node: StringName, state: Dictionary) -> String:
 		var interval := current.definition.find_window(rule.window_id)
 		if interval == null or state.frame < interval.start_frame or state.frame >= interval.end_frame:
 			continue
+		if not world.variable_check(&"player", rule): continue
 		if FOLLOW.has(rule.rule_id):
 			choices.append(FOLLOW[rule.rule_id])
 		elif rule.rule_id == &"step" and state.stamina >= rule.cost:
-			var contact := step_gate.evaluate(world.condition_snapshot(&"player"), rule.extensions[0].parameters)
-			if contact.passed: choices.append("空格  踩敌 ×%d" % step_gate.remaining(&"player"))
+			for condition: CDExtensionRef in rule.extensions:
+				if condition.type_id != &"air_step": continue
+				var contact := step_gate.evaluate(world.condition_snapshot(&"player"), condition.parameters)
+				if contact.passed:
+					var left: Variant = world.variable_value(&"player", &"air_steps_left")
+					if left == null and _uses_legacy_steps(): left = step_gate.remaining(&"player")
+					choices.append("空格  踩敌 ×%d" % left if left != null else "空格  踩敌")
+				break
+		elif rule.intent == &"air_jump":
+			choices.append("空格  二段跳")
 		elif rule.rule_id == &"plunge":
 			choices.append("E  下砸")
 	return "     ·     ".join(choices)
+
+func _uses_legacy_steps() -> bool:
+	var step := fighter_config.graph.node_for(&"enemy_step")
+	if step == null: return false
+	for track: CDBehaviorTrack in step.definition.tracks:
+		if track.extension != null and track.extension.type_id == &"air_step" \
+				and track.extension.parameters.get("operation") == "spend_step":
+			return true
+	return false
 
 func _draw_hud(states: Dictionary) -> void:
 	super._draw_hud(states)
@@ -164,7 +182,7 @@ func _draw_hud(states: Dictionary) -> void:
 	if node == &"idle":
 		hud.feedback.text = "左键  挑空" if devices.locked else "左键  挑空  ·  命中后可直接按 E"
 	elif node in [&"jump", &"double_jump", &"fall"]:
-		hud.feedback.text = "左键 横斩" + ("    ·    空格 二段跳" if has_air_jump() else "")
+		hud.feedback.text = _jump_hint("左键 横斩")
 	elif node != &"launcher" and TITLES.has(node):
 		var options := _options(node, states[&"player"])
 		hud.feedback.text = options if not options.is_empty() else TITLES[node]

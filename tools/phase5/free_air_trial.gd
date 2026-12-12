@@ -158,6 +158,12 @@ func _pace_tick() -> void:
 	quit(0 if passed else 1)
 
 
+func _steps_left(state: Dictionary) -> int:
+	# The same driver must still load the untouched phase-five release.
+	if state.get("variables", {}).has(&"air_steps_left"): return state.variables.air_steps_left
+	return int(arena.step_gate.call(&"remaining", &"player"))
+
+
 func _advance() -> void:
 	tick += 1
 	# Positive cases rely solely on the keyboard/mouse and real body movement.
@@ -187,7 +193,7 @@ func _advance() -> void:
 			events.append(event.duplicate(true))
 	rows.append({"step":tick, "button":button, "fixture":fixture, "locked":arena.devices.locked,
 			"node":arena.world.node_for(&"player"), "frame":state.player.frame, "execution":state.player.execution,
-			"steps_left":arena.step_gate.remaining(&"player"),
+			"steps_left":_steps_left(state.player),
 			"position":state.player.position, "velocity_y":player.velocity.y, "freeze":state.player.freeze,
 			"airborne":not arena.world._actors[&"player"].grounded, "stamina":state.player.stamina,
 			"target_node":arena.world.node_for(&"rival"), "target_position":state.rival.position,
@@ -252,6 +258,8 @@ func _finish() -> void:
 		if record.actor != &"player" or record.rule != &"step": continue
 		if record.reason == "air_step":
 			decisions.append([record.world_step, record.result.reason])
+		elif record.reason == "variable" and record.variable_id == &"air_steps_left" and not record.passed:
+			decisions.append([record.world_step, "step_limit"])
 		elif record.phase == "candidate" and record.reason == "required_hit":
 			decisions.append([record.world_step, record.reason])
 	var goals := [&"launcher", &"pursuit", &"air_first"]
@@ -317,7 +325,7 @@ func _finish() -> void:
 			# A reset command restarts the session without simulating another combat tick.
 			_tap(KEY_R)
 			arena._physics_process(DT)
-			checks["manual_reset"] = arena.world.world_step == 0 and arena.step_gate.remaining(&"player") == 2 and not arena.devices.locked
+			checks["manual_reset"] = arena.world.world_step == 0 and _steps_left(arena.world.snapshot().actors.player) == 2 and not arena.devices.locked
 		"lost_lock":
 			goals.append(&"enemy_step")
 			expected_jumps.append(54)
