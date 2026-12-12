@@ -3,6 +3,8 @@ class_name CDBehaviorTransition
 extends Resource
 ## A rule owns its destination and costs. An input is spent only on commit.
 
+const ConditionGroup = preload("condition_group.gd")
+
 @export var rule_id: StringName
 @export var intent: StringName
 @export var target: StringName
@@ -27,3 +29,9 @@ extends Resource
 ## before it can commit a competing single. Zero leaves singles immediate.
 @export var wait_steps: int = 0
 @export var extensions: Array[Resource] = []
+@export var variable_conditions: ConditionGroup
+@export var variable_operations: Array[Resource] = []
+
+
+func revision_default_fields() -> Dictionary:
+	return {"variable_conditions":null, "variable_operations":[]}

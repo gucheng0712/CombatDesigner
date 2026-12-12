@@ -3,6 +3,8 @@ class_name CDBehaviorGraph
 extends Resource
 ## The graph owns transitions. Shared definitions own frames, tracks and windows.
 
+const VariableDefinition = preload("variable_definition.gd")
+const VariableSchema = preload("variable_schema.gd")
 const BehaviorNode = preload("behavior_node.gd")
 const Definition = preload("behavior_def.gd")
 const Rule = preload("behavior_transition.gd")
@@ -14,6 +16,36 @@ const ExtensionRef = preload("extension_ref.gd")
 @export var graph_id: StringName
 @export var nodes: Array[Resource] = []
 @export var global_rules: Array[Resource] = []
+@export var variables: Array[Resource] = []
+@export var variable_events: Array[Resource] = []
+
+
+func revision_default_fields() -> Dictionary:
+	return {"variables":[], "variable_events":[]}
+
+
+func variable_for(id: StringName) -> VariableDefinition:
+	for item: Resource in variables:
+		if item is VariableDefinition and item.variable_id == id: return item
+	return null
+
+
+func variable_references(id: StringName) -> Array[Dictionary]:
+	var schema := VariableSchema.new()
+	schema.scan(self, id)
+	return schema.references
+
+
+func rename_variable(old_id: StringName, new_id: StringName) -> bool:
+	var def := variable_for(old_id)
+	if def == null or not String(new_id).is_valid_identifier(): return false
+	if old_id == new_id: return true
+	if variable_for(new_id) != null: return false
+	var schema := VariableSchema.new()
+	schema.scan(self, old_id)
+	schema.rename_bindings(new_id)
+	def.variable_id = new_id
+	return true
 
 
 func node_for(id: StringName) -> BehaviorNode:
@@ -41,7 +73,9 @@ static func from_definitions(definitions: Array, id: StringName = &"legacy") -> 
 
 
 func validation_errors(known_extensions: Dictionary = {}) -> PackedStringArray:
-	var errors := PackedStringArray()
+	var schema := VariableSchema.new()
+	schema.scan(self)
+	var errors := schema.errors
 	if schema_version != 1 or graph_id.is_empty() or nodes.is_empty():
 		errors.append("graph: invalid schema_version, graph_id or empty nodes")
 	var ids: Dictionary = {}

@@ -15,6 +15,8 @@ const Graph = preload("behavior_graph.gd")
 const RuleTrace = preload("rule_trace.gd")
 const ExtensionType = preload("extension_type.gd")
 const ExtensionRef = preload("extension_ref.gd")
+const VariableState = preload("variable_state.gd")
+const VariableCondition = preload("variable_condition.gd")
 const NO_DETAIL: Dictionary = {}
 
 var _trace := RuleTrace.new()
@@ -50,6 +52,71 @@ func node_for(id: StringName) -> StringName:
 	if actor == null:
 		return &""
 	return actor.node.node_id if actor.node != null else actor.behavior.behavior_id
+
+## UI / external queries never execute an event, consume input or add trace rows.
+func variable_value(id: StringName, key: StringName, fallback: Variant = null) -> Variant:
+	var actor := _actors.get(id) as Actor
+	if actor == null or actor.variables == null: return fallback
+	return actor.variables.values.get(key, fallback)
+
+
+func variable_history(id: StringName) -> Dictionary:
+	var actor := _actors.get(id) as Actor
+	return actor.variables.history.duplicate(true) if actor != null and actor.variables != null else {}
+
+
+func can_enter(id: StringName, target: StringName) -> bool:
+	var actor := _actors.get(id) as Actor
+	if actor == null: return false
+	if actor.graph == null: return _definitions.has(target)
+	var node := actor.graph.node_for(target)
+	return node != null and (node.entry_conditions == null or (actor.variables != null and
+			node.entry_conditions.matches(actor.variables.values)))
+
+
+func variable_check(id: StringName, rule: Transition) -> bool:
+	var actor := _actors.get(id) as Actor
+	if actor == null or rule == null or not can_enter(id, rule.target): return false
+	return rule.variable_conditions == null or (actor.variables != null and rule.variable_conditions.matches(actor.variables.values))
+
+
+func _report_condition(condition: VariableCondition, actual: Variant, passed: bool, actor: Actor,
+		scope: String, target: StringName, rule: Transition, input: Dictionary) -> void:
+	_detail(actor, "condition", "variable", rule, input, {"variable_id":condition.variable_id,
+			"scope":scope, "actual":actual, "expected":condition.value, "comparator":condition.comparator,
+			"passed":passed, "target":target, "last_change":actor.variables.latest_change(condition.variable_id, world_step, node_for(actor.id))})
+
+
+func _variable_failure(actor: Actor, target: StringName, rule: Transition = null,
+		input: Dictionary = {}, trace: bool = true) -> String:
+	if actor.variables == null: return ""
+	var values_now := actor.variables.current()
+	var log_check := trace and trace_capacity > 0
+	if rule != null and rule.variable_conditions != null:
+		var edge_report := _report_condition.bind(actor, "rule", target, rule, input) if log_check else Callable()
+		if not rule.variable_conditions.matches(values_now, edge_report): return "variable_condition"
+	var entry := actor.graph.node_for(target).entry_conditions
+	if entry != null:
+		var entry_report := _report_condition.bind(actor, "entry", target, rule, input) if log_check else Callable()
+		if not entry.matches(values_now, entry_report): return "entry_condition"
+	return ""
+
+
+func _report_change(change: Dictionary, actor: Actor, rule: Transition) -> void:
+	_detail(actor, "variable", change.reason, rule, {}, change)
+
+
+func _commit_variables(actor: Actor, rule: Transition = null) -> void:
+	if actor.variables == null or not actor.variables.has_changes(): return
+	var report := _report_change.bind(actor, rule) if trace_capacity > 0 else Callable()
+	actor.variables.commit(world_step, node_for(actor.id), report)
+
+
+func _node_event(actor: Actor, trigger: StringName, track: StringName = &"") -> void:
+	if actor.variables == null or actor.node.variable_events.is_empty(): return
+	actor.variables.event(actor.node.variable_events, trigger, track)
+	_commit_variables(actor)
+
 
 func add_graph_actor(id: StringName, config: Config, stamina: int = 10, health: int = 100) -> bool:
 	if config == null or id.is_empty() or _starts.has(id) or stamina < 0 or health <= 0:
@@ -196,6 +263,9 @@ func _spawn(id: StringName) -> void:
 	actor.death = setup.death
 	_actors[id] = actor
 	values.add_actor(id, setup.stamina, setup.health)
+	if actor.graph != null and not actor.graph.variables.is_empty():
+		actor.variables = VariableState.new()
+		actor.variables.initialize(actor.graph.variables, world_step, setup.initial)
 	_enter(actor, setup.initial, false)
 
 
@@ -297,6 +367,8 @@ func _advance(inputs: Array, contacts: Array, movement: Dictionary) -> Dictionar
 	for item: Dictionary in batch.results:
 		var source := _actors[StringName(item.contact.source)]
 		if item.result.kind == "hit":
+			if source.variables != null and item.result.settles:
+				source.variables.event(source.node.variable_events, &"hit", item.contact.segment, item.contact.target)
 			var targets: Dictionary = source.normal_hit_targets.get_or_add(item.contact.segment, {})
 			targets[item.contact.target] = true
 		if source.graph != null or trace_capacity > 0:
@@ -306,12 +378,19 @@ func _advance(inputs: Array, contacts: Array, movement: Dictionary) -> Dictionar
 				source.segment_results[item.contact.segment] = hit_record
 			if trace_capacity > 0:
 				_detail(source, "contact", item.result.kind, null, {}, hit_record)
+	# Landing is a physical edge even when a forced reaction wins or the
+	# current action is allowed to continue past touchdown.
+	for actor: Actor in _actors.values():
+		if actor.variables != null and actor.just_landed:
+			actor.variables.event(actor.graph.variable_events, &"land")
 	var plans: Dictionary = {}
 	_decision_stage = "end_arbitration"
 	for id: StringName in _ids:
 		plans[id] = _end_request(_actors[id], batch)
 	_decision_stage = "commit"
 	_commit_contacts(batch)
+	for id: StringName in _ids:
+		_commit_variables(_actors[id])
 	for id: StringName in _ids:
 		var actor := _actors[id]
 		_finish_actor(actor, plans[id])
@@ -388,6 +467,7 @@ func _choose_rule(actor: Actor, available: int, batch: Batch = null) -> Dictiona
 		for rule: Transition in rows:
 			if rule.chord_intent.is_empty() or rule.wait_steps == 0 or suppressed.has(rule.rule_id):
 				continue
+			if not _variable_failure(actor, rule.target, rule, {}, false).is_empty(): continue
 			var window := actor.behavior.find_window(rule.window_id)
 			if window == null or (actor.frame >= window.start_frame and actor.frame < window.end_frame):
 				for intent: StringName in [rule.intent,rule.chord_intent]:
@@ -476,6 +556,8 @@ func _condition_failure(actor: Actor, rule: Transition, input: Dictionary, batch
 		return "chord_missing"
 	if rule.chord_intent.is_empty() and input.pressed and world_step - int(input.sampled_step) < maxi(chord_wait,rule.wait_steps):
 		return "chord_wait"
+	var denied := _variable_failure(actor, rule.target, rule, input)
+	if not denied.is_empty(): return denied
 	for descriptor: ExtensionRef in rule.extensions:
 		var context := _target_context(actor, batch)
 		context["target"] = rule.target
@@ -532,6 +614,7 @@ func _run_frame(actor: Actor) -> void:
 			&"event":
 				if actor.frame == track.start_frame:
 					_note(actor, "event", track.signal_key())
+					_node_event(actor, &"event", track.track_id)
 					if track.extension != null:
 						_script_event(actor, track)
 			&"attack":
@@ -581,6 +664,9 @@ func _end_request(actor: Actor, batch: Batch) -> Dictionary:
 	for request: Dictionary in actor.script_requests:
 		if not forced.is_empty():
 			_detail(actor, "script", forced.reason, null, {}, request)
+			continue
+		if not _variable_failure(actor, request.target).is_empty():
+			_detail(actor, "script", "entry_condition", null, {}, request)
 			continue
 		if not candidate.is_empty():
 			var rule: Transition = candidate.rule
@@ -703,7 +789,7 @@ func _commit_rule(actor: Actor, candidate: Dictionary, reason: String) -> void:
 	var follow: StringName = candidate.get("motion_target", &"")
 	if follow.is_empty():
 		follow = actor.motion_target
-	_switch(actor, rule.target, rule.rule_id, reason)
+	_switch(actor, rule.target, rule.rule_id, reason, rule)
 	if actor.behavior.assist_frames > 0:
 		actor.motion_target = follow
 	if actor.node != null and input.pressed:
@@ -740,10 +826,17 @@ func _discard_interrupted(actor: Actor) -> void:
 			_note(actor, "input_invalid", input.intent, {"input_id": input.id, "reason": "interrupted"})
 
 
-func _switch(actor: Actor, target: StringName, id: StringName, reason: String) -> void:
+func _switch(actor: Actor, target: StringName, id: StringName, reason: String, rule: Transition = null) -> void:
 	if record_steps:
 		_note(actor, "transition", id, {"target": target, "reason": reason})
 	_release_effects(actor)
+	_node_event(actor, &"exit")
+	if actor.variables != null:
+		if reason == "forced_hit":
+			actor.variables.event(actor.graph.variable_events, &"interrupted")
+		elif rule != null:
+			actor.variables.stage(rule.variable_operations, &"commit")
+		_commit_variables(actor, rule)
 	if record_steps:
 		_note(actor, "exit", actor.behavior.behavior_id, {"reason": reason})
 	_enter(actor, target)
@@ -783,6 +876,7 @@ func _enter(actor: Actor, target: StringName, record_entry: bool = true) -> void
 		actor.begin_behavior(_definitions[target])
 	if record_entry:
 		_note(actor, "enter", target)
+	_node_event(actor, &"enter")
 	for resource: Resource in actor.behavior.tracks:
 		var track := resource as Track
 		if track.kind == &"effect" and track.on_enter:
@@ -860,8 +954,10 @@ func _context(actor: Actor) -> Dictionary:
 	var positions: Dictionary = {}
 	for id: StringName in _actors:
 		positions[id] = _actors[id].position
-	return {"actor":actor.id, "position":actor.position, "positions":positions, "world_step":world_step,
+	var context := {"actor":actor.id, "position":actor.position, "positions":positions, "world_step":world_step,
 			"execution":actor.execution, "frame":actor.frame, "source":node_for(actor.id), "target":&""}
+	if actor.variables != null: context["variables"] = actor.variables.current().duplicate()
+	return context
 
 
 func _script_event(actor: Actor, track: Track) -> void:
@@ -872,6 +968,14 @@ func _script_event(actor: Actor, track: Track) -> void:
 	if request.is_empty():
 		return
 	var target := StringName(request.get("target", &""))
+	if request.has("variable_operations"):
+		if actor.variables == null or not actor.variables.valid_request(request.variable_operations):
+			_detail(actor, "script", "invalid_variable_operations", null, {}, {"target":target, "track":track.track_id})
+			return
+		if target.is_empty() or _has_target(actor, target):
+			actor.variables.stage(request.variable_operations, &"event", track.track_id)
+			_commit_variables(actor)
+		if target.is_empty(): return
 	if not _has_target(actor, target):
 		_detail(actor, "script", "invalid_target", null, {}, {"target":target, "track":track.track_id})
 		return
@@ -920,5 +1024,8 @@ func _detail(actor: Actor, phase: String, reason: String, rule: Transition = nul
 			"target":rule.target if rule else &"", "rule":rule.rule_id if rule else &"", "window":rule.window_id if rule else &"",
 			"input_sequence":input.get("id", 0), "sampled_step":input.get("sampled_step", 0), "input_order":input.get("order",-1),
 			"intent":input.get("intent", rule.intent if rule else &""), "segment":rule.required_hit if rule else &""}
+	if actor.variables != null:
+		var visible := actor.variables.values if phase == "variable" else actor.variables.current()
+		row["variables"] = visible.duplicate()
 	row.merge(extra, true)
 	_trace.append(row)

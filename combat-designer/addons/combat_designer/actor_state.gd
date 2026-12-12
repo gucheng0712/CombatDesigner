@@ -4,6 +4,9 @@ const Definition = preload("behavior_def.gd")
 const Graph = preload("behavior_graph.gd")
 const BehaviorNode = preload("behavior_node.gd")
 
+const VariableState = preload("variable_state.gd")
+
+var variables: VariableState
 var id: StringName
 ## A scenario may declare a simulation order. Unlisted actors use stable ID text.
 var schedule_rank: int = 0x7fffffff
@@ -95,10 +98,13 @@ func begin_behavior(definition: Definition) -> void:
 func snapshot(stamina: int, health: int) -> Dictionary:
 	var active_effects: Array = effects.keys()
 	active_effects.sort()
-	return {
+	var result := {
 		"behavior": behavior.behavior_id, "execution": execution, "frame": frame,
 		"stamina": stamina, "health": health, "freeze": freeze,
 		"position": [position.x, position.y, position.z],
 		"inputs": inputs.duplicate(true), "effects": active_effects,
 		"cooldowns": cooldowns.duplicate(), "defeated": defeated,
 	}
+	if variables != null:
+		result["variables"] = variables.values.duplicate()
+	return result
