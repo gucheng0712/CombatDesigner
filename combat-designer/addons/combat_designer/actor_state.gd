@@ -33,6 +33,8 @@ var facing := Vector3.FORWARD
 var execution_move_direction := Vector3.ZERO
 var execution_aim_direction := Vector3.ZERO
 var execution_aim_target: StringName
+var motion_target: StringName
+var apex_remaining: int = 0
 var grounded: bool = true
 var just_landed: bool = false
 var hit_segments: Dictionary = {}
@@ -80,6 +82,7 @@ func begin_behavior(definition: Definition) -> void:
 	execution_move_direction = Vector3.ZERO
 	execution_aim_direction = Vector3.ZERO
 	execution_aim_target = &""
+	motion_target = &""
 	frame = 0
 	effects.clear()
 	attack_segments.clear()

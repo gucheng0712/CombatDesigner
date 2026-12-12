@@ -373,6 +373,7 @@ func _sample_inputs(inputs: Array) -> void:
 func _choose_rule(actor: Actor, available: int, batch: Batch = null) -> Dictionary:
 	var best: Transition = null
 	var matched: Dictionary = {}
+	var motion_target: StringName
 	var rows: Array[Resource] = actor.node.rules if actor.node != null else actor.behavior.transitions
 	if actor.graph != null and not actor.graph.global_rules.is_empty():
 		rows = rows + actor.graph.global_rules
@@ -402,9 +403,10 @@ func _choose_rule(actor: Actor, available: int, batch: Batch = null) -> Dictiona
 			if trace_capacity > 0:
 				_trace_unchecked(actor, rule, "window_closed")
 			continue
-		var input := _find_eligible_input(actor, rule, batch, chord_waits.get(rule.intent,0))
-		if input.is_empty():
+		var choice := _find_eligible_input(actor, rule, batch, chord_waits.get(rule.intent,0))
+		if choice.is_empty():
 			continue
+		var input: Dictionary = choice.input
 		var cooling := actor.cooldowns.has(rule.rule_id)
 		var funded := not cooling and values.can_pay(actor.id, available, rule.cost)
 		if trace_capacity > 0:
@@ -423,9 +425,10 @@ func _choose_rule(actor: Actor, available: int, batch: Batch = null) -> Dictiona
 				_rejection(actor, best, matched, "lower_priority")
 			best = rule
 			matched = input
+			motion_target = choice.get("motion_target", &"")
 		elif record_steps or trace_capacity > 0:
 			_rejection(actor, rule, input, "lower_priority")
-	return {} if best == null else {"rule": best, "input": matched}
+	return {} if best == null else {"rule": best, "input": matched, "motion_target": motion_target}
 
 
 func _rejection(actor: Actor, rule: Transition, input: Dictionary, reason: String) -> void:
@@ -437,7 +440,7 @@ func _rejection(actor: Actor, rule: Transition, input: Dictionary, reason: Strin
 		_detail(actor, "candidate", reason, rule, input, extra)
 
 
-func _condition_failure(actor: Actor, rule: Transition, input: Dictionary, batch: Batch, chord_wait: int) -> String:
+func _condition_failure(actor: Actor, rule: Transition, input: Dictionary, batch: Batch, chord_wait: int, choice: Dictionary) -> String:
 	if trace_capacity > 0 and rule.footing != 0:
 		_detail(actor,"condition","footing",rule,input,{"grounded":actor.grounded,"required":rule.footing})
 	if (rule.footing == 1 and not actor.grounded) or (rule.footing == 2 and actor.grounded):
@@ -482,6 +485,8 @@ func _condition_failure(actor: Actor, rule: Transition, input: Dictionary, batch
 			_detail(actor, "condition", String(descriptor.type_id), rule, input, {"result":result.duplicate(true)})
 		if not result.get("passed", false):
 			return "extension_condition"
+		if result.has("motion_target"):
+			choice.motion_target = StringName(result.motion_target)
 	return ""
 
 
@@ -493,9 +498,10 @@ func _find_eligible_input(actor: Actor, rule: Transition, batch: Batch, chord_wa
 		found = true
 		if trace_capacity > 0:
 			_detail(actor, "window", "open", rule, input)
-		var unmet := _condition_failure(actor, rule, input, batch, chord_wait)
+		var choice := {"input":input}
+		var unmet := _condition_failure(actor, rule, input, batch, chord_wait, choice)
 		if unmet.is_empty():
-			return input
+			return choice
 		if record_steps or trace_capacity > 0:
 			_rejection(actor, rule, input, unmet)
 	if not found and trace_capacity > 0:
@@ -558,6 +564,8 @@ func _end_request(actor: Actor, batch: Batch) -> Dictionary:
 		forced = {"reason": "forced_hit", "target": contact.get("reaction", actor.reaction)}
 		if batch.has_replacement_velocity(contact):
 			forced["impact"] = contact.impact_velocity
+			if Vector3(contact.impact_velocity).y > 0.0 and _actors[contact.source].normal_hit_targets.get(contact.segment, {}).has(actor.id):
+				forced["apex_steps"] = _actors[contact.source].behavior.target_float_frames
 		elif not contact.has("impact_velocity"):
 			forced["keep_velocity"] = true
 	if actor.frozen_this_step:
@@ -650,6 +658,8 @@ func _finish_actor(actor: Actor, request: Dictionary) -> void:
 	# an impulse from an earlier hit whose first movement step is still frozen.
 	if reason == "forced_hit" and request.has("impact") and impact_step.is_valid():
 		impact_step.call(actor.id, request.impact)
+	if reason in ["forced_hit", "death", "landing"]:
+		actor.apex_remaining = request.get("apex_steps", 0)
 	actor.defeated = reason == "death"
 	if trace_capacity > 0:
 		_detail(actor, "commit", reason, null, {}, {"target":request.target, "track":request.get("source_track",&"")})
@@ -688,7 +698,14 @@ func _commit_rule(actor: Actor, candidate: Dictionary, reason: String) -> void:
 	# its source execution. Other intents and subsequently collected presses stay.
 	if rule.consume_same_batch:
 		_clear_same_batch(actor, input)
+	# Only the winning transition can acquire a target. Continuing assisted
+	# actions keep that exact actor, never the current mouse position.
+	var follow: StringName = candidate.get("motion_target", &"")
+	if follow.is_empty():
+		follow = actor.motion_target
 	_switch(actor, rule.target, rule.rule_id, reason)
+	if actor.behavior.assist_frames > 0:
+		actor.motion_target = follow
 	if actor.node != null and input.pressed:
 		actor.entry_press = int(input.id)
 	if actor.behavior.motion_uses_input:
@@ -833,6 +850,8 @@ func _target_context(actor: Actor, batch: Batch) -> Dictionary:
 		var damage := 0 if batch == null else int(batch.damage.get(id, 0))
 		target_states[id] = {"grounded":other.grounded, "defeated":other.defeated or values.health(id) <= damage}
 	context["target_states"] = target_states
+	context["motion_target"] = actor.motion_target
+	context["aim_target"] = actor.execution_aim_target
 	context["normal_hit_targets"] = actor.normal_hit_targets.duplicate(true)
 	return context
 

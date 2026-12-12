@@ -38,6 +38,16 @@ const Motion = preload("motion_asset.gd")
 @export var motion_uses_input: bool = false
 @export var exit_speed: float = 0.0
 @export var gravity_scale: float = 1.0
+@export_group("空中控制")
+## Hold height for this interval only. Release with zero vertical momentum.
+@export var air_hold_start: int = 0
+@export var air_hold_frames: int = 0
+## Extra time at the apex of a confirmed upward reaction. Never applies on a block.
+@export var target_float_frames: int = 0
+## An eligible transition supplies a target. The movement solver bounds each correction.
+@export var assist_frames: int = 0
+@export var assist_speed: float = 3.0
+@export var chase_lift: float = 0.0
 @export_group("进入速度")
 @export var override_horizontal_speed: bool = false
 ## Local right and forward in metres per second.
@@ -52,9 +62,15 @@ const Motion = preload("motion_asset.gd")
 
 
 func revision_default_fields() -> Dictionary:
-	return {"override_horizontal_speed":false, "entry_horizontal_velocity":Vector2.ZERO,
+	return {"air_hold_start":0, "air_hold_frames":0, "target_float_frames":0,
+		"assist_frames":0, "assist_speed":3.0, "chase_lift":0.0,
+		"override_horizontal_speed":false, "entry_horizontal_velocity":Vector2.ZERO,
 		"override_vertical_speed":false, "entry_vertical_speed":0.0, "motion_source":0,
 		"root_animation":null, "root_track":NodePath(), "extracted_motion":null}
+
+
+func holds_height(frame: int) -> bool:
+	return frame >= air_hold_start and frame < air_hold_start + air_hold_frames
 
 
 func motion_fraction_at(boundary: int) -> float:

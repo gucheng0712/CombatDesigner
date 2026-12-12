@@ -65,6 +65,14 @@ static func diagnostics(value: Resource, legacy_rules: bool = true) -> Array[Dic
 		issues.append(_issue("motion_distance", "位移距离必须为有限值"))
 	if not definition.entry_horizontal_velocity.is_finite() or not is_finite(definition.entry_vertical_speed):
 		issues.append(_issue("entry_horizontal_velocity / entry_vertical_speed", "进入速度必须为有限值"))
+	if not is_finite(definition.gravity_scale) or definition.gravity_scale < 0.0:
+		issues.append(_issue("gravity_scale", "重力倍率必须是非负有限值"))
+	if definition.air_hold_start < 0 or definition.air_hold_frames < 0 or definition.air_hold_start + definition.air_hold_frames > definition.frame_count:
+		issues.append(_issue("air_hold_frames", "滞空区间必须落在行为帧内"))
+	if definition.target_float_frames < 0 or definition.assist_frames < 0 or definition.assist_frames > definition.frame_count:
+		issues.append(_issue("assist_frames", "浮空步数不能为负，贴近帧数不能超过行为长度"))
+	if not is_finite(definition.assist_speed) or definition.assist_speed < 0.0 or not is_finite(definition.chase_lift) or definition.chase_lift < 0.0:
+		issues.append(_issue("assist_speed / chase_lift", "贴近速度与追击升力必须是非负有限值"))
 	if definition.motion_source == 1:
 		for message in definition.Motion.errors(definition):
 			issues.append(_issue("root_track", message))

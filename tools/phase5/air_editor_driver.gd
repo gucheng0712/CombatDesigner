@@ -40,6 +40,31 @@ func _check_inheritance(timeline: Variant, previous: int) -> Dictionary:
 	return {"initial_vector": vector_visible, "inherited": inherited, "hidden": hidden, "undo": restored,
 			"passed": vector_visible and hidden and inherited and restored}
 
+func _check_air_fields(timeline: Variant) -> Dictionary:
+	var fields: Variant = timeline.fields
+	var tab: int = fields.tabs.current_tab
+	fields.reveal_section("animation_motion", 2)
+	await get_tree().create_timer(0.2).timeout
+	var history: UndoRedo = timeline.history.get_history_undo_redo(timeline.history.get_object_history_id(timeline.doc))
+	var report := {"passed":true, "checks":{}}
+	for key: String in ["gravity_scale", "air_hold_start", "air_hold_frames", "target_float_frames",
+			"assist_frames", "assist_speed", "chase_lift"]:
+		var spin := fields.find_child("Field_" + key, true, false) as SpinBox
+		var before := float(timeline.doc.draft.get(key))
+		var changed := false
+		if spin != null and is_equal_approx(spin.value, before):
+			spin.value = before + 1
+			await get_tree().create_timer(0.1).timeout
+			changed = is_equal_approx(float(timeline.doc.draft.get(key)), before + 1)
+			if changed: history.undo()
+			await get_tree().create_timer(0.1).timeout
+		var ok := changed and is_equal_approx(float(timeline.doc.draft.get(key)), before)
+		report.checks[key] = ok
+		report.passed = report.passed and ok
+	fields.tabs.current_tab = tab
+	await get_tree().process_frame
+	return report
+
 func _run() -> void:
 	var output := OS.get_environment("CD_AIR_EDITOR_OUT")
 	await get_tree().create_timer(2.0).timeout
@@ -66,7 +91,9 @@ func _run() -> void:
 	await get_tree().create_timer(0.5).timeout
 	var i: int = timeline.selection
 	var inheritance := {}
+	var assists := {}
 	if not cold:
+		assists = await _check_air_fields(timeline)
 		inheritance = await _check_inheritance(timeline, i)
 	var window := timeline.doc.draft.tracks[i] as CDBehaviorTrack
 	var expected := 22 if cold else 36
@@ -87,8 +114,9 @@ func _run() -> void:
 			report.restored_bytes = FileAccess.get_sha256(ACTION) == before
 			DirAccess.copy_absolute(ProjectSettings.globalize_path(ACTION), output.path_join("restored.tres"))
 			report.ending = ending
+			report.air_assists = assists
 			report.inheritance = inheritance
-			report.passed = report.edited == 22 and report.restored_bytes and ending.passed and inheritance.passed
+			report.passed = report.edited == 22 and report.restored_bytes and ending.passed and inheritance.passed and assists.passed
 	await get_tree().create_timer(0.5).timeout
 	if DisplayServer.get_name() != "headless":
 		get_viewport().get_texture().get_image().save_png(output.path_join("cold.png" if cold else "timeline.png"))

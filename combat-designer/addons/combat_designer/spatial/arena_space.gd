@@ -143,9 +143,10 @@ func advance(step: int, actors: Dictionary) -> Dictionary:
 	for id: StringName in ids:
 		if not actors[id].defeated:
 			aim_positions[id] = bodies[id].global_position
+	var corrections := _air_assists(ids, actors, aim_positions)
 	var movement: Dictionary = {}
 	for id: StringName in ids:
-		movement[id] = _move(id, actors[id], aim_positions)
+		movement[id] = _move(id, actors[id], aim_positions, corrections.get(id, Vector3.ZERO))
 		_poses.update(id, actors[id])
 	stats.movement_us = Time.get_ticks_usec() - start
 	start = Time.get_ticks_usec()
@@ -182,7 +183,49 @@ func advance(step: int, actors: Dictionary) -> Dictionary:
 	return {"movement":movement,"contacts":contacts,"implicit_zero_impact":true}
 
 
-func _move(id: StringName, actor: Actor, aim_positions: Dictionary[StringName, Vector3]) -> Dictionary:
+## Resolve against the same pre-move snapshot for all actors. No warping through
+## a wall, and no reacquisition after a target dies, lands or leaves reach.
+func _air_assists(ids: Array, actors: Dictionary, positions: Dictionary[StringName, Vector3]) -> Dictionary:
+	var deltas := {}
+	var boosts := {}
+	for id: StringName in ids:
+		var actor: Actor = actors[id]
+		var target := actor.motion_target
+		if target.is_empty() or actor.defeated: continue
+		if id == target or not positions.has(target) or _motion[target].grounded:
+			actor.motion_target = &""
+			continue
+		var gap := positions[target] - positions[id]
+		var flat := Vector3(gap.x, 0, gap.z)
+		if flat.length() > 2.4 or absf(gap.y) > 3.6:
+			actor.motion_target = &""
+			continue
+		var def := actor.behavior
+		if actor.frozen_this_step or actor.frame >= def.assist_frames: continue
+		var ray := PhysicsRayQueryParameters3D.create(positions[id] + Vector3.UP * 0.8,
+				positions[target] + Vector3.UP * 0.8, bodies[id].collision_mask,
+				[bodies[id].get_rid(), bodies[target].get_rid()])
+		if not bodies[id].get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
+			actor.motion_target = &""
+			continue
+		var limit := def.assist_speed * DT
+		var delta := flat.normalized() * minf(limit, maxf(0.0, flat.length() - 1.06))
+		# Correct small height errors during the wind-up, never replace a jump
+		# impulse or drag a grounded actor into the air.
+		if def.chase_lift <= 0.0 and not _motion[id].grounded and not def.holds_height(actor.frame):
+			delta.y = clampf(signf(gap.y) * maxf(absf(gap.y) - 0.34, 0.0), -limit, limit)
+		deltas[id] = delta.limit_length(limit)
+		# The target can outlast the attacker's hitstop. Only mark a lift as
+		# spent once both actors can actually move, within this assist window.
+		if def.chase_lift > 0.0 and _motion[id].get("lift_execution", -1) != actor.execution and not actors[target].frozen_this_step:
+			_motion[id].lift_execution = actor.execution
+			boosts[target] = maxf(boosts.get(target, 0.0), def.chase_lift)
+	for target: StringName in boosts:
+		bodies[target].velocity.y += boosts[target]
+	return deltas
+
+
+func _move(id: StringName, actor: Actor, aim_positions: Dictionary[StringName, Vector3], correction: Vector3) -> Dictionary:
 	var body := bodies[id]
 	var state: Dictionary = _motion[id]
 	var ctrl: Dictionary = _controls[id]
@@ -191,7 +234,18 @@ func _move(id: StringName, actor: Actor, aim_positions: Dictionary[StringName, V
 	var path := {"points":[origin], "times":[0.0], "yaw0":yaw, "yaw1":yaw,
 			"expected":origin, "actual":origin}
 	var landed := false
-	if not actor.frozen_this_step and not actor.defeated:
+	if actor.defeated and not actor.frozen_this_step:
+		# Death ends authored movement and lift, not collision or falling.
+		# Keep resolving the body even after a non-looping death pose finishes.
+		if not state.grounded:
+			body.velocity = Vector3.DOWN * (maxf(0.0, -body.velocity.y) + GRAVITY * DT)
+			var fall := body.velocity * DT
+			path.expected = origin + fall
+			landed = _slide(body, fall, path)
+			state.grounded = landed
+		if state.grounded:
+			body.velocity = Vector3.ZERO
+	elif not actor.frozen_this_step:
 		var definition := actor.behavior
 		var entering: bool = state.execution != actor.execution
 		var old: Definition = state.prior
@@ -201,7 +255,7 @@ func _move(id: StringName, actor: Actor, aim_positions: Dictionary[StringName, V
 		if entering:
 			if not actor.execution_aim_direction.is_zero_approx():
 				wanted = actor.execution_aim_direction
-			var aim_target := actor.execution_aim_target
+			var aim_target := actor.execution_aim_target if actor.motion_target.is_empty() else actor.motion_target
 			if aim_target != id and aim_positions.has(aim_target):
 				var toward := aim_positions[aim_target] - aim_positions[id]
 				toward.y = 0
@@ -243,8 +297,17 @@ func _move(id: StringName, actor: Actor, aim_positions: Dictionary[StringName, V
 				state.exit_inertia = true
 			if definition.override_vertical_speed:
 				body.velocity.y = definition.entry_vertical_speed
-		body.velocity.y -= GRAVITY * definition.gravity_scale * DT
-		var request := body.velocity * DT
+		var gravity_delta := GRAVITY * definition.gravity_scale * DT
+		if not state.grounded and definition.holds_height(actor.frame) and not external_impulse:
+			body.velocity.y = 0.0
+		elif actor.apex_remaining > 0 and not state.grounded and body.velocity.y <= gravity_delta:
+			body.velocity.y = 0.0
+			actor.apex_remaining -= 1
+		else:
+			body.velocity.y -= gravity_delta
+		var request := body.velocity * DT + correction
+		if not correction.is_zero_approx():
+			path["assist"] = correction
 		var wrap := not entering and definition.loop and actor.frame == 0
 		if definition.motion_source == 1:
 			var root_delta := definition.Motion.root_delta(definition, actor.frame, wrap)
@@ -260,6 +323,7 @@ func _move(id: StringName, actor: Actor, aim_positions: Dictionary[StringName, V
 		var on_floor := _slide(body, request, path)
 		landed = not bool(state.grounded) and on_floor
 		state.grounded = on_floor
+		if on_floor: actor.apex_remaining = 0
 		state.prior = definition
 		state.execution = actor.execution
 	if state.discontinuity and trace_enabled:
