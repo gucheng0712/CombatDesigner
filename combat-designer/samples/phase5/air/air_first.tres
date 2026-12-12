@@ -12,7 +12,7 @@ radius = 0.62
 damage = 9
 attacker_freeze = 3
 target_freeze = 4
-knockback = Vector3(0, 5, 0)
+knockback = Vector3(0, 6.4, 0)
 
 [sub_resource type="Resource" id="second_window"]
 script = ExtResource("track")
@@ -48,6 +48,6 @@ script = ExtResource("def")
 behavior_id = &"air_first"
 pose_profile = &"air_attack"
 frame_count = 39
-gravity_scale = 0.83
+gravity_scale = 0.78
 animation_clip = &"1H_Melee_Attack_Slice_Horizontal"
 tracks = Array[Resource]([SubResource("second_window"), SubResource("cancel_window"), SubResource("first_swing"), SubResource("first_cut")])
