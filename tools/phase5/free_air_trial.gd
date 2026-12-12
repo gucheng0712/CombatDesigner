@@ -11,7 +11,7 @@ const SECOND_ROUND := 170
 const ROUTES := ["normal", "delayed", "step_slam", "first_step", "drop", "cancel",
 		"whiff", "lost_lock", "guard", "grounded", "far", "height", "limit",
 		"early_edge", "delay_edge", "step_third", "step_delay", "direct_slam", "deep_chain", "deep_delay"]
-const NEGATIVE := ["whiff", "lost_lock", "guard", "grounded", "far", "height"]
+const NEGATIVE := ["whiff", "guard", "grounded", "far", "height"]
 const LONG := ["deep_chain", "deep_delay"]
 
 var arena: Lab
@@ -318,6 +318,10 @@ func _finish() -> void:
 			_tap(KEY_R)
 			arena._physics_process(DT)
 			checks["manual_reset"] = arena.world.world_step == 0 and arena.step_gate.remaining(&"player") == 2 and not arena.devices.locked
+		"lost_lock":
+			goals.append(&"enemy_step")
+			expected_jumps.append(54)
+			checks["soft_step"] = not rows[53].locked and rows[53].node == &"enemy_step"
 		"whiff":
 			hit_ids.pop_back()
 			expected_steps.pop_back()
@@ -340,7 +344,7 @@ func _finish() -> void:
 		var impact: Dictionary = rows[expected_steps.back()-1]
 		checks["slam_moves_down"] = impact.node == &"air_slam" and impact.velocity_y < 0.0 and impact.target_velocity_y < 0.0
 		checks["slam_landing_recovery"] = land > impact.step and rows[land-1].node == &"air_land"
-	var rejection: String = {"whiff":"required_hit", "lost_lock":"no_lock", "far":"out_of_range",
+	var rejection: String = {"whiff":"required_hit", "far":"out_of_range",
 			"height":"height_gap", "grounded":"target_grounded", "limit":"step_limit"}.get(route, "")
 	if not rejection.is_empty():
 		checks["rejection_cause"] = [102 if route == "limit" else 54, rejection] in decisions
@@ -359,7 +363,7 @@ func _finish() -> void:
 		gates[str(row.step)] = {"locked":row.locked, "airborne":row.airborne, "target_airborne":row.target_airborne,
 				"horizontal":horizontal, "vertical":vertical, "stamina_spent":charged, "node":row.node,
 				"previous_hint":prior.feedback, "steps_left":row.steps_left}
-		var valid: bool = row.locked and row.airborne and row.target_airborne and horizontal <= 1.75 and vertical <= 1.25
+		var valid: bool = (row.locked or route == "lost_lock") and row.airborne and row.target_airborne and horizontal <= 1.75 and vertical <= 1.25
 		if row.step in expected_jumps:
 			checks["permitted_step_%d" % row.step] = valid and charged == 16 and row.node == &"enemy_step"
 		else:
@@ -367,7 +371,6 @@ func _finish() -> void:
 			match route:
 				"whiff", "limit": checks["other_gates_open"] = valid
 				"grounded": checks["target_on_ground"] = not row.target_airborne
-				"lost_lock": checks["lock_lost"] = not row.locked
 				"far": checks["target_too_far"] = row.target_airborne and horizontal > 1.75 and vertical < 1.25
 				"height": checks["target_too_high"] = row.target_airborne and horizontal < 1.75 and vertical > 1.25
 	checks["step_requests_recorded"] = gates.size() == (1 if route in NEGATIVE else (4 if route == "limit" else expected_jumps.size()))

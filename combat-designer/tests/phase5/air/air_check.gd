@@ -1,7 +1,7 @@
 extends Node
 ## Each route uses the playable courtyard, its real collision bodies and its keyboard/mouse adapter.
 const Lab = preload("res://samples/phase5/air/air_lab.gd")
-const ROUTES := ["normal", "third_camera", "miss", "guard", "lost_lock", "landed_target", "dead_target",
+const ROUTES := ["normal", "soft_away", "third_camera", "miss", "guard", "lost_lock", "landed_target", "dead_target",
 		"late", "air_whiff", "height", "cancel", "recovery", "continue", "special_land", "continue_second"]
 const LANDING := ["recovery", "continue", "special_land"]
 const FIRST_LANDING_STEP := 49
@@ -75,7 +75,10 @@ func _key(code: Key) -> void:
 func _attack() -> void:
 	var button := InputEventMouseButton.new()
 	button.button_index = MOUSE_BUTTON_LEFT
-	button.position = arena.camera.unproject_position(arena.space.bodies[&"rival"].position + Vector3.UP)
+	if route == "soft_away" and tick > 4:
+		button.position = Vector2(10, 10)
+	else:
+		button.position = arena.camera.unproject_position(arena.space.bodies[&"rival"].position + Vector3.UP)
 	for down: bool in [true, false]:
 		button.pressed = down
 		arena._input(button)
@@ -83,11 +86,15 @@ func _attack() -> void:
 func _physics_process(_delta: float) -> void:
 	if arena == null: return
 	tick += 1
-	if tick == 2:
+	if tick == 2 and route != "soft_away":
 		_key(KEY_Q)
 		if route == "third_camera": _key(KEY_C)
 	if tick == 4: _attack()
 	if tick == 24:
+		if route == "soft_away":
+			var motion := InputEventMouseMotion.new()
+			motion.position = Vector2(10, 10)
+			arena._input(motion)
 		if route == "lost_lock": _key(KEY_Q)
 		if route == "landed_target": arena.space.teleport(&"rival", arena.RIVAL_START, Vector3.LEFT)
 	if tick == (58 if route == "late" else 26): _key(KEY_E)
@@ -101,7 +108,7 @@ func _physics_process(_delta: float) -> void:
 			body.position.y = 0.04
 			body.force_update_transform()
 			arena.space.set_velocity(&"player", Vector3.DOWN * 4)
-	elif route in ["normal", "third_camera", "air_whiff", "cancel", "continue_second"]:
+	elif route in ["normal", "soft_away", "third_camera", "air_whiff", "cancel", "continue_second"]:
 		if tick == 38: _attack()
 		if tick == 44 and route == "air_whiff":
 			arena.space.teleport(&"rival", arena.RIVAL_START + Vector3.RIGHT * 4, Vector3.LEFT)
@@ -113,7 +120,7 @@ func _physics_process(_delta: float) -> void:
 	var hint := arena.hud.feedback.text
 	if tick == 25: hint_before_chase = hint
 	if hint.contains("E 追击") and (route in ["guard", "miss", "height", "dead_target"] or
-			(route in ["lost_lock", "landed_target"] and tick >= 24) or (route == "late" and tick >= 58)):
+			(route == "landed_target" and tick >= 24) or (route == "late" and tick >= 58)):
 		false_prompts.append(tick)
 	var states: Dictionary = arena.world.snapshot().actors
 	rows.append({"step":tick, "actors":states, "events":arena.world._events.duplicate(true),
@@ -166,7 +173,11 @@ func _finish() -> void:
 				break
 		_expect(landing_step > 0, "空中二刀触地后保留剩余帧")
 		_expect_control_restored(SECOND_RESTART_STEP)
-	elif route in ["normal", "third_camera", "air_whiff", "cancel"]:
+	elif route == "lost_lock":
+		_expect(not arena.devices.locked and commits == [&"launch", &"chase"], "解除手动锁定后追击挑空目标，不恢复手动锁定")
+		_expect(airborne and hits == [&"lift"] and rows.back().actors.player.stamina == 96, "软锁定追击离地且不额外造成伤害")
+	elif route in ["normal", "soft_away", "third_camera", "air_whiff", "cancel"]:
+		if route == "soft_away": _expect(not arena.devices.locked, "追击后不改变手动锁定状态")
 		var last := &"cancel" if route == "cancel" else &"second"
 		var denied := changed_window and last == &"second"
 		var expected_commits: Array = [&"launch", &"chase", &"first"] if denied else [&"launch", &"chase", &"first", last]
@@ -187,10 +198,10 @@ func _finish() -> void:
 		elif item.rule == &"chase" and item.phase == "candidate":
 			reasons[item.reason] = true
 	var required_reason := String({"miss":"required_hit", "height":"required_hit", "guard":"required_hit",
-			"lost_lock":"no_lock", "landed_target":"target_grounded", "dead_target":"target_invalid"}.get(route, ""))
+			"landed_target":"target_grounded", "dead_target":"target_invalid"}.get(route, ""))
 	if not required_reason.is_empty(): _expect(reasons.has(required_reason), required_reason)
 	var expected_hint: String = {"guard":"挑空被格挡，无法追击", "miss":"挑空未命中", "height":"挑空未命中",
-			"dead_target":"目标已失效", "lost_lock":"Q 重新锁定目标", "landed_target":"目标已落地"}.get(route, "E 追击")
+			"dead_target":"目标已失效", "lost_lock":"E 追击 · 软锁定", "soft_away":"E 追击 · 软锁定", "landed_target":"目标已落地"}.get(route, "E 追击")
 	_expect(hint_before_chase == expected_hint, "第 25 步提示，实际为 " + hint_before_chase)
 	_expect(false_prompts.is_empty(), "无效追击提示 " + str(false_prompts))
 	outcomes[route] = {"commits":commits, "hits":hits, "both_airborne":airborne, "reasons":reasons,

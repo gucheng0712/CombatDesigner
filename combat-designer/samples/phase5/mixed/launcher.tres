@@ -39,6 +39,7 @@ regions = Array[Resource]([SubResource("Resource_2mdam")])
 [resource]
 script = ExtResource("2_jbxhg")
 behavior_id = &"launcher"
+target_float_frames = 14
 pose_profile = &"light_attack"
 animation_clip = &"1H_Melee_Attack_Slice_Diagonal"
 frame_count = 45

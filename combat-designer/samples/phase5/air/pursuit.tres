@@ -12,13 +12,18 @@ script = ExtResource("track")
 track_id = &"first_window"
 kind = &"window"
 start_frame = 5
-end_frame = 27
+end_frame = 36
 
 [resource]
 script = ExtResource("def")
 behavior_id = &"pursuit"
+assist_frames = 12
+assist_speed = 2.0
+chase_lift = 1.0
+air_hold_start = 29
+air_hold_frames = 7
 pose_profile = &"jump"
-frame_count = 28
+frame_count = 37
 launch_speed = 10.8
 motion_curve = SubResource("advance")
 motion_distance = 0.24

@@ -65,7 +65,6 @@ func _chase_hint(frame: int) -> String:
 			if not context.normal_hit_targets.has(segment):
 				return "挑空未命中" if context.finished_segments.has(segment) else ""
 			match result.reason:
-				"no_lock": return "Q 重新锁定目标"
 				"target_invalid": return "目标已失效"
 				"different_target": return "锁定目标未被挑空"
 				"target_grounded": return "目标已落地"
@@ -73,7 +72,7 @@ func _chase_hint(frame: int) -> String:
 			if not rule.required_hit.is_empty() and not context.normal_hit_targets.has(rule.required_hit): return ""
 			if context.cooldowns.has(rule.rule_id): return "追击冷却中"
 			if not world.values.can_pay(&"player", world.values.stamina(&"player"), rule.cost): return "精力不足"
-			return "E 追击"
+			return "E 追击" if result.manual_lock else "E 追击 · 软锁定"
 	return ""
 
 func _draw_hud(states: Dictionary) -> void:
@@ -83,7 +82,7 @@ func _draw_hud(states: Dictionary) -> void:
 	hud.arena_label.text = ("混合空战    F5 标准配置" if fighter_config.pose_rig != null else "空战试验场    F5 混合配置") + "    /    " + MODES[preset]
 	hud.play.state.text = AIR_NAMES.get(node, hud.play.state.text)
 	if hud.page_open:
-		hud.controls.text = "Q 锁定    左键 挑空    E 追击起跳    左键 空一    左键 空二"
+		hud.controls.text = "左键 挑空 → E 追击命中目标 → 左键 空一 → 左键 空二    Q 手动锁定"
 		hud.assists.text = "WASD 移动    Shift 闪避    R 复位    Tab 陪练    C 机位    F3 判定    F4 演武庭    F5 混合配置    F6 暂停    F7 单步    F9 位移对照"
 	if node == &"launcher":
 		var hint := _chase_hint(state.frame)

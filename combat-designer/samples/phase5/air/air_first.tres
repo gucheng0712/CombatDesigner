@@ -46,6 +46,11 @@ regions = Array[Resource]([SubResource("edge")])
 [resource]
 script = ExtResource("def")
 behavior_id = &"air_first"
+air_hold_start = 11
+air_hold_frames = 16
+assist_frames = 11
+assist_speed = 4.2
+target_float_frames = 14
 pose_profile = &"air_attack"
 frame_count = 39
 gravity_scale = 0.78
