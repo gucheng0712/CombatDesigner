@@ -133,7 +133,7 @@ def changed_window():
     return {"passed":original.keys()==variant.keys() and all(r["passed"] for r in results.values()),"routes":results}
 
 
-def packed_files(archive):
+def packed_files(archive, *, required=(), exclude=()):
     with zipfile.ZipFile(archive) as z:
         data = io.BytesIO(z.read("CombatDesigner.pck"))
     magic,version = struct.unpack("<4sI",data.read(8))
@@ -147,9 +147,13 @@ def packed_files(archive):
         size, = struct.unpack("<I",data.read(4))
         entries.append(data.read(size).rstrip(b"\0").decode())
         data.seek(36,1)
-    forbidden = [s for s in entries if any(key in s for key in ("addons/combat_designer/editor/","samples/phase3/","tests/phase3/"))]
+    forbidden = [s for s in entries if any(key in s for key in ("addons/combat_designer/editor/","samples/phase3/","tests/phase3/", *exclude))]
     starts = [s for s in entries if s.endswith("samples/phase2/arena.tscn.remap")]
-    return {"passed":not forbidden and bool(starts),"entries":count,"editor_or_lab_files":forbidden,"arena":starts,"archive_sha256":digest(archive)}
+    result = {"passed":not forbidden and bool(starts),"entries":count,"editor_or_lab_files":forbidden,"arena":starts,"archive_sha256":digest(archive)}
+    if required:
+        result["required_resources"] = {key:any(s.endswith(key) or s.endswith(key+".remap") for s in entries) for key in required}
+        result["passed"] = result["passed"] and all(result["required_resources"].values())
+    return result
 
 
 def compare():

@@ -1,0 +1,943 @@
+{
+	"cases": {
+		"combat": 204,
+		"decision_bearing": 26,
+		"interrupt": 70,
+		"press_bearing": 26
+	},
+	"checks": {
+		"actual_block": true,
+		"actual_cost": true,
+		"actual_hits": true,
+		"combat_ends_idle": true,
+		"current_bearing_rejected": true,
+		"deadzone_half_full_center": true,
+		"entered_air_attack": true,
+		"entered_dodge": true,
+		"entered_fall": true,
+		"entered_guard": true,
+		"entered_jump": true,
+		"entered_land": true,
+		"entered_light_follow": true,
+		"expired_not_revived": true,
+		"frozen_press_release_order": true,
+		"interrupt_invalidated_old": true,
+		"keyboard_auto_repeat_filtered": true,
+		"one_batch_one_follow": true,
+		"post_interrupt_new_edge": true,
+		"pressed_before_swap_wins": true,
+		"return_keeps_press_snapshot": true,
+		"right_stick_center_retains_aim": true,
+		"ttl_1_step_11": true,
+		"ttl_1_step_12": true,
+		"ttl_1_step_13": true,
+		"ttl_1_step_14": true
+	},
+	"engine": {
+		"build": "custom_build",
+		"hash": "a98fd89c1d46bc47857fbf81b1c8a4a4ccd03e28",
+		"hex": 264192,
+		"major": 4,
+		"minor": 8,
+		"patch": 0,
+		"status": "rc",
+		"string": "4.8-rc (custom_build)",
+		"timestamp": 1796241534
+	},
+	"errors": [],
+	"executable": "C:/Users/Administrator/AppData/Local/Temp/CombatDesigner-P2-5u0xkwls/release/CombatDesigner.exe",
+	"gamepads": [],
+	"milestones": {
+		"combat": [
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "attack",
+					"input_id": 1,
+					"kind": "input_consume",
+					"rule": "start"
+				},
+				"step": 1
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "start",
+					"kind": "transition",
+					"reason": "free",
+					"target": "light_attack"
+				},
+				"step": 1
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 9,
+					"id": "attack",
+					"input_id": 2,
+					"kind": "input_expire"
+				},
+				"step": 9
+			},
+			{
+				"event": {
+					"actor": "rival",
+					"behavior": "idle",
+					"block_cost": 0,
+					"damage": 8,
+					"execution": 1,
+					"frame": 0,
+					"id": "strike_a",
+					"kind": "hit",
+					"part": "torso",
+					"region": "strike_a_edge",
+					"source": "player",
+					"source_execution": 2,
+					"time": 1.0
+				},
+				"step": 11
+			},
+			{
+				"event": {
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "forced_hit",
+					"kind": "transition",
+					"reason": "forced_hit",
+					"target": "hurt"
+				},
+				"step": 11
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 12,
+					"id": "special",
+					"input_id": 4,
+					"kind": "input_expire"
+				},
+				"step": 15
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 12,
+					"id": "special",
+					"input_id": 3,
+					"kind": "input_expire"
+				},
+				"step": 15
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 15,
+					"id": "attack",
+					"input_id": 5,
+					"kind": "input_consume",
+					"rule": "follow"
+				},
+				"step": 19
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 15,
+					"id": "attack",
+					"input_id": 7,
+					"kind": "input_invalid",
+					"reason": "same_batch"
+				},
+				"step": 19
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 15,
+					"id": "follow",
+					"kind": "transition",
+					"reason": "active",
+					"target": "light_follow"
+				},
+				"step": 19
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 4,
+					"id": "attack",
+					"input_id": 8,
+					"kind": "input_expire"
+				},
+				"step": 23
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 4,
+					"id": "attack",
+					"input_id": 6,
+					"kind": "input_expire"
+				},
+				"step": 23
+			},
+			{
+				"event": {
+					"actor": "rival",
+					"behavior": "hurt",
+					"block_cost": 0,
+					"damage": 13,
+					"execution": 2,
+					"frame": 10,
+					"id": "follow_cut",
+					"kind": "hit",
+					"part": "torso",
+					"region": "follow_cut_edge",
+					"source": "player",
+					"source_execution": 3,
+					"time": 1.0
+				},
+				"step": 26
+			},
+			{
+				"event": {
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 10,
+					"id": "forced_hit",
+					"kind": "transition",
+					"reason": "forced_hit",
+					"target": "hurt"
+				},
+				"step": 26
+			},
+			{
+				"event": {
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 3,
+					"frame": 15,
+					"id": "natural_end",
+					"kind": "transition",
+					"reason": "natural_end",
+					"target": "idle"
+				},
+				"step": 46
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "light_follow",
+					"execution": 3,
+					"frame": 27,
+					"id": "natural_end",
+					"kind": "transition",
+					"reason": "natural_end",
+					"target": "idle"
+				},
+				"step": 50
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "idle",
+					"execution": 4,
+					"frame": 0,
+					"id": "guard",
+					"input_id": 9,
+					"kind": "input_consume",
+					"rule": "guard"
+				},
+				"step": 58
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "idle",
+					"execution": 4,
+					"frame": 0,
+					"id": "guard",
+					"kind": "transition",
+					"reason": "free",
+					"target": "guard"
+				},
+				"step": 58
+			},
+			{
+				"event": {
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 4,
+					"frame": 0,
+					"id": "attack",
+					"input_id": 10,
+					"kind": "input_consume",
+					"rule": "start"
+				},
+				"step": 60
+			},
+			{
+				"event": {
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 4,
+					"frame": 0,
+					"id": "start",
+					"kind": "transition",
+					"reason": "free",
+					"target": "light_attack"
+				},
+				"step": 60
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "guard",
+					"block_cost": 6,
+					"damage": 0,
+					"execution": 5,
+					"frame": 0,
+					"id": "strike_a",
+					"kind": "block",
+					"part": "torso",
+					"region": "strike_a_edge",
+					"source": "rival",
+					"source_execution": 5,
+					"time": 1.0
+				},
+				"step": 70
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "guard",
+					"block_cost": 6,
+					"damage": 0,
+					"execution": 5,
+					"frame": 0,
+					"id": "strike_b",
+					"kind": "block",
+					"part": "torso",
+					"region": "strike_b_edge",
+					"source": "rival",
+					"source_execution": 5,
+					"time": 1.0
+				},
+				"step": 93
+			},
+			{
+				"event": {
+					"actor": "rival",
+					"behavior": "light_attack",
+					"execution": 5,
+					"frame": 39,
+					"id": "natural_end",
+					"kind": "transition",
+					"reason": "natural_end",
+					"target": "idle"
+				},
+				"step": 105
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "guard",
+					"execution": 5,
+					"frame": 0,
+					"id": "guard",
+					"input_id": 11,
+					"kind": "input_consume",
+					"rule": "lower_guard"
+				},
+				"step": 110
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "guard",
+					"execution": 5,
+					"frame": 0,
+					"id": "lower_guard",
+					"kind": "transition",
+					"reason": "active",
+					"target": "idle"
+				},
+				"step": 110
+			},
+			{
+				"event": {
+					"actor": "player",
+					"amount": 8,
+					"behavior": "idle",
+					"execution": 6,
+					"frame": 0,
+					"id": "dodge",
+					"input_id": 12,
+					"kind": "cost"
+				},
+				"step": 116
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "idle",
+					"execution": 6,
+					"frame": 0,
+					"id": "dodge",
+					"input_id": 12,
+					"kind": "input_consume",
+					"rule": "dodge"
+				},
+				"step": 116
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "idle",
+					"execution": 6,
+					"frame": 0,
+					"id": "dodge",
+					"kind": "transition",
+					"reason": "free",
+					"target": "dodge"
+				},
+				"step": 116
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "dodge",
+					"execution": 7,
+					"frame": 9,
+					"id": "dodge",
+					"input_id": 13,
+					"kind": "input_expire"
+				},
+				"step": 124
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "dodge",
+					"execution": 7,
+					"frame": 15,
+					"id": "natural_end",
+					"kind": "transition",
+					"reason": "natural_end",
+					"target": "idle"
+				},
+				"step": 131
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "idle",
+					"execution": 8,
+					"frame": 0,
+					"id": "jump",
+					"input_id": 14,
+					"kind": "input_consume",
+					"rule": "jump"
+				},
+				"step": 139
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "idle",
+					"execution": 8,
+					"frame": 0,
+					"id": "jump",
+					"kind": "transition",
+					"reason": "free",
+					"target": "jump"
+				},
+				"step": 139
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "jump",
+					"execution": 9,
+					"frame": 4,
+					"id": "attack",
+					"input_id": 16,
+					"kind": "input_consume",
+					"rule": "air"
+				},
+				"step": 143
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "jump",
+					"execution": 9,
+					"frame": 4,
+					"id": "air",
+					"kind": "transition",
+					"reason": "active",
+					"target": "air_attack"
+				},
+				"step": 143
+			},
+			{
+				"event": {
+					"actor": "rival",
+					"behavior": "idle",
+					"block_cost": 0,
+					"damage": 11,
+					"execution": 6,
+					"frame": 0,
+					"id": "air_cut",
+					"kind": "hit",
+					"part": "torso",
+					"region": "air_cut_edge",
+					"source": "player",
+					"source_execution": 10,
+					"time": 1.0
+				},
+				"step": 147
+			},
+			{
+				"event": {
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 6,
+					"frame": 0,
+					"id": "forced_hit",
+					"kind": "transition",
+					"reason": "forced_hit",
+					"target": "hurt"
+				},
+				"step": 147
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "air_attack",
+					"execution": 10,
+					"frame": 4,
+					"id": "jump",
+					"input_id": 15,
+					"kind": "input_expire"
+				},
+				"step": 147
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "air_attack",
+					"execution": 10,
+					"frame": 8,
+					"id": "attack",
+					"input_id": 17,
+					"kind": "input_expire"
+				},
+				"step": 154
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "air_attack",
+					"execution": 10,
+					"frame": 17,
+					"id": "natural_end",
+					"kind": "transition",
+					"reason": "natural_end",
+					"target": "fall"
+				},
+				"step": 164
+			},
+			{
+				"event": {
+					"actor": "rival",
+					"behavior": "hurt",
+					"execution": 7,
+					"frame": 15,
+					"id": "natural_end",
+					"kind": "transition",
+					"reason": "natural_end",
+					"target": "idle"
+				},
+				"step": 167
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "fall",
+					"execution": 11,
+					"frame": 0,
+					"id": "landing",
+					"kind": "transition",
+					"reason": "landing",
+					"target": "land"
+				},
+				"step": 181
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "land",
+					"execution": 12,
+					"frame": 6,
+					"id": "natural_end",
+					"kind": "transition",
+					"reason": "natural_end",
+					"target": "idle"
+				},
+				"step": 188
+			}
+		],
+		"decision_bearing": [
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "direction_probe",
+					"execution": 1,
+					"frame": 15,
+					"id": "finisher",
+					"input_id": 1,
+					"kind": "request_rejected",
+					"reason": "direction"
+				},
+				"step": 16
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "direction_probe",
+					"execution": 1,
+					"frame": 16,
+					"id": "finisher",
+					"input_id": 1,
+					"kind": "request_rejected",
+					"reason": "direction"
+				},
+				"step": 17
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "direction_probe",
+					"execution": 1,
+					"frame": 17,
+					"id": "finisher",
+					"input_id": 1,
+					"kind": "request_rejected",
+					"reason": "direction"
+				},
+				"step": 18
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "direction_probe",
+					"execution": 1,
+					"frame": 18,
+					"id": "finisher",
+					"input_id": 1,
+					"kind": "request_rejected",
+					"reason": "direction"
+				},
+				"step": 19
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "direction_probe",
+					"execution": 1,
+					"frame": 19,
+					"id": "finisher",
+					"input_id": 1,
+					"kind": "request_rejected",
+					"reason": "direction"
+				},
+				"step": 20
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "direction_probe",
+					"execution": 1,
+					"frame": 20,
+					"id": "special",
+					"input_id": 2,
+					"kind": "input_expire"
+				},
+				"step": 20
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "direction_probe",
+					"execution": 1,
+					"frame": 20,
+					"id": "special",
+					"input_id": 1,
+					"kind": "input_expire"
+				},
+				"step": 20
+			}
+		],
+		"interrupt": [
+			{
+				"event": {
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "attack",
+					"input_id": 1,
+					"kind": "input_consume",
+					"rule": "start"
+				},
+				"step": 1
+			},
+			{
+				"event": {
+					"actor": "rival",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "start",
+					"kind": "transition",
+					"reason": "free",
+					"target": "light_attack"
+				},
+				"step": 1
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "idle",
+					"block_cost": 0,
+					"damage": 8,
+					"execution": 1,
+					"frame": 0,
+					"id": "strike_a",
+					"kind": "hit",
+					"part": "torso",
+					"region": "strike_a_edge",
+					"source": "rival",
+					"source_execution": 2,
+					"time": 1.0
+				},
+				"step": 11
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "special",
+					"input_id": 3,
+					"kind": "input_invalid",
+					"reason": "interrupted"
+				},
+				"step": 11
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "special",
+					"input_id": 2,
+					"kind": "input_invalid",
+					"reason": "interrupted"
+				},
+				"step": 11
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "idle",
+					"execution": 1,
+					"frame": 0,
+					"id": "forced_hit",
+					"kind": "transition",
+					"reason": "forced_hit",
+					"target": "hurt"
+				},
+				"step": 11
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 9,
+					"id": "dodge",
+					"input_id": 5,
+					"kind": "input_expire"
+				},
+				"step": 24
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 9,
+					"id": "dodge",
+					"input_id": 4,
+					"kind": "input_expire"
+				},
+				"step": 24
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "hurt",
+					"execution": 2,
+					"frame": 15,
+					"id": "natural_end",
+					"kind": "transition",
+					"reason": "natural_end",
+					"target": "idle"
+				},
+				"step": 31
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "idle",
+					"block_cost": 0,
+					"damage": 6,
+					"execution": 3,
+					"frame": 0,
+					"id": "strike_b",
+					"kind": "hit",
+					"part": "torso",
+					"region": "strike_b_edge",
+					"source": "rival",
+					"source_execution": 2,
+					"time": 1.0
+				},
+				"step": 34
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "idle",
+					"execution": 3,
+					"frame": 0,
+					"id": "forced_hit",
+					"kind": "transition",
+					"reason": "forced_hit",
+					"target": "hurt"
+				},
+				"step": 34
+			},
+			{
+				"event": {
+					"actor": "rival",
+					"behavior": "light_attack",
+					"execution": 2,
+					"frame": 39,
+					"id": "natural_end",
+					"kind": "transition",
+					"reason": "natural_end",
+					"target": "idle"
+				},
+				"step": 46
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "hurt",
+					"execution": 4,
+					"frame": 15,
+					"id": "natural_end",
+					"kind": "transition",
+					"reason": "natural_end",
+					"target": "idle"
+				},
+				"step": 54
+			}
+		],
+		"press_bearing": [
+			{
+				"event": {
+					"actor": "player",
+					"amount": 4,
+					"behavior": "direction_probe",
+					"execution": 1,
+					"frame": 15,
+					"id": "finisher",
+					"input_id": 1,
+					"kind": "cost"
+				},
+				"step": 16
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "direction_probe",
+					"execution": 1,
+					"frame": 15,
+					"id": "special",
+					"input_id": 1,
+					"kind": "input_consume",
+					"rule": "finisher"
+				},
+				"step": 16
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "direction_probe",
+					"execution": 1,
+					"frame": 15,
+					"id": "finisher",
+					"kind": "transition",
+					"reason": "active",
+					"target": "special"
+				},
+				"step": 16
+			},
+			{
+				"event": {
+					"actor": "player",
+					"behavior": "special",
+					"execution": 2,
+					"frame": 4,
+					"id": "special",
+					"input_id": 2,
+					"kind": "input_expire"
+				},
+				"step": 20
+			}
+		]
+	},
+	"pairs_compared": 326,
+	"pass": true,
+	"source": "constructed Godot InputEvents; per-device replay, not physical operation"
+}

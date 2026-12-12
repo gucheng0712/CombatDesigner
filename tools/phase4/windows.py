@@ -44,11 +44,11 @@ def suite(tool, *args, expected=0):
         raise RuntimeError(f"{tool} exited {result.returncode}, expected {expected}")
 
 
-def routes(exe, work, group):
+def routes(exe, work, group, *, output=None, package=None):
     directory = work / "routes"
     run_game(exe, work, "routes", ["--headless", "--quit-after", "900"],
              ["--phase2-check=graph-routes", "--evidence-dir=" + directory.as_posix()])
-    out = E/group/"routes"
+    out = output if output is not None else E/group/"routes"
     ledgers, cases = {}, {}
     for path in sorted(directory.glob("*.json")):
         data = load(path)
@@ -94,7 +94,7 @@ def routes(exe, work, group):
         ledgers[name]["maximum_position_difference_m"] = maximum
         assert maximum <= .001, (name, maximum)
     assert ledgers["silent"]["retained"] == 0 and ledgers["truncated"]["retained"] == 9 and ledgers["truncated"]["truncated"]
-    write_json(out/"verification.json", {"passed":True, "archive_sha256":digest(archive(group)), "routes":ledgers})
+    write_json(out/"verification.json", {"passed":True, "archive_sha256":digest(package or archive(group)), "routes":ledgers})
 
 
 def movie(exe, work, group):
