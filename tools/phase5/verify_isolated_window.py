@@ -168,11 +168,7 @@ class Isolated(Playable):
         self._post(0x101, vk, code | 0xC0000000)
 
 
-if __name__ == "__main__":
-    if "--worker" not in sys.argv:
-        raise SystemExit(run_isolated())
-    expected = sys.argv.pop()
-    sys.argv.pop()
+def require_private_desktop(expected):
     name = ctypes.create_unicode_buffer(128)
     desk = user.GetThreadDesktop(ctypes.windll.kernel32.GetCurrentThreadId())
     if (
@@ -181,14 +177,27 @@ if __name__ == "__main__":
         or name.value != expected
     ):
         raise RuntimeError("No private test desktop")
+
+
+if __name__ == "__main__":
+    if "--worker" not in sys.argv:
+        raise SystemExit(run_isolated())
+    expected = sys.argv.pop()
+    sys.argv.pop()
+    require_private_desktop(expected)
     output = Path(sys.argv[sys.argv.index("--output") + 1])
     output.mkdir(parents=True, exist_ok=True)
     (output / "isolated-error.log").unlink(missing_ok=True)
     try:
-        if "--chains" in sys.argv:
+        if "--new-scenes" in sys.argv:
+            from windows import record_new_scenes
+
+            record_new_scenes(Path(sys.argv[sys.argv.index("--archive") + 1]).resolve(), output.resolve())
+        elif "--chains" in sys.argv:
             from verify_nine_hits import run
 
-            run(Isolated, Path(sys.argv[sys.argv.index("--archive") + 1]).resolve(), output.resolve())
+            run(Isolated, Path(sys.argv[sys.argv.index("--archive") + 1]).resolve(), output.resolve(),
+                assist="--assist" in sys.argv)
         else:
             main(Isolated)
     except Exception:

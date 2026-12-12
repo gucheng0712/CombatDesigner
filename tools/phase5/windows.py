@@ -21,9 +21,12 @@ SIGNED = ROOT / "docs/godot/evidence/phase4/signoff"
 EXPECTED = "66350531943C23CF740189E9AC350B4C1D1C606D5AF6994E982BC63C59E9B845"
 
 
-def replay(archive, output, routes_only):
+def replay(archive, output, routes_only, *, launch_check=None):
     if not routes_only:
-        suite("phase3/verify_plain_launch.py", "--archive", archive, "--output", output/"launch")
+        if launch_check is None:
+            suite("phase3/verify_plain_launch.py", "--archive", archive, "--output", output/"launch")
+        else:
+            launch_check(archive, output/"launch")
         suite("verify_phase2_windows.py", "--archive", archive, "--evidence-dir", output, "--combat-redesign")
         suite("verify_phase2_presentation.py", "--archive", archive, "--evidence-dir", output)
         suite("verify_single_attack_motion.py", "--candidate", archive, "--evidence-dir", output/"motion", "--combat-redesign")

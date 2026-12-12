@@ -2,6 +2,7 @@
 
 import json
 import os
+import subprocess
 import tempfile
 import time
 import zipfile
@@ -10,11 +11,12 @@ from pathlib import Path
 from verify_playable_window import SCAN, digest, extract_release, write_json
 
 
-def replay(lab, case, data):
+def replay(lab, case, data, soft=False):
     folder = lab.enter("f10")
     lab.steps(5)
-    lab.tap("q")
-    lab.wait(lambda row: row["packet"]["locked"])
+    if not soft:
+        lab.tap("q")
+        lab.wait(lambda row: row["packet"]["locked"])
     # Use rendered frames as the clock. Wait only for the very first action,
     # then send each press without steering on successful combat transitions.
     first = len(list(lab.frames.glob("*.png"))) + 4
@@ -32,7 +34,7 @@ def replay(lab, case, data):
     return folder.relative_to(data).as_posix(), requested
 
 
-def inspect(data, session, case, requested):
+def inspect(data, session, case, requested, soft=False):
     rows = list(map(json.loads, (data / session / "steps.jsonl").read_bytes().splitlines()))
     events = [(r["report"]["step"], e) for r in rows for e in r["report"]["events"]]
     hits = [[n, e["id"]] for n, e in events if e["kind"] == "hit" and e["actor"] == "rival"]
@@ -56,6 +58,8 @@ def inspect(data, session, case, requested):
         and states[-1]["spatial"]["movement"]["player"]["grounded"],
         "clean": all(not s["diagnostics"]["faults"] for s in states),
     }
+    if soft:
+        checks["no_manual_lock"] = all(not r["packet"]["locked"] for r in rows)
     return {
         "session": session,
         "hits": hits,
@@ -66,13 +70,20 @@ def inspect(data, session, case, requested):
     }
 
 
-def run(trial, archive, output):
+def run(trial, archive, output, *, assist=False):
     SCAN["f10"] = 0x44
     movie = Path(__file__).resolve().parents[2] / "docs/godot/evidence/phase5/free-air/movie.json"
     expected = json.loads(movie.read_bytes())
     signature = digest(archive).upper()
-    assert expected["archive_sha256"] == signature
-    report = {"archive_sha256": signature, "source": trial.method, "cases": {}}
+    # Keep the previous build's input sequences, hit order and final health as
+    # an independent expectation. Cross-build comparison requires --assist.
+    if assist:
+        assert expected["archive_sha256"] == "943011446F87677530EF5F10AC9D060AB715718A1E95CBCA4805ACAF5423EA6F"
+        expected["cases"]["soft_chain"] = expected["cases"]["deep_chain"]
+    else:
+        assert expected["archive_sha256"] == signature
+    report = {"archive_sha256": signature, "source": trial.method, "cases": {},
+              "reference_archive_sha256": expected["archive_sha256"]}
     with tempfile.TemporaryDirectory(prefix="cd-nine-") as tmp:
         temp = Path(tmp)
         os.environ["APPDATA"] = str(temp / "profile")
@@ -85,7 +96,7 @@ def run(trial, archive, output):
         try:
             lab.start()
             for name, case in expected["cases"].items():
-                sessions[name] = replay(lab, case, data)
+                sessions[name] = replay(lab, case, data, name == "soft_chain")
         finally:
             lab.close()
             with zipfile.ZipFile(output / "window-recordings.zip", "w", zipfile.ZIP_DEFLATED) as z:
@@ -93,9 +104,21 @@ def run(trial, archive, output):
                     if path.is_file():
                         z.write(path, path.relative_to(data))
         for name, (session, buttons) in sessions.items():
-            report["cases"][name] = inspect(data, session, expected["cases"][name], buttons)
+            report["cases"][name] = inspect(data, session, expected["cases"][name], buttons, name == "soft_chain")
+        if assist:
+            frames = sorted(lab.frames.glob("*.png"))
+            first = sessions["soft_chain"][1][0][0] - 8
+            clip = temp / "clip"
+            clip.mkdir()
+            for i, path in enumerate(frames[first:]):
+                os.link(path, clip / f"{i:04}.png")
+            video = output / "soft-chain.mp4"
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "60", "-i", str(clip / "%04d.png"),
+                            "-an", "-c:v", "libx264", "-crf", "17", "-pix_fmt", "yuv420p", "-movflags", "+faststart",
+                            str(video)], check=True)
+            report["soft_chain_video"] = {"file": video.name, "fps": 60, "sha256": digest(video)}
         report["passed"] = (
-            len(sessions) == 2
+            len(sessions) == (3 if assist else 2)
             and lab.process.returncode == 0
             and all(case["passed"] for case in report["cases"].values())
         )
