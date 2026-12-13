@@ -15,6 +15,14 @@ const ConditionGroup = preload("condition_group.gd")
 @export var consume_same_batch: bool = true
 @export var on_release: bool = false
 @export var required_hit: StringName
+## ANY confirms the segment only. ACTION commits one of its normal hits.
+@export_enum("Any hit", "Action target") var target_scope: int = 0
+@export var target_alive := false
+@export var target_airborne := false
+@export var target_distance := 0.0
+@export var target_height := 0.0
+@export var target_clear_path := false
+@export var target_fallback := true
 @export var required_direction: StringName
 @export var direction_at_decision: bool = false
 @export_enum("Any", "Ground", "Air") var footing: int = 0
@@ -34,4 +42,6 @@ const ConditionGroup = preload("condition_group.gd")
 
 
 func revision_default_fields() -> Dictionary:
-	return {"variable_conditions":null, "variable_operations":[]}
+	return {"variable_conditions":null, "variable_operations":[], "target_scope":0, "target_alive":false,
+			"target_airborne":false, "target_distance":0.0, "target_height":0.0,
+			"target_clear_path":false, "target_fallback":true}

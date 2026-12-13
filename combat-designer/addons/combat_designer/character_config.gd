@@ -9,6 +9,9 @@ const Attack = preload("spatial/attack_region.gd")
 @export var graph: Graph
 @export var initial_node: StringName
 @export var hurt_node: StringName
+@export var normal_reaction: StringName
+@export var launch_reaction: StringName
+@export var heavy_reaction: StringName
 @export var death_node: StringName
 @export var pose_rig: Rig
 
@@ -51,6 +54,9 @@ func validation_errors(known_extensions: Dictionary = {}, candidate: Graph = nul
 	for field: String in ["initial_node", "hurt_node", "death_node"]:
 		if selected.node_for(get(field)) == null:
 			errors.append("%s: unknown node '%s'" % [field, get(field)])
+	for field: String in ["normal_reaction","launch_reaction","heavy_reaction"]:
+		if get(field) != &"" and selected.node_for(get(field)) == null:
+			errors.append("%s: unknown reaction '%s'" % [field,get(field)])
 	var sampler: Rig.Sampler
 	for resource: Resource in selected.nodes:
 		var node := resource as Graph.BehaviorNode
@@ -62,7 +68,11 @@ func validation_errors(known_extensions: Dictionary = {}, candidate: Graph = nul
 				continue
 			for entry: Resource in track.regions:
 				var region := entry as Attack
-				if region == null or region.reference_mode != 1:
+				if region == null: continue
+				var mapping := [hurt_node, normal_reaction, launch_reaction, heavy_reaction]
+				if region.reaction_type < 0 or region.reaction_type >= mapping.size() or mapping[region.reaction_type] == &"":
+					errors.append("%s/%s/%s/reaction_type: 缺少受击映射 %d" % [node.node_id,track.track_id,region.region_id,region.reaction_type])
+				if region.reference_mode != 1:
 					continue
 				if pose_rig != null and sampler == null:
 					sampler = pose_rig.create_sampler()

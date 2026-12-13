@@ -5,6 +5,8 @@ const ValueRules = preload("value_rules.gd")
 
 # All actors see the same post-movement contact state. No balance or ledger is
 # mutated while trials are collected, including when a trade will be lethal.
+var record_duplicates := false
+var duplicates: Array[Dictionary] = []
 var results: Array[Dictionary] = []
 var reactions: Dictionary = {}
 var freezes: Dictionary[StringName, int] = {}
@@ -31,6 +33,7 @@ func collect(contacts: Array, actors: Dictionary, values: ValueRules) -> void:
 		var source: Actor = actors[contact.source]
 		var targets: Dictionary = source.settled.get(contact.segment, {})
 		if targets.has(contact.target) or _same_group(previous, contact):
+			if record_duplicates: duplicates.append(contact)
 			continue
 		var target: Actor = actors[contact.target]
 		var available: int = values.stamina(target.id) - spent.get(target.id, 0)

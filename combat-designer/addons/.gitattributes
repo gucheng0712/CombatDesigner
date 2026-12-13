@@ -11,3 +11,4 @@ combat_designer/character_config.gd -text !eol
 combat_designer/extension_ref.gd -text !eol
 combat_designer/extension_type.gd -text !eol
 combat_designer/rule_trace.gd -text !eol
+combat_designer/target_selector.gd -text !eol

@@ -13,6 +13,10 @@ func add_actor(id: StringName, stamina: int, health: int) -> void:
 	_balances[id] = {"stamina": stamina, "health": health}
 
 
+func remove_actor(id: StringName) -> void:
+	_balances.erase(id)
+
+
 func stamina(id: StringName) -> int:
 	return int(_balances[id].stamina)
 

@@ -17,6 +17,39 @@ const ExtensionType = preload("extension_type.gd")
 const ExtensionRef = preload("extension_ref.gd")
 const VariableState = preload("variable_state.gd")
 const VariableCondition = preload("variable_condition.gd")
+const Selector = preload("target_selector.gd")
+var manual_target: Callable
+var occluded: Callable
+var detailed_targets := false
+var observe_detail: Callable
+var _retired := {}
+
+func segment_outcomes(id: StringName, segment: StringName) -> Dictionary:
+	if not _actors.has(id): return {}
+	return _actors[id].target_results.get(segment,{}).duplicate(true)
+
+## A host can break a manual lock while the target is still alive, e.g.
+## outside the camera leash. A queued action cannot inherit a new target.
+func expire_lock(id: StringName, target: StringName) -> void:
+	if target.is_empty() or not _actors.has(id): return
+	for input: Dictionary in _actors[id].inputs:
+		if input.get("locked_at_press", &"") == target:
+			input.expired_lock = true
+
+
+## Call between world steps. Display names can be reused, instance IDs cannot.
+func remove_actor(id: StringName) -> void:
+	if not _actors.has(id): return
+	_release_effects(_actors[id])
+	_ids.erase(id)
+	_actors.erase(id)
+	_starts.erase(id)
+	_retired[id] = true
+	values.remove_actor(id)
+	for other: Actor in _actors.values():
+		if other.motion_target == id: other.motion_target = &""
+		if other.execution_aim_target == id: other.execution_aim_target = &""
+
 const NO_DETAIL: Dictionary = {}
 
 var _trace := RuleTrace.new()
@@ -119,9 +152,19 @@ func _node_event(actor: Actor, trigger: StringName, track: StringName = &"") -> 
 
 
 func add_graph_actor(id: StringName, config: Config, stamina: int = 10, health: int = 100) -> bool:
-	if config == null or id.is_empty() or _starts.has(id) or stamina < 0 or health <= 0:
+	if config == null or id.is_empty() or _starts.has(id) or _retired.has(id) or stamina < 0 or health <= 0:
 		return false
 	var errors := config.validation_errors(_extensions)
+	for existing: Dictionary in _starts.values():
+		if not existing.has("graph"): continue
+		for pair: Array in [[existing.graph,config.normal_reaction,config.launch_reaction,config.heavy_reaction],[config.graph,existing.normal,existing.launch,existing.heavy]]:
+			for node: Graph.BehaviorNode in pair[0].nodes:
+				if not node or not node.definition: continue
+				for track: Track in node.definition.tracks:
+					if track == null: continue
+					for region: Resource in track.regions:
+						if region and region.reaction_type in [1,2,3] and pair[region.reaction_type] == &"":
+							errors.append("%s/%s/%s: 缺少对方受击映射" % [node.node_id,track.track_id,region.region_id])
 	if not errors.is_empty():
 		push_error("\n".join(errors))
 		return false
@@ -132,7 +175,7 @@ func add_graph_actor(id: StringName, config: Config, stamina: int = 10, health: 
 	for node: Resource in graph.nodes:
 		_graph_definitions[node.definition.behavior_id] = node.definition
 	_starts[id] = {"initial":config.initial_node, "stamina":stamina, "health":health,
-			"reaction":config.hurt_node, "death":config.death_node, "graph":graph, "revision":revision}
+			"normal":config.normal_reaction, "launch":config.launch_reaction, "heavy":config.heavy_reaction, "reaction":config.hurt_node, "death":config.death_node, "graph":graph, "revision":revision}
 	_ids.append(id)
 	_spawn(id)
 	_ids.sort_custom(_actor_precedes)
@@ -210,7 +253,7 @@ func add_behavior(definition: Definition) -> bool:
 
 func add_actor(id: StringName, initial: StringName, stamina: int = 10, health: int = 100,
 		reaction: StringName = &"hurt", death: StringName = &"dead") -> bool:
-	if id.is_empty() or _starts.has(id) or not _definitions.has(initial) or stamina < 0 or health <= 0:
+	if id.is_empty() or _starts.has(id) or _retired.has(id) or not _definitions.has(initial) or stamina < 0 or health <= 0:
 		push_error("Invalid actor registration: %s / %s" % [id, initial])
 		return false
 	_starts[id] = {"initial": initial, "stamina": stamina, "health": health,
@@ -362,22 +405,35 @@ func _advance(inputs: Array, contacts: Array, movement: Dictionary) -> Dictionar
 				actor.grounded = pose.grounded
 	var batch := Batch.new()
 	batch.implicit_zero_impact = spatial.get("implicit_zero_impact", false)
+	var explain := trace_capacity > 0 and (detailed_targets or _ids.size() > 2)
+	batch.record_duplicates = explain
 	batch.collect(contacts, _actors, values)
 	_decision_stage = "contact_trial"
+	for duplicate: Dictionary in batch.duplicates:
+		_detail(_actors[duplicate.source],"contact","duplicate",null,{},{"segment":duplicate.segment,
+				"target_actor":duplicate.target,"outcome":"duplicate","contact":duplicate.duplicate(true)})
 	for item: Dictionary in batch.results:
 		var source := _actors[StringName(item.contact.source)]
-		if item.result.kind == "hit":
-			if source.variables != null and item.result.settles:
+		if item.result.kind == "hit" and item.result.settles:
+			if source.variables != null:
 				source.variables.event(source.node.variable_events, &"hit", item.contact.segment, item.contact.target)
 			var targets: Dictionary = source.normal_hit_targets.get_or_add(item.contact.segment, {})
 			targets[item.contact.target] = true
-		if source.graph != null or trace_capacity > 0:
-			var hit_record := {"outcome":item.result.kind, "target_actor":item.contact.target, "world_step":world_step,
-					"segment":item.contact.segment, "source_execution":item.source_execution}
-			if item.result.settles or not source.segment_results.has(item.contact.segment):
-				source.segment_results[item.contact.segment] = hit_record
-			if trace_capacity > 0:
-				_detail(source, "contact", item.result.kind, null, {}, hit_record)
+		var segment: StringName = item.contact.segment
+		var hit_record := {"outcome":item.result.kind, "target_actor":item.contact.target, "world_step":world_step,
+				"segment":segment, "source_execution":item.source_execution}
+		var by_target: Dictionary = source.target_results.get_or_add(segment,{})
+		by_target[item.contact.target] = hit_record
+		var summary: Dictionary = source.segment_results.get(segment,{})
+		if summary.is_empty() or (item.result.settles and summary.outcome != "hit"):
+			source.segment_results[segment] = hit_record
+		if trace_capacity > 0:
+			var details := hit_record.duplicate()
+			if explain:
+				details.contact = item.contact.duplicate(true)
+				details.settlement = item.result.duplicate()
+				details.main_reaction = batch.reactions.get(item.contact.target,{}) == item.contact
+			_detail(source,"contact",item.result.kind,null,{},details)
 	# Landing is a physical edge even when a forced reaction wins or the
 	# current action is allowed to continue past touchdown.
 	for actor: Actor in _actors.values():
@@ -432,7 +488,7 @@ func _sample_inputs(inputs: Array) -> void:
 				"pressed": bool(input.get("pressed", true)), "remaining": ttl,
 				"sampled_step": world_step, "order": order, "source_execution": actor.execution}
 		for field: String in ["world_direction", "strength", "target_id", "target_direction",
-				"aim_direction", "aim_target", "device", "device_id"]:
+				"aim_direction", "aim_target", "locked_at_press", "device", "device_id"]:
 			if input.has(field):
 				entry[field] = input[field]
 		actor.inputs.append(entry)
@@ -515,6 +571,8 @@ func _rejection(actor: Actor, rule: Transition, input: Dictionary, reason: Strin
 	_note(actor, "request_rejected", rule.rule_id, {"reason": reason, "input_id": input.id})
 	if trace_capacity > 0:
 		var extra := {"segment":rule.required_hit, "input_state":"buffered"}
+		if detailed_targets or _ids.size()>2:
+			extra["outcomes"]=actor.target_results.get(rule.required_hit,{}).duplicate(true)
 		if reason == "required_hit":
 			extra["outcome"] = actor.segment_results.get(rule.required_hit, {"outcome":"whiff" if actor.observed_segments.has(rule.required_hit) else "unexecuted"})
 		_detail(actor, "candidate", reason, rule, input, extra)
@@ -526,17 +584,38 @@ func _condition_failure(actor: Actor, rule: Transition, input: Dictionary, batch
 	if (rule.footing == 1 and not actor.grounded) or (rule.footing == 2 and actor.grounded):
 		return "footing"
 	if not rule.required_hit.is_empty():
-		var landed := actor.hit_segments.has(rule.required_hit)
-		if not landed and batch != null:
-			for item: Dictionary in batch.results:
-				if item.contact.source == actor.id and item.contact.segment == rule.required_hit:
-					if item.result.kind == "hit":
-						landed = true
-						break
+		var facts: Dictionary = actor.target_results.get(rule.required_hit,{})
+		var landed := actor.normal_hit_targets.has(rule.required_hit)
+		var outcome: Dictionary = actor.segment_results.get(rule.required_hit,{})
+		var choice_result := {}
+		if rule.target_scope == 1 or rule.target_alive:
+			var ctx := _target_context(actor,batch)
+			ctx.input = input
+			if rule.target_scope == 0: ctx.input = {}
+			if rule.target_scope == 1:
+				ctx.manual_target = manual_target.call(actor.id) if manual_target.is_valid() else &""
+				if rule.target_clear_path:
+					if not occluded.is_valid(): return "missing_visibility_query"
+					ctx.occluded = {}
+					for id: StringName in facts:
+						if _actors.has(id) and occluded.call(actor.id,id): ctx.occluded[id]=true
+			choice_result = Selector.choose(ctx,{"segment":rule.required_hit,"airborne":rule.target_airborne,
+					"distance":rule.target_distance,"height":rule.target_height,"clear_path":rule.target_clear_path,"fallback":rule.target_fallback})
+			landed = choice_result.passed
+			outcome = facts.get(choice_result.target_actor,{})
+			if landed and rule.target_scope == 1: choice.motion_target = choice_result.motion_target
 		if trace_capacity > 0:
-			_detail(actor,"condition","hit_check",rule,input,{"passed":landed,"outcome":actor.segment_results.get(rule.required_hit, {})})
+			var check := {"passed":landed,"outcome":outcome}
+			if detailed_targets or _ids.size() > 2 or not choice_result.is_empty():
+				check["outcomes"] = facts.duplicate(true)
+				check["contributors"] = actor.normal_hit_targets.get(rule.required_hit,{}).keys()
+				if not choice_result.is_empty():
+					check["selection"] = choice_result
+					for row: Dictionary in choice_result.candidates:
+						_detail(actor,"selection",row.outcome,rule,input,row)
+			_detail(actor,"condition","hit_check",rule,input,check)
 		if not landed:
-			return "required_hit"
+			return "required_hit" if choice_result.is_empty() else String(choice_result.reason)
 	if not rule.required_direction.is_empty():
 		var direction: Vector3 = input.get("world_direction", Vector3.ZERO)
 		var bearing: Vector3 = input.get("target_direction", Vector3.ZERO)
@@ -568,6 +647,8 @@ func _condition_failure(actor: Actor, rule: Transition, input: Dictionary, batch
 		if not result.get("passed", false):
 			return "extension_condition"
 		if result.has("motion_target"):
+			if rule.target_scope == 1 and choice.motion_target != result.motion_target:
+				return "target_conflict"
 			choice.motion_target = StringName(result.motion_target)
 	return ""
 
@@ -644,11 +725,16 @@ func _end_request(actor: Actor, batch: Batch) -> Dictionary:
 		forced = {"reason": "death", "target": actor.death}
 	elif batch.reactions.has(actor.id):
 		var contact: Dictionary = batch.reactions[actor.id]
-		forced = {"reason": "forced_hit", "target": contact.get("reaction", actor.reaction)}
+		var response: StringName = contact.get("reaction",actor.reaction)
+		var kind := int(contact.get("reaction_type",0))
+		if kind in [1, 2, 3]:
+			response = _starts[actor.id].get(["", "normal", "launch", "heavy"][kind], &"")
+			if response.is_empty(): response=actor.reaction
+		forced = {"reason": "forced_hit", "target": response}
 		if batch.has_replacement_velocity(contact):
 			forced["impact"] = contact.impact_velocity
 			if Vector3(contact.impact_velocity).y > 0.0 and _actors[contact.source].normal_hit_targets.get(contact.segment, {}).has(actor.id):
-				forced["apex_steps"] = _actors[contact.source].behavior.target_float_frames
+				forced["apex_steps"] = int(contact.get("target_float_frames",_actors[contact.source].behavior.target_float_frames))
 		elif not contact.has("impact_velocity"):
 			forced["keep_velocity"] = true
 	if actor.frozen_this_step:
@@ -764,8 +850,13 @@ func _commit_rule(actor: Actor, candidate: Dictionary, reason: String) -> void:
 		actor.cooldowns[rule.rule_id] = rule.cooldown_steps
 		actor.new_cooldowns[rule.rule_id] = true
 	if trace_capacity > 0:
-		_detail(actor, "commit", reason, rule, input, {"cost":rule.cost, "cooldown":rule.cooldown_steps,
-				"stamina_after":values.stamina(actor.id)})
+		var paid := {"cost":rule.cost, "cooldown":rule.cooldown_steps,"stamina_after":values.stamina(actor.id)}
+		if detailed_targets or _ids.size()>2 or rule.target_scope == 1:
+			paid["motion_target"] = candidate.get("motion_target",&"")
+			if paid.motion_target==&"" and definition_for_node(actor.id,rule.target).assist_frames>0:
+				paid.motion_target=actor.motion_target
+			paid["contributors"] = actor.normal_hit_targets.get(rule.required_hit,{}).keys()
+		_detail(actor, "commit", reason, rule, input, paid)
 	actor.inputs.erase(input)
 	actor.release_pairs.erase(input.id)
 	if trace_capacity > 0:
@@ -786,6 +877,15 @@ func _commit_rule(actor: Actor, candidate: Dictionary, reason: String) -> void:
 		_clear_same_batch(actor, input)
 	# Only the winning transition can acquire a target. Continuing assisted
 	# actions keep that exact actor, never the current mouse position.
+	var ground_aim := StringName(input.get("aim_target", &""))
+	# A confirmed follow-up can retain the previous victim when no new aim
+	# was supplied. Eligibility and manual aim remain independent.
+	if ground_aim.is_empty() and rule.required_hit != &"" and definition_for_node(actor.id,rule.target).ground_warp_extra > 0.0:
+		var confirmed: Dictionary = actor.normal_hit_targets.get(rule.required_hit, {})
+		if confirmed.has(actor.execution_aim_target):
+			ground_aim = actor.execution_aim_target
+		elif confirmed.size() == 1:
+			ground_aim = confirmed.keys()[0]
 	var follow: StringName = candidate.get("motion_target", &"")
 	if follow.is_empty():
 		follow = actor.motion_target
@@ -799,7 +899,7 @@ func _commit_rule(actor: Actor, candidate: Dictionary, reason: String) -> void:
 		actor.execution_move_direction = Vector3(direction.x, 0.0, direction.z).normalized()
 	var aim: Vector3 = input.get("aim_direction", Vector3.ZERO)
 	actor.execution_aim_direction = Vector3(aim.x, 0.0, aim.z).normalized()
-	actor.execution_aim_target = input.get("aim_target", &"")
+	actor.execution_aim_target = ground_aim
 
 
 func _clear_same_batch(actor: Actor, input: Dictionary) -> void:
@@ -1027,5 +1127,12 @@ func _detail(actor: Actor, phase: String, reason: String, rule: Transition = nul
 	if actor.variables != null:
 		var visible := actor.variables.values if phase == "variable" else actor.variables.current()
 		row["variables"] = visible.duplicate()
+	if detailed_targets or _ids.size() > 2:
+		row["attack_instance"] = "%s/%d" % [actor.id,actor.execution]
+		row["reference_target"] = input.get("target_id",&"")
+		row["manual_target"] = manual_target.call(actor.id) if manual_target.is_valid() else &""
+		row["aim_target"] = actor.execution_aim_target
+		if phase == "input": row["input"] = input.duplicate(true)
 	row.merge(extra, true)
 	_trace.append(row)
+	if observe_detail.is_valid(): observe_detail.call(row.duplicate(true))

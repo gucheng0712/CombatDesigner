@@ -18,6 +18,7 @@ extends "region_reference.gd"
 @export var interrupt: bool = true
 @export var attacker_freeze: int = 3
 @export var target_freeze: int = 4
+@export_enum("Default", "Normal", "Launch", "Heavy") var reaction_type: int = 0
 @export var priority: int = 0
 ## Legacy resources did not distinguish an unset impulse from a zero vector.
 ## SET replaces even a pending impulse with zero. KEEP ignores the stored vector.
@@ -33,6 +34,7 @@ func sets_impact_velocity() -> bool:
 
 func revision_default_fields() -> Dictionary:
 	var defaults := super.revision_default_fields()
+	defaults[&"reaction_type"] = 0
 	defaults[&"impact_mode"] = ImpactMode.AUTO
 	return defaults
 

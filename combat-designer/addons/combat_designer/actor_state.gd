@@ -19,6 +19,7 @@ var held_by_intent: Dictionary = {}
 var release_pairs: Dictionary = {}
 var extension_tokens: Dictionary = {}
 var script_requests: Array[Dictionary] = []
+var target_results: Dictionary = {}
 var segment_results: Dictionary = {}
 var normal_hit_targets: Dictionary = {}
 var execution: int = 0
@@ -79,6 +80,7 @@ func begin_behavior(definition: Definition) -> void:
 	entered_from_impact = false
 	keep_impact_velocity = false
 	entry_press = 0
+	target_results.clear()
 	segment_results.clear()
 	normal_hit_targets.clear()
 	execution += 1

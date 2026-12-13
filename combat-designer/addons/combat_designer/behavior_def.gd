@@ -29,6 +29,10 @@ const Motion = preload("motion_asset.gd")
 @export var turn_during_action: bool = false
 @export var motion_curve: Curve
 @export var motion_distance: float = 0.0
+## Grounded forward curves only. Zero keeps the authored travel unchanged.
+@export var ground_warp_extra: float = 0.0
+## Horizontal separation between actor centres at the end of assisted travel.
+@export var ground_warp_stop: float = 0.9
 ## Half-open motion interval. -1 uses the behavior's final boundary (legacy resources).
 @export var motion_start_frame: int = 0
 @export var motion_end_frame: int = -1
@@ -47,6 +51,8 @@ const Motion = preload("motion_asset.gd")
 ## An eligible transition supplies a target. The movement solver bounds each correction.
 @export var assist_frames: int = 0
 @export var assist_speed: float = 3.0
+@export var assist_range: float = 2.4
+@export var air_pull_speed: float = 0.0
 @export var chase_lift: float = 0.0
 @export_group("进入速度")
 @export var override_horizontal_speed: bool = false
@@ -62,8 +68,9 @@ const Motion = preload("motion_asset.gd")
 
 
 func revision_default_fields() -> Dictionary:
-	return {"air_hold_start":0, "air_hold_frames":0, "target_float_frames":0,
-		"assist_frames":0, "assist_speed":3.0, "chase_lift":0.0,
+	return {"ground_warp_extra":0.0,"ground_warp_stop":0.9,
+		"air_hold_start":0, "air_hold_frames":0, "target_float_frames":0,
+		"assist_frames":0, "assist_speed":3.0, "assist_range":2.4, "air_pull_speed":0.0, "chase_lift":0.0,
 		"override_horizontal_speed":false, "entry_horizontal_velocity":Vector2.ZERO,
 		"override_vertical_speed":false, "entry_vertical_speed":0.0, "motion_source":0,
 		"root_animation":null, "root_track":NodePath(), "extracted_motion":null}

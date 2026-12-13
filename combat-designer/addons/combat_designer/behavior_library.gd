@@ -63,6 +63,10 @@ static func diagnostics(value: Resource, legacy_rules: bool = true) -> Array[Dic
 		issues.append(_issue("motion_local_direction", "位移方向须为非零的水平向量"))
 	if not is_finite(definition.motion_distance):
 		issues.append(_issue("motion_distance", "位移距离必须为有限值"))
+	if not is_finite(definition.ground_warp_extra) or definition.ground_warp_extra < 0.0 or not is_finite(definition.ground_warp_stop) or definition.ground_warp_stop < 0.0:
+		issues.append(_issue("ground_warp_extra / ground_warp_stop", "地面贴近的补距和停距必须是非负有限值"))
+	if definition.ground_warp_extra > 0.0 and (definition.motion_source != 0 or definition.motion_curve == null or definition.motion_distance <= 0.0 or definition.motion_uses_input or definition.motion_local_direction.normalized() != Vector3.FORWARD):
+		issues.append(_issue("ground_warp_extra", "地面贴近需要向前的正向时间轴位移曲线"))
 	if not definition.entry_horizontal_velocity.is_finite() or not is_finite(definition.entry_vertical_speed):
 		issues.append(_issue("entry_horizontal_velocity / entry_vertical_speed", "进入速度必须为有限值"))
 	if not is_finite(definition.gravity_scale) or definition.gravity_scale < 0.0:
@@ -71,6 +75,10 @@ static func diagnostics(value: Resource, legacy_rules: bool = true) -> Array[Dic
 		issues.append(_issue("air_hold_frames", "滞空区间必须落在行为帧内"))
 	if definition.target_float_frames < 0 or definition.assist_frames < 0 or definition.assist_frames > definition.frame_count:
 		issues.append(_issue("assist_frames", "浮空步数不能为负，贴近帧数不能超过行为长度"))
+	if not is_finite(definition.assist_range) or definition.assist_range <= 0.0:
+		issues.append(_issue("assist_range", "空中贴近距离必须是正有限值"))
+	if not is_finite(definition.air_pull_speed) or definition.air_pull_speed < 0.0:
+		issues.append(_issue("air_pull_speed", "空中目标吸附速度必须是非负有限值"))
 	if not is_finite(definition.assist_speed) or definition.assist_speed < 0.0 or not is_finite(definition.chase_lift) or definition.chase_lift < 0.0:
 		issues.append(_issue("assist_speed / chase_lift", "贴近速度与追击升力必须是非负有限值"))
 	if definition.motion_source == 1:

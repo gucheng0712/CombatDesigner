@@ -151,6 +151,12 @@ func _validate_rules(node: BehaviorNode, globals: Dictionary, extensions: Dictio
 			errors.append("%s/intent: invalid release/chord configuration" % location)
 		if rule.required_direction not in [&"", &"forward", &"back"] or rule.footing not in [0,1,2]:
 			errors.append("%s/direction: unknown condition" % location)
+		if rule.target_scope not in [0,1] or (rule.required_hit.is_empty() and (rule.target_scope == 1 or rule.target_alive)):
+			errors.append("%s/target_scope: 需要有效的命中范围和攻击段" % location)
+		if rule.target_scope == 0 and (rule.target_airborne or rule.target_distance != 0 or rule.target_height != 0 or rule.target_clear_path or not rule.target_fallback):
+			errors.append("%s/target_scope: 距离、浮空、遮挡与回退需选择行动对象" % location)
+		if rule.target_distance < 0 or rule.target_height < 0 or not is_finite(rule.target_distance) or not is_finite(rule.target_height):
+			errors.append("%s/target_distance: 距离和高差应为有限非负数" % location)
 		if not rule.required_hit.is_empty():
 			var found := false
 			for resource_track: Resource in node.definition.tracks:
@@ -218,6 +224,19 @@ func reachability_warnings(entry_and_reaction_ids: Array) -> PackedStringArray:
 		var node := resource as BehaviorNode
 		if node != null and not visited.has(node.node_id):
 			warnings.append("%s: no declared path from configured entries; may be entered by script" % node.node_id)
+		if node == null or node.definition == null or node.definition.loop: continue
+		for item: Resource in node.rules + global_rules:
+			var rule := item as Rule
+			if rule == null or rule.required_hit.is_empty() or not rule.extensions.is_empty(): continue
+			if item in global_rules and (rule.rule_id in node.blocked_globals or node.rules.any(func(r: Resource)->bool: return r != null and r.replace_global and r.overrides_global == rule.rule_id)): continue
+			var window := node.definition.find_window(rule.window_id)
+			if window == null: continue
+			var earliest := 2147483647
+			for track: Track in node.definition.tracks:
+				if track and track.kind == &"attack" and track.track_id == rule.required_hit:
+					earliest = mini(earliest,track.start_frame)
+			if earliest != 2147483647 and earliest >= window.end_frame:
+				warnings.append("%s/%s/%s: 窗口 [%d,%d) 早于必需段 %s 的首帧 %d" % [node.node_id,rule.rule_id,rule.window_id,window.start_frame,window.end_frame,rule.required_hit,earliest])
 	return warnings
 
 
