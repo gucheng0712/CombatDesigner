@@ -19,3 +19,6 @@ examples/relay-yard/project.godot -text !eol
 examples/relay-yard/relay_yard.gd -text !eol
 examples/relay-yard/relay_yard.tscn -text !eol
 examples/relay-yard/verify/relay_check.gd -text !eol
+# Phase 7 replay records include the original driver hashes.
+tools/phase7/*.gd -text !eol
+tools/phase7/*.py -text !eol
