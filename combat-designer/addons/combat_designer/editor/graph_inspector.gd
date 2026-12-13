@@ -410,6 +410,36 @@ func _present_rule(rule: Rule, node_labels: Dictionary, source: NodeDef) -> void
 	_line_field(t("Intent", "操作意图"), "intent", str(rule.intent), t("e.g. attack, dodge", "例如 attack、dodge"))
 	_track_ref_field(t("Hit Confirm", "需命中段"), "required_hit", str(rule.required_hit), source, "attack")
 
+	_begin_section("hit_target", t("Target selection","命中对象"),rule.target_scope==0,
+			t("Any hit","任一命中") if rule.target_scope==0 else t("Action target","行动对象"))
+	_option_field(t("Scope","命中范围"),"target_scope",[[t("Any hit","任一命中"),0],[t("Action target","行动对象"),1]],rule.target_scope)
+	_bool_field(t("Survivors only","仅存活者"),"target_alive",rule.target_alive)
+	_bool_field(t("Airborne","需浮空"),"target_airborne",rule.target_airborne)
+	_bool_field(t("Allow fallback","软锁允许回退"),"target_fallback",rule.target_fallback)
+	_bool_field(t("Clear path","需无遮挡"),"target_clear_path",rule.target_clear_path)
+	for key: String in ["target_distance","target_height"]:
+		var limit := SpinBox.new()
+		limit.name=key
+		limit.min_value=0.0
+		limit.allow_greater=true
+		limit.step=0.01
+		limit.suffix="m"
+		limit.value=rule.get(key)
+		fields[key]=limit
+		_row(t("Range","水平距离") if key=="target_distance" else t("Height","绝对高差"),limit)
+	_target.add_child(_label(t("0 means unrestricted. Action targets must survive.","0 表示不限。行动对象必须存活。"),true,true))
+	var scope := fields.target_scope as OptionButton
+	var sync := func(index: int) -> void:
+		var action := index==1
+		for key: String in ["target_fallback","target_airborne","target_clear_path"]:
+			fields[key].disabled=not action
+		for key: String in ["target_distance","target_height"]:
+			fields[key].editable=action
+		fields.target_alive.disabled=action
+		fields.target_alive.button_pressed=true if action else rule.target_alive
+	scope.item_selected.connect(sync)
+	sync.call(rule.target_scope)
+
 	# 2. Priority & Cost (expanded by default, compact pairs)
 	var pc_parts := PackedStringArray(["P%d" % rule.priority])
 	if rule.cost > 0:
@@ -508,10 +538,17 @@ func write_into(target: Resource) -> bool:
 			else:
 				target.set(key, StringName(str(meta)))
 		elif c is SpinBox:
-			target.set(key, int((c as SpinBox).value))
+			if typeof(target.get(key))==TYPE_FLOAT:
+				target.set(key,(c as SpinBox).value)
+			else:
+				target.set(key, int((c as SpinBox).value))
 		elif c is BaseButton and (c is CheckButton or c is CheckBox):
 			target.set(key, (c as BaseButton).button_pressed)
 		elif c is TextEdit:
+			var existing: Array = []
+			for ref: Extension in target.extensions:
+				if ref!=null: existing.append({"type_id":str(ref.type_id),"parameters":ref.parameters})
+			if JSON.stringify(existing)==(c as TextEdit).text: continue
 			var parsed: Variant = JSON.parse_string((c as TextEdit).text)
 			if not parsed is Array:
 				form_error = t("Expected a JSON array of conditions", "扩展条件需要 JSON 数组")
@@ -537,4 +574,10 @@ func write_into(target: Resource) -> bool:
 				target.set(key, StringName(content))
 			else:
 				target.set(key, content)
+	if target is Rule and target.target_scope==0:
+		target.target_airborne=false
+		target.target_distance=0.0
+		target.target_height=0.0
+		target.target_clear_path=false
+		target.target_fallback=true
 	return true

@@ -34,6 +34,7 @@ func _ready() -> void:
 	UI.icon_button(bar, "GraphEdit", UI.t("Rule", "规则"), UI.t("Locate selected decision's rule in Combo Graph", "在连招图中定位所选记录的规则"), _locate.bind(false), "TraceRule")
 	UI.icon_button(bar, "Animation", UI.t("Window", "窗口"), UI.t("Locate selected decision's window in Combat Timeline", "在战斗时间轴中定位所选记录的窗口"), _locate.bind(true), "TraceWindow")
 
+	UI.icon_button(bar,"CollisionShape3D",UI.t("Segment","攻击段"),UI.t("Locate attack segment","定位实际攻击段"),_locate_segment,"TraceSegment")
 	range_label.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	range_label.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
 	range_label.text_overrun_behavior = TextServer.OVERRUN_TRIM_ELLIPSIS
@@ -59,6 +60,10 @@ func _ready() -> void:
 		["actor", "Actor", "角色"],
 		["world_step", "Step", "步"],
 		["execution", "Exec", "执行"],
+		["attack_instance","Instance","攻击实例"],
+		["segment","Segment","攻击段"],
+		["target_actor","Victim","敌方角色"],
+		["outcome","Outcome","结果"],
 		["rule", "Rule", "规则"],
 		["input_sequence", "Input", "输入"],
 		["variable_id", "Variable", "变量"],
@@ -174,6 +179,8 @@ func refresh() -> void:
 			if query.is_empty():
 				continue
 			var raw: Variant = record.get(key, "")
+			if key=="outcome" and raw is Dictionary: raw=raw.get("outcome","")
+			if key=="target_actor" and raw=="" and query in record.get("contributors",[]): continue
 			var matches := str(raw) == query
 			if raw is float or raw is int:
 				matches = query.is_valid_int() and int(raw) == query.to_int()
@@ -200,6 +207,8 @@ func refresh() -> void:
 				record.get("rule", record.get("phase", "")),
 				reason,
 			]
+			if record.has("target_actor"):
+				label+="  ·  %s → %s" % [record.get("segment",""),record.target_actor]
 			if record.has("variable_id"):
 				label = "W%d · %s · %s" % [int(record.world_step), record.actor, _variable_summary(record)]
 				if record.get("phase") == "condition":
@@ -218,6 +227,11 @@ func refresh() -> void:
 func _select(i: int) -> void:
 	selected = rows.get_item_metadata(i)
 	detail.text = JSON.stringify(selected, "  ")
+	var absent := UI.t("Not recorded","未记录")
+	var summary_line := "%s → %s   ·   %s %s   ·   %s %s" % [selected.get("source",""),selected.get("target",""),
+			UI.t("Evidence","命中依据"),selected.get("contributors",selected.get("target_actor",absent)),
+			UI.t("Action target","行动对象"),selected.get("motion_target",absent)]
+	detail.text=summary_line+"\n"+detail.text
 	if selected.has("variable_id"):
 		var summary := _variable_summary(selected)
 		var last: Dictionary = selected.get("last_change", {})
@@ -244,3 +258,12 @@ func _locate(timeline: bool) -> void:
 		message.emit(UI.t("Select a recorded decision first", "请先选择一条实战记录"))
 	else:
 		locate.emit(selected, timeline)
+
+
+func _locate_segment() -> void:
+	if str(selected.get("segment","")).is_empty():
+		message.emit(UI.t("Select a record with a segment","请选择带有攻击段的记录"))
+		return
+	var record := selected.duplicate()
+	record["window"]=record.segment
+	locate.emit(record,true)

@@ -47,9 +47,13 @@ static func motion(host: Variant, def: Def) -> void:
 	if def.air_hold_frames > 0:
 		host._number("滞空起始帧", "air_hold_start", def, [], true)
 	host._number("击飞顶点停留步数", "target_float_frames", def, [], true)
-	host._number("贴近目标帧数", "assist_frames", def, [], true)
+	host._number("地面贴近补距（0 关闭）", "ground_warp_extra", def, [], false, 0.05, "m")
+	host._number("地面贴近停距", "ground_warp_stop", def, [], false, 0.05, "m")
+	host._number("空中贴近目标帧数", "assist_frames", def, [], true)
 	if def.assist_frames > 0:
+		host._number("贴近范围", "assist_range", def, [], false, 0.1, "m")
 		host._number("最大贴近速度", "assist_speed", def, [], false, 0.1, "m/s")
+		host._number("浮空目标吸附速度", "air_pull_speed", def, [], false, 0.1, "m/s")
 		host._number("追击补升速度", "chase_lift", def, [], false, 0.1, "m/s")
 	_choice(host, "位移来源", "motion_source", def, [], ["时间轴曲线", "直接根运动", "提取曲线"])
 	var clip := EditorResourcePicker.new()

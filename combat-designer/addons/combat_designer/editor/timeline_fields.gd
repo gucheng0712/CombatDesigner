@@ -835,6 +835,14 @@ func _track(def: Def) -> void:
 		_number_pair(I18n.t("f_damage"), "damage", I18n.t("f_block_cost"), "block_cost", active_r, active_rp, true, 1.0)
 		_number_pair(I18n.t("f_atk_freeze"), "attacker_freeze", I18n.t("f_tgt_freeze"), "target_freeze", active_r, active_rp, true, 1.0, "f")
 		_bool(I18n.t("f_interrupt"), "interrupt", active_r, active_rp)
+		_number("反应优先级" if I18n.is_zh() else "Reaction priority","priority",active_r,active_rp,true,1.0)
+		var reaction := OptionButton.new()
+		reaction.name="Field_reaction_type"
+		for label: String in (["默认受击","普通受击","挑空","重受击"] if I18n.is_zh() else ["Default","Normal","Launch","Heavy"]):
+			reaction.add_item(label)
+		reaction.select(active_r.reaction_type)
+		reaction.item_selected.connect(func(i: int) -> void: _set_value(active_rp,"reaction_type",i))
+		_row("反应类型" if I18n.is_zh() else "Reaction",reaction)
 		var speed_mode := OptionButton.new()
 		speed_mode.name = "Field_impact_mode"
 		for key: String in ["impact_auto", "impact_set", "impact_keep"]:

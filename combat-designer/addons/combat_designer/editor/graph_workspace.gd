@@ -1073,7 +1073,7 @@ func refresh_diagnostics() -> void:
 
 	var warnings: Array[String] = []
 	if config != null:
-		warnings.append_array(graph.reachability_warnings([config.initial_node, config.hurt_node, config.death_node]))
+		warnings.append_array(graph.reachability_warnings([config.initial_node, config.hurt_node, config.death_node, config.normal_reaction, config.launch_reaction, config.heavy_reaction]))
 	var referenced: Dictionary = {}
 	for n: NodeDef in graph.nodes:
 		if n == null:
@@ -1101,6 +1101,9 @@ func _locate_diagnostic(index: int) -> void:
 	var location := diagnostics.get_item_text(index).get_slice(":", 0).split("/")
 	var graph := doc.draft as Graph
 	if graph != null and location.size() >= 2:
+		if location.size()>=4 and location[3]=="reaction_type" and graph.node_for(location[0])!=null:
+			show_timeline.emit(graph.node_for(location[0]).definition.resource_path,StringName(location[1]))
+			return
 		if location[0] == "variables":
 			_open_variables()
 			variables.reveal(location[1])
@@ -1279,7 +1282,7 @@ func from_timeline(path: String, window: StringName) -> void:
 	for node: NodeDef in graph.nodes:
 		if node.definition != null and node.definition.resource_path == path:
 			for rule: Rule in node.rules:
-				if rule.window_id == window:
+				if rule.window_id == window or not window.is_empty() and rule.required_hit==window:
 					select(node.node_id, rule.rule_id)
 					_focus_node(node.node_id)
 					return
