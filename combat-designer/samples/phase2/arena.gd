@@ -52,6 +52,7 @@ var _jump_press_intent: StringName = &"jump"
 var _legacy_jump: Dictionary = {}
 
 func _ready() -> void:
+	space.limited_jump_actions.assign([&"jump", &"double_jump"])
 	for param in OS.get_cmdline_user_args():
 		if get_parent() == get_tree().root and param == "--phase5-air" and not _is_air_lab() and not get_tree().has_meta(&"phase5_air_launched"):
 			get_tree().set_meta(&"phase5_air_launched", true)
@@ -213,6 +214,9 @@ func _input(event:InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		if hud.monitor.handle_key(event.keycode):
 			get_viewport().set_input_as_handled()
+			return
+		if event.keycode == KEY_G and ResourceLoader.exists("res://samples/phase7/multi_lab.tscn"):
+			get_tree().change_scene_to_file.call_deferred("res://samples/phase7/multi_lab.tscn")
 			return
 		if event.keycode == KEY_F10 and has_free_air:
 			get_tree().change_scene_to_file.call_deferred(FREE_AIR_SCENE)
@@ -428,7 +432,7 @@ func _draw_hud(states:Dictionary) -> void:
 		hud.monitor.refresh(world, states, _config_for(hud.monitor.actor_id))
 	if has_air_lab and not _is_air_lab():
 		hud.arena_label.text += "    F4 空战"
-		if has_free_air: hud.arena_label.text += "    F10 自由空战"
+		if has_free_air: hud.arena_label.text += "    F10 自由空战    G 三人"
 
 func _write(path:String, data:Variant) -> void:
 	var file := FileAccess.open(path,FileAccess.WRITE)

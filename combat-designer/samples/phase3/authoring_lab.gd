@@ -43,6 +43,11 @@ func _ready() -> void:
 			rig_path = ""
 		if option.begins_with("--review-graph="):
 			graph_path = option.trim_prefix("--review-graph=")
+	if graph_path=="res://samples/phase7/multi_graph.tres" or selected_path.begins_with("res://samples/phase7/"):
+		set_physics_process(false)
+		set_process_input(false)
+		get_tree().change_scene_to_file.call_deferred("res://samples/phase7/multi_lab.tscn")
+		return
 	var error := _load_selection()
 	if not error.is_empty():
 		set_physics_process(false)

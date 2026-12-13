@@ -1,0 +1,6 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://samples/phase7/multi_lab.gd" id="arena"]
+
+[node name="MultiLab" type="Node3D"]
+script = ExtResource("arena")

@@ -7,3 +7,6 @@ phase4/playable_graph.tres -text !eol
 phase4/charge/charge_lab.gd -text !eol
 phase4/charge/charge_lab.tscn -text !eol
 phase4/charge/README.md -text !eol
+# Preserve the phase 7 release source fingerprints.
+phase7/lab_panel.gd -text !eol
+phase7/multi_lab.gd -text !eol
