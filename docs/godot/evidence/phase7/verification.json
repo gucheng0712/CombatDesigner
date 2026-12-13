@@ -1,0 +1,51 @@
+{
+  "passed": true,
+  "checks": {
+    "signed": true,
+    "sources_303": true,
+    "sources_315": true,
+    "packed": true,
+    "base_paired": true,
+    "base_audit": true,
+    "base_files": true,
+    "base_rhythm": true,
+    "base_provenance": true,
+    "final_paired": true,
+    "final_audit": true,
+    "final_files": true,
+    "final_rhythm": true,
+    "final_provenance": true,
+    "rules": true,
+    "field": true,
+    "play": true,
+    "production": true,
+    "reuse": true,
+    "trace": true,
+    "workshop": true,
+    "performance": true
+  },
+  "versions": {
+    "base": {
+      "zip_sha256": "5AB6C51209A5678AE434E049A3C22EB72F8B7661FD26AE6487EF0A41F713DEBC",
+      "pck_sha256": "7BF219D61B044D3060FBC45D4A9842334C3E058290405229F72DBA4CF875521A",
+      "console_sha256": "91B5F57233C7DDBF10AD2BB7A68179E689CC6BC83E9DC5F5AE6A4AB0E40A9BD1",
+      "paired": 99,
+      "audited": 113
+    },
+    "final": {
+      "zip_sha256": "4AA0A379650B8C5AD0C73A1F9973656F488165C5A10769E9622957705B0510CE",
+      "pck_sha256": "70717A8F9218E570338A9EDEECE5DFA0B430875FF48E10B4BED3761832A5F4B0",
+      "console_sha256": "91B5F57233C7DDBF10AD2BB7A68179E689CC6BC83E9DC5F5AE6A4AB0E40A9BD1",
+      "paired": 99,
+      "audited": 113
+    }
+  },
+  "engine": "4.8.rc.custom_build.a98fd89c1",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+  "graphics": "D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5070 Ti",
+  "rules": 64,
+  "field": 47,
+  "measured_steps": 57600,
+  "input": "Windows release on a separate desktop. PostMessage keyboard and mouse to its own HWND, Movie Maker 60 Hz."
+}

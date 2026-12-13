@@ -1,0 +1,11 @@
+{
+  "checks": {
+    "distance": true,
+    "opened": true,
+    "restored": true
+  },
+  "initial": "4ab86dc8363434f144e53716019365199d33f7eda60779fdf0067c3379c8c58b",
+  "located": [],
+  "passed": true,
+  "revision": "ead125564f789cf2dd330ec6aa4a94d71d8c4b6bbf63958b9e2028b91db3153e"
+}

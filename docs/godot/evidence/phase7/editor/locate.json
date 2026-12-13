@@ -1,0 +1,40 @@
+{
+  "checks": {
+    "absent": true,
+    "back": true,
+    "distance": true,
+    "filter": true,
+    "fixed": true,
+    "interrupt": true,
+    "interrupt_revision": true,
+    "link": true,
+    "mapping": true,
+    "old": true,
+    "opened": true,
+    "range_error": true,
+    "reaction_edit": true,
+    "reference": true,
+    "soft": true,
+    "soft_revision": true,
+    "strict": true,
+    "strict_revision": true,
+    "sweep": true,
+    "sweep_revision": true,
+    "timeline": true,
+    "warning": true,
+    "window": true
+  },
+  "initial": "7362973e642dd50019f030596d5aa864ac3fce99bf01fc470b109ceeadff45c4",
+  "located": [
+    [
+      "res://samples/phase7/launcher.tres",
+      "chase_window"
+    ],
+    [
+      "res://samples/phase7/launcher.tres",
+      "lift"
+    ]
+  ],
+  "passed": true,
+  "revision": "7362973e642dd50019f030596d5aa864ac3fce99bf01fc470b109ceeadff45c4"
+}

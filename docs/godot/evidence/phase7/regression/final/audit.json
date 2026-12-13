@@ -1,0 +1,320 @@
+{
+  "metadata": {
+    "runtime_sha256": {
+      "before": "1dad881930b33c66b1bd4a4146f4ff15821b749b10549d6f44413450e6467ed8",
+      "after": "a4d847a5e2b51ea133481d3cbb7dc7e783aedba99e8a4cd2b52b3cd524070803",
+      "source": "a4d847a5e2b51ea133481d3cbb7dc7e783aedba99e8a4cd2b52b3cd524070803"
+    },
+    "reuse/host": {
+      "changes": [
+        {
+          "step": 1,
+          "before": {
+            "outcome": "block",
+            "segment": "blade",
+            "source_execution": 1,
+            "target_actor": "shield",
+            "world_step": 1
+          },
+          "expected": {
+            "outcome": "hit",
+            "segment": "blade",
+            "source_execution": 1,
+            "target_actor": "a",
+            "world_step": 1
+          }
+        },
+        {
+          "step": 2,
+          "before": {
+            "outcome": "hit",
+            "segment": "blade",
+            "source_execution": 1,
+            "target_actor": "d",
+            "world_step": 2
+          },
+          "expected": {
+            "outcome": "hit",
+            "segment": "blade",
+            "source_execution": 1,
+            "target_actor": "a",
+            "world_step": 1
+          }
+        },
+        {
+          "step": 3,
+          "before": {
+            "outcome": "hit",
+            "segment": "blade",
+            "source_execution": 1,
+            "target_actor": "e",
+            "world_step": 3
+          },
+          "expected": {
+            "outcome": "hit",
+            "segment": "blade",
+            "source_execution": 1,
+            "target_actor": "a",
+            "world_step": 1
+          }
+        }
+      ],
+      "duplicates": [
+        "W1 c other",
+        "W2 a"
+      ],
+      "expected_rows": 53
+    },
+    "reuse/pack": {
+      "changes": [
+        {
+          "step": 1,
+          "before": {
+            "outcome": "block",
+            "segment": "blade",
+            "source_execution": 1,
+            "target_actor": "shield",
+            "world_step": 1
+          },
+          "expected": {
+            "outcome": "hit",
+            "segment": "blade",
+            "source_execution": 1,
+            "target_actor": "a",
+            "world_step": 1
+          }
+        },
+        {
+          "step": 2,
+          "before": {
+            "outcome": "hit",
+            "segment": "blade",
+            "source_execution": 1,
+            "target_actor": "d",
+            "world_step": 2
+          },
+          "expected": {
+            "outcome": "hit",
+            "segment": "blade",
+            "source_execution": 1,
+            "target_actor": "a",
+            "world_step": 1
+          }
+        },
+        {
+          "step": 3,
+          "before": {
+            "outcome": "hit",
+            "segment": "blade",
+            "source_execution": 1,
+            "target_actor": "e",
+            "world_step": 3
+          },
+          "expected": {
+            "outcome": "hit",
+            "segment": "blade",
+            "source_execution": 1,
+            "target_actor": "a",
+            "world_step": 1
+          }
+        }
+      ],
+      "duplicates": [
+        "W1 c other",
+        "W2 a"
+      ],
+      "expected_rows": 53
+    },
+    "reuse/workshop": {
+      "changes": [
+        {
+          "step": 1,
+          "before": {
+            "outcome": "block",
+            "segment": "blade",
+            "source_execution": 1,
+            "target_actor": "shield",
+            "world_step": 1
+          },
+          "expected": {
+            "outcome": "hit",
+            "segment": "blade",
+            "source_execution": 1,
+            "target_actor": "a",
+            "world_step": 1
+          }
+        },
+        {
+          "step": 2,
+          "before": {
+            "outcome": "hit",
+            "segment": "blade",
+            "source_execution": 1,
+            "target_actor": "d",
+            "world_step": 2
+          },
+          "expected": {
+            "outcome": "hit",
+            "segment": "blade",
+            "source_execution": 1,
+            "target_actor": "a",
+            "world_step": 1
+          }
+        },
+        {
+          "step": 3,
+          "before": {
+            "outcome": "hit",
+            "segment": "blade",
+            "source_execution": 1,
+            "target_actor": "e",
+            "world_step": 3
+          },
+          "expected": {
+            "outcome": "hit",
+            "segment": "blade",
+            "source_execution": 1,
+            "target_actor": "a",
+            "world_step": 1
+          }
+        }
+      ],
+      "duplicates": [
+        "W1 c other",
+        "W2 a"
+      ],
+      "expected_rows": 53
+    }
+  },
+  "reference": "build\\phase7\\base",
+  "checks": {
+    "compare": true,
+    "ground": true,
+    "rhythm": true,
+    "editor": true,
+    "legacy": true,
+    "windows": true,
+    "rules": true,
+    "paired": true,
+    "nine": true
+  },
+  "passed": true,
+  "first_differences": {
+    "air\\pack\\air-variables.json": null,
+    "air\\pack\\double-jump.json": null,
+    "free-air\\pack\\cancel.json": null,
+    "free-air\\pack\\deep_chain.json": null,
+    "free-air\\pack\\deep_delay.json": null,
+    "free-air\\pack\\delay_edge.json": null,
+    "free-air\\pack\\delayed.json": null,
+    "free-air\\pack\\direct_slam.json": null,
+    "free-air\\pack\\drop.json": null,
+    "free-air\\pack\\early_edge.json": null,
+    "free-air\\pack\\far.json": null,
+    "free-air\\pack\\first_step.json": null,
+    "free-air\\pack\\grounded.json": null,
+    "free-air\\pack\\guard.json": null,
+    "free-air\\pack\\height.json": null,
+    "free-air\\pack\\limit.json": null,
+    "free-air\\pack\\lost_lock.json": null,
+    "free-air\\pack\\normal.json": null,
+    "free-air\\pack\\pace-steps.json": null,
+    "free-air\\pack\\pace.json": null,
+    "free-air\\pack\\step_delay.json": null,
+    "free-air\\pack\\step_slam.json": null,
+    "free-air\\pack\\step_third.json": null,
+    "free-air\\pack\\whiff.json": null,
+    "scenes\\air\\air-results.json": null,
+    "scenes\\air\\air_whiff-trace.json.gz": null,
+    "scenes\\air\\air_whiff.json.gz": null,
+    "scenes\\air\\cancel-trace.json.gz": null,
+    "scenes\\air\\cancel.json.gz": null,
+    "scenes\\air\\continue-trace.json.gz": null,
+    "scenes\\air\\continue.json.gz": null,
+    "scenes\\air\\continue_second-trace.json.gz": null,
+    "scenes\\air\\continue_second.json.gz": null,
+    "scenes\\air\\dead_target-trace.json.gz": null,
+    "scenes\\air\\dead_target.json.gz": null,
+    "scenes\\air\\guard-trace.json.gz": null,
+    "scenes\\air\\guard.json.gz": null,
+    "scenes\\air\\height-trace.json.gz": null,
+    "scenes\\air\\height.json.gz": null,
+    "scenes\\air\\landed_target-trace.json.gz": null,
+    "scenes\\air\\landed_target.json.gz": null,
+    "scenes\\air\\late-trace.json.gz": null,
+    "scenes\\air\\late.json.gz": null,
+    "scenes\\air\\lost_lock-trace.json.gz": null,
+    "scenes\\air\\lost_lock.json.gz": null,
+    "scenes\\air\\miss-trace.json.gz": null,
+    "scenes\\air\\miss.json.gz": null,
+    "scenes\\air\\normal-trace.json.gz": null,
+    "scenes\\air\\normal.json.gz": null,
+    "scenes\\air\\recovery-trace.json.gz": null,
+    "scenes\\air\\recovery.json.gz": null,
+    "scenes\\air\\soft_away-trace.json.gz": null,
+    "scenes\\air\\soft_away.json.gz": null,
+    "scenes\\air\\special_land-trace.json.gz": null,
+    "scenes\\air\\special_land.json.gz": null,
+    "scenes\\air\\third_camera-trace.json.gz": null,
+    "scenes\\air\\third_camera.json.gz": null,
+    "scenes\\air\\three-actor.json.gz": null,
+    "scenes\\mixed\\air-results.json": null,
+    "scenes\\mixed\\air_whiff-trace.json.gz": null,
+    "scenes\\mixed\\air_whiff.json.gz": null,
+    "scenes\\mixed\\cancel-trace.json.gz": null,
+    "scenes\\mixed\\cancel.json.gz": null,
+    "scenes\\mixed\\continue-trace.json.gz": null,
+    "scenes\\mixed\\continue.json.gz": null,
+    "scenes\\mixed\\continue_second-trace.json.gz": null,
+    "scenes\\mixed\\continue_second.json.gz": null,
+    "scenes\\mixed\\dead_target-trace.json.gz": null,
+    "scenes\\mixed\\dead_target.json.gz": null,
+    "scenes\\mixed\\guard-trace.json.gz": null,
+    "scenes\\mixed\\guard.json.gz": null,
+    "scenes\\mixed\\height-trace.json.gz": null,
+    "scenes\\mixed\\height.json.gz": null,
+    "scenes\\mixed\\landed_target-trace.json.gz": null,
+    "scenes\\mixed\\landed_target.json.gz": null,
+    "scenes\\mixed\\late-trace.json.gz": null,
+    "scenes\\mixed\\late.json.gz": null,
+    "scenes\\mixed\\lost_lock-trace.json.gz": null,
+    "scenes\\mixed\\lost_lock.json.gz": null,
+    "scenes\\mixed\\miss-trace.json.gz": null,
+    "scenes\\mixed\\miss.json.gz": null,
+    "scenes\\mixed\\normal-trace.json.gz": null,
+    "scenes\\mixed\\normal.json.gz": null,
+    "scenes\\mixed\\recovery-trace.json.gz": null,
+    "scenes\\mixed\\recovery.json.gz": null,
+    "scenes\\mixed\\soft_away-trace.json.gz": null,
+    "scenes\\mixed\\soft_away.json.gz": null,
+    "scenes\\mixed\\special_land-trace.json.gz": null,
+    "scenes\\mixed\\special_land.json.gz": null,
+    "scenes\\mixed\\third_camera-trace.json.gz": null,
+    "scenes\\mixed\\third_camera.json.gz": null,
+    "scenes\\mixed\\three-actor.json.gz": null,
+    "scenes\\poses\\results.json": null,
+    "scenes\\motion\\steps.json": null,
+    "rules\\phase1\\results.json": null,
+    "rules\\phase1\\steps.jsonl": null,
+    "rules\\phase4\\forced-loss.json": null,
+    "rules\\phase4\\results.json": null,
+    "rules\\phase4\\traces.json": null,
+    "rules\\motion\\extracted-motion.json": null,
+    "rules\\motion\\results.json": null,
+    "rules\\motion\\root-motion.json": null,
+    "rules\\motion\\steps.json": null,
+    "rules\\motion\\timing.json": null,
+    "rules\\motion\\velocity.json": null,
+    "rules\\poses\\bindings.json": null,
+    "reuse\\host\\results.json": null,
+    "reuse\\host\\trace.json": null,
+    "reuse\\pack\\results.json": null,
+    "reuse\\pack\\trace.json": null,
+    "reuse\\workshop\\results.json": null,
+    "reuse\\workshop\\trace.json": null,
+    "rhythm": null
+  },
+  "archive": "4AA0A379650B8C5AD0C73A1F9973656F488165C5A10769E9622957705B0510CE",
+  "reference_rhythm": "88B84195E05ED28C687E403C57F9249EF371E7988639AE548F670C66E2D6A5C9",
+  "rhythm": "88B84195E05ED28C687E403C57F9249EF371E7988639AE548F670C66E2D6A5C9"
+}

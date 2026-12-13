@@ -1,0 +1,382 @@
+{
+  "d14": [
+    {
+      "hp": 14,
+      "impacts": [
+        [
+          "hero",
+          -1.0,
+          4.0,
+          0.0
+        ]
+      ],
+      "node": "finish",
+      "reversed": false,
+      "tie": false
+    },
+    {
+      "hp": 14,
+      "impacts": [
+        [
+          "hero",
+          -1.0,
+          4.0,
+          0.0
+        ]
+      ],
+      "node": "finish",
+      "reversed": true,
+      "tie": false
+    },
+    {
+      "hp": 14,
+      "impacts": [
+        [
+          "hero",
+          3.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "node": "hurt",
+      "reversed": false,
+      "tie": true
+    },
+    {
+      "hp": 14,
+      "impacts": [
+        [
+          "hero",
+          3.0,
+          0.0,
+          0.0
+        ]
+      ],
+      "node": "hurt",
+      "reversed": true,
+      "tie": true
+    }
+  ],
+  "d14_same_source": [
+    {
+      "hp": 14,
+      "impacts": [
+        [
+          "hero",
+          -1.0,
+          4.0,
+          0.0
+        ]
+      ],
+      "node": "finish",
+      "reversed": false
+    },
+    {
+      "hp": 14,
+      "impacts": [
+        [
+          "hero",
+          -1.0,
+          4.0,
+          0.0
+        ]
+      ],
+      "node": "finish",
+      "reversed": true
+    }
+  ],
+  "d21": [
+    {
+      "input_at_hit": [],
+      "input_next": [
+        {
+          "id": 3,
+          "intent": "attack",
+          "order": 0,
+          "pressed": true,
+          "remaining": 6,
+          "sampled_step": 2,
+          "source_execution": 2
+        }
+      ],
+      "interrupt": true,
+      "keep_dodge": false
+    },
+    {
+      "input_at_hit": [
+        {
+          "id": 2,
+          "intent": "dodge",
+          "order": 1,
+          "pressed": true,
+          "remaining": 5,
+          "sampled_step": 1,
+          "source_execution": 1
+        }
+      ],
+      "input_next": [
+        {
+          "id": 2,
+          "intent": "dodge",
+          "order": 1,
+          "pressed": true,
+          "remaining": 5,
+          "sampled_step": 1,
+          "source_execution": 1
+        },
+        {
+          "id": 3,
+          "intent": "attack",
+          "order": 0,
+          "pressed": true,
+          "remaining": 6,
+          "sampled_step": 2,
+          "source_execution": 2
+        }
+      ],
+      "interrupt": true,
+      "keep_dodge": true
+    },
+    {
+      "input_at_hit": [
+        {
+          "id": 1,
+          "intent": "attack",
+          "order": 0,
+          "pressed": true,
+          "remaining": 5,
+          "sampled_step": 1,
+          "source_execution": 1
+        },
+        {
+          "id": 2,
+          "intent": "dodge",
+          "order": 1,
+          "pressed": true,
+          "remaining": 5,
+          "sampled_step": 1,
+          "source_execution": 1
+        }
+      ],
+      "input_next": [
+        {
+          "id": 1,
+          "intent": "attack",
+          "order": 0,
+          "pressed": true,
+          "remaining": 5,
+          "sampled_step": 1,
+          "source_execution": 1
+        },
+        {
+          "id": 2,
+          "intent": "dodge",
+          "order": 1,
+          "pressed": true,
+          "remaining": 5,
+          "sampled_step": 1,
+          "source_execution": 1
+        },
+        {
+          "id": 3,
+          "intent": "attack",
+          "order": 0,
+          "pressed": true,
+          "remaining": 6,
+          "sampled_step": 2,
+          "source_execution": 1
+        }
+      ],
+      "interrupt": false,
+      "keep_dodge": false
+    }
+  ],
+  "engine": "4.8-rc (custom_build)",
+  "impossible_window": {
+    "attack": "[2,3)",
+    "errors": [],
+    "warnings": [],
+    "window": "[0,1)"
+  },
+  "late": {
+    "late_target_hp": 100,
+    "source_after_transition": "finish"
+  },
+  "mixed_contacts": [
+    {
+      "blocked": "b",
+      "check": {
+        "actor": "hero",
+        "execution": 1,
+        "frame": 0,
+        "input_order": 0,
+        "input_sequence": 1,
+        "intent": "attack",
+        "outcome": {
+          "outcome": "block",
+          "segment": "blade",
+          "source_execution": 1,
+          "target_actor": "b",
+          "world_step": 1
+        },
+        "passed": true,
+        "phase": "condition",
+        "reason": "hit_check",
+        "revision": "4a45f4e44355115a6c68e2c47230672bfa75389fb68f0b35cf61c2270f8ba23d",
+        "rule": "confirm",
+        "sampled_step": 1,
+        "segment": "blade",
+        "source": "cast",
+        "stage": "end_arbitration",
+        "target": "finish",
+        "window": "open",
+        "world_step": 1
+      },
+      "contacts": [
+        [
+          "a",
+          "hit"
+        ],
+        [
+          "b",
+          "block"
+        ]
+      ],
+      "health_after": [
+        92,
+        100
+      ],
+      "hit": "a",
+      "next": "finish",
+      "reverse_order": false
+    },
+    {
+      "blocked": "b",
+      "check": {
+        "actor": "hero",
+        "execution": 1,
+        "frame": 0,
+        "input_order": 0,
+        "input_sequence": 1,
+        "intent": "attack",
+        "outcome": {
+          "outcome": "block",
+          "segment": "blade",
+          "source_execution": 1,
+          "target_actor": "b",
+          "world_step": 1
+        },
+        "passed": true,
+        "phase": "condition",
+        "reason": "hit_check",
+        "revision": "4a45f4e44355115a6c68e2c47230672bfa75389fb68f0b35cf61c2270f8ba23d",
+        "rule": "confirm",
+        "sampled_step": 1,
+        "segment": "blade",
+        "source": "cast",
+        "stage": "end_arbitration",
+        "target": "finish",
+        "window": "open",
+        "world_step": 1
+      },
+      "contacts": [
+        [
+          "a",
+          "hit"
+        ],
+        [
+          "b",
+          "block"
+        ]
+      ],
+      "health_after": [
+        92,
+        100
+      ],
+      "hit": "a",
+      "next": "finish",
+      "reverse_order": true
+    },
+    {
+      "blocked": "a",
+      "check": {
+        "actor": "hero",
+        "execution": 1,
+        "frame": 0,
+        "input_order": 0,
+        "input_sequence": 1,
+        "intent": "attack",
+        "outcome": {
+          "outcome": "hit",
+          "segment": "blade",
+          "source_execution": 1,
+          "target_actor": "b",
+          "world_step": 1
+        },
+        "passed": true,
+        "phase": "condition",
+        "reason": "hit_check",
+        "revision": "4a45f4e44355115a6c68e2c47230672bfa75389fb68f0b35cf61c2270f8ba23d",
+        "rule": "confirm",
+        "sampled_step": 1,
+        "segment": "blade",
+        "source": "cast",
+        "stage": "end_arbitration",
+        "target": "finish",
+        "window": "open",
+        "world_step": 1
+      },
+      "contacts": [
+        [
+          "a",
+          "block"
+        ],
+        [
+          "b",
+          "hit"
+        ]
+      ],
+      "health_after": [
+        92,
+        100
+      ],
+      "hit": "b",
+      "next": "finish",
+      "reverse_order": false
+    }
+  ],
+  "soft_selection": {
+    "manual_a_grounded": {
+      "manual_lock": true,
+      "motion_target": "a",
+      "passed": false,
+      "reason": "target_grounded",
+      "segment": "blade",
+      "target_actor": "a"
+    },
+    "soft_a_grounded_b_airborne": {
+      "manual_lock": false,
+      "motion_target": "a",
+      "passed": false,
+      "reason": "target_grounded",
+      "segment": "blade",
+      "target_actor": "a"
+    },
+    "soft_step_a_far_b_near": {
+      "manual_lock": false,
+      "motion_target": "a",
+      "passed": false,
+      "reason": "out_of_range",
+      "segment": "blade",
+      "target_actor": "a"
+    },
+    "soft_step_b_near_control": {
+      "manual_lock": false,
+      "motion_target": "b",
+      "passed": true,
+      "reason": "ready",
+      "segment": "blade",
+      "target_actor": "b"
+    }
+  }
+}
