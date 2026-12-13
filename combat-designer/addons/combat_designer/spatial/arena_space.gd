@@ -16,6 +16,25 @@ const SLIDES: int = 5
 const EPS: float = 0.00001
 const ARC_ERROR: float = 0.002
 
+## Keep the horizontal travel of a running jump independent of extra air time.
+var limited_jump_actions: Array[StringName] = []
+var can_contact: Callable
+var assist_stops: Dictionary = {}
+## Full interval for a skipped sweep, endpoint only for a discrete query.
+var uncovered: Array[Dictionary] = []
+
+func obstructed(source: StringName, target: StringName) -> bool:
+	if not bodies.has(source) or not bodies.has(target): return true
+	var body := bodies[source]
+	var other := bodies[target]
+	var ray := PhysicsRayQueryParameters3D.create(body.global_position+Vector3.UP*0.8,
+			other.global_position+Vector3.UP*0.8,body.collision_mask,[body.get_rid(),other.get_rid()])
+	return not body.get_world_3d().direct_space_state.intersect_ray(ray).is_empty()
+
+func unregister_actor(id: StringName) -> void:
+	for table: Dictionary in [bodies,hurtboxes,_controls,_motion,_paths,_poses.frames,_poses.bindings]:
+		table.erase(id)
+
 var bodies: Dictionary[StringName, CharacterBody3D] = {}
 var hurtboxes: Dictionary = {}
 var trace_enabled: bool = true
@@ -126,6 +145,8 @@ func drive(id: StringName, move_world: Vector3, facing_world: Vector3) -> void:
 
 func advance(step: int, actors: Dictionary) -> Dictionary:
 	_step = step
+	assist_stops.clear()
+	uncovered.clear()
 	debug_shapes.clear()
 	faults.clear()
 	stats = {"step":step, "broad_pairs":0, "candidates":0, "queries":0, "shapes":0,
@@ -188,24 +209,25 @@ func advance(step: int, actors: Dictionary) -> Dictionary:
 func _air_assists(ids: Array, actors: Dictionary, positions: Dictionary[StringName, Vector3]) -> Dictionary:
 	var deltas := {}
 	var boosts := {}
+	var pulls := {}
 	for id: StringName in ids:
 		var actor: Actor = actors[id]
 		var target := actor.motion_target
 		if target.is_empty() or actor.defeated: continue
 		if id == target or not positions.has(target) or _motion[target].grounded:
+			assist_stops[id] = "target_grounded" if positions.has(target) else "target_invalid"
 			actor.motion_target = &""
 			continue
 		var gap := positions[target] - positions[id]
 		var flat := Vector3(gap.x, 0, gap.z)
-		if flat.length() > 2.4 or absf(gap.y) > 3.6:
+		if flat.length() > actor.behavior.assist_range or absf(gap.y) > 3.6:
+			assist_stops[id] = "assist_range"
 			actor.motion_target = &""
 			continue
 		var def := actor.behavior
 		if actor.frozen_this_step or actor.frame >= def.assist_frames: continue
-		var ray := PhysicsRayQueryParameters3D.create(positions[id] + Vector3.UP * 0.8,
-				positions[target] + Vector3.UP * 0.8, bodies[id].collision_mask,
-				[bodies[id].get_rid(), bodies[target].get_rid()])
-		if not bodies[id].get_world_3d().direct_space_state.intersect_ray(ray).is_empty():
+		if obstructed(id, target):
+			assist_stops[id] = "obstructed"
 			actor.motion_target = &""
 			continue
 		var limit := def.assist_speed * DT
@@ -214,15 +236,72 @@ func _air_assists(ids: Array, actors: Dictionary, positions: Dictionary[StringNa
 		# impulse or drag a grounded actor into the air.
 		if def.chase_lift <= 0.0 and not _motion[id].grounded and not def.holds_height(actor.frame):
 			delta.y = clampf(signf(gap.y) * maxf(absf(gap.y) - 0.34, 0.0), -limit, limit)
+		if def.air_pull_speed > 0.0 and not _motion[id].grounded and not actors[target].frozen_this_step:
+			# Share one separation error. The victim never receives two pulls in
+			# one step, even if two attackers have confirmed the same target.
+			if not pulls.has(target) and (not can_contact.is_valid() or can_contact.call(id, target)):
+				var pull := def.air_pull_speed * DT
+				var offset := flat.normalized() * maxf(0.0, flat.length() - 1.0)
+				offset.y = signf(gap.y) * maxf(absf(gap.y) - 0.30, 0.0)
+				var share := offset.limit_length(limit + pull) / (limit + pull)
+				pulls[target] = -share * pull
+				delta = share * limit
+				if def.holds_height(actor.frame): delta.y = 0.0
 		deltas[id] = delta.limit_length(limit)
 		# The target can outlast the attacker's hitstop. Only mark a lift as
 		# spent once both actors can actually move, within this assist window.
 		if def.chase_lift > 0.0 and _motion[id].get("lift_execution", -1) != actor.execution and not actors[target].frozen_this_step:
 			_motion[id].lift_execution = actor.execution
 			boosts[target] = maxf(boosts.get(target, 0.0), def.chase_lift)
+	for target: StringName in pulls:
+		deltas[target] = Vector3(deltas.get(target, Vector3.ZERO)) + Vector3(pulls[target])
 	for target: StringName in boosts:
 		bodies[target].velocity.y += boosts[target]
 	return deltas
+
+
+## Adapt only the forward curve of the current execution. Snapshot the
+## target once, and spend the correction along the authored easing curve.
+## Losing the target disables the assist for the remainder of this action.
+func _ground_curve(id: StringName, actor: Actor, positions: Dictionary[StringName, Vector3],
+		forward: Vector3, fraction: float, state: Dictionary, path: Dictionary) -> Vector3:
+	var def := actor.behavior
+	var base := forward * def.motion_distance * fraction
+	var target := actor.execution_aim_target
+	if state.execution != actor.execution:
+		state.warp_disabled = false
+		state.warp_budget = def.ground_warp_extra
+	if target.is_empty() or state.warp_disabled or target == id:
+		return base
+	if not state.grounded or not positions.has(target) or (can_contact.is_valid() and not can_contact.call(id, target)):
+		state.warp_disabled = true
+		return base
+	var offset := positions[target] - positions[id]
+	var flat := Vector3(offset.x, 0, offset.z)
+	var distance := flat.length()
+	var reach := def.motion_distance + def.ground_warp_extra + def.ground_warp_stop
+	# Use a short falloff band instead of losing the entire extra travel
+	# at the outer edge. Never acquire a distant actor after closing the gap.
+	var fade := def.ground_warp_extra
+	if state.execution != actor.execution:
+		state.warp_weight = 1.0 - smoothstep(reach, reach + fade, distance)
+	if distance >= reach + fade or absf(offset.y) > 0.75 or forward.dot(flat.normalized()) < 0.866 or obstructed(id, target):
+		state.warp_disabled = true
+		return base
+	if fraction <= 0.0:
+		return base
+	# Only the remaining part of the curve can close a gap. The same
+	# CharacterBody slide resolves this displacement and any solid obstacles.
+	var remaining := maxf(fraction, def.motion_fraction_at(def.frame_count) - def.motion_fraction_at(actor.frame))
+	var gap := maxf(0.0, distance - def.ground_warp_stop)
+	var limit := minf(state.warp_budget, def.ground_warp_extra * fraction * state.warp_weight)
+	var desired := flat.normalized() * gap * fraction / remaining
+	var delta := (desired - base).limit_length(limit)
+	var adjusted := (base + delta).limit_length(gap)
+	state.warp_budget = maxf(0.0, state.warp_budget - delta.length())
+	path.ground_target = target
+	path.ground_adjustment = adjusted - base
+	return adjusted
 
 
 func _move(id: StringName, actor: Actor, aim_positions: Dictionary[StringName, Vector3], correction: Vector3) -> Dictionary:
@@ -297,6 +376,8 @@ func _move(id: StringName, actor: Actor, aim_positions: Dictionary[StringName, V
 				state.exit_inertia = true
 			if definition.override_vertical_speed:
 				body.velocity.y = definition.entry_vertical_speed
+		if not limited_jump_actions.is_empty():
+			_limit_jump_inertia(body, state, definition, voluntary_entry, external_impulse or carry_exit)
 		var gravity_delta := GRAVITY * definition.gravity_scale * DT
 		if not state.grounded and definition.holds_height(actor.frame) and not external_impulse:
 			body.velocity.y = 0.0
@@ -318,7 +399,10 @@ func _move(id: StringName, actor: Actor, aim_positions: Dictionary[StringName, V
 			var a := definition.motion_fraction_at(actor.frame)
 			var b := definition.motion_fraction_at(actor.frame + 1)
 			var axis: Vector3 = state.curve_direction if definition.motion_uses_input else forward
-			request += definition.motion_axis(axis) * definition.motion_distance * (b - a)
+			if definition.ground_warp_extra > 0.0:
+				request += _ground_curve(id, actor, aim_positions, forward, b - a, state, path)
+			else:
+				request += definition.motion_axis(axis) * definition.motion_distance * (b - a)
 		path.expected = origin + request
 		var on_floor := _slide(body, request, path)
 		landed = not bool(state.grounded) and on_floor
@@ -339,9 +423,31 @@ func _move(id: StringName, actor: Actor, aim_positions: Dictionary[StringName, V
 			debug_shapes.append({"kind":"movement","actor":id,"from":path.points[i-1],"to":path.points[i]})
 	var movement := {"position":body.global_position, "velocity":body.velocity,
 			"facing":-body.global_basis.z, "grounded":state.grounded, "landed":landed}
+	if path.has("ground_target"):
+		movement.ground_target = path.ground_target
+		movement.ground_adjustment = path.ground_adjustment
 	if actor.behavior.motion_uses_input and state.execution == actor.execution:
 		movement["motion_direction"] = state.curve_direction
 	return movement
+
+
+## Limit only inherited jump momentum. Authored knockback, entry/exit speed,
+## curve displacement and assistance remain independent. Frozen steps never tick.
+func _limit_jump_inertia(body: CharacterBody3D, state: Dictionary, def: Definition, entering: bool, impulse: bool) -> void:
+	if state.grounded or impulse or (entering and def.override_horizontal_speed):
+		state.erase("jump_ticks")
+	if impulse: return
+	if entering and def.behavior_id in limited_jump_actions and body.velocity.y > 0.0:
+		if (state.grounded and def.launch_speed > 0.0) or def.override_vertical_speed:
+			state.jump_ticks = ceili(2.0 * body.velocity.y / (GRAVITY * DT)) - 1
+	if not state.has("jump_ticks"): return
+	var left := int(state.jump_ticks)
+	if left <= 0:
+		var brake := float(2 + left) / float(3 + left)
+		body.velocity.x *= brake
+		body.velocity.z *= brake
+	if left <= -2: state.erase("jump_ticks")
+	else: state.jump_ticks = left - 1
 
 
 func _slide(body: CharacterBody3D, request: Vector3, path: Dictionary) -> bool:
@@ -435,7 +541,7 @@ func _query_region(source: StringName, actor: Actor, track: Track, region: Regio
 					"from":start_point,"to":start_point})
 	var broad := _bounds(path,_reach(mounts,maxf(local0.length(),local1.length())) + region.radius)
 	for target: StringName in ids:
-		if target == source:
+		if target == source or (can_contact.is_valid() and not can_contact.call(source,target)):
 			continue
 		var parts: Array = hurtboxes[target]
 		var capacity := maxi(1,query_batch_size)
@@ -455,6 +561,7 @@ func _query_region(source: StringName, actor: Actor, track: Track, region: Regio
 					continue
 				stats.candidates += 1
 				if stats.candidates > max_candidates:
+					uncovered.append({"actor":source,"region":region.region_id,"step":_step,"from":0.0 if region.sweep else 1.0,"to":1.0,"reason":"candidate budget"})
 					_fault(source,region.region_id,"candidate budget" if mounts.is_empty() and defender.is_empty() else "candidate budget [0,1]")
 					return
 				var time := _first_contact(path,target_path,region,local0,local1,hurt,source,spin,mounts,defender)
@@ -468,6 +575,8 @@ func _query_region(source: StringName, actor: Actor, track: Track, region: Regio
 						"time":time,"damage":region.damage,"block_cost":region.block_cost,"interrupt":region.interrupt,
 						"priority":region.priority,"attacker_freeze":region.attacker_freeze,"target_freeze":region.target_freeze,
 						"guard_front": defender_forward.dot(direction.normalized()) >= 0.0}
+				if region.reaction_type != 0:
+					contact["reaction_type"] = region.reaction_type
 				if region.impact_mode != Region.ImpactMode.KEEP:
 					contact["impact_velocity"] = region.knockback.rotated(Vector3.UP,lerp_angle(path.yaw0,path.yaw1,time))
 					if region.impact_mode == Region.ImpactMode.SET:
@@ -491,6 +600,7 @@ func _first_contact(a: Dictionary,b: Dictionary,region: Region,local0: Vector3,l
 	curvature += _curvature(b,offset,offset,Vector2.ZERO,defender)
 	var knots := _knots(a.times,b.times,curvature)
 	if knots.is_empty():
+		uncovered.append({"actor":source,"region":region.region_id,"step":_step,"from":0.0,"to":1.0,"reason":"subdivision budget"})
 		_fault(source,region.region_id,"subdivision budget" if mounts.is_empty() and defender.is_empty() else "subdivision budget [0,1]")
 		return -1.0
 	for i in range(1,knots.size()):

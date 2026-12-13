@@ -26,15 +26,11 @@ func reset() -> void:
 	_legacy_left.clear()
 
 func evaluate(context: Dictionary, parameters: Dictionary) -> Dictionary:
-	var result := super.evaluate(context, parameters)
-	if not result.passed:
-		return result
-	var gap: Vector3 = context.positions[result.target_actor] - context.position
-	if not context.get("variables", {}).has(&"air_steps_left") and remaining(context.actor) == 0:
+	var policy := parameters.duplicate()
+	policy.distance = REACH
+	policy.height = HEIGHT
+	var result := super.evaluate(context,policy)
+	if result.passed and not context.get("variables", {}).has(&"air_steps_left") and remaining(context.actor) == 0:
 		result.reason = "step_limit"
-	elif Vector2(gap.x, gap.z).length() > REACH:
-		result.reason = "out_of_range"
-	elif absf(gap.y) > HEIGHT:
-		result.reason = "height_gap"
-	result.passed = result.reason == "ready"
+		result.passed = false
 	return result
