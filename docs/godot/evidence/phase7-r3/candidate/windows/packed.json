@@ -1,0 +1,17 @@
+{
+  "passed": true,
+  "entries": 320,
+  "editor_or_lab_files": [],
+  "arena": [
+    "samples/phase2/arena.tscn.remap"
+  ],
+  "archive_sha256": "c546c9120cde5a3ba87270911ced82d6aed849db9e260c925529984616067ad8",
+  "required_resources": {
+    "samples/phase7/multi_lab.tscn": true,
+    "samples/phase7/multi_graph.tres": true,
+    "samples/phase7/launcher.tres": true,
+    "samples/phase7/sweep.tres": true,
+    "samples/phase5/free_air/free_air.tscn": true,
+    "samples/phase2/arena.tscn": true
+  }
+}

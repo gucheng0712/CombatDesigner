@@ -1,0 +1,320 @@
+{
+  "passed": true,
+  "checks": {
+    "2a[22, 31, 50, 68, 80]": true,
+    "2a[26, 38, 58, 78, 90]": true,
+    "2a[28, 50, 72, 95, 121]": true,
+    "2a[31, 42, 62, 82, 105]": true,
+    "2a[34, 46, 66, 86, 100]": true,
+    "2a[39, 51, 73, 97, 110]": true,
+    "2b[22, 31, 50, 68, 80]": true,
+    "2b[26, 38, 58, 78, 90]": true,
+    "2b[28, 50, 72, 95, 121]": true,
+    "2b[31, 42, 62, 82, 105]": true,
+    "2b[34, 46, 66, 86, 100]": true,
+    "2b[39, 51, 73, 97, 110]": true,
+    "3a[22, 31, 50, 68, 80]": true,
+    "3a[26, 38, 58, 78, 90]": true,
+    "3a[28, 50, 72, 95, 121]": true,
+    "3a[31, 42, 62, 82, 105]": true,
+    "3a[34, 46, 66, 86, 100]": true,
+    "3a[39, 51, 73, 97, 110]": true,
+    "3b[22, 31, 50, 68, 80]": true,
+    "3b[26, 38, 58, 78, 90]": true,
+    "3b[28, 50, 72, 95, 121]": true,
+    "3b[31, 42, 62, 82, 105]": true,
+    "3b[34, 46, 66, 86, 100]": true,
+    "3b[39, 51, 73, 97, 110]": true,
+    "4a[22, 23, 37, 51, 63]": true,
+    "4a[22, 30, 63, 99, 127]": true,
+    "4a[22, 31, 50, 68, 80]": true,
+    "4a[26, 38, 58, 78, 90]": true,
+    "4a[26, 38, 58, 78, 90] offset 1.8": true,
+    "4a[26, 38, 58, 78, 90] offset 2.25": true,
+    "4a[26, 38, 58, 78, 90] offset 2.65": true,
+    "4a[26, 38, 58, 78, 90] offset 2.95": true,
+    "4a[28, 50, 72, 95, 121]": true,
+    "4a[29, 60, 89, 121, 153]": true,
+    "4a[30, 46, 66, 86, 123]": true,
+    "4a[31, 42, 62, 82, 105]": true,
+    "4a[34, 46, 66, 86, 100]": true,
+    "4a[34, 67, 97, 127, 159]": true,
+    "4a[39, 51, 73, 97, 110]": true,
+    "4a[43, 51, 77, 93, 116]": true,
+    "4a[46, 55, 85, 113, 148]": true,
+    "4a[46, 78, 109, 143, 168]": true,
+    "air_click": true,
+    "bounded": true,
+    "expire": true,
+    "fast": true,
+    "mutual": true,
+    "overhead_bound": true,
+    "overhead_cycle": true,
+    "overhead_fixed": true,
+    "overhead_lock": true,
+    "overhead_release": true,
+    "perspective_bound": true,
+    "perspective_cycle": true,
+    "perspective_fixed": true,
+    "perspective_lock": true,
+    "perspective_release": true,
+    "phase2/arena": true,
+    "phase5/air/air_lab": true,
+    "phase5/free_air/free_air": true,
+    "phase5/mixed/air_lab": true,
+    "phase7/multi_lab": true,
+    "retry": true,
+    "sweep_pair": true
+  },
+  "camera": {
+    "overhead": [
+      7.40000009536743,
+      7.40000009536743,
+      8.34353351593018,
+      8.34353351593018,
+      9.19999980926514,
+      7.40000009536743
+    ],
+    "perspective": [
+      8.50237083435059,
+      8.50237083435059,
+      9.61657428741455,
+      9.61657428741455,
+      10.6279630661011,
+      8.50237083435059
+    ]
+  },
+  "old_pck": "F77C671090E97851224C9F50A9D946D657DE1FC32A497DA8D217868461D473E5",
+  "new_pck": "23A92E43CF8807315F94BC49E13AA97F3298369A2344054C03A29083F330356E",
+  "previous": {
+    "chains": {
+      "2": {
+        "complete": 6,
+        "total": 12
+      },
+      "3": {
+        "complete": 10,
+        "total": 12
+      },
+      "4": {
+        "complete": 11,
+        "total": 18
+      }
+    },
+    "jump": {
+      "phase2/arena": {
+        "control": 3.154,
+        "attack_max": 3.154
+      },
+      "phase5/air/air_lab": {
+        "control": 3.154,
+        "attack_max": 5.207
+      },
+      "phase5/free_air/free_air": {
+        "control": 3.154,
+        "attack_max": 5.207
+      },
+      "phase5/mixed/air_lab": {
+        "control": 3.154,
+        "attack_max": 5.207
+      },
+      "phase7/multi_lab": {
+        "control": 3.154,
+        "attack_max": 4.474
+      }
+    },
+    "camera_max": 12.6235475540161,
+    "quick_step": {
+      "hits": [
+        [
+          17,
+          "a",
+          "lift"
+        ],
+        [
+          17,
+          "b",
+          "lift"
+        ],
+        [
+          48,
+          "b",
+          "first_cut"
+        ],
+        [
+          67,
+          "b",
+          "second_cut"
+        ],
+        [
+          89,
+          "b",
+          "third_cut"
+        ]
+      ],
+      "moves": [
+        [
+          4,
+          "launcher",
+          ""
+        ],
+        [
+          26,
+          "pursuit",
+          "b"
+        ],
+        [
+          38,
+          "air_first",
+          "b"
+        ],
+        [
+          58,
+          "air_second",
+          "b"
+        ],
+        [
+          78,
+          "air_third",
+          "b"
+        ],
+        [
+          94,
+          "enemy_step",
+          "b"
+        ]
+      ],
+      "rejection": ""
+    },
+    "pull": {
+      "38": [
+        -0.296243607997894,
+        2.65375638008118,
+        3.5
+      ],
+      "39": [
+        -0.296243607997894,
+        2.65375638008118,
+        3.5
+      ],
+      "48": [
+        -0.296243607997894,
+        2.65375638008118,
+        3.5
+      ]
+    }
+  },
+  "current": {
+    "chains": {
+      "2": {
+        "complete": 12,
+        "total": 12
+      },
+      "3": {
+        "complete": 12,
+        "total": 12
+      },
+      "4": {
+        "complete": 18,
+        "total": 18
+      }
+    },
+    "jump": {
+      "phase2/arena": {
+        "control": 3.154,
+        "attack_max": 3.154
+      },
+      "phase5/air/air_lab": {
+        "control": 3.154,
+        "attack_max": 3.301
+      },
+      "phase5/free_air/free_air": {
+        "control": 3.154,
+        "attack_max": 3.301
+      },
+      "phase5/mixed/air_lab": {
+        "control": 3.154,
+        "attack_max": 3.301
+      },
+      "phase7/multi_lab": {
+        "control": 3.154,
+        "attack_max": 3.301
+      }
+    },
+    "camera_max": 7.40000009536743,
+    "quick_step": {
+      "hits": [
+        [
+          17,
+          "b",
+          "lift"
+        ],
+        [
+          48,
+          "b",
+          "first_cut"
+        ],
+        [
+          67,
+          "b",
+          "second_cut"
+        ],
+        [
+          89,
+          "b",
+          "third_cut"
+        ]
+      ],
+      "moves": [
+        [
+          4,
+          "launcher",
+          ""
+        ],
+        [
+          26,
+          "pursuit",
+          "b"
+        ],
+        [
+          38,
+          "air_first",
+          "b"
+        ],
+        [
+          58,
+          "air_second",
+          "b"
+        ],
+        [
+          78,
+          "air_third",
+          "b"
+        ],
+        [
+          92,
+          "enemy_step",
+          "b"
+        ]
+      ],
+      "rejection": ""
+    },
+    "pull": {
+      "38": [
+        -0.148600161075592,
+        2.70973324775696,
+        3.5
+      ],
+      "39": [
+        -0.0899720713496208,
+        2.64133381843567,
+        3.5
+      ],
+      "48": [
+        0.441692173480988,
+        2.0210587978363,
+        3.5
+      ]
+    }
+  }
+}
