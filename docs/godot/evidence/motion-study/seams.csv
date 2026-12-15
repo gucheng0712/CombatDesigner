@@ -1,0 +1,8 @@
+from,to,hand_l_cm,hand_r_cm,blade_tip_cm,foot_l_cm,foot_r_cm
+Sword_Regular_A,Sword_Regular_B,3.97,11.08,27.57,0.22,0.52
+Sword_Regular_A,Sword_Regular_A_Rec,0.06,0.06,0.06,0.01,0.01
+Sword_Regular_B,Sword_Regular_C,5.92,5.56,15.73,1.22,0.99
+Sword_Regular_B,Sword_Regular_B_Rec,0.11,0.0,0.0,0.0,0.0
+Sword_Regular_C,Sword_Regular_A,0.59,0.5,3.35,0.28,0.34
+Sword_Regular_A_Rec,Sword_Regular_A,0.25,0.27,2.51,0.19,0.26
+Sword_Regular_B_Rec,Sword_Regular_A,0.25,0.27,2.51,0.19,0.26

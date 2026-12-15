@@ -1,0 +1,11 @@
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+
+air true unlocked false route [3] late false hits [8, 6, 7, 9, 16]
+air true unlocked true route [2, 2, 3] late false hits [8, 6, 7, 6, 7, 6, 7, 9, 16]
+air true unlocked true route [3, 3] late true hits [8, 6, 10, 9, 6, 10, 9, 16]
+air true unlocked false route [3, 3, 3] late false hits [8, 6, 7, 9, 6, 7, 9, 6, 7, 9, 16]
+air false unlocked false route [3] late false hits [8, 6, 7, 9, 14]
+air false unlocked true route [2, 2, 3] late false hits [8, 6, 7, 6, 7, 6, 7, 9, 14]
+air false unlocked true route [3, 3] late true hits [8, 6, 10, 9, 6, 10, 9, 14]
+air false unlocked false route [3, 3, 3] late false hits [8, 6, 7, 9, 6, 7, 9, 6, 7, 9, 14]
+ROLE COMBO checks=183 failures=0

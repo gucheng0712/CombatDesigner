@@ -1,0 +1,56 @@
+﻿职业,状态,预览编号,显示名,资源,片段组合,原长秒,末格从零起,预览版本,修正上限度,混合毫秒,原适配剑尖最低厘米,所选剑尖最低厘米,实际最大修正度,用途
+剑盾战士,沿用,0/1H_Melee_Attack_Slice_Horizontal,单手横斩,knight.glb,1H_Melee_Attack_Slice_Horizontal,1.067,64,初始适配,0,0,45.4,45.4,0.0,左键一段 · 项目横斩，观察第 16 格。停手直接收势。
+剑盾战士,采用,1/Block_Attack,持盾反击,Knight-original.glb,Block_Attack,1.067,64,初始适配,0,0,41.9,41.9,0.0,左键二段、格挡成功后左键 · 盾面第 28 格最靠前。强盾击还需加强动作。
+剑盾战士,沿用,0/1H_Melee_Attack_Chop,单手下劈,knight.glb,1H_Melee_Attack_Chop,1.067,64,初始适配,0,0,34.4,34.4,0.0,左键三段 · 以单次下劈收尾。也是蓄力释放的临时底片。
+剑盾战士,采用,1/Block,举盾起手,Knight-original.glb,Block,1.067,64,初始适配,0,0,46.2,46.2,0.0,按住右键 · 取第 0～20 格举盾。松开时退盾，立即响应仍由规则决定。
+剑盾战士,沿用,0/Blocking,持续格挡,knight.glb,Blocking,1.067,64,初始适配,0,0,53.5,53.5,0.0,按住右键 · 举盾完成后循环。移动时保留盾姿、腿部跟随步态。
+剑盾战士,沿用,0/Block_Hit,格挡受击,knight.glb,Block_Hit,1.067,64,初始适配,0,0,59.1,59.1,0.0,右键挡住 · 盾臂受力。确实格挡成功才开反击窗口。
+剑盾战士,修整,7/Idle_Shield_Break,盾姿变化,UAL2_Standard.glb,Idle_Shield_Break,1.067,64,初始适配,0,0,24.5,24.5,0.0,破防 · 借前半段后仰。延长失衡并重做恢复，避免看起来自动重新格挡。
+剑盾战士,修整,7/Shield_Dash,盾牌冲锋,UAL2_Standard.glb,Shield_Dash,1.1,66,腕部修正,18,0,-3.2,2.5,3.9,技能 1、闪避后左键 · 持盾前冲。补起步、急停并检查头盔是否抢在盾面前。
+剑盾战士,修整,2/Melee_1H_Attack_Jump_Chop,单手跳劈,Rig_Medium_CombatMelee.glb,Melee_1H_Attack_Jump_Chop,1.333,80,初始适配,0,0,12.8,12.8,0.0,技能 3 · 跃空重击。只保留一套升降，落地按实际接触。不能充当盾牌震地。
+剑盾战士,临代,0/1H_Melee_Attack_Slice_Diagonal,单手斜斩,knight.glb,1H_Melee_Attack_Slice_Diagonal,1.0,60,腕部修正,18,0,-7.8,2.4,6.4,空中第二击 · 取上身斜斩，腿部沿用滞空。另补持盾空攻。
+剑盾战士,沿用,0/Idle,自然待机,knight.glb,Idle,1.067,64,初始适配,0,0,43.2,43.2,0.0,共用 · 自然待机。收招或结束格挡后可回到这个姿势。
+剑盾战士,沿用,0/Walking_A,步行 A,knight.glb,Walking_A,1.067,64,初始适配,0,0,81.6,81.6,0.0,共用 · 慢走。按实际移动距离推进步相。
+剑盾战士,沿用,0/Walking_Backwards,后退,knight.glb,Walking_Backwards,1.067,64,初始适配,0,0,152.5,152.5,0.0,共用 · 面向目标后退。与后撤闪避分开。
+剑盾战士,沿用,0/Running_A,跑步 A,knight.glb,Running_A,0.8,48,初始适配,0,0,106.8,106.8,0.0,共用 · 常规跑步。冲锋技能使用独立片段。
+剑盾战士,沿用,0/Running_Strafe_Left,向左侧跑,knight.glb,Running_Strafe_Left,0.8,48,初始适配,0,0,60.8,60.8,0.0,共用 · 面向目标向左移动。
+剑盾战士,沿用,0/Running_Strafe_Right,向右侧跑,knight.glb,Running_Strafe_Right,0.8,48,初始适配,0,0,92.2,92.2,0.0,共用 · 面向目标向右移动。
+剑盾战士,沿用,0/Dodge_Forward,前闪,knight.glb,Dodge_Forward,0.4,24,初始适配,0,0,46.2,46.2,0.0,共用 · 向前闪避。方向取移动意图。
+剑盾战士,沿用,0/Dodge_Backward,后撤步,knight.glb,Dodge_Backward,0.4,24,初始适配,0,0,46.2,46.2,0.0,共用 · 后撤。保留锁定时 S 加 Shift 的后撤。
+剑盾战士,沿用,0/Dodge_Left,左闪,knight.glb,Dodge_Left,0.4,24,初始适配,0,0,46.2,46.2,0.0,共用 · 左闪。斜向由实战位移决定。
+剑盾战士,沿用,0/Dodge_Right,右闪,knight.glb,Dodge_Right,0.4,24,初始适配,0,0,46.2,46.2,0.0,共用 · 右闪。斜向由实战位移决定。
+剑盾战士,沿用,0/Jump_Start,起跳,knight.glb,Jump_Start,0.6,36,初始适配,0,0,17.3,17.3,0.0,共用 · 普通起跳。二段跳暂借腾空段，另补空中发力。
+剑盾战士,沿用,0/Jump_Idle,空中姿势,knight.glb,Jump_Idle,1.067,64,初始适配,0,0,67.0,67.0,0.0,共用 · 浮空、下落及空攻腿部。踩敌需要另补足底接触。
+剑盾战士,沿用,0/Jump_Land,落地,knight.glb,Jump_Land,0.667,40,初始适配,0,0,19.5,19.5,0.0,共用 · 普通落地和空攻恢复各自重映射。重砸需单独压低重心。
+剑盾战士,沿用,0/Hit_A,受击 A,knight.glb,Hit_A,0.667,40,初始适配,0,0,45.6,45.6,0.0,共用 · 普通受击。成功格挡不播这一段。
+剑盾战士,采用,1/Hit_B,受击 B,Knight-original.glb,Hit_B,0.867,52,初始适配,0,0,46.2,46.2,0.0,共用 · 较重受击。被挑飞和倒地需补独立动作。
+剑盾战士,沿用,0/Death_A,倒地 A,knight.glb,Death_A,0.8,48,初始适配,0,0,23.1,23.1,0.0,共用 · 地面死亡。空中死亡继续下落，落地后再衔接终姿。
+单手剑剑士,修整,7/Sword_Regular_A,连斩 · 第一刀,UAL2_Standard.glb,Sword_Regular_A,0.433,26,腕部修正,18,0,1.9,4.4,1.4,左键一段 · 短起手斜撩。第 15 格前伸，独立收招。技能 1 可借。
+单手剑剑士,采用,7/Sword_Regular_A_Rec,第一刀收招,UAL2_Standard.glb,Sword_Regular_A_Rec,0.967,58,初始适配,0,0,65.6,65.6,0.0,一段停手 · 接第一刀末姿。连按进入第二刀时跳过。
+单手剑剑士,修整,7/Sword_Regular_B,连斩 · 第二刀,UAL2_Standard.glb,Sword_Regular_B,0.533,32,初始适配,0,0,21.3,21.3,0.0,左键二段 · 反手低位扫起。第 15～18 格过身，命中只托低浮空。
+单手剑剑士,修整,7/Sword_Regular_B_Rec,第二刀收招,UAL2_Standard.glb,Sword_Regular_B_Rec,1.033,62,腕部修正,18,0,-0.9,3.0,2.5,二段停手 · 接第二刀末姿，修正收剑时的轻微穿地。
+单手剑剑士,修整,2/Melee_1H_Attack_Slice_Diagonal,单手斜斩,Rig_Medium_CombatMelee.glb,Melee_1H_Attack_Slice_Diagonal,1.0,60,腕部修正,18,0,5.0,6.0,0.6,左键三段 · 第 24 格附近单次斜斩。跨来源衔接，需检查肩腕和脚步。
+单手剑剑士,修整,7/Sword_Block,剑术招架,UAL2_Standard.glb,Sword_Block,1.233,74,初始适配,0,0,82.7,82.7,0.0,右键短招架 · 首姿也作战斗立姿参考。成功接第一刀，落空播收势。
+单手剑剑士,修整,7/Sword_Dash,突进斩,UAL2_Standard.glb,Sword_Dash,1.567,94,腕部修正,18,0,0.7,3.6,1.9,闪避后左键 · 突进斩。第 20 格前伸，缩短末尾停留。
+单手剑剑士,修整,2/Melee_1H_Attack_Stab,单手突刺,Rig_Medium_CombatMelee.glb,Melee_1H_Attack_Stab,1.6,96,初始适配,0,0,46.2,46.2,0.0,地面 E、技能 3 · 单次突刺，第 29 格前伸。穿身后回身仍需补做。
+单手剑剑士,修整,2/Melee_1H_Attack_Slice_Horizontal,单手横斩,Rig_Medium_CombatMelee.glb,Melee_1H_Attack_Slice_Horizontal,1.367,82,初始适配,0,0,44.8,44.8,0.0,技能 4 · 第 17 格附近横斩放出剑气。生成帧按行为重映射。
+单手剑剑士,临代,7/Sword_Regular_C,连斩 · 第三刀,UAL2_Standard.glb,Sword_Regular_C,2.0,120,腕部修正,18,0,-22.5,2.4,15.2,F 挑空 · 仅参考第 5～18 格低扫上撩。原片还会下劈，禁止整段作为普攻三。
+单手剑剑士,临代,0/1H_Melee_Attack_Chop,单手下劈,knight.glb,1H_Melee_Attack_Chop,1.067,64,初始适配,0,0,34.4,34.4,0.0,空中 E · 取下劈上身，另补向下突入和落地缓冲。
+单手剑剑士,试播,7/one,一刀停 · 接收招,UAL2_Standard.glb,Sword_Regular_A + Sword_Regular_A_Rec,1.4,84,腕部修正,18,50,1.9,4.4,1.4,一刀停 · 一段加收招。只用于检查分段。
+单手剑剑士,试播,7/two,两刀停 · 接收招,UAL2_Standard.glb,Sword_Regular_A + Sword_Regular_B + Sword_Regular_B_Rec,2.0,120,腕部修正,18,50,-0.9,3.0,2.5,两刀停 · 一段、二段加收招。第三段另接单次斜斩。
+单手剑剑士,沿用,0/Idle,自然待机,knight.glb,Idle,1.067,64,初始适配,0,0,43.2,43.2,0.0,共用 · 自然待机。收招或结束格挡后可回到这个姿势。
+单手剑剑士,沿用,0/Walking_A,步行 A,knight.glb,Walking_A,1.067,64,初始适配,0,0,81.6,81.6,0.0,共用 · 慢走。按实际移动距离推进步相。
+单手剑剑士,沿用,0/Walking_Backwards,后退,knight.glb,Walking_Backwards,1.067,64,初始适配,0,0,152.5,152.5,0.0,共用 · 面向目标后退。与后撤闪避分开。
+单手剑剑士,沿用,0/Running_A,跑步 A,knight.glb,Running_A,0.8,48,初始适配,0,0,106.8,106.8,0.0,共用 · 常规跑步。冲锋技能使用独立片段。
+单手剑剑士,沿用,0/Running_Strafe_Left,向左侧跑,knight.glb,Running_Strafe_Left,0.8,48,初始适配,0,0,60.8,60.8,0.0,共用 · 面向目标向左移动。
+单手剑剑士,沿用,0/Running_Strafe_Right,向右侧跑,knight.glb,Running_Strafe_Right,0.8,48,初始适配,0,0,92.2,92.2,0.0,共用 · 面向目标向右移动。
+单手剑剑士,沿用,0/Dodge_Forward,前闪,knight.glb,Dodge_Forward,0.4,24,初始适配,0,0,46.2,46.2,0.0,共用 · 向前闪避。方向取移动意图。
+单手剑剑士,沿用,0/Dodge_Backward,后撤步,knight.glb,Dodge_Backward,0.4,24,初始适配,0,0,46.2,46.2,0.0,共用 · 后撤。保留锁定时 S 加 Shift 的后撤。
+单手剑剑士,沿用,0/Dodge_Left,左闪,knight.glb,Dodge_Left,0.4,24,初始适配,0,0,46.2,46.2,0.0,共用 · 左闪。斜向由实战位移决定。
+单手剑剑士,沿用,0/Dodge_Right,右闪,knight.glb,Dodge_Right,0.4,24,初始适配,0,0,46.2,46.2,0.0,共用 · 右闪。斜向由实战位移决定。
+单手剑剑士,沿用,0/Jump_Start,起跳,knight.glb,Jump_Start,0.6,36,初始适配,0,0,17.3,17.3,0.0,共用 · 普通起跳。二段跳暂借腾空段，另补空中发力。
+单手剑剑士,沿用,0/Jump_Idle,空中姿势,knight.glb,Jump_Idle,1.067,64,初始适配,0,0,67.0,67.0,0.0,共用 · 浮空、下落及空攻腿部。踩敌需要另补足底接触。
+单手剑剑士,沿用,0/Jump_Land,落地,knight.glb,Jump_Land,0.667,40,初始适配,0,0,19.5,19.5,0.0,共用 · 普通落地和空攻恢复各自重映射。重砸需单独压低重心。
+单手剑剑士,沿用,0/Hit_A,受击 A,knight.glb,Hit_A,0.667,40,初始适配,0,0,45.6,45.6,0.0,共用 · 普通受击。成功格挡不播这一段。
+单手剑剑士,采用,1/Hit_B,受击 B,Knight-original.glb,Hit_B,0.867,52,初始适配,0,0,46.2,46.2,0.0,共用 · 较重受击。被挑飞和倒地需补独立动作。
+单手剑剑士,沿用,0/Death_A,倒地 A,knight.glb,Death_A,0.8,48,初始适配,0,0,23.1,23.1,0.0,共用 · 地面死亡。空中死亡继续下落，落地后再衔接终姿。

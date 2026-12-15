@@ -1,0 +1,17 @@
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+
+AIR shield=true unlock=false groups=[2, 2, 3] pause=0 peak=(2.23, 2.15) delta=(-0.39, -0.07) hits=[17, 48, 69, 93, 114, 138, 159, 183, 201]
+AIR shield=true unlock=false groups=[3, 3, 3] pause=0 peak=(2.17, 2.14) delta=(-0.45, -0.13) hits=[17, 48, 69, 93, 116, 137, 161, 184, 205, 229, 247]
+AIR shield=true unlock=false groups=[3, 3, 3] pause=9 peak=(2.21, 2.21) delta=(-0.58, -0.3) hits=[17, 57, 79, 104, 140, 162, 187, 223, 245, 270, 294]
+AIR shield=true unlock=true groups=[2, 2, 3] pause=0 peak=(2.23, 2.15) delta=(-0.39, -0.07) hits=[17, 48, 69, 93, 114, 138, 159, 183, 201]
+AIR shield=true unlock=true groups=[3, 3, 3] pause=0 peak=(2.17, 2.14) delta=(-0.45, -0.13) hits=[17, 48, 69, 93, 116, 137, 161, 184, 205, 229, 247]
+AIR shield=true unlock=true groups=[3, 3, 3] pause=9 peak=(2.21, 2.21) delta=(-0.58, -0.3) hits=[17, 57, 79, 104, 140, 162, 187, 223, 245, 270, 294]
+AIR shield=true unlock=true groups=[3, 3, 3] pause=20 peak=(2.12, 2.13) delta=(-1.25, -1.53) hits=[17, 79, 115, 151, 209, 245, 281, 339, 375, 411, 442]
+AIR shield=false unlock=false groups=[2, 2, 3] pause=0 peak=(2.23, 2.15) delta=(-0.39, -0.07) hits=[15, 46, 67, 91, 112, 136, 157, 181, 191]
+AIR shield=false unlock=false groups=[3, 3, 3] pause=0 peak=(2.17, 2.14) delta=(-0.45, -0.13) hits=[15, 46, 67, 91, 114, 135, 159, 182, 203, 227, 237]
+AIR shield=false unlock=false groups=[3, 3, 3] pause=9 peak=(2.21, 2.21) delta=(-0.58, -0.3) hits=[15, 55, 77, 102, 138, 160, 185, 221, 243, 268, 285]
+AIR shield=false unlock=true groups=[2, 2, 3] pause=0 peak=(2.23, 2.15) delta=(-0.39, -0.07) hits=[15, 46, 67, 91, 112, 136, 157, 181, 191]
+AIR shield=false unlock=true groups=[3, 3, 3] pause=0 peak=(2.17, 2.14) delta=(-0.45, -0.13) hits=[15, 46, 67, 91, 114, 135, 159, 182, 203, 227, 237]
+AIR shield=false unlock=true groups=[3, 3, 3] pause=9 peak=(2.21, 2.21) delta=(-0.58, -0.3) hits=[15, 55, 77, 102, 138, 160, 185, 221, 243, 268, 285]
+AIR shield=false unlock=true groups=[3, 3, 3] pause=20 peak=(2.12, 2.13) delta=(-1.25, -1.53) hits=[15, 77, 113, 149, 207, 243, 279, 337, 373, 409, 437]
+AIR checks=466 failures=0

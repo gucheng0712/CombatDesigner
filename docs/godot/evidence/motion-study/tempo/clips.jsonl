@@ -1,0 +1,8 @@
+{"mode": "group", "shield": true, "begin": 4, "end": 183, "hits": [6, 7, 19], "err": null, "faults": []}
+{"mode": "long", "shield": true, "begin": 187, "end": 582, "hits": [6, 9, 12, 16, 11, 12, 18, 7, 19], "err": null, "faults": []}
+{"mode": "long", "shield": false, "begin": 586, "end": 952, "hits": [6, 8, 20, 10, 11, 13, 16, 7, 19], "err": null, "faults": []}
+{"mode": "guard", "shield": false, "begin": 958, "end": 1207, "hits": [8, 6, 7, 9, 14], "err": null, "faults": []}
+{"mode": "guard", "shield": true, "begin": 1211, "end": 1394, "hits": [24], "err": null, "faults": []}
+{"mode": "dodge", "shield": true, "begin": 1400, "end": 1527, "hits": [], "err": null, "faults": []}
+{"mode": "air", "shield": true, "begin": 1535, "end": 1870, "hits": [8, 6, 7, 9, 6, 7, 9, 6, 7, 9, 16], "err": null, "faults": []}
+{"mode": "air", "shield": false, "begin": 1875, "end": 2198, "hits": [8, 6, 7, 9, 6, 7, 9, 6, 7, 9, 14], "err": null, "faults": []}

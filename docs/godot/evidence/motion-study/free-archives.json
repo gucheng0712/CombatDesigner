@@ -1,0 +1,20 @@
+[
+  {
+    "asset": "KayKit-Character-Animations-Free-1.1",
+    "source": "https://kaylousberg.itch.io/kaykit-character-animations",
+    "sha256": "65882F31F905AD2E953819648A59287CDEAB8F623908D5EF701971D3758BE20F",
+    "matches_manifest": true
+  },
+  {
+    "asset": "Quaternius-Universal-Animation-Library-Standard",
+    "source": "https://quaternius.itch.io/universal-animation-library",
+    "sha256": "CC73FC4E495B82958207316596317A3F40B9FA38065BDE1027937452DA537724",
+    "matches_manifest": true
+  },
+  {
+    "asset": "Quaternius-Universal-Animation-Library-2-Standard",
+    "source": "https://quaternius.itch.io/universal-animation-library-2",
+    "sha256": "4008EA208A604773A2B2177D965F0F5D3195498B5BF838C3F5785D68E95F2A68",
+    "matches_manifest": true
+  }
+]

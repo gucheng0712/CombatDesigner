@@ -1,0 +1,345 @@
+{
+  "format": 1,
+  "selected": [
+    {
+      "0/1H_Melee_Attack_Slice_Horizontal": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "1/Block_Attack": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/1H_Melee_Attack_Chop": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "1/Block": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Blocking": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Block_Hit": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "7/Idle_Shield_Break": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "7/Shield_Dash": {
+        "version": "腕部修正",
+        "limit": 18,
+        "blend": 0
+      },
+      "2/Melee_1H_Attack_Jump_Chop": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/1H_Melee_Attack_Slice_Diagonal": {
+        "version": "腕部修正",
+        "limit": 18,
+        "blend": 0
+      },
+      "0/Idle": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Walking_A": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Walking_Backwards": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Running_A": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Running_Strafe_Left": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Running_Strafe_Right": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Dodge_Forward": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Dodge_Backward": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Dodge_Left": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Dodge_Right": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Jump_Start": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Jump_Idle": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Jump_Land": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Hit_A": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "1/Hit_B": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Death_A": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      }
+    },
+    {
+      "7/Sword_Regular_A": {
+        "version": "腕部修正",
+        "limit": 18,
+        "blend": 0
+      },
+      "7/Sword_Regular_A_Rec": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "7/Sword_Regular_B": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "7/Sword_Regular_B_Rec": {
+        "version": "腕部修正",
+        "limit": 18,
+        "blend": 0
+      },
+      "2/Melee_1H_Attack_Slice_Diagonal": {
+        "version": "腕部修正",
+        "limit": 18,
+        "blend": 0
+      },
+      "7/Sword_Block": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "7/Sword_Dash": {
+        "version": "腕部修正",
+        "limit": 18,
+        "blend": 0
+      },
+      "2/Melee_1H_Attack_Stab": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "2/Melee_1H_Attack_Slice_Horizontal": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "7/Sword_Regular_C": {
+        "version": "腕部修正",
+        "limit": 18,
+        "blend": 0
+      },
+      "0/1H_Melee_Attack_Chop": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "7/one": {
+        "version": "腕部修正",
+        "limit": 18,
+        "blend": 0.05
+      },
+      "7/two": {
+        "version": "腕部修正",
+        "limit": 18,
+        "blend": 0.05
+      },
+      "0/Idle": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Walking_A": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Walking_Backwards": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Running_A": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Running_Strafe_Left": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Running_Strafe_Right": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Dodge_Forward": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Dodge_Backward": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Dodge_Left": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Dodge_Right": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Jump_Start": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Jump_Idle": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Jump_Land": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Hit_A": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "1/Hit_B": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      },
+      "0/Death_A": {
+        "version": "初始适配",
+        "limit": 0,
+        "blend": 0
+      }
+    }
+  ],
+  "notes": [
+    {
+      "0/1H_Melee_Attack_Slice_Horizontal": "【沿用】左键一段 · 项目横斩，观察第 16 格。停手直接收势。",
+      "1/Block_Attack": "【采用】左键二段、格挡成功后左键 · 盾面第 28 格最靠前。强盾击还需加强动作。",
+      "0/1H_Melee_Attack_Chop": "【沿用】左键三段 · 以单次下劈收尾。也是蓄力释放的临时底片。",
+      "1/Block": "【采用】按住右键 · 取第 0～20 格举盾。松开时退盾，立即响应仍由规则决定。",
+      "0/Blocking": "【沿用】按住右键 · 举盾完成后循环。移动时保留盾姿、腿部跟随步态。",
+      "0/Block_Hit": "【沿用】右键挡住 · 盾臂受力。确实格挡成功才开反击窗口。",
+      "7/Idle_Shield_Break": "【修整】破防 · 借前半段后仰。延长失衡并重做恢复，避免看起来自动重新格挡。",
+      "7/Shield_Dash": "【修整】技能 1、闪避后左键 · 持盾前冲。补起步、急停并检查头盔是否抢在盾面前。",
+      "2/Melee_1H_Attack_Jump_Chop": "【修整】技能 3 · 跃空重击。只保留一套升降，落地按实际接触。不能充当盾牌震地。",
+      "0/1H_Melee_Attack_Slice_Diagonal": "【临代】空中第二击 · 取上身斜斩，腿部沿用滞空。另补持盾空攻。",
+      "0/Idle": "【沿用】共用 · 自然待机。收招或结束格挡后可回到这个姿势。",
+      "0/Walking_A": "【沿用】共用 · 慢走。按实际移动距离推进步相。",
+      "0/Walking_Backwards": "【沿用】共用 · 面向目标后退。与后撤闪避分开。",
+      "0/Running_A": "【沿用】共用 · 常规跑步。冲锋技能使用独立片段。",
+      "0/Running_Strafe_Left": "【沿用】共用 · 面向目标向左移动。",
+      "0/Running_Strafe_Right": "【沿用】共用 · 面向目标向右移动。",
+      "0/Dodge_Forward": "【沿用】共用 · 向前闪避。方向取移动意图。",
+      "0/Dodge_Backward": "【沿用】共用 · 后撤。保留锁定时 S 加 Shift 的后撤。",
+      "0/Dodge_Left": "【沿用】共用 · 左闪。斜向由实战位移决定。",
+      "0/Dodge_Right": "【沿用】共用 · 右闪。斜向由实战位移决定。",
+      "0/Jump_Start": "【沿用】共用 · 普通起跳。二段跳暂借腾空段，另补空中发力。",
+      "0/Jump_Idle": "【沿用】共用 · 浮空、下落及空攻腿部。踩敌需要另补足底接触。",
+      "0/Jump_Land": "【沿用】共用 · 普通落地和空攻恢复各自重映射。重砸需单独压低重心。",
+      "0/Hit_A": "【沿用】共用 · 普通受击。成功格挡不播这一段。",
+      "1/Hit_B": "【采用】共用 · 较重受击。被挑飞和倒地需补独立动作。",
+      "0/Death_A": "【沿用】共用 · 地面死亡。空中死亡继续下落，落地后再衔接终姿。"
+    },
+    {
+      "7/Sword_Regular_A": "【修整】左键一段 · 短起手斜撩。第 15 格前伸，独立收招。技能 1 可借。",
+      "7/Sword_Regular_A_Rec": "【采用】一段停手 · 接第一刀末姿。连按进入第二刀时跳过。",
+      "7/Sword_Regular_B": "【修整】左键二段 · 反手低位扫起。第 15～18 格过身，命中只托低浮空。",
+      "7/Sword_Regular_B_Rec": "【修整】二段停手 · 接第二刀末姿，修正收剑时的轻微穿地。",
+      "2/Melee_1H_Attack_Slice_Diagonal": "【修整】左键三段 · 第 24 格附近单次斜斩。跨来源衔接，需检查肩腕和脚步。",
+      "7/Sword_Block": "【修整】右键短招架 · 首姿也作战斗立姿参考。成功接第一刀，落空播收势。",
+      "7/Sword_Dash": "【修整】闪避后左键 · 突进斩。第 20 格前伸，缩短末尾停留。",
+      "2/Melee_1H_Attack_Stab": "【修整】地面 E、技能 3 · 单次突刺，第 29 格前伸。穿身后回身仍需补做。",
+      "2/Melee_1H_Attack_Slice_Horizontal": "【修整】技能 4 · 第 17 格附近横斩放出剑气。生成帧按行为重映射。",
+      "7/Sword_Regular_C": "【临代】F 挑空 · 仅参考第 5～18 格低扫上撩。原片还会下劈，禁止整段作为普攻三。",
+      "0/1H_Melee_Attack_Chop": "【临代】空中 E · 取下劈上身，另补向下突入和落地缓冲。",
+      "7/one": "【试播】一刀停 · 一段加收招。只用于检查分段。",
+      "7/two": "【试播】两刀停 · 一段、二段加收招。第三段另接单次斜斩。",
+      "0/Idle": "【沿用】共用 · 自然待机。收招或结束格挡后可回到这个姿势。",
+      "0/Walking_A": "【沿用】共用 · 慢走。按实际移动距离推进步相。",
+      "0/Walking_Backwards": "【沿用】共用 · 面向目标后退。与后撤闪避分开。",
+      "0/Running_A": "【沿用】共用 · 常规跑步。冲锋技能使用独立片段。",
+      "0/Running_Strafe_Left": "【沿用】共用 · 面向目标向左移动。",
+      "0/Running_Strafe_Right": "【沿用】共用 · 面向目标向右移动。",
+      "0/Dodge_Forward": "【沿用】共用 · 向前闪避。方向取移动意图。",
+      "0/Dodge_Backward": "【沿用】共用 · 后撤。保留锁定时 S 加 Shift 的后撤。",
+      "0/Dodge_Left": "【沿用】共用 · 左闪。斜向由实战位移决定。",
+      "0/Dodge_Right": "【沿用】共用 · 右闪。斜向由实战位移决定。",
+      "0/Jump_Start": "【沿用】共用 · 普通起跳。二段跳暂借腾空段，另补空中发力。",
+      "0/Jump_Idle": "【沿用】共用 · 浮空、下落及空攻腿部。踩敌需要另补足底接触。",
+      "0/Jump_Land": "【沿用】共用 · 普通落地和空攻恢复各自重映射。重砸需单独压低重心。",
+      "0/Hit_A": "【沿用】共用 · 普通受击。成功格挡不播这一段。",
+      "1/Hit_B": "【采用】共用 · 较重受击。被挑飞和倒地需补独立动作。",
+      "0/Death_A": "【沿用】共用 · 地面死亡。空中死亡继续下落，落地后再衔接终姿。"
+    }
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "shield_triple": [
+    9,
+    12,
+    18
+  ],
+  "shield_special": [
+    9,
+    16
+  ],
+  "shield_ground_to_air": [
+    9,
+    12,
+    8,
+    6
+  ],
+  "shield_nine": [
+    8,
+    6,
+    7,
+    6,
+    7,
+    6,
+    7,
+    9,
+    16
+  ],
+  "blade_triple": [
+    8,
+    10,
+    16
+  ],
+  "blade_special": [
+    8,
+    20
+  ],
+  "blade_ground_to_air": [
+    8,
+    10,
+    8,
+    6
+  ],
+  "blade_nine": [
+    8,
+    6,
+    7,
+    6,
+    7,
+    6,
+    7,
+    9,
+    14
+  ],
+  "blade_counter_left": [
+    17
+  ],
+  "blade_counter_e": [
+    8
+  ],
+  "blade_dodge": [],
+  "shield_counter_left": [
+    21
+  ],
+  "shield_counter_e": [
+    24
+  ],
+  "shield_dodge": [],
+  "shield_rush": [
+    13
+  ],
+  "blade_rush": [
+    12
+  ],
+  "shield_guard_break": [
+    16,
+    8
+  ],
+  "shield_group": [
+    6,
+    7,
+    19
+  ],
+  "shield_long": [
+    6,
+    9,
+    12,
+    16,
+    11,
+    12,
+    18,
+    7,
+    19
+  ],
+  "blade_group": [
+    6,
+    7,
+    19
+  ],
+  "blade_long": [
+    6,
+    8,
+    20,
+    10,
+    11,
+    13,
+    16,
+    7,
+    19
+  ]
+}

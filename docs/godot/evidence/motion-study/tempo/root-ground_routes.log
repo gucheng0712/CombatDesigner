@@ -1,0 +1,11 @@
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+
+ground shield=true drive=true unlocked=false hits=[9, 12, 16, 11, 12, 18] ticks=196
+ground shield=true drive=true unlocked=true hits=[9, 12, 16, 11, 12, 18] ticks=201
+ground shield=true drive=false unlocked=false hits=[9, 12, 16, 11, 18] ticks=165
+full ground shield=true hits=[6, 9, 12, 16, 11, 12, 18, 7, 19] ticks=313
+ground shield=false drive=true unlocked=false hits=[8, 20, 10, 11, 13, 16] ticks=173
+ground shield=false drive=true unlocked=true hits=[8, 20, 10, 11, 13, 16] ticks=186
+ground shield=false drive=false unlocked=false hits=[8, 20, 10, 11, 16] ticks=142
+full ground shield=false hits=[6, 8, 20, 10, 11, 13, 16, 7, 19] ticks=281
+ROLE GROUND checks=284 failures=0

@@ -1,0 +1,6 @@
+original_Knight,reference_pack,reference_clip,length_original_s,length_reference_s,max_left_hand_diff_cm,max_right_hand_diff_cm,max_tip_diff_cm
+Block_Attack,Rig_Medium_CombatMelee,Melee_Block_Attack,1.067,1.067,0.0,0.0,0.0
+Block,Rig_Medium_CombatMelee,Melee_Block,1.067,1.067,0.0,0.0,0.0
+Hit_B,Rig_Medium_General,Hit_B,0.867,0.867,0.0,0.0,0.0
+1H_Melee_Attack_Slice_Horizontal,knight,1H_Melee_Attack_Slice_Horizontal,1.067,1.067,0.0,0.0,0.0
+1H_Melee_Attack_Slice_Horizontal,Rig_Medium_CombatMelee,Melee_1H_Attack_Slice_Horizontal,1.067,1.367,48.119,46.487,163.974

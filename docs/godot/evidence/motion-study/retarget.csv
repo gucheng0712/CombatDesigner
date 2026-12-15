@@ -1,0 +1,9 @@
+clip,samples,before_min_m,after_min_m,samples_below_zero_before,samples_below_zero_after,max_wrist_delta_deg,worst_time_s
+Sword_Dash,95,0.007,0.036,0,0,1.9,1.167
+Sword_Regular_A,27,0.019,0.044,0,0,1.4,0.217
+Sword_Regular_B,33,0.213,0.213,0,0,0.0,0.25
+Sword_Regular_C,121,-0.225,0.024,22,0,15.2,0.117
+Sword_Regular_B_Rec,63,-0.009,0.03,3,0,2.5,0.517
+Sword_Regular_Combo,181,-0.186,0.024,31,0,12.2,1.8
+Shield_Dash,67,-0.032,0.025,4,0,3.9,0.1
+Sword_Heavy_Combo,261,-0.273,0.024,65,0,17.2,3.467
