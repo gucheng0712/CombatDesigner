@@ -12,6 +12,7 @@ var reactions: Dictionary = {}
 var freezes: Dictionary[StringName, int] = {}
 var spent: Dictionary[StringName, int] = {}
 var damage: Dictionary[StringName, int] = {}
+var entities: Dictionary = {}
 var implicit_zero_impact := false
 
 
@@ -22,6 +23,9 @@ func collect(contacts: Array, actors: Dictionary, values: ValueRules) -> void:
 			continue
 		var source: Actor = actors[contact.source]
 		var target: Actor = actors[contact.target]
+		if contact.has("entity"):
+			if not target.defeated and entities.has(contact.entity): ordered.append(contact)
+			continue
 		if target.defeated or not source.attack_segments.has(contact.segment):
 			continue
 		if source.execution != int(contact.get("execution", source.execution)):
@@ -29,22 +33,31 @@ func collect(contacts: Array, actors: Dictionary, values: ValueRules) -> void:
 		ordered.append(contact)
 	ordered.sort_custom(_contact_before)
 	var previous: Dictionary = {}
+	var trials := {}
 	for contact: Dictionary in ordered:
 		var source: Actor = actors[contact.source]
 		var targets: Dictionary = source.settled.get(contact.segment, {})
-		if targets.has(contact.target) or _same_group(previous, contact):
+		if contact.has("entity"):
+			var instance: Dictionary = entities[contact.entity]
+			var trial: Dictionary = trials.get_or_add(contact.entity,{})
+			if trial.has(contact.target) or instance.ledger.has(contact.target) or trial.size() + instance.ledger.size() >= instance.skill.max_targets:
+				if record_duplicates: duplicates.append(contact)
+				continue
+		elif targets.has(contact.target) or _same_group(previous, contact):
 			if record_duplicates: duplicates.append(contact)
 			continue
 		var target: Actor = actors[contact.target]
 		var available: int = values.stamina(target.id) - spent.get(target.id, 0)
 		var result := values.evaluate_contact(contact, available, target.effects)
-		results.append({"contact": contact, "result": result, "source_execution": source.execution})
+		results.append({"contact": contact, "result": result, "source_execution": contact.get("execution",source.execution)})
 		if not result.settles:
 			continue
+		if contact.has("entity"): trials[contact.entity][contact.target] = true
 		previous = contact
 		spent[target.id] = spent.get(target.id, 0) + int(result.stamina_cost)
 		damage[target.id] = damage.get(target.id, 0) + int(result.damage)
-		_merge_freeze(source.id, int(contact.get("attacker_freeze", 0)))
+		if not contact.has("entity") or source.execution == contact.execution:
+			_merge_freeze(source.id, int(contact.get("attacker_freeze", 0)))
 		_merge_freeze(target.id, int(contact.get("target_freeze", 0)))
 		if result.interrupt:
 			_select_reaction(target.id, contact)
@@ -75,6 +88,11 @@ func _same_group(a: Dictionary, b: Dictionary) -> bool:
 
 
 static func _contact_before(a: Dictionary, b: Dictionary) -> bool:
+	if a.has("entity") or b.has("entity"):
+		if a.source != b.source: return String(a.source) < String(b.source)
+		if a.get("execution",0) != b.get("execution",0): return a.get("execution",0) < b.get("execution",0)
+		if a.get("entity",0) != b.get("entity",0): return a.get("entity",0) < b.get("entity",0)
+		if a.time != b.time: return a.time < b.time
 	# One active behavior execution per source during this query. These fields
 	# therefore also order instance IDs within this step independently of input order.
 	for field: String in ["source", "segment", "target"]:

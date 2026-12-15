@@ -36,9 +36,18 @@ func scan(graph: Resource, search: StringName = &"") -> void:
 			errors.append("variables/%s: 布尔变量不能设置范围" % key)
 	_events(graph.variable_events, null)
 	_rules(graph.global_rules)
+	var skills := {}
 	for node: Resource in graph.nodes:
 		if node == null or not "node_id" in node: continue
 		_node = node.node_id
+		if node.definition:
+			for track: Resource in node.definition.tracks:
+				if not track or not "skill" in track or not track.skill: continue
+				var path := "%s/%s" % [track.track_id, track.skill.skill_id]
+				if skills.get_or_add(track.skill.skill_id, track.skill) != track.skill:
+					errors.append(_location(path + "/skill_id 重复"))
+				if track.skill.notify_hit:
+					_operations([track.skill.notify_hit], path + "/notify_hit")
 		_group(node.entry_conditions, "entry_conditions", 1)
 		_events(node.variable_events, node)
 		_rules(node.rules)

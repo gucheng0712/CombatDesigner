@@ -107,12 +107,18 @@ static func diagnostics(value: Resource, legacy_rules: bool = true) -> Array[Dic
 		if track.track_id.is_empty() or tracks.has(track.track_id):
 			issues.append(_issue(prefix + ".track_id", "轨道标识缺失或重复", track.track_id))
 		tracks[track.track_id] = track
-		if track.kind not in [&"attack",&"event",&"window",&"effect"]:
+		if track.kind not in [&"attack",&"event",&"window",&"effect",&"spawn"]:
 			issues.append(_issue(prefix + ".kind", "未知轨道类型 %s" % track.kind, track.track_id))
 		if track.start_frame < 0 or track.start_frame >= track.end_frame or track.end_frame > definition.frame_count:
 			issues.append(_issue(prefix + ".start_frame / end_frame", "区间越界或为空", track.track_id))
 		if track.on_enter and (track.kind != &"effect" or track.start_frame != 0):
 			issues.append(_issue(prefix + ".on_enter", "进入效果必须从第 0 帧开始", track.track_id))
+		if track.kind == &"spawn":
+			var reason := "缺少技能引用" if track.skill == null else track.skill.problem()
+			if not track.spawn_offset.is_finite() or track.direction_policy not in [0,1,2]: reason = "spawn_offset / direction_policy"
+			if track.end_frame != track.start_frame + 1: reason = "生成只占一帧"
+			if not reason.is_empty():
+				issues.append(_issue(prefix + ".skill", "%s/%s/%s/%s" % [definition.behavior_id, track.track_id, track.skill.skill_id if track.skill else &"", reason], track.track_id))
 		if track.kind == &"window":
 			windows[track.track_id] = track
 		if track.kind != &"attack" and not track.regions.is_empty():

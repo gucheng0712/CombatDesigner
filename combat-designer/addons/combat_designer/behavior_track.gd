@@ -12,6 +12,15 @@ extends Resource
 @export var on_enter: bool = false
 @export var regions: Array[Resource] = []
 @export var extension: Resource
+const Skill = preload("skill_def.gd")
+@export var skill: Skill
+@export var spawn_offset := Vector3(0, 0.95, 0)
+@export var socket: StringName
+@export_enum("出招朝向", "按下时方向", "指向原目标") var direction_policy: int = 0
+
+
+func revision_default_fields() -> Dictionary:
+	return {&"skill": null, &"spawn_offset": Vector3(0, 0.95, 0), &"socket": &"", &"direction_policy": 0}
 
 
 func signal_key() -> StringName:

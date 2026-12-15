@@ -66,7 +66,11 @@ func validation_errors(known_extensions: Dictionary = {}, candidate: Graph = nul
 			var track := item as Graph.Track
 			if track == null:
 				continue
-			for entry: Resource in track.regions:
+			if track.kind == &"spawn" and not track.socket.is_empty():
+				if pose_rig != null and sampler == null: sampler = pose_rig.create_sampler()
+				if not sampler or sampler.sample(node.definition,track.socket,track.start_frame).has("error"):
+					errors.append("%s/%s/socket: %s 无效" % [node.node_id,track.track_id,track.socket])
+			for entry: Resource in (track.skill.regions if track.skill else track.regions):
 				var region := entry as Attack
 				if region == null: continue
 				var mapping := [hurt_node, normal_reaction, launch_reaction, heavy_reaction]

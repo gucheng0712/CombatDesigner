@@ -18,6 +18,8 @@ const ExtensionRef = preload("extension_ref.gd")
 const VariableState = preload("variable_state.gd")
 const VariableCondition = preload("variable_condition.gd")
 const Selector = preload("target_selector.gd")
+const Skills = preload("skill_sim.gd")
+var skills: Skills
 var manual_target: Callable
 var occluded: Callable
 var detailed_targets := false
@@ -41,6 +43,11 @@ func expire_lock(id: StringName, target: StringName) -> void:
 func remove_actor(id: StringName) -> void:
 	if not _actors.has(id): return
 	_release_effects(_actors[id])
+	if skills:
+		var before := skills.events.size()
+		skills.remove(id)
+		for index: int in range(before, skills.events.size()):
+			_detail(_actors[id],"entity","leave",null,{},skills.events[index])
 	_ids.erase(id)
 	_actors.erase(id)
 	_starts.erase(id)
@@ -155,6 +162,12 @@ func add_graph_actor(id: StringName, config: Config, stamina: int = 10, health: 
 	if config == null or id.is_empty() or _starts.has(id) or _retired.has(id) or stamina < 0 or health <= 0:
 		return false
 	var errors := config.validation_errors(_extensions)
+	if not skills and errors.is_empty():
+		for node: Graph.BehaviorNode in config.graph.nodes:
+			for row: Track in node.definition.tracks:
+				if row.kind == &"spawn":
+					skills = Skills.new()
+					break
 	for existing: Dictionary in _starts.values():
 		if not existing.has("graph"): continue
 		for pair: Array in [[existing.graph,config.normal_reaction,config.launch_reaction,config.heavy_reaction],[config.graph,existing.normal,existing.launch,existing.heavy]]:
@@ -162,7 +175,7 @@ func add_graph_actor(id: StringName, config: Config, stamina: int = 10, health: 
 				if not node or not node.definition: continue
 				for track: Track in node.definition.tracks:
 					if track == null: continue
-					for region: Resource in track.regions:
+					for region: Resource in (track.skill.regions if track.skill else track.regions):
 						if region and region.reaction_type in [1,2,3] and pair[region.reaction_type] == &"":
 							errors.append("%s/%s/%s: 缺少对方受击映射" % [node.node_id,track.track_id,region.region_id])
 	if not errors.is_empty():
@@ -175,7 +188,7 @@ func add_graph_actor(id: StringName, config: Config, stamina: int = 10, health: 
 	for node: Resource in graph.nodes:
 		_graph_definitions[node.definition.behavior_id] = node.definition
 	_starts[id] = {"initial":config.initial_node, "stamina":stamina, "health":health,
-			"normal":config.normal_reaction, "launch":config.launch_reaction, "heavy":config.heavy_reaction, "reaction":config.hurt_node, "death":config.death_node, "graph":graph, "revision":revision}
+			"normal":config.normal_reaction, "launch":config.launch_reaction, "heavy":config.heavy_reaction, "reaction":config.hurt_node, "death":config.death_node, "graph":graph, "revision":revision, "graph_path":config.graph.resource_path}
 	_ids.append(id)
 	_spawn(id)
 	_ids.sort_custom(_actor_precedes)
@@ -313,6 +326,7 @@ func _spawn(id: StringName) -> void:
 
 
 func reset() -> void:
+	if skills: skills.reset()
 	for actor: Actor in _actors.values():
 		_release_effects(actor)
 	_trace.clear()
@@ -404,15 +418,25 @@ func _advance(inputs: Array, contacts: Array, movement: Dictionary) -> Dictionar
 				actor.just_landed = pose.landed
 				actor.grounded = pose.grounded
 	var batch := Batch.new()
+	if skills:
+		contacts = contacts.duplicate()
+		skills.collect(world_step,_actors,contacts)
+		batch.entities = skills.live
 	batch.implicit_zero_impact = spatial.get("implicit_zero_impact", false)
 	var explain := trace_capacity > 0 and (detailed_targets or _ids.size() > 2)
 	batch.record_duplicates = explain
 	batch.collect(contacts, _actors, values)
 	_decision_stage = "contact_trial"
 	for duplicate: Dictionary in batch.duplicates:
+		if duplicate.has("entity"):
+			skills._log(skills.live[duplicate.entity],"duplicate",{"contact":duplicate,"target_actor":duplicate.target})
+			continue
 		_detail(_actors[duplicate.source],"contact","duplicate",null,{},{"segment":duplicate.segment,
 				"target_actor":duplicate.target,"outcome":"duplicate","contact":duplicate.duplicate(true)})
 	for item: Dictionary in batch.results:
+		if item.contact.has("entity"):
+			skills.accept(item.contact,item.result,batch.reactions.get(item.contact.target,{}) == item.contact)
+			continue
 		var source := _actors[StringName(item.contact.source)]
 		if item.result.kind == "hit" and item.result.settles:
 			if source.variables != null:
@@ -454,6 +478,11 @@ func _advance(inputs: Array, contacts: Array, movement: Dictionary) -> Dictionar
 		actor.freeze = maxi(old_remaining, batch.freezes.get(id, 0))
 		if not actor.frozen_this_step:
 			_age(actor)
+	if skills:
+		skills.finish(_actors,_commit_variables)
+		for event: Dictionary in skills.events:
+			_detail(_actors[event.actor],"entity",event.reason,null,{},event)
+			if record_steps: _note(_actors[event.actor],"entity",event.skill,{"detail":event})
 	if not record_steps:
 		return {"step": world_step}
 	var report := snapshot()
@@ -488,7 +517,7 @@ func _sample_inputs(inputs: Array) -> void:
 				"pressed": bool(input.get("pressed", true)), "remaining": ttl,
 				"sampled_step": world_step, "order": order, "source_execution": actor.execution}
 		for field: String in ["world_direction", "strength", "target_id", "target_direction",
-				"aim_direction", "aim_target", "locked_at_press", "device", "device_id"]:
+				"aim_direction", "aim_target", "ground_point", "locked_at_press", "device", "device_id"]:
 			if input.has(field):
 				entry[field] = input[field]
 		actor.inputs.append(entry)
@@ -579,6 +608,9 @@ func _rejection(actor: Actor, rule: Transition, input: Dictionary, reason: Strin
 
 
 func _condition_failure(actor: Actor, rule: Transition, input: Dictionary, batch: Batch, chord_wait: int, choice: Dictionary) -> String:
+	if skills:
+		var problem := skills.validate(actor,definition_for_node(actor.id,rule.target),input,_actors)
+		if not problem.is_empty(): return problem
 	if trace_capacity > 0 and rule.footing != 0:
 		_detail(actor,"condition","footing",rule,input,{"grounded":actor.grounded,"required":rule.footing})
 	if (rule.footing == 1 and not actor.grounded) or (rule.footing == 2 and actor.grounded):
@@ -692,6 +724,10 @@ func _run_frame(actor: Actor) -> void:
 		var track := resource as Track
 		var active := actor.frame >= track.start_frame and actor.frame < track.end_frame
 		match track.kind:
+			&"spawn":
+				if actor.frame == track.start_frame:
+					if not skills: skills = Skills.new()
+					skills.request(actor,track,node_for(actor.id),_starts[actor.id].get("graph_path",""))
 			&"event":
 				if actor.frame == track.start_frame:
 					_note(actor, "event", track.signal_key())
@@ -733,7 +769,7 @@ func _end_request(actor: Actor, batch: Batch) -> Dictionary:
 		forced = {"reason": "forced_hit", "target": response}
 		if batch.has_replacement_velocity(contact):
 			forced["impact"] = contact.impact_velocity
-			if Vector3(contact.impact_velocity).y > 0.0 and _actors[contact.source].normal_hit_targets.get(contact.segment, {}).has(actor.id):
+			if not contact.has("entity") and Vector3(contact.impact_velocity).y > 0.0 and _actors[contact.source].normal_hit_targets.get(contact.segment, {}).has(actor.id):
 				forced["apex_steps"] = int(contact.get("target_float_frames",_actors[contact.source].behavior.target_float_frames))
 		elif not contact.has("impact_velocity"):
 			forced["keep_velocity"] = true
@@ -795,8 +831,11 @@ func _commit_contacts(batch: Batch) -> void:
 				detail["region"] = contact.region
 			if contact.has("time") and spatial_step.is_valid():
 				detail["time"] = contact.time
+			if contact.has("entity"):
+				detail["entity"] = contact.entity
+				detail["pulse"] = contact.pulse
 			_note(actor, result.kind, contact.segment, detail)
-		if result.settles:
+		if result.settles and not contact.has("entity"):
 			var source := _actors[StringName(contact.source)]
 			if result.kind == "hit":
 				source.hit_segments[contact.segment] = true
@@ -900,6 +939,7 @@ func _commit_rule(actor: Actor, candidate: Dictionary, reason: String) -> void:
 	var aim: Vector3 = input.get("aim_direction", Vector3.ZERO)
 	actor.execution_aim_direction = Vector3(aim.x, 0.0, aim.z).normalized()
 	actor.execution_aim_target = ground_aim
+	if skills: skills.remember(actor,input)
 
 
 func _clear_same_batch(actor: Actor, input: Dictionary) -> void:
