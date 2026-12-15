@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="1_1ucnp"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="2_cq0rv"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="3_06u6x"]
+
+[sub_resource type="Resource" id="Resource_qfdw4"]
+script = ExtResource("2_cq0rv")
+track_id = &"link"
+kind = &"window"
+start_frame = 23
+end_frame = 44
+
+[sub_resource type="Resource" id="Resource_ny6c3"]
+script = ExtResource("3_06u6x")
+region_id = &"cut3_15"
+offset = Vector3(0, 0.9, -1.24)
+radius = 1.65
+sweep = true
+damage = 22
+block_cost = 0
+attacker_freeze = 5
+target_freeze = 5
+
+[sub_resource type="Resource" id="Resource_iyowu"]
+script = ExtResource("2_cq0rv")
+track_id = &"cut3_15"
+kind = &"attack"
+start_frame = 15
+end_frame = 23
+regions = Array[Resource]([SubResource("Resource_ny6c3")])
+
+[sub_resource type="Resource" id="Resource_pqocl"]
+script = ExtResource("2_cq0rv")
+track_id = &"evade"
+kind = &"window"
+start_frame = 18
+end_frame = 44
+
+[resource]
+script = ExtResource("1_1ucnp")
+behavior_id = &"cut3"
+frame_count = 44
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("Resource_qfdw4"), SubResource("Resource_iyowu"), SubResource("Resource_pqocl")])

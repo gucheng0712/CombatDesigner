@@ -1,0 +1,25 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="1_kyeqf"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="2_j6cer"]
+
+[sub_resource type="Resource" id="Resource_h3h67"]
+script = ExtResource("2_j6cer")
+track_id = &"link"
+kind = &"window"
+start_frame = 13
+end_frame = 23
+
+[sub_resource type="Resource" id="Resource_odq5m"]
+script = ExtResource("2_j6cer")
+track_id = &"invulnerable"
+kind = &"effect"
+end_frame = 14
+on_enter = true
+
+[resource]
+script = ExtResource("1_kyeqf")
+behavior_id = &"dodge"
+frame_count = 23
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("Resource_h3h67"), SubResource("Resource_odq5m")])

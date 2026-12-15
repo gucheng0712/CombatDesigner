@@ -1,0 +1,64 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="1_6y744"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="2_gud03"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="3_u85g1"]
+
+[sub_resource type="Resource" id="Resource_eg0kt"]
+script = ExtResource("2_gud03")
+track_id = &"link"
+kind = &"window"
+start_frame = 31
+end_frame = 53
+
+[sub_resource type="Resource" id="Resource_w1t61"]
+script = ExtResource("3_u85g1")
+region_id = &"pull_16"
+offset = Vector3(0, 0.9, -1.45)
+radius = 5.25
+sweep = true
+damage = 5
+block_cost = 0
+attacker_freeze = 1
+target_freeze = 1
+
+[sub_resource type="Resource" id="Resource_b4mel"]
+script = ExtResource("2_gud03")
+track_id = &"pull_16"
+kind = &"attack"
+start_frame = 16
+end_frame = 21
+regions = Array[Resource]([SubResource("Resource_w1t61")])
+
+[sub_resource type="Resource" id="Resource_cdmbx"]
+script = ExtResource("3_u85g1")
+region_id = &"pull_26"
+offset = Vector3(0, 0.9, -1.45)
+radius = 4.7
+sweep = true
+damage = 5
+block_cost = 0
+attacker_freeze = 0
+target_freeze = 1
+
+[sub_resource type="Resource" id="Resource_yjpuv"]
+script = ExtResource("2_gud03")
+track_id = &"pull_26"
+kind = &"attack"
+start_frame = 26
+end_frame = 31
+regions = Array[Resource]([SubResource("Resource_cdmbx")])
+
+[sub_resource type="Resource" id="Resource_nwwh7"]
+script = ExtResource("2_gud03")
+track_id = &"evade"
+kind = &"window"
+start_frame = 21
+end_frame = 53
+
+[resource]
+script = ExtResource("1_6y744")
+behavior_id = &"pull"
+frame_count = 53
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("Resource_eg0kt"), SubResource("Resource_b4mel"), SubResource("Resource_yjpuv"), SubResource("Resource_nwwh7")])

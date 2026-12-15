@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="1_2je3d"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="2_qxq3o"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="3_4swxp"]
+
+[sub_resource type="Resource" id="Resource_44v6a"]
+script = ExtResource("2_qxq3o")
+track_id = &"link"
+kind = &"window"
+start_frame = 12
+end_frame = 35
+
+[sub_resource type="Resource" id="Resource_s8fhw"]
+script = ExtResource("3_4swxp")
+region_id = &"chase_10"
+offset = Vector3(0, 0.9, -1)
+radius = 1.13
+sweep = true
+block_cost = 0
+target_freeze = 3
+
+[sub_resource type="Resource" id="Resource_k1b8q"]
+script = ExtResource("2_qxq3o")
+track_id = &"chase_10"
+kind = &"attack"
+start_frame = 10
+end_frame = 16
+regions = Array[Resource]([SubResource("Resource_s8fhw")])
+
+[sub_resource type="Resource" id="Resource_sesy8"]
+script = ExtResource("2_qxq3o")
+track_id = &"lift_cancel"
+kind = &"window"
+start_frame = 10
+end_frame = 35
+
+[resource]
+script = ExtResource("1_2je3d")
+behavior_id = &"chase"
+frame_count = 35
+end_behavior = &"fall"
+tracks = Array[Resource]([SubResource("Resource_44v6a"), SubResource("Resource_k1b8q"), SubResource("Resource_sesy8")])

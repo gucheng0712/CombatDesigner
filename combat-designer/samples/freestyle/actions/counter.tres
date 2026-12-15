@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="1_imhaw"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="2_ujbpe"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="3_gpytk"]
+
+[sub_resource type="Resource" id="Resource_f2ttl"]
+script = ExtResource("2_ujbpe")
+track_id = &"link"
+kind = &"window"
+start_frame = 28
+end_frame = 48
+
+[sub_resource type="Resource" id="Resource_34ntg"]
+script = ExtResource("3_gpytk")
+region_id = &"counter_14"
+offset = Vector3(0, 0.9, -1.2)
+radius = 2.42
+sweep = true
+damage = 28
+block_cost = 0
+attacker_freeze = 4
+
+[sub_resource type="Resource" id="Resource_5ikee"]
+script = ExtResource("2_ujbpe")
+track_id = &"counter_14"
+kind = &"attack"
+start_frame = 14
+end_frame = 23
+regions = Array[Resource]([SubResource("Resource_34ntg")])
+
+[sub_resource type="Resource" id="Resource_q78el"]
+script = ExtResource("2_ujbpe")
+track_id = &"evade"
+kind = &"window"
+start_frame = 17
+end_frame = 48
+
+[resource]
+script = ExtResource("1_imhaw")
+behavior_id = &"counter"
+frame_count = 48
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("Resource_f2ttl"), SubResource("Resource_5ikee"), SubResource("Resource_q78el")])

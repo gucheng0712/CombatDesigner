@@ -1,0 +1,17 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="1_caxus"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="2_8xc2v"]
+
+[sub_resource type="Resource" id="Resource_56ga2"]
+script = ExtResource("2_8xc2v")
+track_id = &"link"
+kind = &"window"
+end_frame = 50
+
+[resource]
+script = ExtResource("1_caxus")
+behavior_id = &"fall"
+frame_count = 50
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("Resource_56ga2")])

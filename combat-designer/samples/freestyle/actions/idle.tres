@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="1_5gy5l"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="2_i6rli"]
+
+[sub_resource type="Resource" id="Resource_ha03f"]
+script = ExtResource("2_i6rli")
+track_id = &"link"
+kind = &"window"
+
+[resource]
+script = ExtResource("1_5gy5l")
+behavior_id = &"idle"
+free_action = true
+loop = true
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("Resource_ha03f")])
+turn_during_action = true

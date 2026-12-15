@@ -1,0 +1,18 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="1_84ncv"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="2_ca7kk"]
+
+[sub_resource type="Resource" id="Resource_iba2w"]
+script = ExtResource("2_ca7kk")
+track_id = &"link"
+kind = &"window"
+start_frame = 6
+end_frame = 42
+
+[resource]
+script = ExtResource("1_84ncv")
+behavior_id = &"jump"
+frame_count = 42
+end_behavior = &"fall"
+tracks = Array[Resource]([SubResource("Resource_iba2w")])

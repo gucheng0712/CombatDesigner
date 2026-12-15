@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="1_7lq7v"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="2_x12qx"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="3_yj0ya"]
+
+[sub_resource type="Resource" id="Resource_ipdgq"]
+script = ExtResource("2_x12qx")
+track_id = &"link"
+kind = &"window"
+start_frame = 15
+end_frame = 37
+
+[sub_resource type="Resource" id="Resource_4yb5q"]
+script = ExtResource("3_yj0ya")
+region_id = &"air3_12"
+offset = Vector3(0, 0.9, -1.12)
+radius = 1.32
+sweep = true
+damage = 16
+block_cost = 0
+attacker_freeze = 4
+
+[sub_resource type="Resource" id="Resource_fl4jt"]
+script = ExtResource("2_x12qx")
+track_id = &"air3_12"
+kind = &"attack"
+start_frame = 12
+end_frame = 20
+regions = Array[Resource]([SubResource("Resource_4yb5q")])
+
+[sub_resource type="Resource" id="Resource_dl2wb"]
+script = ExtResource("2_x12qx")
+track_id = &"lift_cancel"
+kind = &"window"
+start_frame = 12
+end_frame = 37
+
+[resource]
+script = ExtResource("1_7lq7v")
+behavior_id = &"air3"
+frame_count = 37
+end_behavior = &"fall"
+tracks = Array[Resource]([SubResource("Resource_ipdgq"), SubResource("Resource_fl4jt"), SubResource("Resource_dl2wb")])

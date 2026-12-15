@@ -1,0 +1,103 @@
+[gd_resource type="Resource" script_class="CDBehaviorGraph" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="1_4g35y"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="2_fd247"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_transition.gd" id="3_j73tb"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_node.gd" id="4_o4r52"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="5_vofmj"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_graph.gd" id="6_2shpp"]
+
+[sub_resource type="Resource" id="Resource_rtd8l"]
+script = ExtResource("2_fd247")
+track_id = &"link"
+kind = &"window"
+
+[sub_resource type="Resource" id="Resource_63f6v"]
+script = ExtResource("1_4g35y")
+behavior_id = &"idle"
+free_action = true
+loop = true
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("Resource_rtd8l")])
+turn_during_action = true
+
+[sub_resource type="Resource" id="Resource_nj0w7"]
+script = ExtResource("3_j73tb")
+rule_id = &"cut1"
+intent = &"attack"
+target = &"cut1"
+window_id = &"link"
+priority = 1
+
+[sub_resource type="Resource" id="Resource_iw2k3"]
+script = ExtResource("4_o4r52")
+node_id = &"idle"
+display_name = "待命"
+definition = SubResource("Resource_63f6v")
+rules = Array[Resource]([SubResource("Resource_nj0w7")])
+end_target = &"idle"
+
+[sub_resource type="Resource" id="Resource_lcw55"]
+script = ExtResource("1_4g35y")
+behavior_id = &"hurt"
+frame_count = 27
+end_behavior = &"idle"
+
+[sub_resource type="Resource" id="Resource_772u2"]
+script = ExtResource("4_o4r52")
+node_id = &"hurt"
+display_name = "失衡"
+definition = SubResource("Resource_lcw55")
+end_target = &"idle"
+
+[sub_resource type="Resource" id="Resource_mjm53"]
+script = ExtResource("1_4g35y")
+behavior_id = &"dead"
+frame_count = 55
+loop = true
+end_behavior = &"dead"
+
+[sub_resource type="Resource" id="Resource_si31q"]
+script = ExtResource("4_o4r52")
+node_id = &"dead"
+display_name = "倒地"
+definition = SubResource("Resource_mjm53")
+end_target = &"dead"
+
+[sub_resource type="Resource" id="Resource_vwlud"]
+script = ExtResource("5_vofmj")
+region_id = &"cut1_42"
+offset = Vector3(0, 0.9, -1.15)
+radius = 1.05
+sweep = true
+damage = 9
+block_cost = 0
+attacker_freeze = 2
+target_freeze = 2
+
+[sub_resource type="Resource" id="Resource_n8stn"]
+script = ExtResource("2_fd247")
+track_id = &"cut1_42"
+kind = &"attack"
+start_frame = 42
+end_frame = 51
+regions = Array[Resource]([SubResource("Resource_vwlud")])
+
+[sub_resource type="Resource" id="Resource_embcv"]
+script = ExtResource("1_4g35y")
+behavior_id = &"cut1"
+frame_count = 88
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("Resource_n8stn")])
+
+[sub_resource type="Resource" id="Resource_i4n65"]
+script = ExtResource("4_o4r52")
+node_id = &"cut1"
+display_name = "蓄力撞击"
+definition = SubResource("Resource_embcv")
+end_target = &"idle"
+
+[resource]
+script = ExtResource("6_2shpp")
+graph_id = &"sentinel"
+nodes = Array[Resource]([SubResource("Resource_iw2k3"), SubResource("Resource_772u2"), SubResource("Resource_si31q"), SubResource("Resource_i4n65")])

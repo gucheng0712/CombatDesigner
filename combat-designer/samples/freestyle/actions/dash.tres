@@ -1,0 +1,44 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="1_kaj35"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="2_da6s5"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="3_t0gls"]
+
+[sub_resource type="Resource" id="Resource_qo8uk"]
+script = ExtResource("2_da6s5")
+track_id = &"link"
+kind = &"window"
+start_frame = 16
+end_frame = 32
+
+[sub_resource type="Resource" id="Resource_65jbc"]
+script = ExtResource("3_t0gls")
+region_id = &"dash_08"
+offset = Vector3(0, 0.9, -0.93)
+radius = 1.22
+sweep = true
+block_cost = 0
+attacker_freeze = 2
+target_freeze = 2
+
+[sub_resource type="Resource" id="Resource_knvih"]
+script = ExtResource("2_da6s5")
+track_id = &"dash_08"
+kind = &"attack"
+start_frame = 8
+end_frame = 17
+regions = Array[Resource]([SubResource("Resource_65jbc")])
+
+[sub_resource type="Resource" id="Resource_7yqsp"]
+script = ExtResource("2_da6s5")
+track_id = &"evade"
+kind = &"window"
+start_frame = 11
+end_frame = 32
+
+[resource]
+script = ExtResource("1_kaj35")
+behavior_id = &"dash"
+frame_count = 32
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("Resource_qo8uk"), SubResource("Resource_knvih"), SubResource("Resource_7yqsp")])

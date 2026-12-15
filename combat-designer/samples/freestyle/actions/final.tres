@@ -1,0 +1,45 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="1_imll4"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="2_ojern"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="3_adm8m"]
+
+[sub_resource type="Resource" id="Resource_oijc6"]
+script = ExtResource("2_ojern")
+track_id = &"link"
+kind = &"window"
+start_frame = 28
+end_frame = 48
+
+[sub_resource type="Resource" id="Resource_220eo"]
+script = ExtResource("3_adm8m")
+region_id = &"final_08"
+offset = Vector3(0, 0.9, -0.15)
+radius = 1.78
+sweep = true
+damage = 85
+block_cost = 0
+attacker_freeze = 1
+target_freeze = 1
+
+[sub_resource type="Resource" id="Resource_by6mn"]
+script = ExtResource("2_ojern")
+track_id = &"final_08"
+kind = &"attack"
+start_frame = 8
+end_frame = 23
+regions = Array[Resource]([SubResource("Resource_220eo")])
+
+[sub_resource type="Resource" id="Resource_qr4kn"]
+script = ExtResource("2_ojern")
+track_id = &"invulnerable"
+kind = &"effect"
+start_frame = 7
+end_frame = 22
+
+[resource]
+script = ExtResource("1_imll4")
+behavior_id = &"final"
+frame_count = 48
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("Resource_oijc6"), SubResource("Resource_by6mn"), SubResource("Resource_qr4kn")])

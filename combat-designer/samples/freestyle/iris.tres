@@ -1,0 +1,12 @@
+[gd_resource type="Resource" script_class="CDCharacterConfig" format=3]
+
+[ext_resource type="Resource" path="res://samples/freestyle/iris_graph.tres" id="1_3uoee"]
+[ext_resource type="Script" path="res://addons/combat_designer/character_config.gd" id="2_un75c"]
+
+[resource]
+script = ExtResource("2_un75c")
+graph = ExtResource("1_3uoee")
+initial_node = &"idle"
+hurt_node = &"hurt"
+normal_reaction = &"hurt"
+death_node = &"dead"

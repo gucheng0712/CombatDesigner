@@ -1,0 +1,80 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="1_r0bc6"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="2_devqj"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="3_pwok6"]
+
+[sub_resource type="Resource" id="Resource_ldlaq"]
+script = ExtResource("2_devqj")
+track_id = &"link"
+kind = &"window"
+start_frame = 49
+end_frame = 70
+
+[sub_resource type="Resource" id="Resource_y0mx2"]
+script = ExtResource("3_pwok6")
+region_id = &"storm_14"
+offset = Vector3(0, 0.9, -1.35)
+radius = 2.46
+sweep = true
+block_cost = 0
+attacker_freeze = 2
+target_freeze = 2
+
+[sub_resource type="Resource" id="Resource_rrxio"]
+script = ExtResource("2_devqj")
+track_id = &"storm_14"
+kind = &"attack"
+start_frame = 14
+end_frame = 20
+regions = Array[Resource]([SubResource("Resource_y0mx2")])
+
+[sub_resource type="Resource" id="Resource_80j8p"]
+script = ExtResource("3_pwok6")
+region_id = &"storm_30"
+offset = Vector3(0, 0.9, -1.35)
+radius = 2.46
+sweep = true
+block_cost = 0
+attacker_freeze = 2
+target_freeze = 2
+
+[sub_resource type="Resource" id="Resource_qo8kp"]
+script = ExtResource("2_devqj")
+track_id = &"storm_30"
+kind = &"attack"
+start_frame = 30
+end_frame = 36
+regions = Array[Resource]([SubResource("Resource_80j8p")])
+
+[sub_resource type="Resource" id="Resource_t54p8"]
+script = ExtResource("3_pwok6")
+region_id = &"storm_46"
+offset = Vector3(0, 0.9, -1.35)
+radius = 2.46
+sweep = true
+block_cost = 0
+attacker_freeze = 2
+target_freeze = 2
+
+[sub_resource type="Resource" id="Resource_ckhrk"]
+script = ExtResource("2_devqj")
+track_id = &"storm_46"
+kind = &"attack"
+start_frame = 46
+end_frame = 52
+regions = Array[Resource]([SubResource("Resource_t54p8")])
+
+[sub_resource type="Resource" id="Resource_1jsk0"]
+script = ExtResource("2_devqj")
+track_id = &"evade"
+kind = &"window"
+start_frame = 17
+end_frame = 70
+
+[resource]
+script = ExtResource("1_r0bc6")
+behavior_id = &"storm"
+frame_count = 70
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("Resource_ldlaq"), SubResource("Resource_rrxio"), SubResource("Resource_qo8kp"), SubResource("Resource_ckhrk"), SubResource("Resource_1jsk0")])

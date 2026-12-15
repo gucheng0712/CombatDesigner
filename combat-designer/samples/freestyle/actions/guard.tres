@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="1_7mfx2"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="2_cvuww"]
+
+[sub_resource type="Resource" id="Resource_g8c7i"]
+script = ExtResource("2_cvuww")
+track_id = &"link"
+kind = &"window"
+end_frame = 51
+
+[sub_resource type="Resource" id="Resource_2yn5d"]
+script = ExtResource("2_cvuww")
+track_id = &"guard"
+kind = &"effect"
+end_frame = 25
+on_enter = true
+
+[resource]
+script = ExtResource("1_7mfx2")
+behavior_id = &"guard"
+frame_count = 51
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("Resource_g8c7i"), SubResource("Resource_2yn5d")])
