@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/skill_def.gd" id="skill"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+
+[sub_resource type="Resource" id="hit"]
+script = ExtResource("region")
+region_id = &"wave_core"
+offset = Vector3(0, 0, 0)
+radius = 0.22
+sweep = true
+damage = 10
+block_cost = 6
+priority = 6
+reaction_type = 1
+target_freeze = 4
+
+[resource]
+script = ExtResource("skill")
+skill_id = &"wave"
+segment = &"strike_a"
+mode = 0
+lifetime = 40
+active_from = 0
+active_until = 40
+interval = 40
+max_targets = 2
+reach = 8.0
+speed = 12.0
+tint = Color(0.1451, 0.8941, 1.0, 1)
+regions = Array[Resource]([SubResource("hit")])

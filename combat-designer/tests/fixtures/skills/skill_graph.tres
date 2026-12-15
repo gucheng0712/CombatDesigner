@@ -1,0 +1,199 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_graph.gd" id="graph"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_node.gd" id="node"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_transition.gd" id="rule"]
+[ext_resource type="Resource" path="res://tests/fixtures/actions/idle.tres" id="idle"]
+[ext_resource type="Resource" path="res://tests/fixtures/actions/hurt.tres" id="hurt"]
+[ext_resource type="Resource" path="res://tests/fixtures/actions/dead.tres" id="dead"]
+[ext_resource type="Resource" path="res://tests/fixtures/actions/dodge.tres" id="dodge"]
+
+
+
+[ext_resource type="Script" path="res://addons/combat_designer/variable_definition.gd" id="variable_definition"]
+[ext_resource type="Script" path="res://addons/combat_designer/variable_condition.gd" id="variable_condition"]
+[ext_resource type="Script" path="res://addons/combat_designer/condition_group.gd" id="condition_group"]
+[ext_resource type="Script" path="res://addons/combat_designer/variable_operation.gd" id="variable_operation"]
+
+[ext_resource type="Resource" path="res://tests/fixtures/actions/special.tres" id="special"]
+[ext_resource type="Resource" path="res://tests/fixtures/actions/playable/light_attack.tres" id="def_light_attack"]
+[ext_resource type="Resource" path="res://tests/fixtures/skills/cast_wave.tres" id="wave"]
+[ext_resource type="Resource" path="res://tests/fixtures/skills/cast_circle.tres" id="circle"]
+[ext_resource type="Resource" path="res://tests/fixtures/skills/cast_blast.tres" id="blast"]
+[ext_resource type="Resource" path="res://tests/fixtures/skills/cast_orb.tres" id="orb"]
+
+[sub_resource type="Resource" id="n_special"]
+script = ExtResource("node")
+node_id = &"special"
+display_name = "突刺"
+definition = ExtResource("special")
+
+[sub_resource type="Resource" id="bonus"]
+script = ExtResource("variable_definition")
+variable_id = &"empowered"
+display_name = "爆炸强化"
+kind = &"bool"
+default_value = false
+
+[sub_resource type="Resource" id="reward"]
+script = ExtResource("variable_condition")
+variable_id = &"empowered"
+comparator = &"=="
+value = true
+
+[sub_resource type="Resource" id="qualified"]
+script = ExtResource("condition_group")
+conditions = Array[Resource]([SubResource("reward")])
+
+[sub_resource type="Resource" id="consume"]
+script = ExtResource("variable_operation")
+variable_id = &"empowered"
+operation = &"set"
+value = false
+
+[sub_resource type="Resource" id="power"]
+script = ExtResource("rule")
+rule_id = &"empowered"
+intent = &"special"
+target = &"empowered"
+priority = 40
+window_id = &"follow_window"
+required_hit = &"strike_a"
+cost = 4
+variable_conditions = SubResource("qualified")
+variable_operations = Array[Resource]([SubResource("consume")])
+
+[sub_resource type="Resource" id="node_empowered"]
+script = ExtResource("node")
+node_id = &"empowered"
+definition = ExtResource("special")
+
+[sub_resource type="Resource" id="idle_r_start"]
+script = ExtResource("rule")
+rule_id = &"start"
+intent = &"attack"
+target = &"light_attack"
+window_id = &"ready"
+priority = 10
+footing = 1
+
+[sub_resource type="Resource" id="light_attack_r_finisher"]
+script = ExtResource("rule")
+rule_id = &"finisher"
+intent = &"special"
+target = &"special"
+window_id = &"follow_window"
+priority = 30
+required_hit = &"strike_a"
+cost = 4
+
+[sub_resource type="Resource" id="node_light_attack"]
+script = ExtResource("node")
+node_id = &"light_attack"
+definition = ExtResource("def_light_attack")
+rules = Array[Resource]([SubResource("power"), SubResource("light_attack_r_finisher")])
+end_target = &"idle"
+
+[sub_resource type="Resource" id="wave_dodge"]
+script = ExtResource("rule")
+rule_id = &"evade"
+intent = &"dodge"
+window_id = &"evade"
+cost = 8
+target = &"dodge"
+
+[sub_resource type="Resource" id="use_wave"]
+script = ExtResource("rule")
+rule_id = &"use_wave"
+order = 3
+intent = &"wave"
+window_id = &"ready"
+target = &"cast_wave"
+footing = 1
+priority = 25
+cost = 5
+
+[sub_resource type="Resource" id="node_wave"]
+script = ExtResource("node")
+node_id = &"cast_wave"
+definition = ExtResource("wave")
+rules = Array[Resource]([SubResource("wave_dodge")])
+
+[sub_resource type="Resource" id="use_circle"]
+script = ExtResource("rule")
+rule_id = &"use_circle"
+order = 4
+intent = &"circle"
+window_id = &"ready"
+target = &"cast_circle"
+footing = 1
+priority = 25
+cost = 5
+
+[sub_resource type="Resource" id="node_circle"]
+script = ExtResource("node")
+node_id = &"cast_circle"
+definition = ExtResource("circle")
+
+[sub_resource type="Resource" id="use_blast"]
+script = ExtResource("rule")
+rule_id = &"use_blast"
+order = 5
+intent = &"blast"
+window_id = &"ready"
+target = &"cast_blast"
+footing = 1
+priority = 25
+cost = 5
+
+[sub_resource type="Resource" id="node_blast"]
+script = ExtResource("node")
+node_id = &"cast_blast"
+definition = ExtResource("blast")
+
+[sub_resource type="Resource" id="use_orb"]
+script = ExtResource("rule")
+rule_id = &"use_orb"
+order = 6
+intent = &"orb"
+window_id = &"ready"
+target = &"cast_orb"
+footing = 1
+priority = 25
+cost = 5
+
+[sub_resource type="Resource" id="node_orb"]
+script = ExtResource("node")
+node_id = &"cast_orb"
+definition = ExtResource("orb")
+
+[sub_resource type="Resource" id="n_idle"]
+script = ExtResource("node")
+node_id = &"idle"
+display_name = "Default"
+definition = ExtResource("idle")
+rules = Array[Resource]([SubResource("idle_r_start"), SubResource("use_wave"), SubResource("use_circle"), SubResource("use_blast"), SubResource("use_orb")])
+
+[sub_resource type="Resource" id="n_hurt"]
+script = ExtResource("node")
+node_id = &"hurt"
+display_name = "受击"
+definition = ExtResource("hurt")
+
+[sub_resource type="Resource" id="n_dead"]
+script = ExtResource("node")
+node_id = &"dead"
+display_name = "倒地"
+definition = ExtResource("dead")
+
+[sub_resource type="Resource" id="n_dodge"]
+script = ExtResource("node")
+node_id = &"dodge"
+display_name = "闪避"
+definition = ExtResource("dodge")
+
+[resource]
+script = ExtResource("graph")
+graph_id = &"skill_test"
+variables = Array[Resource]([SubResource("bonus")])
+nodes = Array[Resource]([SubResource("node_empowered"), SubResource("node_light_attack"), SubResource("node_wave"), SubResource("node_circle"), SubResource("node_blast"), SubResource("node_orb"), SubResource("n_idle"), SubResource("n_hurt"), SubResource("n_dead"), SubResource("n_dodge"), SubResource("n_special")])

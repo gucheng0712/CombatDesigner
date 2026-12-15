@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/skill_def.gd" id="skill"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+
+[sub_resource type="Resource" id="hit"]
+script = ExtResource("region")
+region_id = &"orb_core"
+offset = Vector3(0, 0, 0)
+radius = 0.26
+sweep = true
+damage = 12
+block_cost = 6
+priority = 6
+reaction_type = 1
+target_freeze = 4
+
+[resource]
+script = ExtResource("skill")
+skill_id = &"orb"
+segment = &"orb"
+mode = 2
+lifetime = 90
+active_from = 0
+active_until = 90
+interval = 90
+max_targets = 1
+reach = 8.0
+speed = 6.0
+tint = Color(0.7843, 0.6275, 1.0, 1)
+regions = Array[Resource]([SubResource("hit")])

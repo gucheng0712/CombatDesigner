@@ -1,0 +1,22 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Resource" path="res://tests/fixtures/skills/circle.tres" id="projectile"]
+
+[sub_resource type="Resource" id="cast"]
+script = ExtResource("track")
+track_id = &"emit_circle"
+kind = &"spawn"
+start_frame = 12
+end_frame = 13
+direction_policy = 1
+skill = ExtResource("projectile")
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"cast_circle"
+pose_profile = &"special"
+frame_count = 30
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("cast")])
