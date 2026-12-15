@@ -4,8 +4,7 @@ param(
     [Parameter(Mandatory)][string] $EngineBin,
     [Parameter(Mandatory)][string] $OutputDirectory,
     [string] $ProjectDirectory = (Join-Path $PSScriptRoot '../combat-designer'),
-    [ValidateSet(1,2,3,4,5,6,7)][int] $Phase = 1,
-    [ValidatePattern('^[A-Za-z0-9_-]+\.zip$')][string] $ArchiveName
+    [ValidatePattern('^[A-Za-z0-9_-]+\.zip$')][string] $ArchiveName = "CombatDesigner-freestyle-win64.zip"
 )
 
 $ErrorActionPreference = 'Stop'
@@ -33,7 +32,7 @@ $null = New-Item -ItemType Directory -Path $published,$templates
 Copy-Item -LiteralPath $template -Destination (Join-Path $templates 'windows_release_x86_64.exe')
 Copy-Item -LiteralPath $core -Destination (Join-Path $templates 'D3D12Core.x86_64.dll')
 
-$preset = "Phase $Phase Windows x86_64"
+$preset = "Flow Trial Windows x86_64"
 $exportLog = Join-Path $out 'export.log'
 $oldProfile = $env:APPDATA
 try {
@@ -47,7 +46,6 @@ finally { $env:APPDATA = $oldProfile }
 foreach ($name in 'CombatDesigner.exe','CombatDesigner.pck','D3D12Core.dll') {
     if (!(Test-Path -LiteralPath (Join-Path $published $name) -PathType Leaf)) { throw "Missing exported file: $name" }
 }
-if (-not $ArchiveName) { $ArchiveName = "CombatDesigner-phase$Phase-win64.zip" }
 $archive = Join-Path $out $ArchiveName
 Compress-Archive -Path (Join-Path $published '*') -DestinationPath $archive -CompressionLevel Optimal -Force
 $record = [ordered]@{
@@ -60,21 +58,19 @@ $record = [ordered]@{
     gd_sng_git_head=(& git -C $engine rev-parse HEAD)
     published_directory=$published; archive_name=(Split-Path $archive -Leaf); archive_sha256=(Get-FileHash $archive).Hash
 }
-if ($Phase -ge 2) {
-    $sources = @(Get-ChildItem -LiteralPath $project -File -Force)
-    foreach ($dir in 'addons','samples','tests') {
-        $sources += Get-ChildItem -LiteralPath (Join-Path $project $dir) -Recurse -File
-    }
-    $manifest = @($sources | Where-Object {
-        $_.Extension -in '.gd','.tscn','.tres','.uid','.svg','.import','.cfg','.godot','.py',
-            '.glb','.png','.txt','.md'
-    } | Sort-Object FullName | ForEach-Object {
-        [ordered]@{path=[IO.Path]::GetRelativePath($project,$_.FullName).Replace('\','/'); sha256=(Get-FileHash -LiteralPath $_.FullName).Hash}
-    })
-    $manifestPath = Join-Path $out 'project-files.json'
-    ConvertTo-Json -InputObject $manifest | Set-Content -Encoding utf8 $manifestPath
-    $record.project_files_sha256 = (Get-FileHash -LiteralPath $manifestPath).Hash
-    $record.project_file_count = $manifest.Count
+$sources = @(Get-ChildItem -LiteralPath $project -File -Force)
+foreach ($dir in 'addons','samples','tests') {
+    $sources += Get-ChildItem -LiteralPath (Join-Path $project $dir) -Recurse -File
 }
+$manifest = @($sources | Where-Object {
+    $_.Extension -in '.gd','.tscn','.tres','.uid','.svg','.import','.cfg','.godot','.py',
+        '.glb','.png','.txt','.md','.res','.gdshader','.gdshaderinc'
+} | Sort-Object FullName | ForEach-Object {
+    [ordered]@{path=[IO.Path]::GetRelativePath($project,$_.FullName).Replace('\','/'); sha256=(Get-FileHash -LiteralPath $_.FullName).Hash}
+})
+$manifestPath = Join-Path $out 'project-files.json'
+ConvertTo-Json -InputObject $manifest | Set-Content -Encoding utf8 $manifestPath
+$record.project_files_sha256 = (Get-FileHash -LiteralPath $manifestPath).Hash
+$record.project_file_count = $manifest.Count
 $record | ConvertTo-Json | Set-Content -Encoding utf8 (Join-Path $out 'export-result.json')
 Write-Output $archive
