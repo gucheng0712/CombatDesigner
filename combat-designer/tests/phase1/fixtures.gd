@@ -10,7 +10,7 @@ const SAMPLE_IDS: Array[String] = ["idle", "light_attack", "light_follow", "dodg
 
 
 static func sample(id: String) -> Behavior:
-	return Library.load_behavior("res://samples/phase1/%s.tres" % id)
+	return Library.load_behavior("res://tests/fixtures/rules/%s.tres" % id)
 
 
 static func behavior(id: String, frames: int, end: String = "idle") -> Behavior:

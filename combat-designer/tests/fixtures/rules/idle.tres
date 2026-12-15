@@ -1,0 +1,30 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="behavior_def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="behavior_track"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_transition.gd" id="behavior_transition"]
+
+[sub_resource type="Resource" id="ready"]
+script = ExtResource("behavior_track")
+track_id = &"ready"
+kind = &"window"
+end_frame = 1
+
+[sub_resource type="Resource" id="basic_attack"]
+script = ExtResource("behavior_transition")
+rule_id = &"basic_attack"
+intent = &"attack"
+target = &"light_attack"
+window_id = &"ready"
+priority = 0
+cost = 0
+
+[resource]
+script = ExtResource("behavior_def")
+behavior_id = &"idle"
+schema_version = 1
+frame_count = 1
+free_action = true
+loop = true
+tracks = Array[Resource]([SubResource("ready")])
+transitions = Array[Resource]([SubResource("basic_attack")])

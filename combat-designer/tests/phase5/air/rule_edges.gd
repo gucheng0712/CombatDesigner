@@ -1,10 +1,18 @@
-extends RefCounted
+extends SceneTree
 ## Predetermined three-actor contacts isolate conflicts on a precise world step.
 const World = preload("res://addons/combat_designer/world.gd")
-const Fighter = preload("res://samples/phase5/air/fighter.tres")
-const Chase = preload("res://samples/phase5/air/air_chase_target.gd")
+const Fighter = preload("res://tests/fixtures/air/fighter.tres")
+const Chase = preload("res://tests/fixtures/air/air_chase_target.gd")
 var selected: StringName
 var scenario := ""
+
+func _initialize() -> void:
+	var result := run()
+	for name: String in result.cases:
+		if not result.cases[name].passed:
+			printerr("FAIL ",name)
+	print("AIR CONFLICTS ",result.passed," ",result.cases.size()," cases")
+	quit(0 if result.passed else 1)
 
 func run() -> Dictionary:
 	var cases := {}

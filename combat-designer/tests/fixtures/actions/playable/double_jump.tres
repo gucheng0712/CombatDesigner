@@ -1,0 +1,26 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+
+[sub_resource type="Resource" id="air_window"]
+script = ExtResource("track")
+track_id = &"air_window"
+kind = &"window"
+start_frame = 0
+end_frame = 18
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"double_jump"
+pose_profile = &"jump"
+animation_clip = &"Jump_Start"
+animation_start = 0.22
+animation_end = 0.59
+turn_during_action = true
+frame_count = 18
+override_vertical_speed = true
+entry_vertical_speed = 6.8
+end_behavior = &"fall"
+landing_behavior = &"land"
+tracks = Array[Resource]([SubResource("air_window")])

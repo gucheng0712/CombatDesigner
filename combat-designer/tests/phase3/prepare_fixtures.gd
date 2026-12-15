@@ -5,9 +5,9 @@ const Behavior = preload("res://addons/combat_designer/behavior_def.gd")
 const Track = preload("res://addons/combat_designer/behavior_track.gd")
 const Attack = preload("res://addons/combat_designer/spatial/attack_region.gd")
 const Hurt = preload("res://addons/combat_designer/spatial/hurt_region.gd")
-const LIGHT := "res://samples/phase2/actions/playable/light_attack.tres"
-const DODGE := "res://samples/phase2/actions/dodge.tres"
-const TORSO := "res://samples/phase2/actions/rival_torso.tres"
+const LIGHT := "res://tests/fixtures/actions/playable/light_attack.tres"
+const DODGE := "res://tests/fixtures/actions/dodge.tres"
+const TORSO := "res://tests/fixtures/actions/rival_torso.tres"
 var destination: String
 var failed := false
 

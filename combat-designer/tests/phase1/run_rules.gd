@@ -47,7 +47,7 @@ func _initialize() -> void:
 		return
 	report.store_string(JSON.stringify({
 		"engine": Engine.get_version_info(), "fixed_physics_ticks_per_second": Engine.physics_ticks_per_second,
-		"sample_resource": "res://samples/phase1/light_attack.tres", "sample_format": F.sample("light_attack").schema_version,
+		"sample_resource": "res://tests/fixtures/rules/light_attack.tres", "sample_format": F.sample("light_attack").schema_version,
 		"pass": failure_count == 0, "failed_checks": failure_count, "cases": case_results,
 		"trace": "steps.jsonl", "replay": "<GD-SNG-console> --headless --path combat-designer --script res://tests/phase1/run_rules.gd -- --evidence-dir=<absolute output directory>"
 	}, "\t") + "\n")

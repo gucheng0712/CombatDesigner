@@ -1,18 +1,16 @@
 extends Node3D
-## New process, disk resources, Jolt solids and the same world/arena as the playable duel.
+## New process, disk resources, real world and Jolt collision fixtures.
 const World = preload("res://addons/combat_designer/world.gd")
 const Space = preload("res://addons/combat_designer/spatial/arena_space.gd")
 const Behavior = preload("res://addons/combat_designer/behavior_def.gd")
 const Track = preload("res://addons/combat_designer/behavior_track.gd")
 const Attack = preload("res://addons/combat_designer/spatial/attack_region.gd")
 const Hurt = preload("res://addons/combat_designer/spatial/hurt_region.gd")
-const Catalog = preload("res://samples/phase2/actions/catalog.gd")
-const Arena = preload("res://samples/phase2/arena.gd")
-const ArenaScene = preload("res://samples/phase2/arena.tscn")
+const Catalog = preload("res://tests/fixtures/actions/catalog.gd")
 const Fixture = preload("res://tests/phase2/collision_fixture.gd")
-const DODGE = preload("res://samples/phase2/actions/dodge.tres")
-const LIGHT = preload("res://samples/phase2/actions/playable/light_attack.tres")
-const TORSO = preload("res://samples/phase2/actions/rival_torso.tres")
+const DODGE = preload("res://tests/fixtures/actions/dodge.tres")
+const LIGHT = preload("res://tests/fixtures/actions/playable/light_attack.tres")
+const TORSO = preload("res://tests/fixtures/actions/rival_torso.tres")
 var checks: Array[Dictionary] = []
 var traces: Dictionary = {}
 var fixtures: String
@@ -45,7 +43,7 @@ func _run() -> void:
 	var passed := checks.all(func(item: Dictionary) -> bool: return item.passed)
 	DirAccess.make_dir_recursive_absolute(out)
 	var file := FileAccess.open(out.path_join("runtime.json"),FileAccess.WRITE)
-	file.store_string(JSON.stringify({"passed":passed,"engine":Engine.get_version_info().string,"executable":OS.get_executable_path(),"physics":"Jolt, one fixed world step per physics frame","physics_hz":Engine.physics_ticks_per_second,"input":"constructed Godot mouse left button press and release at the rival on world step 4","position_tolerance_m":0.001,"checks":checks,"steps":traces},"\t"))
+	file.store_string(JSON.stringify({"passed":passed,"engine":Engine.get_version_info().string,"executable":OS.get_executable_path(),"physics":"Jolt, one fixed world step per physics frame","physics_hz":Engine.physics_ticks_per_second,"input":"attack press and release aimed at the rival on world step 4","position_tolerance_m":0.001,"checks":checks,"steps":traces},"\t"))
 	file.close()
 	print("Authoring runtime: ",passed," (",checks.size()," checks)")
 	get_tree().quit(0 if passed else 1)
@@ -160,17 +158,25 @@ func _distance(definition: Behavior, mode: String) -> void:
 
 
 func _duel(label: String, light: Behavior, target_hurt: Hurt) -> void:
-	var arena := ArenaScene.instantiate() as Arena
+	var host := Node3D.new()
+	add_child(host)
+	Fixture.floor_body(host)
 	var moves: Array[Resource] = Catalog.PLAYABLE_ACTIONS.duplicate()
 	moves[0] = light
-	arena.world = Catalog.new_world(moves)
-	arena.rival_torso = target_hurt
-	add_child(arena)
-	arena.set_process_input(false)
-	arena.set_physics_process(false)
-	arena.debug = true
+	var world := Catalog.new_world(moves)
+	var space := Space.new()
+	world.spatial_step = space.advance
+	world.impact_step = space.set_velocity
+	var a := Vector3(-0.60, 0.008, 0.17)
+	var b := Vector3(0.60, 0.008, -0.17)
+	space.register_actor(&"player", Fixture.actor(host, a))
+	space.register_actor(&"rival", Fixture.actor(host, b))
+	space.set_hurt_region(&"rival", target_hurt)
+	world.add_actor(&"player",&"idle",100,100)
+	world.add_actor(&"rival",&"idle",100,100)
 	await get_tree().physics_frame
-	arena._restart()
+	space.teleport(&"player", a, a.direction_to(b))
+	space.teleport(&"rival", b, b.direction_to(a))
 	var swings: Array[int] = []
 	var hits: Array[Dictionary] = []
 	var active_frames: Array[int] = []
@@ -182,19 +188,15 @@ func _duel(label: String, light: Behavior, target_hurt: Hurt) -> void:
 	var track := light.tracks[0] as Track
 	for step: int in range(1,68):
 		await get_tree().physics_frame
+		var inputs := []
 		if step == 4:
-			var rival_body := arena.space.bodies[&"rival"]
-			var click := InputEventMouseButton.new()
-			click.position = arena.camera.unproject_position(rival_body.position + Vector3.UP * 0.9).round()
-			click.button_index = MOUSE_BUTTON_LEFT
-			click.pressed = true
-			arena._input(click)
-			click.pressed = false
-			arena._input(click)
-		arena._physics_process(1.0 / 60.0)
+			for pressed in [true,false]:
+				inputs.append({"actor":&"player","intent":&"attack","pressed":pressed,
+						"aim_direction":a.direction_to(b),"aim_target":&"rival","ttl":9})
+		var report := world.step(inputs)
 		var frame := -1
 		var execution := 0
-		for event: Dictionary in arena.world._events:
+		for event: Dictionary in report.events:
 			if event.actor == &"rival" and event.kind == "hit":
 				hits.append({"step":step,"segment":event.id,"damage":event.damage})
 			if event.actor != &"player": continue
@@ -203,7 +205,7 @@ func _duel(label: String, light: Behavior, target_hurt: Hurt) -> void:
 				frame = event.frame
 				execution = event.execution
 		var shapes: Array = []
-		for shape: Dictionary in arena.space.debug_shapes:
+		for shape: Dictionary in space.debug_shapes:
 			if shape.actor != &"player": continue
 			if shape.kind == "sweep" and not swept.has(shape.region): swept.append(shape.region)
 			if shape.kind != "attack": continue
@@ -212,15 +214,15 @@ func _duel(label: String, light: Behavior, target_hurt: Hurt) -> void:
 			for region: Attack in track.regions:
 				if region.region_id != shape.region: continue
 				var t := float(frame+1-track.start_frame) / (track.end_frame-track.start_frame)
-				var sampled := arena.space.bodies[&"player"].global_transform * region.local_center(t)
+				var sampled := space.bodies[&"player"].global_transform * region.local_center(t)
 				max_error = maxf(max_error,sampled.distance_to(shape.pos))
 			shapes.append({"id":shape.region,"position":[shape.pos.x,shape.pos.y,shape.pos.z],"radius":shape.radius})
 		var contact_rows: Array = []
-		for contact: Dictionary in arena.space.last_details.contacts:
+		for contact: Dictionary in space.last_details.contacts:
 			contact_rows.append({"segment":contact.segment,"region":contact.region,"part":contact.part,"time":contact.time})
 		if frame in [17,18,22,23]: bounds.append({"frame":frame,"regions":shapes.size()})
-		rows.append({"step":step,"light_frame":frame,"execution":execution,"regions":shapes,"contacts":contact_rows,"rival_health":arena.world.values.health(&"rival")})
-	var health: int = arena.world.values.health(&"rival")
+		rows.append({"step":step,"light_frame":frame,"execution":execution,"regions":shapes,"contacts":contact_rows,"rival_health":world.values.health(&"rival")})
+	var health: int = world.values.health(&"rival")
 	var expected_hit := label not in ["raised_edge","raised_torso"]
 	var ok := swings == [22] and hits.size() == int(expected_hit) and health == (92 if expected_hit else 100) and active_frames == [18,19,20,21,22] and max_error < 0.001
 	if expected_hit:
@@ -229,9 +231,9 @@ func _duel(label: String, light: Behavior, target_hurt: Hurt) -> void:
 		ok = ok and regions.size() == 2 and swept == [&"strike_a_swept"] and rows[21].contacts.size() == 2
 	else:
 		ok = ok and swept.is_empty() and regions == [&"strike_a_edge"]
-	var player_part: Dictionary = arena.space.hurtboxes[&"player"][0]
-	var rival_part: Dictionary = arena.space.hurtboxes[&"rival"][0]
+	var player_part: Dictionary = space.hurtboxes[&"player"][0]
+	var rival_part: Dictionary = space.hurtboxes[&"rival"][0]
 	ok = ok and is_equal_approx(player_part.offset.y,0.9) and is_equal_approx(rival_part.offset.y,3.9 if label == "raised_torso" else 0.9)
 	_check(label,ok,{"swings":swings,"hits":hits,"ending_rival_health":health,"active_frames":active_frames,"bounds":bounds,"regions":regions,"swept_regions":swept,"max_preview_geometry_delta_m":max_error,"player_torso_y":player_part.offset.y,"rival_torso_y":rival_part.offset.y,"attack_y":(track.regions[0] as Attack).offset.y,"attack_radius":(track.regions[0] as Attack).radius})
 	traces[label] = rows
-	arena.free()
+	host.free()

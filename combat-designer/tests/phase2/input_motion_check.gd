@@ -1,9 +1,9 @@
 extends Node3D
 ## Run real movement curves through the rule world and Jolt using button-edge snapshots.
-const Catalog = preload("res://samples/phase2/actions/catalog.gd")
+const Catalog = preload("res://tests/fixtures/actions/catalog.gd")
 const ArenaSpace = preload("res://addons/combat_designer/spatial/arena_space.gd")
 const Fixture = preload("collision_fixture.gd")
-const Recorder = preload("res://samples/phase2/devices/session_recorder.gd")
+const Recorder = preload("res://tests/fixtures/portable.gd")
 const HERO := &"hero"
 const RIVAL := &"rival"
 const DISTANCE := 2.4

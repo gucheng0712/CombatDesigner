@@ -3,7 +3,7 @@ extends SceneTree
 const World = preload("res://addons/combat_designer/world.gd")
 const Timeline = preload("res://addons/combat_designer/editor/timeline_document.gd")
 const Config = preload("res://addons/combat_designer/character_config.gd")
-const SAMPLE := "res://samples/phase4/charge/"
+const FIXTURE := "res://tests/fixtures/charge/"
 var cases: Array[Dictionary] = []
 var errors: Array[String] = []
 var report_path := ""
@@ -14,11 +14,11 @@ func _initialize() -> void:
 
 func _run() -> void:
 	var args := OS.get_cmdline_user_args()
-	report_path = args[0]
+	report_path = args[0] if args.size() > 0 else "user://charge-results.json"
 	var mode := args[1] if args.size() > 1 else "base"
 	if mode == "edit":
 		var doc := Timeline.new()
-		check(doc.open_file(SAMPLE + "charging.tres"), "open timeline")
+		check(doc.open_file(FIXTURE + "charging.tres"), "open timeline")
 		var edited: Resource = doc.snapshot()
 		edited.find_window(&"perfect").end_frame = 35
 		edited.find_window(&"normal").start_frame = 35
@@ -55,9 +55,9 @@ func check(ok: bool, message: String) -> void:
 func fresh() -> World:
 	var world := World.new()
 	world.trace_capacity = 4096
-	var config := load(SAMPLE + "trainee.tres") as Config
+	var config := load(FIXTURE + "trainee.tres") as Config
 	check(world.add_graph_actor(&"trainee", config), "register trainee")
-	check(world.add_graph_actor(&"sparring", load(SAMPLE + "sparring.tres")), "register sparring")
+	check(world.add_graph_actor(&"sparring", load(FIXTURE + "sparring.tres")), "register sparring")
 	world.set_paused(single)
 	return world
 
@@ -135,7 +135,8 @@ func extra_cases() -> void:
 	cases.append({"case":"hold_and_timeout","stale_release":relevant(past), "final_node":world.node_for(&"trainee"), "sampled_inputs":sampled})
 
 func verify_repeated_key() -> void:
-	var lab: Control = load(SAMPLE + "charge_lab.tscn").instantiate()
+	var lab := ChargeInput.new()
+	lab.world = fresh()
 	root.add_child(lab)
 	lab.set_physics_process(false)
 	for frame: int in 32:
@@ -155,3 +156,18 @@ func verify_repeated_key() -> void:
 	check(rows.size() == 2 and lab.world.node_for(&"trainee") == &"perfect_release", "keyboard echo/duplicate down produces only one press")
 	cases.append({"case":"viewport_key_repeat","delivered_key_downs":32,"delivered_key_ups":1,"sampled":rows,"target":lab.world.node_for(&"trainee")})
 	lab.free()
+
+# Feed only physical press/release edges to the graph through the viewport.
+class ChargeInput extends Node:
+	var world: World
+	var held := false
+	var queue: Array[Dictionary] = []
+
+	func _input(event: InputEvent) -> void:
+		if event is InputEventKey and event.keycode == KEY_F and not event.echo and event.pressed != held:
+			held = event.pressed
+			queue.append({"actor":&"trainee","intent":&"charge","pressed":held,"device":&"keyboard"})
+
+	func run_step() -> void:
+		world.step(queue)
+		queue.clear()

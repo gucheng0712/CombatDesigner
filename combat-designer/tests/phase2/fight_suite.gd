@@ -1,7 +1,7 @@
 extends Node3D
 ## Every case executes one production world step per physics frame. Fixtures author
 ## attacks and place physical bodies. Only the spatial adapter can produce contacts.
-const Catalog = preload("res://samples/phase2/actions/catalog.gd")
+const Catalog = preload("res://tests/fixtures/actions/catalog.gd")
 const World = preload("res://addons/combat_designer/world.gd")
 const Action = preload("res://addons/combat_designer/behavior_def.gd")
 const Track = preload("res://addons/combat_designer/behavior_track.gd")

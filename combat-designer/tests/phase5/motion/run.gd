@@ -7,8 +7,8 @@ const Motion = preload("res://addons/combat_designer/motion_asset.gd")
 const Space = preload("res://addons/combat_designer/spatial/arena_space.gd")
 const Actor = preload("res://addons/combat_designer/actor_state.gd")
 const Region = preload("res://addons/combat_designer/spatial/attack_region.gd")
-const ROOT_MOVE = preload("res://samples/phase5/motion/stride_root.tres")
-const PlayableGraph = preload("res://samples/phase4/playable_graph.tres")
+const ROOT_MOVE = preload("res://tests/fixtures/motion/stride_root.tres")
+const PlayableGraph = preload("res://tests/fixtures/revision.tres")
 const SignedRevision = "583d4937104d081283ce263c60c3e1647355801102d681cb442bcc5ff0b8a31c"
 
 var out := ""

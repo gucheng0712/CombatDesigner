@@ -1,0 +1,44 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+
+[sub_resource type="Curve" id="travel"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Resource" id="area"]
+script = ExtResource("region")
+region_id = &"third_cut_edge"
+offset = Vector3(0, 0.96, -1.15)
+radius = 0.64
+damage = 18
+interrupt = true
+attacker_freeze = 4
+target_freeze = 6
+block_cost = 9
+
+[sub_resource type="Resource" id="strike"]
+script = ExtResource("track")
+track_id = &"third_cut"
+kind = &"attack"
+start_frame = 20
+end_frame = 27
+regions = Array[Resource]([SubResource("area")])
+
+[sub_resource type="Resource" id="swing"]
+script = ExtResource("track")
+track_id = &"swing"
+kind = &"event"
+start_frame = 20
+end_frame = 21
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"light_third"
+frame_count = 62
+end_behavior = &"idle"
+motion_distance = 0.36
+motion_curve = SubResource("travel")
+tracks = Array[Resource]([SubResource("strike"), SubResource("swing")])

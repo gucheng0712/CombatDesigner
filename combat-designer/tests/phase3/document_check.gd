@@ -4,8 +4,8 @@ const Document = preload("res://addons/combat_designer/editor/timeline_document.
 const Behavior = preload("res://addons/combat_designer/behavior_def.gd")
 const Track = preload("res://addons/combat_designer/behavior_track.gd")
 const Rule = preload("res://addons/combat_designer/behavior_transition.gd")
-const LIGHT := "res://samples/phase2/actions/playable/light_attack.tres"
-const DODGE := "res://samples/phase2/actions/dodge.tres"
+const LIGHT := "res://tests/fixtures/actions/playable/light_attack.tres"
+const DODGE := "res://tests/fixtures/actions/dodge.tres"
 var checks: Array[Dictionary] = []
 var scratch: String
 

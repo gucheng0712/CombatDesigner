@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="behavior_def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="behavior_track"]
+
+[sub_resource type="Resource" id="invulnerable"]
+script = ExtResource("behavior_track")
+track_id = &"invulnerable"
+kind = &"effect"
+end_frame = 2
+
+[resource]
+script = ExtResource("behavior_def")
+behavior_id = &"dodge"
+schema_version = 1
+frame_count = 6
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("invulnerable")])

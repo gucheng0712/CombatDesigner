@@ -1,0 +1,31 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_transition.gd" id="rule"]
+
+[sub_resource type="Resource" id="t_air_window"]
+script = ExtResource("track")
+track_id = &"air_window"
+kind = &"window"
+start_frame = 0
+end_frame = 1
+
+[sub_resource type="Resource" id="r_air"]
+script = ExtResource("rule")
+rule_id = &"air"
+intent = &"attack"
+target = &"air_attack"
+window_id = &"air_window"
+priority = 10
+footing = 2
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"fall"
+turn_during_action = true
+frame_count = 1
+loop = true
+landing_behavior = &"land"
+tracks = Array[Resource]([SubResource("t_air_window")])
+transitions = Array[Resource]([SubResource("r_air")])

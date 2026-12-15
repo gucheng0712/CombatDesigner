@@ -1,0 +1,9 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/hurt_region.gd" id="hurt"]
+
+[resource]
+script = ExtResource("hurt")
+part = &"torso"
+offset = Vector3(0, 0.9, 0)
+radius = 0.43

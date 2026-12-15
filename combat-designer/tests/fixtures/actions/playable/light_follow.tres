@@ -1,0 +1,61 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_transition.gd" id="rule"]
+
+[sub_resource type="Curve" id="travel"]
+_data = [Vector2(0, 0), 0.0, 0.0, 0, 0, Vector2(1, 1), 0.0, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="Resource" id="area_follow_cut"]
+script = ExtResource("region")
+region_id = &"follow_cut_edge"
+offset = Vector3(0, 0.96, -1.15)
+radius = 0.64
+damage = 13
+interrupt = true
+attacker_freeze = 3
+target_freeze = 4
+block_cost = 6
+
+[sub_resource type="Resource" id="t_follow_cut"]
+script = ExtResource("track")
+track_id = &"follow_cut"
+kind = &"attack"
+start_frame = 14
+end_frame = 21
+regions = Array[Resource]([SubResource("area_follow_cut")])
+
+[sub_resource type="Resource" id="t_swing"]
+script = ExtResource("track")
+track_id = &"swing"
+kind = &"event"
+start_frame = 14
+end_frame = 15
+
+[sub_resource type="Resource" id="third_window"]
+script = ExtResource("track")
+track_id = &"third_window"
+kind = &"window"
+start_frame = 31
+end_frame = 46
+
+[sub_resource type="Resource" id="r_third"]
+script = ExtResource("rule")
+rule_id = &"third_cut"
+intent = &"attack"
+target = &"light_third"
+window_id = &"third_window"
+priority = 10
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"light_follow"
+frame_count = 46
+end_behavior = &"idle"
+motion_distance = 0.22
+motion_curve = SubResource("travel")
+tracks = Array[Resource]([SubResource("t_follow_cut"), SubResource("t_swing"), SubResource("third_window")])
+transitions = Array[Resource]([SubResource("r_third")])

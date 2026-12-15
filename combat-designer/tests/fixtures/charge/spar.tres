@@ -1,0 +1,18 @@
+[gd_resource type="Resource" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+
+[sub_resource type="Resource" id="tap"]
+script = ExtResource("track")
+track_id = &"tap"
+kind = &"attack"
+start_frame = 0
+end_frame = 1
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"spar"
+frame_count = 1
+loop = true
+tracks = Array[Resource]([SubResource("tap")])
