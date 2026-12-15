@@ -15,6 +15,7 @@ const AXIS_PREFIXES := ["X ", "Y ", "Z "]
 const KIND_KEYS := {
 	&"attack": "kind_attack",
 	&"event": "kind_event",
+	&"spawn": "kind_spawn",
 	&"window": "kind_window",
 	&"effect": "kind_effect",
 }
@@ -693,7 +694,7 @@ func _set_value(path: Array, key: String, value: Variant) -> void:
 	if object.get(key) == value:
 		return
 	object.set(key, value)
-	if object is Track and (object as Track).kind == &"event" and key == "start_frame":
+	if object is Track and (object as Track).kind in [&"event",&"spawn"] and key == "start_frame":
 		(object as Track).end_frame = int(value) + 1
 	workspace.commit(I18n.t("act_edit_field", [key]), draft)
 
@@ -738,7 +739,7 @@ func _track(def: Def) -> void:
 		return
 	var kind_label := I18n.t(str(KIND_KEYS.get(t.kind, "kind_event")))
 	var span := t.end_frame - t.start_frame
-	var span_desc := I18n.t("track_event_span", [t.start_frame]) if t.kind == &"event" else I18n.t("track_range_span", [t.start_frame, t.end_frame, span])
+	var span_desc := I18n.t("track_event_span", [t.start_frame]) if t.kind in [&"event",&"spawn"] else I18n.t("track_range_span", [t.start_frame, t.end_frame, span])
 
 	if _begin_section("track_meta", "%s · %s" % [kind_label, t.track_id], false, span_desc):
 		if not t.is_built_in():
@@ -749,7 +750,7 @@ func _track(def: Def) -> void:
 		_line(I18n.t("f_track_id"), "track_id", t, path)
 		if t.kind in [&"event", &"effect"]:
 			_line(I18n.t("f_signal_id"), "signal_id", t, path, I18n.t("ph_signal_id"))
-		if t.kind == &"event":
+		if t.kind in [&"event",&"spawn"]:
 			_number(I18n.t("f_start_frame"), "start_frame", t, path, true, 1.0, "f")
 		else:
 			_number_pair(I18n.t("f_start_frame"), "start_frame", I18n.t("f_end_frame"), "end_frame", t, path, true, 1.0, "f")
@@ -760,6 +761,9 @@ func _track(def: Def) -> void:
 
 	if t.kind in [&"event", &"effect"] and t.is_built_in():
 		_track_extension(t,i)
+	if t.kind == &"spawn":
+		_skill_form(t,i)
+		return
 	if t.kind == &"window":
 		var refs: Array[Resource] = []
 		for rule: Resource in workspace.displayed_rules(def):
@@ -1065,3 +1069,58 @@ func _add_key() -> void:
 				position = (a + b) / 2.0
 		c.add_point(Vector2(position, c.sample(position)), 0, 0, Curve.TANGENT_LINEAR, Curve.TANGENT_LINEAR)
 	workspace.commit(I18n.t("act_add_key"), def)
+
+
+func _skill_form(track: Track, index: int) -> void:
+	if not _begin_section("spawn_skill","生成技能实体"): return
+	var path := ["tracks",index]
+	var picker := EditorResourcePicker.new()
+	picker.base_type = "CDSkillDef"
+	picker.edited_resource = track.skill
+	picker.resource_changed.connect(func(value: Resource) -> void: _set_value(path,"skill",value))
+	picker.resource_selected.connect(func(value: Resource,_inspect: bool) -> void: EditorInterface.edit_resource(value))
+	_row("技能资源",picker)
+	_vec("局部出生偏移","spawn_offset",track,path)
+	_line("骨骼挂点","socket",track,path,"留空使用角色局部")
+	var direction := OptionButton.new()
+	for item: String in ["出招朝向","按键时方向","原目标方向"]: direction.add_item(item)
+	direction.select(track.direction_policy)
+	direction.item_selected.connect(func(value: int) -> void: _set_value(path,"direction_policy",value))
+	_row("方向",direction)
+	if not track.skill: return
+	var skill := track.skill
+	var fork := Button.new()
+	fork.text = "创建独立副本"
+	fork.pressed.connect(func() -> void:
+		var copy := skill.duplicate_deep(Resource.DEEP_DUPLICATE_ALL) as Track.Skill
+		copy.skill_id = StringName(str(skill.skill_id)+"_copy")
+		_set_value(path,"skill",copy))
+	_target.add_child(fork)
+	_target.add_child(_muted_label("点击资源在检查器编辑。外部资源的改动会影响所有引用它的招式。",true))
+	if skill.problem() != "":
+		_target.add_child(_muted_label(skill.problem(),true))
+		return
+	var ground := skill.mode == 1
+	var radius: float = skill.regions[0].radius
+	var travel := minf(skill.reach,skill.speed*skill.lifetime/60.0)
+	_target.add_child(_muted_label("行为帧 %d 出生 · 世界步 N+1 为年龄 0\n有效年龄 [%d, %d) · 寿命 %d 步\n%s" % [
+		track.start_frame,skill.active_from,skill.active_until,skill.lifetime,
+		"地面半径 %.2f 米 · 间隔 %d 步" % [radius,skill.interval] if ground else "前向预览 %.2f 米 · 未计转向和阻挡" % travel],true))
+	var canvas := Control.new()
+	canvas.custom_minimum_size.y = 86
+	_target.add_child(canvas)
+	canvas.draw.connect(func() -> void:
+		var w := canvas.size.x
+		var origin := Vector2(w/2 if ground else 38,30)
+		canvas.draw_rect(Rect2(Vector2.ZERO,canvas.size),Color("131f2d"))
+		if not ground:
+			var end := Vector2(w-22,30)
+			canvas.draw_line(origin,end,skill.tint,2)
+			canvas.draw_line(end,end+Vector2(-9,6),skill.tint,2)
+			canvas.draw_line(end,end+Vector2(-9,-6),skill.tint,2)
+		canvas.draw_circle(origin,22 if ground else 8,skill.tint,false,2)
+		canvas.draw_circle(origin,3,Color.WHITE)
+		var dx := (w-24)/skill.lifetime
+		canvas.draw_rect(Rect2(12,66,w-24,8),Color("405367"))
+		for age: int in range(skill.active_from,skill.active_until,skill.interval if ground else skill.lifetime):
+			canvas.draw_rect(Rect2(12+age*dx,66,maxf(2,dx if ground else (skill.active_until-age)*dx),8),skill.tint))

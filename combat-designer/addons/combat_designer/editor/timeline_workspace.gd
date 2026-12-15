@@ -11,7 +11,7 @@ const Track = preload("../behavior_track.gd")
 const Region = preload("../spatial/attack_region.gd")
 const Hurt = preload("../spatial/hurt_region.gd")
 
-const TRACK_KINDS: Array[StringName] = [&"event", &"attack", &"effect", &"window"]
+const TRACK_KINDS: Array[StringName] = [&"event", &"attack", &"effect", &"window", &"spawn"]
 const ZOOM_LEVELS := [1.0, 1.5, 2.0, 3.0]
 
 var history: EditorUndoRedoManager
@@ -496,6 +496,7 @@ func _open_add_track_menu() -> void:
 			["add_attack", "CollisionShape3D"],
 			["add_effect", "Timer"],
 			["add_window", "Window"],
+			["add_spawn", "GPUParticles3D"],
 		]
 		for idx: int in kind_entries.size():
 			var ic := _safe_editor_icon(str(kind_entries[idx][1]))
@@ -941,6 +942,14 @@ func _add(kind: StringName) -> void:
 		if value.tracks.all(func(x: Resource) -> bool: return x == null or x.get("track_id") != track.track_id):
 			break
 		id += 1
+	if kind == &"spawn":
+		track.skill = Track.Skill.new()
+		track.skill.skill_id = StringName("%s_%s" % [value.behavior_id,track.track_id])
+		var area := Region.new()
+		area.offset = Vector3.ZERO
+		area.sweep = true
+		area.radius = 0.22
+		track.skill.regions.append(area)
 	track.start_frame = tick
 	track.end_frame = mini(value.frame_count, tick + 1)
 	value.tracks.append(track)

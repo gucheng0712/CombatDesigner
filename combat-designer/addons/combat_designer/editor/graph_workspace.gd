@@ -1364,7 +1364,7 @@ func test_context() -> Dictionary:
 func _locate_record(record: Dictionary, jump_window: bool) -> void:
 	var project := str(trace.report.get("project_path", ""))
 	var moved := not project.is_empty() and ProjectSettings.globalize_path("res://").simplify_path() != project.simplify_path()
-	var path := str(trace.report.get("graph_path", doc.path))
+	var path := str(record.get("graph_path",trace.report.get("graph_path", doc.path)))
 	if path != doc.path and FileAccess.file_exists(path):
 		open_path(path)
 	var graph := doc.draft as Graph
@@ -1402,7 +1402,7 @@ func _locate_record(record: Dictionary, jump_window: bool) -> void:
 	if _rule(graph) == null and not rule.is_empty():
 		select(source, rule, true)
 	if jump_window and node.definition != null:
-		show_timeline.emit(node.definition.resource_path, StringName(record.get("window", "")))
+		show_timeline.emit(node.definition.resource_path, StringName(record.get("track",record.get("window", ""))))
 	else:
 		tabs.current_tab = TAB_PROPERTIES
 		_focus_node(source)

@@ -67,6 +67,8 @@ const STRINGS := {
 	"speed_tip": ["Playback Speed", "预览播放速率"],
 	"cursor_tip": ["Current Behavior Frame (%.3fs @ 60Hz)", "当前行为帧 (%.3f 秒 @ 60Hz)"],
 	"add_track_tip": ["Add Track at Current Frame", "在当前帧新建轨道"],
+	"add_spawn": ["Spawn skill entity", "生成技能实体"],
+	"kind_spawn": ["Skill", "技能实体"],
 	"add_event": ["Event Track", "事件轨道"],
 	"add_attack": ["Attack Track", "攻击轨道"],
 	"add_effect": ["Effect Track", "效果轨道"],

@@ -61,6 +61,7 @@ func _ready() -> void:
 		["world_step", "Step", "步"],
 		["execution", "Exec", "执行"],
 		["attack_instance","Instance","攻击实例"],
+		["entity","Skill instance","技能实例"],
 		["segment","Segment","攻击段"],
 		["target_actor","Victim","敌方角色"],
 		["outcome","Outcome","结果"],
@@ -265,5 +266,5 @@ func _locate_segment() -> void:
 		message.emit(UI.t("Select a record with a segment","请选择带有攻击段的记录"))
 		return
 	var record := selected.duplicate()
-	record["window"]=record.segment
+	record["window"]=record.get("track",record.segment)
 	locate.emit(record,true)

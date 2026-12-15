@@ -10,6 +10,7 @@ const EDGE_TOLERANCE := 7.0
 
 const COLORS := {
 	&"attack": Color("#a55d46"),
+	&"spawn": Color("#427ba2"),
 	&"event": Color("#9f8644"),
 	&"window": Color("#467f7b"),
 	&"effect": Color("#696c9a"),
@@ -17,6 +18,7 @@ const COLORS := {
 const KIND_KEYS := {
 	&"attack": "kind_attack",
 	&"event": "kind_event",
+	&"spawn": "kind_spawn",
 	&"window": "kind_window",
 	&"effect": "kind_effect",
 }
@@ -136,9 +138,9 @@ func _hit_part(track: Track, x: float) -> String:
 	var sx := boundary_x(track.start_frame)
 	var ex := boundary_x(track.end_frame)
 	var tol := minf(EDGE_TOLERANCE, maxf(3.0, (ex - sx) * 0.28))
-	if track.kind != &"event" and absf(x - sx) <= tol:
+	if track.kind not in [&"event",&"spawn"] and absf(x - sx) <= tol:
 		return "left"
-	if track.kind != &"event" and absf(x - ex) <= tol:
+	if track.kind not in [&"event",&"spawn"] and absf(x - ex) <= tol:
 		return "right"
 	if x >= sx - 2.0 and x <= maxf(ex + 2.0, sx + 8.0):
 		return "body"
@@ -288,7 +290,7 @@ func _draw() -> void:
 		var box := Rect2(x0, y + 4.0, box_w, ROW - 8.0)
 		var active_now := cursor >= first and cursor < last
 
-		if track.kind == &"event":
+		if track.kind in [&"event",&"spawn"]:
 			var ev_fill := base_col.lightened(0.12) if (active_now or is_sel) else base_col
 			draw_rect(box, ev_fill)
 			if is_sel or dragging_this:
@@ -341,7 +343,7 @@ func _draw() -> void:
 				delta_hint = " (%+df)" % delta_start
 			elif drag_mode == "right":
 				delta_hint = " (%+df)" % delta_end
-			var callout := I18n.t("callout_event", [first, delta_hint]) if track.kind == &"event" else ("[%d, %d) · %df%s" % [first, last, last - first, delta_hint])
+			var callout := I18n.t("callout_event", [first, delta_hint]) if track.kind in [&"event",&"spawn"] else ("[%d, %d) · %df%s" % [first, last, last - first, delta_hint])
 			var ch := float(sub_fs) + 8.0
 			var cw := float(callout.length()) * (float(sub_fs) * 0.62) + 16.0
 			var cx := clampf((x0 + x1) * 0.5 - cw * 0.5, GUTTER + 4.0, maxf(GUTTER + 4.0, size.x - cw - 6.0))
@@ -391,7 +393,7 @@ func _get_tooltip(at_position: Vector2) -> String:
 	var lines := PackedStringArray()
 	lines.append("%s (%s)" % [title, kind_label])
 	lines.append(I18n.t("track_tip_id", [track.track_id]))
-	if track.kind == &"event":
+	if track.kind in [&"event",&"spawn"]:
 		lines.append(I18n.t("track_tip_event_frame", [track.start_frame, float(track.start_frame) / 60.0]))
 	else:
 		var span := track.end_frame - track.start_frame
