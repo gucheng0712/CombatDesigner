@@ -1,0 +1,6 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://samples/freestyle/test_trial.gd" id="1"]
+
+[node name="FreestyleTest" type="Node3D"]
+script = ExtResource("1")

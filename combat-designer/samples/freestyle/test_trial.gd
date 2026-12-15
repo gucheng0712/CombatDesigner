@@ -1,0 +1,123 @@
+extends "flow_trial.gd"
+## Editor-only entry into the same courtyard. The packaged game never reads
+## the editor's pending selection or overwrites the last combat trace.
+const REQUEST := "user://combat_designer_timeline_request.json"
+const BLADE_CONFIG := preload("iris.tres")
+var _selection: CDCharacterConfig
+var _revision := ""
+var _paused := false
+var _step_once := false
+
+
+func _ready() -> void:
+	var problem := _resolve_selection()
+	if not problem.is_empty():
+		set_process_input(false)
+		set_physics_process(false)
+		# The parent adds these nodes to the tree only on a successful launch.
+		camera.free()
+		sounds.free()
+		var message := Label.new()
+		message.text = problem
+		add_child(message)
+		push_error(problem)
+		return
+	super()
+	_title()
+
+
+func _resolve_selection() -> String:
+	var request: Dictionary = {}
+	if FileAccess.file_exists(REQUEST):
+		var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(REQUEST))
+		if data is Dictionary and str(data.get("project_path", "")).simplify_path().trim_suffix("/") == _root_path():
+			request = data
+	var graph_path := str(request.get("graph_path", BLADE_CONFIG.graph.resource_path))
+	var role_path := str(request.get("character_path", BLADE_CONFIG.resource_path))
+	for path: String in [graph_path, role_path]:
+		if not path.begins_with("res://") or not ResourceLoader.exists(path):
+			return "找不到试招资源，请重新在编辑器中发起试招。\n" + path
+	var role := load(role_path) as CDCharacterConfig
+	var graph := load(graph_path) as CDBehaviorGraph
+	if not role or not graph:
+		return "所选资源缺少角色配置或连招图。"
+	_selection = role.duplicate() as CDCharacterConfig
+	_selection.graph = graph
+	var errors := _selection.validation_errors()
+	if not errors.is_empty():
+		return "\n".join(errors)
+	_revision = graph.revision()
+	if str(request.get("revision", _revision)) != _revision:
+		return "连招图已更改，请重新载入后试招。"
+	var source := str(request.get("resource_path", ""))
+	if not source.is_empty() and not graph.nodes.any(func(n: CDBehaviorNode) -> bool:
+		return n.definition.resource_path == source):
+		return "所选行为不在试招连招图中。\n" + source
+	return ""
+
+
+func _components() -> void:
+	super()
+	game.loadout = _selection
+
+
+func _reset(mode: int, demo := false) -> void:
+	super(mode, demo)
+	game.world.trace_capacity = 8192
+	_step_once = false
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		match event.keycode:
+			KEY_F6:
+				_paused = not _paused
+				_step_once = false
+				_title()
+				return
+			KEY_F7:
+				_paused = true
+				_step_once = true
+				return
+			KEY_F8:
+				_save_trace()
+				return
+	if not _paused:
+		super(event)
+
+
+func _physics_process(delta: float) -> void:
+	if _paused and not _step_once:
+		return
+	super(delta)
+	if _step_once:
+		_step_once = false
+		_title()
+
+
+func _title() -> void:
+	if not Engine.is_embedded_in_editor():
+		var status := "暂停 · 第 %d 步" % game.world.world_step if _paused else "试招"
+		get_window().title = "%s · %s · F6 暂停 / 继续   F7 单步   F8 保存追踪" % [status, _revision.left(8)]
+
+
+func _root_path() -> String:
+	return ProjectSettings.globalize_path("res://").simplify_path().trim_suffix("/")
+
+
+func _save_trace() -> void:
+	if not is_instance_valid(game) or not game.world or game.world.world_step == 0:
+		return
+	var report := game.world.trace_report()
+	report.merge({"schema": 1, "project_path": _root_path(),
+		"graph_path": _selection.graph.resource_path, "revision": _revision}, true)
+	var path := str(ProjectSettings.get_setting("combat_designer/authoring/trace_file", "user://combat_designer_graph_trace.json"))
+	var file := FileAccess.open(path, FileAccess.WRITE)
+	if file == null:
+		push_error("试招追踪保存失败 " + path)
+		return
+	file.store_string(JSON.stringify(report))
+
+
+func _exit_tree() -> void:
+	_save_trace()

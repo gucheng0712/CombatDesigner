@@ -1,0 +1,107 @@
+extends "storm_fx.gd"
+## Short, world-space accents for the freestyle combo. Origins are contact points.
+const FLOW_LIVES := {&"rebound": 20, &"step": 13, &"plunge": 26, &"climb": 18}
+
+
+func _effect_lifetime(kind: StringName) -> int:
+	if FLOW_LIVES.has(kind):
+		return FLOW_LIVES[kind]
+	return super._effect_lifetime(kind)
+
+
+func _draw_extra(e: Effect, t: float) -> void:
+	match e.kind:
+		&"rebound": _rebound(e, t)
+		&"step": _footstep(e, t)
+		&"plunge": _plunge(e, t)
+		&"climb": _climb(e, t)
+
+
+func _rebound(e: Effect, t: float) -> void:
+	# Paired downward streaks converge on the deck. The return stroke opens upward.
+	var base := e.pos + UP * .07
+	var inward := smoothstep(0, .23, t)
+	var outward := smoothstep(.09, .76, t)
+	var rise := 1.0 - smoothstep(.47, .98, t)
+	for hand in [-1.0, 1.0]:
+		var side: Vector3 = _right * hand
+		var tip := base + side * .16
+		var start := base + side * (1.0 - inward * .53) + UP * (2.57 - inward * 1.8)
+		_beam(start, tip, .19, 1.0 - inward)
+		var crest := .92 * outward + .43
+		var heel := smoothstep(.29, .82, t) * .88
+		_arc(base + side * .24, side * (.47 + .22 * outward), UP * 2.28,
+			heel, crest, .22, rise * inward)
+	_glint(base + _eye * .18, .57, 1.0 - smoothstep(.13, .43, t), .14)
+	if t > .1:
+		_spray(e, base, (t - .1) / .9, 1.24, .48, 6)
+
+
+func _footstep(e: Effect, t: float) -> void:
+	# The contact stays on the enemy's crown as the player springs away.
+	var width := .42 + .49 * (1.0 - pow(1.0 - t, 3))
+	_arc(e.pos, -UP * .19, _right * width, -1.8, 1.8, .17, 1.0 - t)
+	_glint(e.pos, .45, .85 * (1.0 - smoothstep(.03, .48, t)), -.25)
+	_spray(e, e.pos, t, 1.06, .29, 7)
+
+
+func _plunge(e: Effect, t: float) -> void:
+	# The breaking wave rolls out along the boards, leaving the centre clear.
+	var base := e.pos + UP * .073
+	var pulse := 1.0 - pow(1.0 - t, 3.1)
+	var fade := 1.0 - smoothstep(.18, .89, t)
+	for i in 5:
+		var spoke := e.facing.rotated(UP, i * TAU / 5.0)
+		var width := .61 + pulse * (1.55 + .26 * cos(4.1 * i))
+		var crest := spoke * width + UP * (.07 + (.31 + .15 * sin(3.92 * i)) * sin(pulse * PI))
+		var tangent := spoke.cross(UP) * width
+		_arc(base, crest, tangent, -.54, .42, .31, fade * .72, FOAM)
+		_arc(base, crest * 1.12, tangent, -.32, .65, .13, fade * .77)
+	_spray(e, base, t, 2.45, 1.33, 12)
+
+
+func _spray(e: Effect, base: Vector3, t: float, radius: float, height: float, count: int) -> void:
+	# Each jet detaches from its origin. Its droplets follow the same ballistic path.
+	var fade := 1.0 - smoothstep(.46, 1.0, t)
+	for i in count:
+		var angle := e.seed_angle + i * TAU / count + .13 * sin(i * 2.0)
+		var radial := e.facing.rotated(UP, angle)
+		var span := radial * radius * (.83 + .15 * sin(i * 4.25))
+		var lift := height * (.7 + .30 * cos(i * 2.6))
+		var head := minf(.20 + t * (1.01 + .13 * sin(i * 4.8)), 1.0)
+		var tail := maxf(.04, head - .34 * (1.0 - t))
+		var start := base + span * tail + UP * (4.0 * lift * tail * (1.0 - tail))
+		var tip := base + span * head + UP * (4.0 * lift * head * (1.0 - head))
+		_beam(start, tip, .08 + .036 * height, fade * .87)
+		var tangent := (span + UP * (4.0 * lift * (1.0 - 2.0 * head))).normalized()
+		var axis := tangent * (.068 + .044 * height)
+		_billboard(tip, axis, _eye.cross(axis) * .51, SHARD, fade)
+		if i % 3 == 0:
+			_glint(tip + tangent * .12, .16 + height * .08, fade, angle)
+
+
+func _climb(e: Effect, t: float) -> void:
+	# Optional distance in tenths of a metre, matching dash and wake.
+	var distance := clampf(e.variant * .1, .2, 5.4) if e.variant > 0 else 2.1
+	var travel := e.facing * distance
+	var elevation := UP * 1.76
+	var side := e.facing.cross(UP)
+	var foot := e.pos + UP * .095 + side * .26
+	var head := minf(1.0, .19 + 1.18 * t)
+	var tail := maxf(0.0, 1.1 * t - .15)
+	var fade := 1.0 - smoothstep(.57, 1.0, t)
+	# Sample a curved streak along the ascent, with a narrow white crest.
+	_brush(ARC, fade)
+	var a := foot
+	var b := foot
+	for i in 13:
+		var u := i / 12.0
+		var s := lerpf(tail, head, u)
+		var point := foot + travel * s + elevation * (s * (2.0 - s)) + side * (.32 * sin(s * PI))
+		var tangent := travel + elevation * (2.0 - 2.0 * s) + side * (.32 * PI * cos(s * PI))
+		var normal := tangent.cross(_eye).normalized() * .29
+		if i > 0:
+			_panel(a, point - normal, point + normal, b, (i - 1) / 12.0, u)
+		a = point - normal
+		b = point + normal
+	_glint((a + b) * .5, .32, fade * .77, .48)

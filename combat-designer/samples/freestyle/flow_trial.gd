@@ -1,0 +1,293 @@
+extends Node3D
+## The live trial and the recorded route share the same physics and presentation.
+const Match = preload("flow_match.gd")
+const Route = preload("flow_route.gd")
+const View = preload("flow_view.gd")
+const FX = preload("flow_fx.gd")
+const HUD = preload("flow_hud.gd")
+const HERO := Match.HERO
+const KEYS := {KEY_1:&"dash",KEY_2:&"pull",KEY_3:&"burst",KEY_E:&"storm",
+	KEY_F:&"rise",KEY_SHIFT:&"dodge",KEY_SPACE:&"jump"}
+var game: Match
+var camera := Camera3D.new()
+const Court := preload("courtyard.gd")
+var _markers := {}
+var fx: FX
+var sounds := preload("strikes.gd").new()
+var hud: HUD
+var route: Route
+var reel := false
+var _views := {}
+var _shadows := {}
+var _deaths := {}
+var _look := Vector3.ZERO
+var _shake := 0.0
+var _locked := true
+
+func _components() -> void:
+	game = Match.new()
+	fx = FX.new()
+	hud = HUD.new()
+
+func _ready() -> void:
+	if not Engine.is_embedded_in_editor():get_window().title="CombatDesigner  ·  演武庭  ·  自由连段"
+	_components()
+	get_viewport().msaa_3d = Viewport.MSAA_4X
+	add_child(camera)
+	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
+	camera.size = 12.7
+	add_child(game)
+	add_child(fx)
+	add_child(sounds)
+	var layer := CanvasLayer.new()
+	add_child(layer)
+	hud.game = game
+	layer.add_child(hud)
+	var flags := OS.get_cmdline_user_args()
+	reel = flags.has("--reel")
+	_reset(0,reel or flags.has("--demo"))
+
+func _reset(mode: int, demo := false) -> void:
+	for view: View in _views.values(): view.queue_free()
+	for mark: MeshInstance3D in _shadows.values(): mark.queue_free()
+	_views.clear()
+	_shadows.clear()
+	_deaths.clear()
+	route = Route.new() if demo else null
+	_look = Vector3.UP*.65
+	_shake = 0
+	game.reset(mode)
+	_markers.clear()
+	fx.reset()
+	sounds.reset()
+	hud.watch = demo
+	hud.reset()
+	for id: StringName in game.space.bodies:
+		var view := View.new()
+		add_child(view)
+		view.build(id==HERO,game.targets.find(id)+1)
+		view.position = game.pos(id)
+		view.pose(&"idle",0,1,-game.space.bodies[id].basis.z,false)
+		_views[id] = view
+		var mark := MeshInstance3D.new()
+		var mesh := CylinderMesh.new()
+		mesh.height = .006
+		mesh.top_radius = .5
+		mesh.bottom_radius = .5
+		var mat := StandardMaterial3D.new()
+		mat.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+		mat.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+		mat.albedo_color = Color(.052,.064,.069,.22)
+		mark.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+		mark.mesh = mesh
+		mark.material_override = mat
+		add_child(mark)
+		_shadows[id] = mark
+		var marker := Node3D.new()
+		mark.add_child(marker)
+		var paint := Court.material("60e5d7" if id==HERO else "efb46c")
+		paint.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+		Court.ring(marker,.53 if id==HERO else .49,.028,paint,.01)
+		if id==HERO:Court.facing_indicator(marker,paint)
+		_markers[id]=marker
+	_camera()
+
+func _send(intent: StringName) -> void:
+	game.queue(intent)
+	hud.key(intent)
+
+func _take_over() -> void:
+	route = null
+	hud.watch = false
+
+func _input(event: InputEvent) -> void:
+	if reel or not event.is_pressed() or event.is_echo():return
+	if event is InputEventMouseButton:
+		if event.button_index not in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT]:return
+		_take_over()
+		_send(&"attack" if event.button_index==MOUSE_BUTTON_LEFT else &"guard")
+	elif event is InputEventKey:
+		var code: Key = event.keycode
+		match code:
+			KEY_R:_reset(game.drill)
+			KEY_TAB:_reset((game.drill+1)%Match.SETS.size())
+			KEY_P:_reset(mini(game.drill,1),true)
+			KEY_Q:
+				_take_over()
+				_locked = not _locked
+				hud.auto_aim = _locked
+			KEY_F1:hud.tips = not hud.tips
+			KEY_W,KEY_A,KEY_S,KEY_D:_take_over()
+			_:
+				if KEYS.has(code):
+					_take_over()
+					_send(KEYS[code])
+
+func _aim() -> Vector3:
+	if _locked:return Vector3.ZERO
+	var mouse := get_viewport().get_mouse_position()
+	var point = Plane(Vector3.UP,0).intersects_ray(camera.project_ray_origin(mouse),camera.project_ray_normal(mouse))
+	if point==null:return Vector3.ZERO
+	return Match.flat(point-game.pos(HERO)).normalized()
+
+func _physics_process(_delta: float) -> void:
+	var move := Vector3.ZERO
+	var aim := Vector3.ZERO
+	game.hold_rise=not route and Input.is_key_pressed(KEY_F)
+	if route:
+		var key := route.tick(game)
+		if not key.is_empty():_send(key)
+		if route.complete:
+			print("FREESTYLE step=",game.world.world_step," hits=",game._hits,
+				" alive=",game.alive()," error=",route.failure)
+			if reel:
+				if not route.failure.is_empty() or game.alive()>0: get_tree().quit(1)
+				else:get_tree().quit()
+				return
+			_take_over()
+	else:
+		move = Vector3(float(Input.is_key_pressed(KEY_D))-float(Input.is_key_pressed(KEY_A)),0,
+			float(Input.is_key_pressed(KEY_S))-float(Input.is_key_pressed(KEY_W))).limit_length(1)
+		move = _screen_move(move)
+		aim = _aim()
+	var report := game.advance(move,aim)
+	var struck := false
+	for event: Dictionary in report.events:
+		var id: StringName = event.actor
+		var view: View = _views[id]
+		if event.kind=="frame" and not _deaths.has(id):
+			view.position = game.pos(id)
+			var def := game.world.definition_for_node(id,event.get("node",event.id))
+			var action: StringName = event.id
+			if id==HERO:
+				_effects(action,event.frame)
+				if not move.is_zero_approx() and (action==&"idle" or (action==&"dodge" and event.frame>=14)):
+					action=&"run"
+			view.pose(action,event.frame,def.frame_count,-game.space.bodies[id].basis.z,game.pos(id).y>.09)
+		elif event.kind=="hit":
+			struck = true
+			view.hit()
+			fx.cast(&"hit",game.pos(id)+Vector3.UP*.88,game.face)
+			if game.world.values.health(id)<=0 and id!=HERO and not _deaths.has(id):
+				var away := Match.flat(game.pos(id)-game.focus).normalized()
+				if game.action in [&"burst",&"final"]:
+					away=(game.face+.35*away).normalized()
+				_deaths[id] = [game.world.world_step,game.pos(id),away]
+		elif event.kind=="block":
+			sounds.play(&"guard")
+			fx.cast(&"hit",game.pos(id)+Vector3.UP,game.face)
+	if struck:
+		sounds.play(&"hit")
+		_shake = maxf(_shake,.059)
+	for e: Dictionary in report.events:
+		if e.kind!="hit" or e.source!=HERO:continue
+		if game.action==&"break_cut":
+			fx.cast(&"rebound",Match.flat(game.pos(e.actor)),game.face)
+		if game.action in [&"cut3",&"break_cut",&"plunge"]:_shake=.098
+	_present()
+	_camera()
+	fx.tick()
+	hud.tick()
+
+func _present() -> void:
+	for id: StringName in _views:
+		var view: View = _views[id]
+		var p := game.pos(id)
+		if _deaths.has(id):
+			var fall: Array = _deaths[id]
+			var age: int = game.world.world_step-fall[0]
+			var t := minf(age/37.0,1)
+			var from: Vector3 = fall[1]
+			p = Match.on_deck(Match.flat(from)+fall[2]*(2.8*t*(2-t)))
+			p.y = from.y*(1-t)+5.7*t*(1-t)
+			view.pose(&"dead",age,56,fall[2],true)
+			view.visible = age<55
+		view.position = p
+		var shadow: MeshInstance3D = _shadows[id]
+		shadow.position = Match.flat(p)+Vector3.UP*.038
+		shadow.scale = Vector3.ONE*maxf(.4,1-p.y*.17)
+		shadow.visible = view.visible
+		var marker: Node3D = _markers[id]
+		marker.visible = hud.tips and (id==HERO or id==game.target) and not _deaths.has(id)
+		if id==HERO:marker.rotation.y=atan2(-game.face.x,-game.face.z)
+
+func _cast(kind: StringName, p: Vector3, variant := 0) -> void:
+	fx.cast(kind,p,game.face,variant)
+	sounds.play(kind)
+
+func _screen_move(axes: Vector3) -> Vector3:
+	# Camera yaw is fixed, so screen up stays consistent throughout a juggle.
+	var right := Match.flat(camera.basis.x).normalized()
+	var back := Match.flat(camera.basis.z).normalized()
+	return right*axes.x+back*axes.z
+
+func _effects(action: StringName, f: int) -> void:
+	var p:=game.pos(HERO)
+	var forward:=game.face
+	if action==&"step":
+		if f==0:
+			fx.cast(&"step",p+Vector3.UP*.18,forward)
+			sounds.play(&"slip")
+		return
+	if not View.CONTACT.has(action):
+		match action:
+			&"counter":
+				if f==14:_cast(&"cut",p,3)
+			&"pull":
+				if f==13:_cast(&"pull",game.focus)
+			&"dodge":
+				if f==0:_cast(&"slip",game.start)
+			&"storm":
+				if f in [14,30,46]:_cast(&"cut",p,[14,30,46].find(f))
+			&"burst":
+				if f==16:_wake()
+			&"final":
+				if f==8:_wake()
+		return
+	var active: int=View.CONTACT[action]
+	var travel := roundi(game.start.distance_to(game.destination)*10)
+	if action==&"chase" and f==1:
+		fx.cast(&"climb",game.start,forward,maxi(travel,1))
+		sounds.play(&"rise")
+	if action==&"dash" and f==2:
+		fx.cast(&"dash",game.start,forward,maxi(travel,1))
+		sounds.play(&"dash")
+	if action==&"plunge" and f==5:sounds.play(&"slip")
+	if f!=active:return
+	match action:
+		&"rise":_cast(&"rise",game.focus)
+		&"break_cut":
+			_cast(&"cut",p,2)
+			sounds.play(&"land")
+		&"plunge":
+			fx.cast(&"plunge",Match.flat(p),forward)
+			sounds.play(&"land")
+		_:
+			var side := 0
+			if action in [&"cut2",&"air2"]:side=1
+			if action in [&"cut3",&"air3"]:side=2
+			_cast(&"cut",p,side)
+
+func _wake() -> void:
+	var travel := game.start.distance_to(game.destination)
+	if travel>.08:fx.cast(&"wake",game.start,game.face,roundi(travel*10))
+	sounds.play(&"dash" if game.action==&"burst" else &"cut")
+	_shake=.085
+
+func _camera() -> void:
+	# Stable scale within each drill, with a small vertical follow for aerial play.
+	camera.size=8.45 if game.drill==0 else 12.7
+	var p:=game.pos(HERO)
+	var midpoint:=Match.flat(p)*.58
+	if game.drill==0:
+		midpoint=Match.flat(p)
+		if game.alive()>0:
+			midpoint+=(Match.flat(game.pos(game.targets[0]))-midpoint).limit_length(4.6)*.5
+	var base:=midpoint+Vector3.UP*(.76+minf(1.55,p.y*.81))
+	if game.world.world_step==0:_look=base
+	_look=_look.lerp(base,.114)
+	var t:=float(game.world.world_step)
+	var center:=_look+Vector3(sin(t*1.7),cos(t*2.5)*.61,0)*_shake
+	_shake*=.69
+	camera.position=center+Vector3(2.6,7.8,8.5)
+	camera.look_at(center)

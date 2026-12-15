@@ -1,6 +1,6 @@
 extends Node3D
-const TRAINING = preload("res://samples/phase5/poses/training_pose.tres")
-const KNIGHT = preload("res://samples/phase5/poses/knight_pose.tres")
+const TRAINING = preload("res://tests/fixtures/poses/training_pose.tres")
+const KNIGHT = preload("res://tests/fixtures/poses/knight_pose.tres")
 const Definition = preload("res://addons/combat_designer/behavior_def.gd")
 const Actor = preload("res://addons/combat_designer/actor_state.gd")
 const Track = preload("res://addons/combat_designer/behavior_track.gd")

@@ -1,0 +1,39 @@
+@tool
+extends Node3D
+## Sample the same poses as the playable swordsman. Seeking must not blend
+## from the previous frame selected in the editor.
+
+class ScrubView extends "flow_view.gd":
+	var _state: Dictionary
+
+	func _sample_hero(_action: StringName, clip: StringName, time: float, tilt: float, yaw: float, bank: float) -> void:
+		_body.rotation = Vector3(tilt, yaw, bank)
+		var seconds := clampf(time, 0., 1.) * _player.get_animation(clip).length
+		_player.play(clip, 0.0)
+		_player.seek(seconds, true, true)
+		# AnimationPlayer clears current_animation when seeking to the last key.
+		_state = {"clip": clip, "time": seconds}
+
+	func sample(action: StringName, frame: int, duration: int) -> Dictionary:
+		_clock = frame
+		_stride = fposmod(.08 + frame * .035, 1.)
+		_old_action = action
+		var air := action in [&"chase", &"air1", &"air2", &"air3", &"step", &"fall", &"double_jump", &"plunge"]
+		pose(action, frame, duration, Vector3.FORWARD, air)
+		return _state
+
+var _actor := ScrubView.new()
+
+
+func build(_is_player: bool) -> void:
+	add_child(_actor)
+	_actor.build(true, 0)
+
+
+func reset_pose(_at: Vector3) -> void:
+	_actor.sample(&"idle", 0, 1)
+
+
+func preview_pose(definition: CDBehaviorDef, frame: int) -> Dictionary:
+	var action := definition.pose_profile if not definition.pose_profile.is_empty() else definition.behavior_id
+	return _actor.sample(action, clampi(frame, 0, definition.frame_count - 1), definition.frame_count)

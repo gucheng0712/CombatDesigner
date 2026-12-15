@@ -1,0 +1,322 @@
+extends Control
+const Match = preload("flow_match.gd")
+const INK := Color("10262b")
+const MILK := Color("fff8e8")
+const SKILLS := [&"dash",&"pull",&"storm",&"rise",&"burst"]
+const KEYS := ["1","2","E","F","3"]
+var game: Match
+var tips := true
+var watch := false
+var auto_aim := true
+var last_key: StringName
+var pressed_at := -100
+var _damage: Array[Dictionary] = []
+var _accent := Color("67ffe8")
+var _time := 0
+var _font: Font
+var _heavy: FontVariation
+
+const PRACTICE := ["单靶", "八靶", "迎击"]
+const INPUT_LABELS := {
+	&"attack":"左键", &"guard":"右键", &"dodge":"Shift", &"jump":"空格",
+	&"dash":"1", &"pull":"2", &"storm":"E", &"rise":"F", &"burst":"3",
+}
+const AIR := [&"chase", &"air1", &"air2", &"air3", &"step", &"double_jump", &"jump", &"fall"]
+const PANEL := Color(INK, .87)
+var _history: Array[Dictionary] = []
+var _moves := {}
+var _contact_at := -Match.COMBO_TIME
+
+func _ready() -> void:
+	mouse_filter = Control.MOUSE_FILTER_IGNORE
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	_font = ThemeDB.fallback_font
+	_heavy = FontVariation.new()
+	_heavy.base_font = _font
+	_heavy.variation_embolden = 0.9
+
+func _txt(s: String, p: Vector2, fs: int, color := MILK, centered := false, strong := false, outline := 4) -> void:
+	var font: Font = _heavy if strong else _font
+	if centered:p.x-=font.get_string_size(s,HORIZONTAL_ALIGNMENT_LEFT,-1,fs).x*.5
+	draw_string_outline(font,p.round(),s,HORIZONTAL_ALIGNMENT_LEFT,-1,fs,outline,Color(INK,color.a*.9))
+	draw_string(font,p.round(),s,HORIZONTAL_ALIGNMENT_LEFT,-1,fs,color)
+
+func _tile(p: Vector2, w: float, h: float, ink: Color) -> void:
+	var points := PackedVector2Array([p+Vector2(7,0),p+Vector2(w,0),p+Vector2(w-7,h),p+Vector2(0,h)])
+	draw_colored_polygon(points,ink)
+
+func _glyph(p: Vector2, idx: int, c: Color) -> void:
+	for i in 3:
+		var x := (i-1)*5.0
+		match idx:
+			0:
+				var q := p+Vector2(x,0)
+				draw_colored_polygon(PackedVector2Array([q+Vector2(-9,8),q+Vector2(4,-6),q+Vector2(8,-8),q+Vector2(4,-2)]),c)
+			1:
+				draw_arc(p,4+i*3,i*2.0,i*2.0+4.2,22,c,1.8,true)
+			2:
+				var axis := Vector2.from_angle(i*PI/3.0-0.5)*11
+				draw_line(p+axis,p-axis,c,1.7,true)
+			3:
+				draw_polyline(PackedVector2Array([p+Vector2(-7,x+4),p+Vector2(0,x-2),p+Vector2(7,x+4)]),c,1.8,true)
+			4:
+				var axis := Vector2.from_angle(i*PI/3.0)*12
+				draw_colored_polygon(PackedVector2Array([p-axis,p+axis.orthogonal()*.18,p+axis,p-axis.orthogonal()*.18]),c)
+
+func reset() -> void:
+	_damage.clear()
+	pressed_at=-100
+	_time=0
+	queue_redraw()
+	_history.clear()
+	_moves.clear()
+	_contact_at = -Match.COMBO_TIME
+
+func key(value: StringName) -> void:
+	last_key=value
+	pressed_at=game.world.world_step
+	if INPUT_LABELS.has(value):
+		_history.append({"at": pressed_at, "label": INPUT_LABELS[value]})
+		if _history.size() > 5:
+			_history.pop_front()
+
+func tick() -> void:
+	_time=game.world.world_step
+	while not _damage.is_empty() and _time-_damage.front().at>27:_damage.pop_front()
+	for e: Dictionary in game.report.events:
+		if e.kind!="hit":continue
+		var i := game.targets.find(e.actor)
+		# Replace the previous popup on rapid hits. Scoring still uses all contacts.
+		for at in range(_damage.size()-1,-1,-1):
+			if _damage[at].i==i:
+				_damage.remove_at(at)
+				break
+		_damage.append({"at":_time,"i":i,"damage":e.damage,"place":game.pos(e.actor)+Vector3.UP*1.5})
+	queue_redraw()
+	while not _history.is_empty() and _time - _history[0].at >= 150:
+		_history.pop_front()
+	# A multihit action and a sweep across eight targets each add just one move.
+	if _time - _contact_at >= Match.COMBO_TIME:
+		_moves.clear()
+	for e: Dictionary in game.report.events:
+		if e.kind != "hit":
+			continue
+		if e.actor == Match.HERO:
+			_moves.clear()
+		elif e.source == Match.HERO:
+			_moves[game.action] = true
+			_contact_at = _time
+	if game.combo == 0:
+		_moves.clear()
+
+func _draw() -> void:
+	if not game or game.report.is_empty():
+		return
+	var zoom := minf(size.x / 1280., size.y / 720.)
+	if zoom <= 0.:
+		return
+	var extent := size / zoom
+	draw_set_transform(Vector2.ZERO, 0., Vector2.ONE * zoom)
+	if tips:
+		var hp := game.world.values.health(Match.HERO)
+		var gauge := game.world.values.stamina(Match.HERO)
+		var remaining := game.alive()
+		_status(extent, hp, gauge, remaining)
+		_controls(extent)
+		var center := Vector2(extent.x * .5, extent.y - 50.)
+		_shortcuts(center, gauge)
+		_prompt(center - Vector2(0, 63), hp, remaining, gauge)
+	if game.combo > 0:
+		_chain(Vector2(extent.x - 104, extent.y * .43))
+	var camera := get_viewport().get_camera_3d()
+	if camera:
+		_contacts(camera, zoom)
+
+func _status(extent: Vector2, hp: int, gauge: int, remaining: int) -> void:
+	_tile(Vector2(21, 20), 256, 72, PANEL)
+	_tile(Vector2(21, 20), 11, 72, _accent)
+	_txt("单手剑剑士", Vector2(46, 46), 18, MILK, false, true, 1)
+	_txt("%d / 100" % hp, Vector2(220, 46), 15, MILK, true)
+	_tile(Vector2(45, 55), 212, 8, Color("564c53"))
+	if hp > 0:
+		_tile(Vector2(45, 55), maxf(8., hp * 2.12), 8, Color("8befb1"))
+	for j in Match.CHARGE:
+		_tile(Vector2(43 + 42 * j, 70), 43, 8, _accent if j < gauge else Color("54656b"))
+	var center := Vector2(extent.x * .5, 20)
+	_tile(center - Vector2(176, 0), 352, 46, PANEL)
+	var status := "演武庭    /    %s    ·    Tab 切换练习" % PRACTICE[game.drill]
+	if watch:status = "连招演示中    ·    按战斗键接管"
+	_txt(status, center + Vector2(0, 29), 17, _accent if watch else MILK, true, true, 1)
+	var x := extent.x - 277.
+	var hp_left := game.world.values.health(game.target) if not game.target.is_empty() else 0
+	var orange := Color("ffbd78")
+	_tile(Vector2(x,20),256,72,PANEL)
+	_tile(Vector2(x+245,20),11,72,orange)
+	_txt("训练魔像", Vector2(x+21,46),18,MILK,false,true,1)
+	_txt("%d / %d" % [hp_left,game.target_health],Vector2(x+186,46),15,MILK,true)
+	_tile(Vector2(x+20,55),212,8,Color("564c53"))
+	if hp_left>0:
+		_tile(Vector2(x+20,55),maxf(8.,212.*hp_left/game.target_health),8,orange)
+	_txt("剩余 %d" % remaining,Vector2(x+21,83),14,orange)
+
+func _controls(extent: Vector2) -> void:
+	var p := Vector2(28, extent.y - 65)
+	# These are presses, not a promise that the corresponding move was accepted.
+	if _history.is_empty():
+		_txt("WASD  移动      空格  跳跃", p, 16)
+	else:
+		for i in _history.size():
+			var item := _history[i]
+			var active: bool = i == _history.size() - 1 and _time - item.at < 22
+			var opacity := 1. - smoothstep(111, 150, _time - item.at)
+			var w := 38. if item.label.length() == 1 else 59.
+			_tile(p - Vector2(1, 23), w, 33, Color(_accent if active else INK, .92 * opacity))
+			_txt(item.label, p + Vector2(w * .5 - 1, 0), 16, Color(INK if active else MILK, opacity), true, true, 0)
+			p.x += w + 3
+	_txt("Shift  滑步       右键  防反", Vector2(28, extent.y - 29), 16)
+	var corner := Vector2(extent.x - 159, extent.y - 62)
+	_txt("Q  自动选敌" if auto_aim else "Q  鼠标选敌", corner, 16, MILK, true)
+	_txt("P  演示     R  重置     F1  隐藏", corner + Vector2(0, 32), 15, MILK, true)
+
+func _shortcuts(base: Vector2, gauge: int) -> void:
+	if game.action in AIR:
+		_air_shortcuts(base)
+		return
+	var follow: bool = game.action == &"rise" and game.get("lift_target") != &""
+	var retrace := game.action == &"burst" and game.frame >= 16
+	var labels := ["突进", "聚怪", "剪浪", "挑空", "回锋" if retrace else "终结"]
+	if follow:
+		labels[2] = "追击"
+	_tile(base - Vector2(246, 29), 492, 57, PANEL)
+	for i in SKILLS.size():
+		var p := base + Vector2((i - 2) * 94, 0)
+		var active: bool = game.action == SKILLS[i] or (i == 2 and game.action in [&"chase", &"plunge"])
+		var c := _accent if active or (last_key == SKILLS[i] and _time - pressed_at < 10) else MILK
+		if i == 4:
+			c = _accent if gauge >= Match.CHARGE or retrace or active else Color("939fa6")
+		if active:
+			_tile(p - Vector2(45, 24), 90, 47, Color(_accent, .23))
+		_glyph(p - Vector2(22, 0), i, c)
+		_txt(KEYS[i], p + Vector2(13, -3), 17, c, true, true, 1)
+		_txt(labels[i], p + Vector2(13, 17), 15, c, true, false, 1)
+
+func _air_shortcuts(base: Vector2) -> void:
+	var step: bool = game.get("can_step")
+	var count := int(game.world.variable_value(Match.HERO, &"air_steps_left" if step else &"air_jumps_left", 0))
+	var labels := ["空中连斩", "踩敌" if step else "二段跳", "下砸"]
+	var keys := ["左键", "空格", "E"]
+	var available := [not game.get("air_chain_spent"), count > 0, true]
+	_tile(base - Vector2(246, 29), 492, 57, PANEL)
+	for i in 3:
+		var p := base + Vector2((i - 1) * 148, 0)
+		var c := MILK if available[i] else Color("939fa6")
+		if i == 1 and step:
+			c = _accent
+		_glyph(p - Vector2(39, 0), [0, 3, 4][i], c)
+		_txt(keys[i], p + Vector2(14, -3), 16, c, true, true, 1)
+		_txt(labels[i], p + Vector2(14, 17), 15, c, true, false, 1)
+
+func _prompt(p: Vector2, hp: int, remaining: int, gauge: int) -> void:
+	var hint := ""
+	var urgent := false
+	if hp <= 0 or remaining == 0:
+		hint = ("倒地" if hp <= 0 else "清场完成") + "     R  重练"
+	elif game.counter_end > _time:
+		hint = "格挡成功    ·    左键反击"
+		urgent = true
+	elif game.action == &"cut2":
+		_beat(p)
+		return
+	else:
+		match game.action:
+			&"cut1": hint = "左键接第二刀    ·    第二刀后稍停"
+			&"rise":
+				hint = "按住 F 或点 E 跟上"
+				urgent = game.get("lift_target") != &""
+			&"burst":
+				if game.frame >= 16:
+					hint = "再按 3 回锋    ·    不按则留在落点"
+					urgent = true
+			&"guard": hint = "挡住后按左键反击"
+			&"dodge": hint = "滑步中按方向转弯    ·    左键接斩"
+			&"dash", &"pull": hint = "左键起手    ·    长按 F 挑空追击"
+			&"cut3", &"break_cut", &"storm", &"counter":
+				hint = "3  终结技就绪" if gauge >= Match.CHARGE else "长按 F 挑空追击"
+			&"idle":
+				if game.drill == 2:
+					hint = "看橙色预警按右键    ·    挡住后左键反击"
+				elif gauge >= Match.CHARGE:
+					hint = "3  终结技就绪    ·    长按 F 挑空追击"
+				else:
+					hint = "左键三连    ·    第二刀后稍停再点左键破浪"
+			_:
+				if game.action in AIR:
+					if not game.get("air_chain_spent"):
+						hint = "左键空中三连    ·    第三刀后踩敌续连"
+					elif game.get("can_step"):
+						hint = "空格踩敌续连    ·    E 下砸"
+						urgent = true
+					elif game.world.variable_value(Match.HERO, &"air_steps_left", 0) > 0:
+						hint = "靠近敌人按空格踩敌    ·    E 下砸"
+					else:
+						hint = "踩敌次数用尽    ·    E 下砸"
+	if hint.is_empty():
+		return
+	_tile(p - Vector2(221, 21), 442, 42, _accent if urgent else PANEL)
+	_txt(hint, p + Vector2(0, 6), 18, INK if urgent else MILK, true, true, 0)
+
+func _beat(p: Vector2) -> void:
+	var cut := game.world.definition_for_node(Match.HERO, &"cut2")
+	var window := cut.find_window(&"delay")
+	if not window:
+		return
+	var start := window.start_frame
+	var length := window.end_frame
+	var ready_now := game.frame >= start and game.frame < length
+	_tile(p - Vector2(221, 28), 442, 51, _accent if ready_now else PANEL)
+	var hint := "现在点左键  ·  破浪" if ready_now else "连点接第三刀    ·    稍停出破浪"
+	_txt(hint, p + Vector2(0, 1), 20 if ready_now else 18, INK if ready_now else MILK, true, true, 0)
+	# Use the currently playing action frame. Hit stop pauses this marker too.
+	var a := p + Vector2(-188, 12)
+	var b := p + Vector2(188, 12)
+	var split := a.lerp(b, float(start) / length)
+	var mark := a.lerp(b, float(game.frame) / length)
+	draw_line(a, split, Color(INK if ready_now else MILK, .38), 4)
+	draw_line(split, b, INK if ready_now else _accent, 4)
+	draw_circle(mark, 5, MILK, true, -1, true)
+
+func _chain(p: Vector2) -> void:
+	var age := _time - game.last_hit
+	_tile(p - Vector2(78, 64), 156, 114, Color(INK, .75))
+	var count := str(game.combo)
+	var fs := 51 if count.length() < 3 else 40
+	_txt(count, p + Vector2(-18, -3), fs + roundi(7 * (1. - smoothstep(0, 9, age))), _accent, true, true, 3)
+	_txt("连击", p + Vector2(45, -7), 16, MILK, true, true, 2)
+	_txt("变化    %02d" % _moves.size(), p + Vector2(0, 24), 16, MILK, true, true, 1)
+	var a := p + Vector2(-55, 37)
+	draw_line(a, a + Vector2(110, 0), Color(MILK, .2), 3)
+	draw_line(a, a + Vector2(110 * clampf(1. - float(age) / Match.COMBO_TIME, 0., 1.), 0), _accent, 3)
+
+func _contacts(camera: Camera3D, zoom: float) -> void:
+	var printed: Array[Vector2] = []
+	for row in _damage:
+		var age: int = _time - row.at
+		var p := camera.unproject_position(row.place) / zoom
+		p += Vector2((row.i % 3 - 1) * (9 + age * .59), -age * 1.4 - 9 * (row.i % 2))
+		for other in printed:
+			if absf(p.x - other.x) < 28 and absf(p.y - other.y) < 21:
+				p.y = other.y - 22
+		printed.append(p)
+		var col := Color("ff9477") if row.i < 0 else (Color("ffe194") if row.damage >= 18 else MILK)
+		col.a = 1. - smoothstep(12, 26, age)
+		_txt(str(row.damage), p, 21 if row.damage >= 18 else 15, col, true, true, 3)
+	if game.drill != 2:
+		return
+	for id in game.targets:
+		var actor: Dictionary = game.report.actors[id]
+		if actor.behavior != &"cut1" or actor.frame > 42:
+			continue
+		var p := camera.unproject_position(game.pos(id) + Vector3.UP * 2.1) / zoom
+		draw_line(p - Vector2(36, 0), p + Vector2(36, 0), INK, 8)
+		draw_line(p - Vector2(36, 0), p + Vector2(72 * actor.frame / 42. - 36, 0), Color("ff9962"), 5)
+		_txt("右键防反" if actor.frame >= 19 else "蓄势", p - Vector2(0, 9), 16, Color("ffba78"), true, true)
