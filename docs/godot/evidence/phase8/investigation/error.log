@@ -1,0 +1,11 @@
+Traceback (most recent call last):
+  File "D:\GitRepo\CombatDesigner\tools\phase8\window.py", line 190, in <module>
+    try: run(Path(sys.argv[1]).resolve(),output)
+         ~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "D:\GitRepo\CombatDesigner\tools\phase8\window.py", line 106, in run
+    go("k")
+    ~~^^^^^
+  File "D:\GitRepo\CombatDesigner\tools\phase8\window.py", line 66, in go
+    assert root_data.stat().st_mtime_ns!=init
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError

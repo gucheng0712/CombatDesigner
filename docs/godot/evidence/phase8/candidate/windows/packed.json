@@ -1,0 +1,23 @@
+{
+  "passed": true,
+  "entries": 364,
+  "editor_or_lab_files": [],
+  "arena": [
+    "samples/phase2/arena.tscn.remap"
+  ],
+  "archive_sha256": "04ef788dbe77bd5840f3a6e5f5018f7d2fe84555f5b84fd972abbf155789f9ab",
+  "required_resources": {
+    "samples/phase8/arena.tscn": true,
+    "samples/phase8/lab.tscn": true,
+    "samples/phase8/skills/wave.tres": true,
+    "samples/phase8/skills/blast.tres": true,
+    "samples/phase8/skills/circle.tres": true,
+    "samples/phase8/skills/orb.tres": true,
+    "samples/phase7/multi_lab.tscn": true,
+    "samples/phase8/encounter.tres": true,
+    "samples/phase7/launcher.tres": true,
+    "samples/phase7/sweep.tres": true,
+    "samples/phase5/free_air/free_air.tscn": true,
+    "samples/phase2/arena.tscn": true
+  }
+}

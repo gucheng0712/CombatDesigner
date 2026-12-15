@@ -1,0 +1,23 @@
+{
+  "archive": "04EF788DBE77BD5840F3A6E5F5018F7D2FE84555F5B84FD972ABBF155789F9AB",
+  "inputs": "Windows release on a separate desktop. PostMessage keyboard and mouse to its own HWND, Movie Maker 60 Hz.",
+  "steps": 1647,
+  "checks": {
+    "keyboard_wave": true,
+    "wall": true,
+    "cast2": true,
+    "cast3": true,
+    "cast4": true,
+    "a2": true,
+    "g": true,
+    "melee": true,
+    "launch": true,
+    "step": true,
+    "retarget": true,
+    "reset": true,
+    "defeat": true,
+    "no_faults": true,
+    "process": true
+  },
+  "passed": true
+}

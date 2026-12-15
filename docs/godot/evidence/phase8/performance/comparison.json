@@ -1,0 +1,4140 @@
+{
+  "baseline": "C546C9120CDE5A3BA87270911CED82D6AED849DB9E260C925529984616067AD8",
+  "candidate": "04EF788DBE77BD5840F3A6E5F5018F7D2FE84555F5B84FD972ABBF155789F9AB",
+  "driver": "5556367800201AD7C5400C59A9AD19987DD58C77C678445F10CDC03A45A87963",
+  "engine": "91B5F57233C7DDBF10AD2BB7A68179E689CC6BC83E9DC5F5AE6A4AB0E40A9BD1",
+  "groups": {
+    "old2-0": {
+      "samples": [
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 32,
+            "max": 78
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 19.0,
+            "p95": 33,
+            "max": 96
+          },
+          "rule_us": {
+            "median": 57.0,
+            "p95": 89,
+            "max": 164
+          },
+          "step_us": {
+            "median": 113.0,
+            "p95": 183,
+            "max": 356
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 22,
+            "max": 68
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 24.0,
+            "p95": 28,
+            "max": 79
+          },
+          "rule_us": {
+            "median": 56.0,
+            "p95": 63,
+            "max": 221
+          },
+          "step_us": {
+            "median": 117.0,
+            "p95": 128,
+            "max": 346
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 22,
+            "max": 37
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 21.0,
+            "p95": 25,
+            "max": 33
+          },
+          "rule_us": {
+            "median": 62.0,
+            "p95": 71,
+            "max": 126
+          },
+          "step_us": {
+            "median": 129.0,
+            "p95": 143,
+            "max": 206
+          },
+          "trace_us": {
+            "median": 1.5,
+            "p95": 8,
+            "max": 44
+          }
+        },
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 22,
+            "max": 70
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 31.0,
+            "p95": 36,
+            "max": 102
+          },
+          "rule_us": {
+            "median": 62.0,
+            "p95": 73,
+            "max": 199
+          },
+          "step_us": {
+            "median": 139.0,
+            "p95": 156,
+            "max": 406
+          },
+          "trace_us": {
+            "median": 1.5,
+            "p95": 8,
+            "max": 14
+          }
+        }
+      ],
+      "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+      "engine": "4.8-rc (custom_build)",
+      "warnings": []
+    },
+    "new2-0": {
+      "samples": [
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 28,
+            "max": 69
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 18.0,
+            "p95": 28,
+            "max": 56
+          },
+          "rule_us": {
+            "median": 58.0,
+            "p95": 84,
+            "max": 176
+          },
+          "step_us": {
+            "median": 114.0,
+            "p95": 167,
+            "max": 408
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 27,
+            "max": 53
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 24.0,
+            "p95": 34,
+            "max": 77
+          },
+          "rule_us": {
+            "median": 57.0,
+            "p95": 71,
+            "max": 162
+          },
+          "step_us": {
+            "median": 118.0,
+            "p95": 160,
+            "max": 285
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 23,
+            "max": 174
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 21.0,
+            "p95": 26,
+            "max": 55
+          },
+          "rule_us": {
+            "median": 63.0,
+            "p95": 74,
+            "max": 163
+          },
+          "step_us": {
+            "median": 130.0,
+            "p95": 148,
+            "max": 420
+          },
+          "trace_us": {
+            "median": 1.5,
+            "p95": 8,
+            "max": 28
+          }
+        },
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 22,
+            "max": 46
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 31.0,
+            "p95": 36,
+            "max": 54
+          },
+          "rule_us": {
+            "median": 63.0,
+            "p95": 72,
+            "max": 155
+          },
+          "step_us": {
+            "median": 140.0,
+            "p95": 155,
+            "max": 279
+          },
+          "trace_us": {
+            "median": 1.5,
+            "p95": 8,
+            "max": 16
+          }
+        }
+      ],
+      "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+      "engine": "4.8-rc (custom_build)",
+      "warnings": []
+    },
+    "new2-1": {
+      "samples": [
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 24,
+            "max": 47
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 18.0,
+            "p95": 24,
+            "max": 45
+          },
+          "rule_us": {
+            "median": 57.0,
+            "p95": 66,
+            "max": 108
+          },
+          "step_us": {
+            "median": 112.0,
+            "p95": 133,
+            "max": 218
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 28,
+            "max": 52
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 24.0,
+            "p95": 36,
+            "max": 59
+          },
+          "rule_us": {
+            "median": 58.0,
+            "p95": 72,
+            "max": 108
+          },
+          "step_us": {
+            "median": 119.0,
+            "p95": 164,
+            "max": 227
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 22,
+            "max": 76
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 21.0,
+            "p95": 25,
+            "max": 40
+          },
+          "rule_us": {
+            "median": 63.0,
+            "p95": 72,
+            "max": 246
+          },
+          "step_us": {
+            "median": 130.0,
+            "p95": 145,
+            "max": 330
+          },
+          "trace_us": {
+            "median": 1.5,
+            "p95": 8,
+            "max": 55
+          }
+        },
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 27,
+            "max": 160
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 31.0,
+            "p95": 43,
+            "max": 91
+          },
+          "rule_us": {
+            "median": 64.0,
+            "p95": 76,
+            "max": 134
+          },
+          "step_us": {
+            "median": 142.0,
+            "p95": 177,
+            "max": 385
+          },
+          "trace_us": {
+            "median": 1.5,
+            "p95": 8,
+            "max": 20
+          }
+        }
+      ],
+      "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+      "engine": "4.8-rc (custom_build)",
+      "warnings": []
+    },
+    "old2-1": {
+      "samples": [
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 22,
+            "max": 39
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 18.0,
+            "p95": 22,
+            "max": 40
+          },
+          "rule_us": {
+            "median": 55.0,
+            "p95": 62,
+            "max": 100
+          },
+          "step_us": {
+            "median": 111.0,
+            "p95": 122,
+            "max": 213
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 23.0,
+            "p95": 35,
+            "max": 51
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 29.0,
+            "p95": 45,
+            "max": 81
+          },
+          "rule_us": {
+            "median": 61.0,
+            "p95": 97,
+            "max": 141
+          },
+          "step_us": {
+            "median": 138.0,
+            "p95": 205,
+            "max": 268
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 28,
+            "max": 90
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 21.0,
+            "p95": 32,
+            "max": 163
+          },
+          "rule_us": {
+            "median": 63.0,
+            "p95": 89,
+            "max": 288
+          },
+          "step_us": {
+            "median": 130.0,
+            "p95": 188,
+            "max": 600
+          },
+          "trace_us": {
+            "median": 1.5,
+            "p95": 8,
+            "max": 42
+          }
+        },
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 22,
+            "max": 42
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 31.0,
+            "p95": 37,
+            "max": 108
+          },
+          "rule_us": {
+            "median": 62.0,
+            "p95": 74,
+            "max": 157
+          },
+          "step_us": {
+            "median": 140.0,
+            "p95": 160,
+            "max": 257
+          },
+          "trace_us": {
+            "median": 1.5,
+            "p95": 8,
+            "max": 35
+          }
+        }
+      ],
+      "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+      "engine": "4.8-rc (custom_build)",
+      "warnings": []
+    },
+    "old2-2": {
+      "samples": [
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 29,
+            "max": 55
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 18.0,
+            "p95": 28,
+            "max": 46
+          },
+          "rule_us": {
+            "median": 56.0,
+            "p95": 85,
+            "max": 147
+          },
+          "step_us": {
+            "median": 112.0,
+            "p95": 169,
+            "max": 288
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 22,
+            "max": 31
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 23.0,
+            "p95": 27,
+            "max": 42
+          },
+          "rule_us": {
+            "median": 56.0,
+            "p95": 62,
+            "max": 82
+          },
+          "step_us": {
+            "median": 117.0,
+            "p95": 127,
+            "max": 185
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 22,
+            "max": 34
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 21.0,
+            "p95": 24,
+            "max": 66
+          },
+          "rule_us": {
+            "median": 62.0,
+            "p95": 71,
+            "max": 132
+          },
+          "step_us": {
+            "median": 128.0,
+            "p95": 144,
+            "max": 221
+          },
+          "trace_us": {
+            "median": 1.5,
+            "p95": 8,
+            "max": 40
+          }
+        },
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 22,
+            "max": 31
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 31.0,
+            "p95": 36,
+            "max": 47
+          },
+          "rule_us": {
+            "median": 62.0,
+            "p95": 72,
+            "max": 118
+          },
+          "step_us": {
+            "median": 139.0,
+            "p95": 153,
+            "max": 235
+          },
+          "trace_us": {
+            "median": 1.5,
+            "p95": 8,
+            "max": 19
+          }
+        }
+      ],
+      "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+      "engine": "4.8-rc (custom_build)",
+      "warnings": []
+    },
+    "new2-2": {
+      "samples": [
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 18.0,
+            "p95": 22,
+            "max": 35
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 18.0,
+            "p95": 22,
+            "max": 32
+          },
+          "rule_us": {
+            "median": 56.0,
+            "p95": 62,
+            "max": 91
+          },
+          "step_us": {
+            "median": 111.0,
+            "p95": 121,
+            "max": 187
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 23,
+            "max": 83
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 24.0,
+            "p95": 29,
+            "max": 104
+          },
+          "rule_us": {
+            "median": 57.0,
+            "p95": 64,
+            "max": 216
+          },
+          "step_us": {
+            "median": 117.0,
+            "p95": 130,
+            "max": 399
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 34,
+            "max": 83
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 22.0,
+            "p95": 38,
+            "max": 125
+          },
+          "rule_us": {
+            "median": 65.0,
+            "p95": 103,
+            "max": 243
+          },
+          "step_us": {
+            "median": 133.0,
+            "p95": 211,
+            "max": 517
+          },
+          "trace_us": {
+            "median": 1.5,
+            "p95": 10,
+            "max": 26
+          }
+        },
+        {
+          "actors": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "contacts": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "pose_us": {
+            "median": 19.0,
+            "p95": 23,
+            "max": 64
+          },
+          "queries": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "query_us": {
+            "median": 31.0,
+            "p95": 36,
+            "max": 81
+          },
+          "rule_us": {
+            "median": 63.0,
+            "p95": 73,
+            "max": 153
+          },
+          "step_us": {
+            "median": 140.0,
+            "p95": 156,
+            "max": 322
+          },
+          "trace_us": {
+            "median": 1.5,
+            "p95": 8,
+            "max": 16
+          }
+        }
+      ],
+      "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+      "engine": "4.8-rc (custom_build)",
+      "warnings": []
+    },
+    "old3-0": {
+      "samples": [
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 27.0,
+            "p95": 31,
+            "max": 63
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 28.0,
+            "p95": 33,
+            "max": 51
+          },
+          "rule_us": {
+            "median": 77.0,
+            "p95": 89,
+            "max": 144
+          },
+          "step_us": {
+            "median": 158.0,
+            "p95": 177,
+            "max": 279
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 31,
+            "max": 69
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 39.0,
+            "p95": 44,
+            "max": 64
+          },
+          "rule_us": {
+            "median": 78.0,
+            "p95": 88,
+            "max": 121
+          },
+          "step_us": {
+            "median": 170.0,
+            "p95": 187,
+            "max": 270
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 29.0,
+            "p95": 47,
+            "max": 79
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 34.0,
+            "p95": 54,
+            "max": 114
+          },
+          "rule_us": {
+            "median": 103.0,
+            "p95": 163,
+            "max": 244
+          },
+          "step_us": {
+            "median": 219.0,
+            "p95": 335,
+            "max": 525
+          },
+          "trace_us": {
+            "median": 12.0,
+            "p95": 38,
+            "max": 140
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 29.0,
+            "p95": 44,
+            "max": 112
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 48.0,
+            "p95": 74,
+            "max": 144
+          },
+          "rule_us": {
+            "median": 98.5,
+            "p95": 152,
+            "max": 392
+          },
+          "step_us": {
+            "median": 225.0,
+            "p95": 338,
+            "max": 818
+          },
+          "trace_us": {
+            "median": 11.0,
+            "p95": 35,
+            "max": 94
+          }
+        }
+      ],
+      "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+      "engine": "4.8-rc (custom_build)",
+      "warnings": []
+    },
+    "new3-0": {
+      "samples": [
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 41,
+            "max": 156
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 28.0,
+            "p95": 43,
+            "max": 97
+          },
+          "rule_us": {
+            "median": 79.0,
+            "p95": 111,
+            "max": 185
+          },
+          "step_us": {
+            "median": 160.0,
+            "p95": 233,
+            "max": 531
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 31,
+            "max": 89
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 39.0,
+            "p95": 44,
+            "max": 93
+          },
+          "rule_us": {
+            "median": 78.0,
+            "p95": 90,
+            "max": 225
+          },
+          "step_us": {
+            "median": 170.0,
+            "p95": 189,
+            "max": 442
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 32,
+            "max": 65
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 32.0,
+            "p95": 37,
+            "max": 84
+          },
+          "rule_us": {
+            "median": 96.0,
+            "p95": 119,
+            "max": 197
+          },
+          "step_us": {
+            "median": 205.0,
+            "p95": 248,
+            "max": 307
+          },
+          "trace_us": {
+            "median": 10.0,
+            "p95": 25,
+            "max": 76
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 32,
+            "max": 48
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 47.0,
+            "p95": 53,
+            "max": 68
+          },
+          "rule_us": {
+            "median": 96.0,
+            "p95": 125,
+            "max": 180
+          },
+          "step_us": {
+            "median": 220.0,
+            "p95": 264,
+            "max": 349
+          },
+          "trace_us": {
+            "median": 10.0,
+            "p95": 25,
+            "max": 86
+          }
+        }
+      ],
+      "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+      "engine": "4.8-rc (custom_build)",
+      "warnings": []
+    },
+    "new3-1": {
+      "samples": [
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 44,
+            "max": 74
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 29.0,
+            "p95": 46,
+            "max": 90
+          },
+          "rule_us": {
+            "median": 79.0,
+            "p95": 123,
+            "max": 178
+          },
+          "step_us": {
+            "median": 163.0,
+            "p95": 249,
+            "max": 330
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 31,
+            "max": 50
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 39.0,
+            "p95": 45,
+            "max": 69
+          },
+          "rule_us": {
+            "median": 78.5,
+            "p95": 91,
+            "max": 154
+          },
+          "step_us": {
+            "median": 170.0,
+            "p95": 191,
+            "max": 278
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 38,
+            "max": 72
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 33.0,
+            "p95": 44,
+            "max": 93
+          },
+          "rule_us": {
+            "median": 97.0,
+            "p95": 137,
+            "max": 224
+          },
+          "step_us": {
+            "median": 207.0,
+            "p95": 266,
+            "max": 385
+          },
+          "trace_us": {
+            "median": 10.0,
+            "p95": 30,
+            "max": 80
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 33,
+            "max": 42
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 47.0,
+            "p95": 54,
+            "max": 115
+          },
+          "rule_us": {
+            "median": 96.0,
+            "p95": 122,
+            "max": 173
+          },
+          "step_us": {
+            "median": 221.0,
+            "p95": 268,
+            "max": 328
+          },
+          "trace_us": {
+            "median": 10.0,
+            "p95": 25,
+            "max": 95
+          }
+        }
+      ],
+      "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+      "engine": "4.8-rc (custom_build)",
+      "warnings": []
+    },
+    "old3-1": {
+      "samples": [
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 27.0,
+            "p95": 31,
+            "max": 47
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 28.0,
+            "p95": 33,
+            "max": 80
+          },
+          "rule_us": {
+            "median": 77.0,
+            "p95": 88,
+            "max": 145
+          },
+          "step_us": {
+            "median": 158.0,
+            "p95": 176,
+            "max": 227
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 32,
+            "max": 79
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 39.0,
+            "p95": 44,
+            "max": 95
+          },
+          "rule_us": {
+            "median": 77.0,
+            "p95": 89,
+            "max": 148
+          },
+          "step_us": {
+            "median": 169.0,
+            "p95": 188,
+            "max": 301
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 34,
+            "max": 100
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 32.0,
+            "p95": 40,
+            "max": 89
+          },
+          "rule_us": {
+            "median": 96.0,
+            "p95": 132,
+            "max": 235
+          },
+          "step_us": {
+            "median": 205.0,
+            "p95": 257,
+            "max": 511
+          },
+          "trace_us": {
+            "median": 10.0,
+            "p95": 27,
+            "max": 83
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 29.0,
+            "p95": 45,
+            "max": 102
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 48.0,
+            "p95": 77,
+            "max": 109
+          },
+          "rule_us": {
+            "median": 101.0,
+            "p95": 162,
+            "max": 333
+          },
+          "step_us": {
+            "median": 227.0,
+            "p95": 357,
+            "max": 560
+          },
+          "trace_us": {
+            "median": 11.0,
+            "p95": 35,
+            "max": 90
+          }
+        }
+      ],
+      "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+      "engine": "4.8-rc (custom_build)",
+      "warnings": []
+    },
+    "old3-2": {
+      "samples": [
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 42,
+            "max": 77
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 29.0,
+            "p95": 44,
+            "max": 81
+          },
+          "rule_us": {
+            "median": 78.0,
+            "p95": 116,
+            "max": 165
+          },
+          "step_us": {
+            "median": 160.0,
+            "p95": 241,
+            "max": 389
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 31,
+            "max": 56
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 39.0,
+            "p95": 44,
+            "max": 73
+          },
+          "rule_us": {
+            "median": 78.0,
+            "p95": 88,
+            "max": 116
+          },
+          "step_us": {
+            "median": 169.0,
+            "p95": 186,
+            "max": 268
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 42,
+            "max": 68
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 32.0,
+            "p95": 49,
+            "max": 80
+          },
+          "rule_us": {
+            "median": 98.0,
+            "p95": 146,
+            "max": 240
+          },
+          "step_us": {
+            "median": 207.0,
+            "p95": 296,
+            "max": 405
+          },
+          "trace_us": {
+            "median": 10.0,
+            "p95": 32,
+            "max": 108
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 29.0,
+            "p95": 33,
+            "max": 54
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 47.0,
+            "p95": 54,
+            "max": 91
+          },
+          "rule_us": {
+            "median": 96.0,
+            "p95": 131,
+            "max": 173
+          },
+          "step_us": {
+            "median": 221.0,
+            "p95": 266,
+            "max": 348
+          },
+          "trace_us": {
+            "median": 10.0,
+            "p95": 26,
+            "max": 81
+          }
+        }
+      ],
+      "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+      "engine": "4.8-rc (custom_build)",
+      "warnings": []
+    },
+    "new3-2": {
+      "samples": [
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 27.0,
+            "p95": 31,
+            "max": 63
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 28.0,
+            "p95": 33,
+            "max": 57
+          },
+          "rule_us": {
+            "median": 77.5,
+            "p95": 89,
+            "max": 139
+          },
+          "step_us": {
+            "median": 158.0,
+            "p95": 176,
+            "max": 283
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 43,
+            "max": 107
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 39.0,
+            "p95": 62,
+            "max": 196
+          },
+          "rule_us": {
+            "median": 80.0,
+            "p95": 123,
+            "max": 187
+          },
+          "step_us": {
+            "median": 172.0,
+            "p95": 264,
+            "max": 482
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 39,
+            "max": 57
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 32.0,
+            "p95": 46,
+            "max": 78
+          },
+          "rule_us": {
+            "median": 97.0,
+            "p95": 143,
+            "max": 250
+          },
+          "step_us": {
+            "median": 207.0,
+            "p95": 276,
+            "max": 421
+          },
+          "trace_us": {
+            "median": 10.0,
+            "p95": 29,
+            "max": 81
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 29.0,
+            "p95": 45,
+            "max": 64
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 48.0,
+            "p95": 75,
+            "max": 184
+          },
+          "rule_us": {
+            "median": 102.0,
+            "p95": 162,
+            "max": 431
+          },
+          "step_us": {
+            "median": 228.0,
+            "p95": 356,
+            "max": 757
+          },
+          "trace_us": {
+            "median": 11.0,
+            "p95": 37,
+            "max": 92
+          }
+        }
+      ],
+      "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+      "engine": "4.8-rc (custom_build)",
+      "warnings": []
+    },
+    "new3-3": {
+      "samples": [
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 27.0,
+            "p95": 31,
+            "max": 141
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 28.0,
+            "p95": 33,
+            "max": 94
+          },
+          "rule_us": {
+            "median": 77.5,
+            "p95": 90,
+            "max": 228
+          },
+          "step_us": {
+            "median": 158.0,
+            "p95": 177,
+            "max": 578
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 32,
+            "max": 94
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 38.0,
+            "p95": 45,
+            "max": 114
+          },
+          "rule_us": {
+            "median": 78.0,
+            "p95": 92,
+            "max": 343
+          },
+          "step_us": {
+            "median": 169.0,
+            "p95": 193,
+            "max": 472
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 32,
+            "max": 43
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 32.0,
+            "p95": 38,
+            "max": 55
+          },
+          "rule_us": {
+            "median": 95.5,
+            "p95": 132,
+            "max": 180
+          },
+          "step_us": {
+            "median": 204.0,
+            "p95": 249,
+            "max": 314
+          },
+          "trace_us": {
+            "median": 10.0,
+            "p95": 24,
+            "max": 78
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 29.0,
+            "p95": 43,
+            "max": 77
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 47.0,
+            "p95": 72,
+            "max": 128
+          },
+          "rule_us": {
+            "median": 99.0,
+            "p95": 158,
+            "max": 220
+          },
+          "step_us": {
+            "median": 225.0,
+            "p95": 342,
+            "max": 444
+          },
+          "trace_us": {
+            "median": 10.0,
+            "p95": 34,
+            "max": 88
+          }
+        }
+      ],
+      "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+      "engine": "4.8-rc (custom_build)",
+      "warnings": []
+    },
+    "old3-3": {
+      "samples": [
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 27.0,
+            "p95": 31,
+            "max": 127
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 28.0,
+            "p95": 33,
+            "max": 44
+          },
+          "rule_us": {
+            "median": 76.5,
+            "p95": 88,
+            "max": 129
+          },
+          "step_us": {
+            "median": 157.0,
+            "p95": 175,
+            "max": 287
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 27.0,
+            "p95": 31,
+            "max": 70
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 38.0,
+            "p95": 44,
+            "max": 81
+          },
+          "rule_us": {
+            "median": 77.0,
+            "p95": 88,
+            "max": 171
+          },
+          "step_us": {
+            "median": 168.0,
+            "p95": 187,
+            "max": 409
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 35,
+            "max": 52
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 32.0,
+            "p95": 42,
+            "max": 52
+          },
+          "rule_us": {
+            "median": 95.0,
+            "p95": 134,
+            "max": 224
+          },
+          "step_us": {
+            "median": 204.0,
+            "p95": 252,
+            "max": 372
+          },
+          "trace_us": {
+            "median": 10.0,
+            "p95": 25,
+            "max": 98
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 33,
+            "max": 122
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 47.0,
+            "p95": 54,
+            "max": 92
+          },
+          "rule_us": {
+            "median": 96.5,
+            "p95": 127,
+            "max": 236
+          },
+          "step_us": {
+            "median": 221.5,
+            "p95": 268,
+            "max": 441
+          },
+          "trace_us": {
+            "median": 10.0,
+            "p95": 28,
+            "max": 70
+          }
+        }
+      ],
+      "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+      "engine": "4.8-rc (custom_build)",
+      "warnings": []
+    },
+    "old3-4": {
+      "samples": [
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 31.0,
+            "p95": 46,
+            "max": 91
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 32.0,
+            "p95": 49,
+            "max": 88
+          },
+          "rule_us": {
+            "median": 84.0,
+            "p95": 130,
+            "max": 242
+          },
+          "step_us": {
+            "median": 178.5,
+            "p95": 264,
+            "max": 514
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 32,
+            "max": 126
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 39.0,
+            "p95": 46,
+            "max": 94
+          },
+          "rule_us": {
+            "median": 78.0,
+            "p95": 91,
+            "max": 235
+          },
+          "step_us": {
+            "median": 170.0,
+            "p95": 194,
+            "max": 500
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 32,
+            "max": 92
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 32.0,
+            "p95": 39,
+            "max": 89
+          },
+          "rule_us": {
+            "median": 96.5,
+            "p95": 130,
+            "max": 295
+          },
+          "step_us": {
+            "median": 205.0,
+            "p95": 255,
+            "max": 504
+          },
+          "trace_us": {
+            "median": 10.0,
+            "p95": 27,
+            "max": 115
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 32,
+            "max": 57
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 47.0,
+            "p95": 54,
+            "max": 130
+          },
+          "rule_us": {
+            "median": 95.0,
+            "p95": 122,
+            "max": 195
+          },
+          "step_us": {
+            "median": 219.0,
+            "p95": 265,
+            "max": 372
+          },
+          "trace_us": {
+            "median": 10.0,
+            "p95": 25,
+            "max": 76
+          }
+        }
+      ],
+      "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+      "engine": "4.8-rc (custom_build)",
+      "warnings": []
+    },
+    "new3-4": {
+      "samples": [
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 44,
+            "max": 100
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 29.0,
+            "p95": 46,
+            "max": 64
+          },
+          "rule_us": {
+            "median": 80.0,
+            "p95": 126,
+            "max": 157
+          },
+          "step_us": {
+            "median": 165.0,
+            "p95": 253,
+            "max": 332
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 38,
+            "max": 50
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 39.0,
+            "p95": 53,
+            "max": 75
+          },
+          "rule_us": {
+            "median": 79.0,
+            "p95": 110,
+            "max": 134
+          },
+          "step_us": {
+            "median": 171.0,
+            "p95": 233,
+            "max": 287
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 29.0,
+            "p95": 45,
+            "max": 90
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 33.0,
+            "p95": 52,
+            "max": 157
+          },
+          "rule_us": {
+            "median": 101.0,
+            "p95": 162,
+            "max": 303
+          },
+          "step_us": {
+            "median": 211.0,
+            "p95": 328,
+            "max": 667
+          },
+          "trace_us": {
+            "median": 11.0,
+            "p95": 35,
+            "max": 93
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 32,
+            "max": 42
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 47.0,
+            "p95": 54,
+            "max": 72
+          },
+          "rule_us": {
+            "median": 96.0,
+            "p95": 124,
+            "max": 171
+          },
+          "step_us": {
+            "median": 221.0,
+            "p95": 264,
+            "max": 332
+          },
+          "trace_us": {
+            "median": 10.0,
+            "p95": 26,
+            "max": 78
+          }
+        }
+      ],
+      "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+      "engine": "4.8-rc (custom_build)",
+      "warnings": []
+    },
+    "new3-5": {
+      "samples": [
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 41,
+            "max": 103
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 29.0,
+            "p95": 44,
+            "max": 253
+          },
+          "rule_us": {
+            "median": 79.0,
+            "p95": 113,
+            "max": 254
+          },
+          "step_us": {
+            "median": 160.0,
+            "p95": 238,
+            "max": 579
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 44,
+            "max": 73
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 39.0,
+            "p95": 62,
+            "max": 108
+          },
+          "rule_us": {
+            "median": 80.0,
+            "p95": 124,
+            "max": 166
+          },
+          "step_us": {
+            "median": 175.0,
+            "p95": 271,
+            "max": 347
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 38,
+            "max": 154
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 32.0,
+            "p95": 45,
+            "max": 75
+          },
+          "rule_us": {
+            "median": 97.0,
+            "p95": 139,
+            "max": 204
+          },
+          "step_us": {
+            "median": 208.0,
+            "p95": 266,
+            "max": 575
+          },
+          "trace_us": {
+            "median": 10.0,
+            "p95": 31,
+            "max": 85
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 33,
+            "max": 59
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 47.0,
+            "p95": 54,
+            "max": 94
+          },
+          "rule_us": {
+            "median": 96.0,
+            "p95": 129,
+            "max": 246
+          },
+          "step_us": {
+            "median": 222.0,
+            "p95": 266,
+            "max": 397
+          },
+          "trace_us": {
+            "median": 10.0,
+            "p95": 26,
+            "max": 83
+          }
+        }
+      ],
+      "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+      "engine": "4.8-rc (custom_build)",
+      "warnings": []
+    },
+    "old3-5": {
+      "samples": [
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 27.0,
+            "p95": 28,
+            "max": 47
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 28.0,
+            "p95": 29,
+            "max": 64
+          },
+          "rule_us": {
+            "median": 76.0,
+            "p95": 84,
+            "max": 127
+          },
+          "step_us": {
+            "median": 157.0,
+            "p95": 168,
+            "max": 237
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 42,
+            "max": 64
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 39.0,
+            "p95": 59,
+            "max": 93
+          },
+          "rule_us": {
+            "median": 78.0,
+            "p95": 102,
+            "max": 159
+          },
+          "step_us": {
+            "median": 170.0,
+            "p95": 245,
+            "max": 321
+          },
+          "trace_us": {
+            "median": 0.0,
+            "p95": 0,
+            "max": 0
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 30,
+            "max": 58
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 32.0,
+            "p95": 36,
+            "max": 63
+          },
+          "rule_us": {
+            "median": 95.0,
+            "p95": 126,
+            "max": 210
+          },
+          "step_us": {
+            "median": 203.0,
+            "p95": 248,
+            "max": 424
+          },
+          "trace_us": {
+            "median": 10.0,
+            "p95": 25,
+            "max": 103
+          }
+        },
+        {
+          "actors": {
+            "median": 3.0,
+            "p95": 3,
+            "max": 3
+          },
+          "areas": {
+            "median": 1.0,
+            "p95": 1,
+            "max": 1
+          },
+          "candidates": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "contacts": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "pose_us": {
+            "median": 28.0,
+            "p95": 45,
+            "max": 119
+          },
+          "queries": {
+            "median": 2.0,
+            "p95": 2,
+            "max": 2
+          },
+          "query_us": {
+            "median": 47.0,
+            "p95": 75,
+            "max": 106
+          },
+          "rule_us": {
+            "median": 97.0,
+            "p95": 153,
+            "max": 214
+          },
+          "step_us": {
+            "median": 221.0,
+            "p95": 337,
+            "max": 417
+          },
+          "trace_us": {
+            "median": 10.0,
+            "p95": 33,
+            "max": 97
+          }
+        }
+      ],
+      "cpu": "AMD Ryzen 9 9950X3D 16-Core Processor",
+      "engine": "4.8-rc (custom_build)",
+      "warnings": []
+    }
+  },
+  "calls": [
+    [
+      "D:\\GitRepo\\ProjectSNG\\GD-SNG\\bin\\godot.windows.editor.x86_64.console.exe",
+      "--headless",
+      "--main-pack",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\cd-timing-f3rgr25c\\old\\CombatDesigner.pck",
+      "--script",
+      "D:\\GitRepo\\CombatDesigner\\tools\\phase7\\profile.gd",
+      "--quit-after",
+      "80",
+      "--",
+      "C:/Users/ADMINI~1/AppData/Local/Temp/cd-timing-f3rgr25c/old2-0.jsonl",
+      "2",
+      "0"
+    ],
+    [
+      "D:\\GitRepo\\ProjectSNG\\GD-SNG\\bin\\godot.windows.editor.x86_64.console.exe",
+      "--headless",
+      "--main-pack",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\cd-timing-f3rgr25c\\new\\CombatDesigner.pck",
+      "--script",
+      "D:\\GitRepo\\CombatDesigner\\tools\\phase7\\profile.gd",
+      "--quit-after",
+      "80",
+      "--",
+      "C:/Users/ADMINI~1/AppData/Local/Temp/cd-timing-f3rgr25c/new2-0.jsonl",
+      "2",
+      "0"
+    ],
+    [
+      "D:\\GitRepo\\ProjectSNG\\GD-SNG\\bin\\godot.windows.editor.x86_64.console.exe",
+      "--headless",
+      "--main-pack",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\cd-timing-f3rgr25c\\new\\CombatDesigner.pck",
+      "--script",
+      "D:\\GitRepo\\CombatDesigner\\tools\\phase7\\profile.gd",
+      "--quit-after",
+      "80",
+      "--",
+      "C:/Users/ADMINI~1/AppData/Local/Temp/cd-timing-f3rgr25c/new2-1.jsonl",
+      "2",
+      "1"
+    ],
+    [
+      "D:\\GitRepo\\ProjectSNG\\GD-SNG\\bin\\godot.windows.editor.x86_64.console.exe",
+      "--headless",
+      "--main-pack",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\cd-timing-f3rgr25c\\old\\CombatDesigner.pck",
+      "--script",
+      "D:\\GitRepo\\CombatDesigner\\tools\\phase7\\profile.gd",
+      "--quit-after",
+      "80",
+      "--",
+      "C:/Users/ADMINI~1/AppData/Local/Temp/cd-timing-f3rgr25c/old2-1.jsonl",
+      "2",
+      "1"
+    ],
+    [
+      "D:\\GitRepo\\ProjectSNG\\GD-SNG\\bin\\godot.windows.editor.x86_64.console.exe",
+      "--headless",
+      "--main-pack",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\cd-timing-f3rgr25c\\old\\CombatDesigner.pck",
+      "--script",
+      "D:\\GitRepo\\CombatDesigner\\tools\\phase7\\profile.gd",
+      "--quit-after",
+      "80",
+      "--",
+      "C:/Users/ADMINI~1/AppData/Local/Temp/cd-timing-f3rgr25c/old2-2.jsonl",
+      "2",
+      "2"
+    ],
+    [
+      "D:\\GitRepo\\ProjectSNG\\GD-SNG\\bin\\godot.windows.editor.x86_64.console.exe",
+      "--headless",
+      "--main-pack",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\cd-timing-f3rgr25c\\new\\CombatDesigner.pck",
+      "--script",
+      "D:\\GitRepo\\CombatDesigner\\tools\\phase7\\profile.gd",
+      "--quit-after",
+      "80",
+      "--",
+      "C:/Users/ADMINI~1/AppData/Local/Temp/cd-timing-f3rgr25c/new2-2.jsonl",
+      "2",
+      "2"
+    ],
+    [
+      "D:\\GitRepo\\ProjectSNG\\GD-SNG\\bin\\godot.windows.editor.x86_64.console.exe",
+      "--headless",
+      "--main-pack",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\cd-timing-f3rgr25c\\old\\CombatDesigner.pck",
+      "--script",
+      "D:\\GitRepo\\CombatDesigner\\tools\\phase7\\profile.gd",
+      "--quit-after",
+      "80",
+      "--",
+      "C:/Users/ADMINI~1/AppData/Local/Temp/cd-timing-f3rgr25c/old3-0.jsonl",
+      "3",
+      "0"
+    ],
+    [
+      "D:\\GitRepo\\ProjectSNG\\GD-SNG\\bin\\godot.windows.editor.x86_64.console.exe",
+      "--headless",
+      "--main-pack",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\cd-timing-f3rgr25c\\new\\CombatDesigner.pck",
+      "--script",
+      "D:\\GitRepo\\CombatDesigner\\tools\\phase7\\profile.gd",
+      "--quit-after",
+      "80",
+      "--",
+      "C:/Users/ADMINI~1/AppData/Local/Temp/cd-timing-f3rgr25c/new3-0.jsonl",
+      "3",
+      "0"
+    ],
+    [
+      "D:\\GitRepo\\ProjectSNG\\GD-SNG\\bin\\godot.windows.editor.x86_64.console.exe",
+      "--headless",
+      "--main-pack",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\cd-timing-f3rgr25c\\new\\CombatDesigner.pck",
+      "--script",
+      "D:\\GitRepo\\CombatDesigner\\tools\\phase7\\profile.gd",
+      "--quit-after",
+      "80",
+      "--",
+      "C:/Users/ADMINI~1/AppData/Local/Temp/cd-timing-f3rgr25c/new3-1.jsonl",
+      "3",
+      "1"
+    ],
+    [
+      "D:\\GitRepo\\ProjectSNG\\GD-SNG\\bin\\godot.windows.editor.x86_64.console.exe",
+      "--headless",
+      "--main-pack",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\cd-timing-f3rgr25c\\old\\CombatDesigner.pck",
+      "--script",
+      "D:\\GitRepo\\CombatDesigner\\tools\\phase7\\profile.gd",
+      "--quit-after",
+      "80",
+      "--",
+      "C:/Users/ADMINI~1/AppData/Local/Temp/cd-timing-f3rgr25c/old3-1.jsonl",
+      "3",
+      "1"
+    ],
+    [
+      "D:\\GitRepo\\ProjectSNG\\GD-SNG\\bin\\godot.windows.editor.x86_64.console.exe",
+      "--headless",
+      "--main-pack",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\cd-timing-f3rgr25c\\old\\CombatDesigner.pck",
+      "--script",
+      "D:\\GitRepo\\CombatDesigner\\tools\\phase7\\profile.gd",
+      "--quit-after",
+      "80",
+      "--",
+      "C:/Users/ADMINI~1/AppData/Local/Temp/cd-timing-f3rgr25c/old3-2.jsonl",
+      "3",
+      "2"
+    ],
+    [
+      "D:\\GitRepo\\ProjectSNG\\GD-SNG\\bin\\godot.windows.editor.x86_64.console.exe",
+      "--headless",
+      "--main-pack",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\cd-timing-f3rgr25c\\new\\CombatDesigner.pck",
+      "--script",
+      "D:\\GitRepo\\CombatDesigner\\tools\\phase7\\profile.gd",
+      "--quit-after",
+      "80",
+      "--",
+      "C:/Users/ADMINI~1/AppData/Local/Temp/cd-timing-f3rgr25c/new3-2.jsonl",
+      "3",
+      "2"
+    ],
+    [
+      "D:\\GitRepo\\ProjectSNG\\GD-SNG\\bin\\godot.windows.editor.x86_64.console.exe",
+      "--headless",
+      "--main-pack",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\cd-timing-f3rgr25c\\new\\CombatDesigner.pck",
+      "--script",
+      "D:\\GitRepo\\CombatDesigner\\tools\\phase7\\profile.gd",
+      "--quit-after",
+      "80",
+      "--",
+      "C:/Users/ADMINI~1/AppData/Local/Temp/cd-timing-f3rgr25c/new3-3.jsonl",
+      "3",
+      "3"
+    ],
+    [
+      "D:\\GitRepo\\ProjectSNG\\GD-SNG\\bin\\godot.windows.editor.x86_64.console.exe",
+      "--headless",
+      "--main-pack",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\cd-timing-f3rgr25c\\old\\CombatDesigner.pck",
+      "--script",
+      "D:\\GitRepo\\CombatDesigner\\tools\\phase7\\profile.gd",
+      "--quit-after",
+      "80",
+      "--",
+      "C:/Users/ADMINI~1/AppData/Local/Temp/cd-timing-f3rgr25c/old3-3.jsonl",
+      "3",
+      "3"
+    ],
+    [
+      "D:\\GitRepo\\ProjectSNG\\GD-SNG\\bin\\godot.windows.editor.x86_64.console.exe",
+      "--headless",
+      "--main-pack",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\cd-timing-f3rgr25c\\old\\CombatDesigner.pck",
+      "--script",
+      "D:\\GitRepo\\CombatDesigner\\tools\\phase7\\profile.gd",
+      "--quit-after",
+      "80",
+      "--",
+      "C:/Users/ADMINI~1/AppData/Local/Temp/cd-timing-f3rgr25c/old3-4.jsonl",
+      "3",
+      "4"
+    ],
+    [
+      "D:\\GitRepo\\ProjectSNG\\GD-SNG\\bin\\godot.windows.editor.x86_64.console.exe",
+      "--headless",
+      "--main-pack",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\cd-timing-f3rgr25c\\new\\CombatDesigner.pck",
+      "--script",
+      "D:\\GitRepo\\CombatDesigner\\tools\\phase7\\profile.gd",
+      "--quit-after",
+      "80",
+      "--",
+      "C:/Users/ADMINI~1/AppData/Local/Temp/cd-timing-f3rgr25c/new3-4.jsonl",
+      "3",
+      "4"
+    ],
+    [
+      "D:\\GitRepo\\ProjectSNG\\GD-SNG\\bin\\godot.windows.editor.x86_64.console.exe",
+      "--headless",
+      "--main-pack",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\cd-timing-f3rgr25c\\new\\CombatDesigner.pck",
+      "--script",
+      "D:\\GitRepo\\CombatDesigner\\tools\\phase7\\profile.gd",
+      "--quit-after",
+      "80",
+      "--",
+      "C:/Users/ADMINI~1/AppData/Local/Temp/cd-timing-f3rgr25c/new3-5.jsonl",
+      "3",
+      "5"
+    ],
+    [
+      "D:\\GitRepo\\ProjectSNG\\GD-SNG\\bin\\godot.windows.editor.x86_64.console.exe",
+      "--headless",
+      "--main-pack",
+      "C:\\Users\\ADMINI~1\\AppData\\Local\\Temp\\cd-timing-f3rgr25c\\old\\CombatDesigner.pck",
+      "--script",
+      "D:\\GitRepo\\CombatDesigner\\tools\\phase7\\profile.gd",
+      "--quit-after",
+      "80",
+      "--",
+      "C:/Users/ADMINI~1/AppData/Local/Temp/cd-timing-f3rgr25c/old3-5.jsonl",
+      "3",
+      "5"
+    ]
+  ],
+  "warmup": 60,
+  "slower_2": [],
+  "slower_3": [
+    1
+  ],
+  "repeat_slower_3": [],
+  "passed": true,
+  "samples": 86400
+}

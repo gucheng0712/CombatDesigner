@@ -1,0 +1,12 @@
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5070 Ti
+
+Movie Maker mode enabled, recording movie in 1152×648 @ 60 FPS...
+film 胜利 { &"player": 72, &"a": 0, &"b": 0, &"c": 0 } mismatch []
+--------------------------------------------------------------------------------
+Done recording movie at path: D:\GitRepo\CombatDesigner\build\phase8\media\run.avi
+695 frames at 60 FPS (movie length: 00:00:11:35), recorded in 00:00:20 (55% of real-time speed).
+CPU render time: 0.74 seconds (average: 1.07 ms/frame)
+GPU render time: 0.10 seconds (average: 0.15 ms/frame)
+Encoding time: 4.10 seconds (average: 5.90 ms/frame)
+--------------------------------------------------------------------------------

@@ -1,0 +1,138 @@
+{
+  "0": {
+    "time_us": {
+      "median": 212.0,
+      "p95": 263,
+      "maximum": 782
+    },
+    "movement_us": {
+      "median": 97.0,
+      "p95": 127,
+      "maximum": 479
+    },
+    "queries": {
+      "median": 0.0,
+      "p95": 0,
+      "maximum": 0
+    },
+    "contacts": {
+      "median": 0.0,
+      "p95": 0,
+      "maximum": 0
+    },
+    "spawn_us": [
+      332,
+      313,
+      369
+    ],
+    "retire_us": [
+      151,
+      227,
+      268
+    ],
+    "samples": 3600,
+    "uncovered": 0
+  },
+  "1": {
+    "time_us": {
+      "median": 286.0,
+      "p95": 361,
+      "maximum": 772
+    },
+    "movement_us": {
+      "median": 95.0,
+      "p95": 126,
+      "maximum": 332
+    },
+    "queries": {
+      "median": 3.0,
+      "p95": 3,
+      "maximum": 3
+    },
+    "contacts": {
+      "median": 0.0,
+      "p95": 0,
+      "maximum": 1
+    },
+    "spawn_us": [
+      1105,
+      858,
+      950
+    ],
+    "retire_us": [
+      260,
+      344,
+      247
+    ],
+    "samples": 3600,
+    "uncovered": 0
+  },
+  "8": {
+    "time_us": {
+      "median": 768.0,
+      "p95": 931,
+      "maximum": 2499
+    },
+    "movement_us": {
+      "median": 107.0,
+      "p95": 128,
+      "maximum": 1154
+    },
+    "queries": {
+      "median": 24.0,
+      "p95": 24,
+      "maximum": 24
+    },
+    "contacts": {
+      "median": 0.0,
+      "p95": 0,
+      "maximum": 8
+    },
+    "spawn_us": [
+      2094,
+      2235,
+      1735
+    ],
+    "retire_us": [
+      586,
+      930,
+      925
+    ],
+    "samples": 3600,
+    "uncovered": 0
+  },
+  "32": {
+    "time_us": {
+      "median": 2338.0,
+      "p95": 2891,
+      "maximum": 4027
+    },
+    "movement_us": {
+      "median": 122.0,
+      "p95": 156,
+      "maximum": 378
+    },
+    "queries": {
+      "median": 96.0,
+      "p95": 96,
+      "maximum": 96
+    },
+    "contacts": {
+      "median": 0.0,
+      "p95": 0,
+      "maximum": 32
+    },
+    "spawn_us": [
+      4931,
+      6709,
+      6861
+    ],
+    "retire_us": [
+      2516,
+      2697,
+      2262
+    ],
+    "samples": 3600,
+    "uncovered": 0
+  }
+}

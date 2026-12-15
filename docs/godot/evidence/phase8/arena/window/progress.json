@@ -1,0 +1,15 @@
+{
+  "keyboard_wave": true,
+  "wall": true,
+  "cast2": true,
+  "cast3": true,
+  "cast4": true,
+  "a2": true,
+  "g": true,
+  "melee": true,
+  "launch": true,
+  "step": true,
+  "retarget": true,
+  "reset": true,
+  "defeat": true
+}

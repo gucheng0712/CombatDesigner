@@ -1,0 +1,29 @@
+{
+  "passed": true,
+  "archive": "04EF788DBE77BD5840F3A6E5F5018F7D2FE84555F5B84FD972ABBF155789F9AB",
+  "files": [
+    {
+      "path": "CombatDesigner.exe",
+      "bytes": 74424320,
+      "sha256": "fd0e8ae544426b91e09eb66bc015c1cbf345f40e8123058f976c5d0ab20a69ce"
+    },
+    {
+      "path": "CombatDesigner.pck",
+      "bytes": 1448600,
+      "sha256": "313ef56e9ae55cc2fa83bb5e3d5631ebee4c970602155b719eea56c627fea12c"
+    },
+    {
+      "path": "D3D12Core.dll",
+      "bytes": 4821064,
+      "sha256": "560f9574372a52ab66ad95ee1222f1eb4c9f6161d8f6b7b025d89f684b07246c"
+    }
+  ],
+  "arguments": [],
+  "pid": 52876,
+  "exit_code": 0,
+  "keys": [
+    "G",
+    "F8"
+  ],
+  "revision": "c2967a13f40e84631160e82d62a899b09a103fc5d3f822100416b723adf72305"
+}

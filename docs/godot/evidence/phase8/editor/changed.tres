@@ -1,0 +1,29 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3 uid="uid://bjqrh88rlxegc"]
+
+[ext_resource type="Script" uid="uid://d0sicqgd3fyb1" path="res://addons/combat_designer/behavior_def.gd" id="1_b4wjn"]
+[ext_resource type="Script" uid="uid://bsjt2n43yw1po" path="res://addons/combat_designer/behavior_track.gd" id="2_4f206"]
+[ext_resource type="Resource" path="res://samples/phase8/skills/wave.tres" id="3_l4i7s"]
+
+[sub_resource type="Resource" id="Resource_dowjp"]
+script = ExtResource("2_4f206")
+track_id = &"emit_wave"
+kind = &"spawn"
+start_frame = 18
+end_frame = 19
+skill = ExtResource("3_l4i7s")
+direction_policy = 1
+
+[sub_resource type="Resource" id="Resource_3jwjj"]
+script = ExtResource("2_4f206")
+track_id = &"evade"
+kind = &"window"
+start_frame = 12
+end_frame = 30
+
+[resource]
+script = ExtResource("1_b4wjn")
+behavior_id = &"cast_wave"
+pose_profile = &"special"
+frame_count = 30
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("Resource_dowjp"), SubResource("Resource_3jwjj")])

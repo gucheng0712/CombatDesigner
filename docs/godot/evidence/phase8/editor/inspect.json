@@ -1,0 +1,13 @@
+{
+  "checks": {
+    "add": true,
+    "field": true,
+    "fork": true,
+    "reference": true,
+    "shared": true
+  },
+  "initial": "b8c1f2cfd9c4cf1404ada7f3afcde1aa28c8de81df4d9a64fde5e1e9383fa3dc",
+  "located": [],
+  "passed": true,
+  "revision": "b8c1f2cfd9c4cf1404ada7f3afcde1aa28c8de81df4d9a64fde5e1e9383fa3dc"
+}

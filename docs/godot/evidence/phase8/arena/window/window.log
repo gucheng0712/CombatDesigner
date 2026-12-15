@@ -1,0 +1,11 @@
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+D3D12 12_0 - Forward+ - Using Device #0: NVIDIA - NVIDIA GeForce RTX 5070 Ti
+
+Movie Maker mode enabled, recording movie in 1152×648 @ 60 FPS...
+--------------------------------------------------------------------------------
+Done recording movie at path: C:\Users\ADMINI~1\AppData\Local\Temp\phase8-vzxrecte\frames\run.png
+1778 frames at 60 FPS (movie length: 00:00:29:38), recorded in 00:01:01 (47% of real-time speed).
+CPU render time: 1.99 seconds (average: 1.12 ms/frame)
+GPU render time: 0.20 seconds (average: 0.11 ms/frame)
+Encoding time: 19.85 seconds (average: 11.17 ms/frame)
+--------------------------------------------------------------------------------

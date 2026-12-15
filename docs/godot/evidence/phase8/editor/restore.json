@@ -1,0 +1,12 @@
+{
+  "checks": {
+    "field": true,
+    "field_changed": true,
+    "reference": true,
+    "saved": true
+  },
+  "initial": "d6c33036d4a85d77314567a3f2fd30595e4d77056e6a6a8c7c212269c91547ef",
+  "located": [],
+  "passed": true,
+  "revision": "b8c1f2cfd9c4cf1404ada7f3afcde1aa28c8de81df4d9a64fde5e1e9383fa3dc"
+}

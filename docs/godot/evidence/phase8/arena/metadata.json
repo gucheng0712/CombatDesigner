@@ -1,0 +1,17 @@
+{
+    "programs": [
+
+    ],
+    "stream_groups": [
+
+    ],
+    "streams": [
+        {
+            "width": 1152,
+            "height": 648,
+            "r_frame_rate": "60/1",
+            "duration": "11.583333",
+            "nb_frames": "695"
+        }
+    ]
+}

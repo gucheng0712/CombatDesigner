@@ -1,0 +1,27 @@
+{
+  "checks": {
+    "a2": true,
+    "a2_jump": true,
+    "a2_mismatch": true,
+    "a2_rev": true,
+    "a2_source": true,
+    "wall": true,
+    "wall_jump": true,
+    "wall_mismatch": true,
+    "wall_rev": true,
+    "wall_source": true
+  },
+  "initial": "b8c1f2cfd9c4cf1404ada7f3afcde1aa28c8de81df4d9a64fde5e1e9383fa3dc",
+  "located": [
+    [
+      "res://samples/phase8/cast_wave.tres",
+      "emit_wave"
+    ],
+    [
+      "res://samples/phase8/cast_wave.tres",
+      "emit_wave"
+    ]
+  ],
+  "passed": true,
+  "revision": "b8c1f2cfd9c4cf1404ada7f3afcde1aa28c8de81df4d9a64fde5e1e9383fa3dc"
+}
