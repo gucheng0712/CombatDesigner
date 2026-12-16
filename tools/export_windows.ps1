@@ -64,7 +64,7 @@ foreach ($dir in 'addons','samples','tests') {
 }
 $manifest = @($sources | Where-Object {
     $_.Extension -in '.gd','.tscn','.tres','.uid','.svg','.import','.cfg','.godot','.py',
-        '.glb','.png','.txt','.md','.res','.gdshader','.gdshaderinc'
+        '.glb','.png','.wav','.txt','.md','.res','.gdshader','.gdshaderinc'
 } | Sort-Object FullName | ForEach-Object {
     [ordered]@{path=[IO.Path]::GetRelativePath($project,$_.FullName).Replace('\','/'); sha256=(Get-FileHash -LiteralPath $_.FullName).Hash}
 })

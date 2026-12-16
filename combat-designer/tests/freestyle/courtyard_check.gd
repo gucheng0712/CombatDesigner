@@ -6,6 +6,20 @@ var trial := Stage.new()
 var errors := 0
 var checks := 0
 
+# Exercise the same cue selection with the headless driver.
+class SoundCheck extends "res://samples/freestyle/strikes.gd":
+	var cues: Array[StringName] = []
+
+	func play(kind: StringName) -> void:
+		cues.append(kind)
+		super(kind)
+
+	func reset() -> void:
+		super()
+		cues.clear()
+
+var sound := SoundCheck.new()
+
 func _initialize() -> void:
 	call_deferred("_run")
 
@@ -34,12 +48,14 @@ func defense() -> void:
 	var game := trial.game
 	var foe := game.targets[0]
 	check(game.counter_target==foe and game.report.actors[foe].behavior==&"stagger","the attacking golem enters stagger")
+	check(sound.cues==[&"windup",&"parry"],"one parry sound without taking damage or playing regular block")
 	check(game.report.actors[game.targets[1]].behavior==&"idle" and game._hits==0,"deflection does not hit bystanders or deal damage")
 	click(MOUSE_BUTTON_LEFT)
 	tick(23)
 	check(game._hits>0 and game.action==&"counter" and game.world.values.health(foe)<game.target_health,"riposte hits the deflected attacker")
 	check(game._hits==1 and game.push.velocity.has(foe) and game.world.values.health(game.targets[1])==game.target_health,"ordinary counter selects the original attacker")
 	check(game.counter_end<0,"counter consumes opportunity")
+	check(sound.cues.count(&"riposte")==1 and not sound.cues.has(&"hit"),"one blade impact for the entire counter")
 	tick(42)
 	check(game.action==&"guard_hold","keeping RMB down resumes cover without another parry")
 	key(KEY_R)
@@ -79,11 +95,13 @@ func defense() -> void:
 	check(is_equal_approx(held_angle,view._body.rotation.x) and game.action==&"guard_hold","guard stance restored after impact")
 	tick(134)
 	check(game.block_step==247 and game.counter_end<0 and game.world.values.health(P)==100,"same hold blocks a second attack without rearming")
+	check(sound.cues==[&"windup",&"guard",&"windup",&"guard"],"ordinary guard and parry have distinct cues")
 	click(MOUSE_BUTTON_RIGHT,false)
 	tick(5)
 	check(game.action==&"idle" and not game.guard_held,"release exits guard")
 	tick(154)
 	check(game.world.values.health(P)<100,"unprotected next attack deals damage")
+	check(sound.cues.back()==&"hurt","damage to player has its own impact")
 	key(KEY_R)
 	await physics_frame
 	game.golem_resists_parry=true
@@ -137,6 +155,8 @@ func counter_line() -> void:
 	check(carried and order==[b,c],"body contact transfers outward in order")
 	check(wall_hits==1 and returned and furthest>4.35 and furthest<4.46 and game.pos(c).x<furthest-.8,"solid contact reverses motion and propagates back")
 	check(game.push.velocity.is_empty() and game._hits==1 and game.world.values.health(b)==game.target_health and game.world.values.health(c)==game.target_health,"chain comes to rest without phantom damage")
+	check(sound.cues.count(&"ground")==1 and sound.cues.count(&"riposte")==1,"one wall sound and one counter sound")
+	check(sound.cues.has(&"bump") and not sound.cues.has(&"hurt"),"golem collisions do not play player damage")
 	key(KEY_R)
 	await physics_frame
 	check(game.lineup and game.push.impacts.is_empty() and game.push.velocity.is_empty(),"R restores formation and clears collision state")
@@ -167,11 +187,33 @@ func counter_line() -> void:
 	tick(2)
 	check(game.push.velocity.is_empty() and game.push.impacts.is_empty() and game._hits==0,"reset interrupts an in-flight chain")
 
+func check_blade_audio() -> void:
+	sound.reset()
+	sound.impact(&"cut1",9,1,&"cut1_09")
+	sound.impact(&"cut1",15,1,&"cut1_09")
+	check(sound.cues==[&"hit"],"a late second target does not repeat the blade sound")
+	sound.impact(&"cut1",9,2,&"cut1_09")
+	sound.impact(&"storm",14,3,&"storm_14")
+	sound.impact(&"storm",30,3,&"storm_30")
+	sound.impact(&"storm",46,3,&"storm_46")
+	check(sound.cues==[&"hit",&"hit",&"hit",&"hit",&"heavy"],"repeated actions and individual cuts stay audible")
+	sound.reset()
+	sound.impact(&"storm",46,3,&"storm_46")
+	sound.impact(&"dash",8,4,&"dash_08")
+	check(sound.cues==[&"heavy",&"pierce"],"a reset clears prior hits and the thrust has a separate accent")
+	sound.reset()
+
 func _run() -> void:
+	trial.sounds.free()
+	trial.sounds=sound
 	root.add_child(trial)
 	trial.set_physics_process(false)
 	await physics_frame
 	var game := trial.game
+	check_blade_audio()
+	for takes: Array in sound.BANK.values():
+		check(not takes.is_empty() and takes.all(func(clip: AudioStreamWAV) -> bool:
+			return clip.stereo and clip.mix_rate==48000 and clip.get_length()>.1 and clip.loop_mode==AudioStreamWAV.LOOP_DISABLED),"complete non-looping stereo samples")
 	check(CDCharacterConfig.configured_characters().size()==1,"one editable swordsman")
 	check(game.config==game.BLADE and game.alive()==1,"entry")
 	check(trial._views[game.targets[0]].target is Stage.View.Golem,"training target")
@@ -182,16 +224,18 @@ func _run() -> void:
 		check(a.direction_to(b).dot(Vector2(axis.x,axis.z))>.999,"screen input "+str(axis))
 	click(MOUSE_BUTTON_LEFT)
 	tick(6)
+	check(sound.cues==[&"cut"] and game._hits==0,"first swing audible before contact")
 	key(KEY_J)
 	check(game.world.world_step==6 and game.action==&"cut1" and game.config==game.BLADE,"J does not reset or change role")
 	tick(27)
 	check(game._hits==1,"first swing")
+	check(sound.cues==[&"cut",&"hit"],"no extra impact during hit stop")
 	key(KEY_R)
 	await physics_frame
 	game.space.teleport(game.targets[0],Vector3(-5,.01,4))
 	click(MOUSE_BUTTON_LEFT)
 	tick(36)
-	check(game._hits==0,"out of range swing misses")
+	check(game._hits==0 and sound.cues==[&"cut"],"a miss only plays the swish")
 	key(KEY_TAB)
 	tick()
 	check(game.alive()==8 and trial._views.size()==9,"crowd")
@@ -214,6 +258,9 @@ func _run() -> void:
 	key(KEY_P)
 	tick(423)
 	check(not trial.route and game._hits==14 and game.alive()==0 and game.drill==0,"demo completes without changing role")
+	check(sound.cues.count(&"ground")==1 and sound.cues.count(&"plunge")==1 and sound.cues.find(&"ground")>sound.cues.find(&"plunge"),"ground impact follows plunge")
+	check(sound.cues.has(&"pierce"),"chase plays a piercing contact")
+	check(sound.cues.count(&"hit")+sound.cues.count(&"heavy")+sound.cues.count(&"pierce")==14,"demo mixes one blade sound per confirmed segment")
 	key(KEY_H)
 	check(game.training.infinite_golem_health and game.alive()==1,"enable after clearing respawns a target")
 	key(KEY_P)

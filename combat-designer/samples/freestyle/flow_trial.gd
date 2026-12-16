@@ -183,9 +183,12 @@ func _physics_process(_delta: float) -> void:
 			var def := game.world.definition_for_node(id,event.get("node",event.id))
 			var action: StringName = event.id
 			if id==HERO:
+				sounds.swing(action,event.frame)
 				_effects(action,event.frame)
 				if not move.is_zero_approx() and (action==&"idle" or (action==&"dodge" and event.frame>=14)):
 					action=&"run"
+			elif action==&"cut1" and event.frame==25:
+				sounds.play(&"windup")
 			elif game.push.velocity.has(id):
 				action=&"tumble"
 			view.pose(action,event.frame,def.frame_count,-game.space.bodies[id].basis.z,game.pos(id).y>.09)
@@ -207,14 +210,15 @@ func _physics_process(_delta: float) -> void:
 			fx.cast(&"parry" if perfect else &"hit",contact,game.face)
 			_shake=maxf(_shake,.105 if perfect else .035)
 	if blocked:
-		sounds.play(&"guard")
+		sounds.play(&"guard" if game.parried.is_empty() else &"parry")
 		if not game.parried.is_empty():
 			fx.cast(&"deflect",game.pos(HERO),game.face)
+	if took_hit:sounds.play(&"hurt")
 	if took_hit or dealt_hit:
-		sounds.play(&"hit")
 		_shake = maxf(_shake,.059)
 	for e: Dictionary in report.events:
 		if e.kind!="hit" or e.source!=HERO:continue
+		sounds.impact(game.action,game.frame,e.source_execution,e.id)
 		if game.action==&"break_cut":
 			fx.cast(&"rebound",Match.flat(game.pos(e.actor)),game.face)
 		if game.action in [&"cut3",&"break_cut",&"plunge"]:_shake=.098
@@ -222,6 +226,7 @@ func _physics_process(_delta: float) -> void:
 			_shake=.135
 			fx.cast(&"drive",game.pos(e.actor)+Vector3.UP*.81,game.face)
 	_push_feedback()
+	if not game.bounced.is_empty():sounds.play(&"ground")
 	for id in game.bounced:
 		fx.cast(&"rebound",Match.flat(game.pos(id)),game.face)
 	_present()
@@ -240,7 +245,10 @@ func _push_feedback() -> void:
 		else:
 			fx.cast(&"hit",bump.point,bump.direction)
 	if wall:
+		sounds.play(&"ground")
 		_shake=maxf(_shake,.093)
+	elif not game.push.impacts.is_empty():
+		sounds.collision(game.world.world_step)
 
 func _present() -> void:
 	for id: StringName in _views:
@@ -266,7 +274,6 @@ func _present() -> void:
 
 func _cast(kind: StringName, p: Vector3, variant := 0) -> void:
 	fx.cast(kind,p,game.face,variant)
-	sounds.play(kind)
 
 func _screen_move(axes: Vector3) -> Vector3:
 	# Camera yaw is fixed, so screen up stays consistent throughout a juggle.
@@ -280,7 +287,6 @@ func _effects(action: StringName, f: int) -> void:
 	if action==&"step":
 		if f==0:
 			fx.cast(&"step",p+Vector3.UP*.18,forward)
-			sounds.play(&"slip")
 		return
 	if not View.CONTACT.has(action):
 		match action:
@@ -301,20 +307,15 @@ func _effects(action: StringName, f: int) -> void:
 	var travel := roundi(game.start.distance_to(game.destination)*10)
 	if action==&"chase" and f==1:
 		fx.cast(&"climb",game.start,forward,maxi(travel,1))
-		sounds.play(&"rise")
 	if action==&"dash" and f==2:
 		fx.cast(&"dash",game.start,forward,maxi(travel,1))
-		sounds.play(&"dash")
-	if action==&"plunge" and f==5:sounds.play(&"slip")
 	if f!=active:return
 	match action:
 		&"rise":_cast(&"rise",game.focus)
 		&"break_cut":
 			_cast(&"cut",p,2)
-			sounds.play(&"land")
 		&"plunge":
 			fx.cast(&"plunge",Match.flat(p),forward)
-			sounds.play(&"land")
 		_:
 			var side := 0
 			if action in [&"cut2",&"air2"]:side=1
@@ -324,7 +325,6 @@ func _effects(action: StringName, f: int) -> void:
 func _wake() -> void:
 	var travel := game.start.distance_to(game.destination)
 	if travel>.08:fx.cast(&"wake",game.start,game.face,roundi(travel*10))
-	sounds.play(&"dash" if game.action==&"burst" else &"cut")
 	_shake=.085
 
 func _camera() -> void:
