@@ -423,6 +423,9 @@ func _move(id: StringName, actor: Actor, aim_positions: Dictionary[StringName, V
 			debug_shapes.append({"kind":"movement","actor":id,"from":path.points[i-1],"to":path.points[i]})
 	var movement := {"position":body.global_position, "velocity":body.velocity,
 			"facing":-body.global_basis.z, "grounded":state.grounded, "landed":landed}
+	if path.has("wall_normal"):
+		movement.wall_normal = path.wall_normal
+		movement.wall_point = path.wall_point
 	if path.has("ground_target"):
 		movement.ground_target = path.ground_target
 		movement.ground_adjustment = path.ground_adjustment
@@ -466,6 +469,10 @@ func _slide(body: CharacterBody3D, request: Vector3, path: Dictionary) -> bool:
 		var normal := hit.get_normal()
 		if normal.dot(Vector3.UP) > 0.65:
 			grounded = true
+		elif absf(normal.y)<.55 and remaining.dot(normal)<-EPS and not path.has("wall_normal"):
+			# Expose the first blocking face without changing the default slide response.
+			path.wall_normal = normal
+			path.wall_point = hit.get_position()
 		if body.velocity.dot(normal) < 0.0:
 			body.velocity = body.velocity.slide(normal)
 		var fraction := clampf(hit.get_travel().dot(remaining) / remaining.length_squared(), 0.0, 1.0)

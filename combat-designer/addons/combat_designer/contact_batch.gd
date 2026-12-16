@@ -55,7 +55,8 @@ func collect(contacts: Array, actors: Dictionary, values: ValueRules) -> void:
 		if contact.has("entity"): trials[contact.entity][contact.target] = true
 		previous = contact
 		spent[target.id] = spent.get(target.id, 0) + int(result.stamina_cost)
-		damage[target.id] = damage.get(target.id, 0) + int(result.damage)
+		# Death checks and commits use the same loss. Hit events retain the evaluated damage.
+		damage[target.id] = damage.get(target.id, 0) + int(result.get("health_loss", result.damage))
 		if not contact.has("entity") or source.execution == contact.execution:
 			_merge_freeze(source.id, int(contact.get("attacker_freeze", 0)))
 		_merge_freeze(target.id, int(contact.get("target_freeze", 0)))

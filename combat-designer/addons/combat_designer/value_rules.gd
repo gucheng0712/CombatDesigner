@@ -29,6 +29,8 @@ func can_pay(_id: StringName, available: int, cost: int) -> bool:
 	return available >= cost
 
 
+## A settled result may supply health_loss separately from the damage reported
+## on hit and block events. By default the full damage is deducted.
 func evaluate_contact(contact: Dictionary, available: int, effects: Dictionary) -> Dictionary:
 	if effects.has(&"invulnerable"):
 		return {"kind": "immune", "settles": false}
