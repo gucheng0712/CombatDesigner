@@ -32,6 +32,7 @@
 [ext_resource type="Resource" path="res://samples/freestyle/actions/final.tres" id="28_a8vxm"]
 [ext_resource type="Resource" path="res://samples/freestyle/actions/dodge.tres" id="29_tebql"]
 [ext_resource type="Resource" path="res://samples/freestyle/actions/guard.tres" id="30_802gu"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/guard_hold.tres" id="guard_hold"]
 [ext_resource type="Resource" path="res://samples/freestyle/actions/counter.tres" id="31_v25dw"]
 
 [sub_resource type="Resource" id="Resource_pxbt8"]
@@ -115,17 +116,35 @@ target = &"guard"
 window_id = &"link"
 priority = 10
 
+[sub_resource type="Resource" id="Resource_late_chase"]
+script = ExtResource("3_a3h1p")
+rule_id = &"late_chase"
+intent = &"late_chase"
+target = &"chase"
+window_id = &"link"
+priority = 85
+footing = 1
+
+[sub_resource type="Resource" id="resume_guard"]
+script = ExtResource("3_a3h1p")
+rule_id = &"resume_guard"
+intent = &"resume_guard"
+target = &"guard_hold"
+window_id = &"link"
+priority = -1
+
 [sub_resource type="Resource" id="Resource_xqaxn"]
 script = ExtResource("4_epua6")
 node_id = &"idle"
 display_name = "待命"
 definition = ExtResource("1_xybt6")
-rules = Array[Resource]([SubResource("Resource_pxbt8"), SubResource("Resource_2om2g"), SubResource("Resource_bgang"), SubResource("Resource_jx2el"), SubResource("Resource_t6klr"), SubResource("Resource_kcmuq"), SubResource("Resource_v1pon"), SubResource("Resource_1nvnu"), SubResource("Resource_vo0e3"), SubResource("Resource_kqqil")])
+rules = Array[Resource]([SubResource("Resource_pxbt8"), SubResource("Resource_2om2g"), SubResource("Resource_bgang"), SubResource("Resource_jx2el"), SubResource("Resource_t6klr"), SubResource("Resource_kcmuq"), SubResource("Resource_v1pon"), SubResource("Resource_1nvnu"), SubResource("Resource_vo0e3"), SubResource("Resource_kqqil"), SubResource("resume_guard")])
 end_target = &"idle"
 
 [sub_resource type="Resource" id="Resource_7aymi"]
 script = ExtResource("4_epua6")
 node_id = &"hurt"
+blocked_globals = Array[StringName]([&"late_chase"])
 display_name = "失衡"
 definition = ExtResource("4_tp3lm")
 end_target = &"idle"
@@ -133,6 +152,7 @@ end_target = &"idle"
 [sub_resource type="Resource" id="Resource_sody7"]
 script = ExtResource("4_epua6")
 node_id = &"dead"
+blocked_globals = Array[StringName]([&"late_chase"])
 display_name = "倒地"
 definition = ExtResource("5_6j8nb")
 end_target = &"dead"
@@ -634,7 +654,7 @@ priority = 3
 [sub_resource type="Resource" id="Resource_l6mpx"]
 script = ExtResource("3_a3h1p")
 rule_id = &"chase"
-intent = &"storm"
+intent = &"follow"
 target = &"chase"
 window_id = &"link"
 priority = 85
@@ -680,6 +700,7 @@ priority = 8
 [sub_resource type="Resource" id="Resource_xhcgg"]
 script = ExtResource("4_epua6")
 node_id = &"rise"
+blocked_globals = Array[StringName]([&"late_chase"])
 display_name = "扬帆"
 definition = ExtResource("12_ew74i")
 rules = Array[Resource]([SubResource("Resource_h87n3"), SubResource("Resource_oysjt"), SubResource("Resource_hq3wr"), SubResource("Resource_l6mpx"), SubResource("Resource_nnc2g"), SubResource("Resource_mvxbn"), SubResource("Resource_80jrl"), SubResource("Resource_yxo01")])
@@ -1252,6 +1273,7 @@ priority = 100
 [sub_resource type="Resource" id="Resource_hcpb8"]
 script = ExtResource("4_epua6")
 node_id = &"burst"
+blocked_globals = Array[StringName]([&"late_chase"])
 display_name = "折潮"
 definition = ExtResource("27_kwfih")
 rules = Array[Resource]([SubResource("Resource_ka8xw"), SubResource("Resource_dbl4b")])
@@ -1421,9 +1443,42 @@ priority = 100
 [sub_resource type="Resource" id="Resource_jyxig"]
 script = ExtResource("4_epua6")
 node_id = &"guard"
-display_name = "招架"
+blocked_globals = Array[StringName]([&"late_chase"])
+display_name = "弹反"
 definition = ExtResource("30_802gu")
 rules = Array[Resource]([SubResource("Resource_myrvb"), SubResource("Resource_7kwlh")])
+end_target = &"guard_hold"
+
+[sub_resource type="Resource" id="held_counter"]
+script = ExtResource("3_a3h1p")
+rule_id = &"counter"
+intent = &"riposte"
+target = &"counter"
+window_id = &"link"
+priority = 50
+
+[sub_resource type="Resource" id="held_dodge"]
+script = ExtResource("3_a3h1p")
+rule_id = &"dodge"
+intent = &"dodge"
+target = &"dodge"
+window_id = &"link"
+priority = 100
+
+[sub_resource type="Resource" id="lower_guard"]
+script = ExtResource("3_a3h1p")
+rule_id = &"lower_guard"
+intent = &"lower_guard"
+target = &"idle"
+window_id = &"link"
+
+[sub_resource type="Resource" id="held_guard_node"]
+script = ExtResource("4_epua6")
+node_id = &"guard_hold"
+blocked_globals = Array[StringName]([&"late_chase"])
+display_name = "持续格挡"
+definition = ExtResource("guard_hold")
+rules = Array[Resource]([SubResource("held_counter"), SubResource("held_dodge"), SubResource("lower_guard")])
 end_target = &"idle"
 
 [sub_resource type="Resource" id="Resource_x3pno"]
@@ -1545,5 +1600,6 @@ reset_on_land = true
 [resource]
 script = ExtResource("10_t70yq")
 graph_id = &"iris"
-nodes = Array[Resource]([SubResource("Resource_xqaxn"), SubResource("Resource_7aymi"), SubResource("Resource_sody7"), SubResource("Resource_jmr10"), SubResource("Resource_hxof6"), SubResource("Resource_dodap"), SubResource("Resource_ca2ws"), SubResource("Resource_m03re"), SubResource("Resource_rtlqo"), SubResource("Resource_xhcgg"), SubResource("Resource_uql5p"), SubResource("Resource_npy58"), SubResource("Resource_l5o2h"), SubResource("Resource_f16qq"), SubResource("Resource_k7xja"), SubResource("Resource_fytxs"), SubResource("Resource_8csqp"), SubResource("Resource_nkh32"), SubResource("Resource_ydk3f"), SubResource("Resource_tkq3m"), SubResource("Resource_hcpb8"), SubResource("Resource_o2sax"), SubResource("Resource_nb5v0"), SubResource("Resource_jyxig"), SubResource("Resource_rx5s2")])
+global_rules = Array[Resource]([SubResource("Resource_late_chase")])
+nodes = Array[Resource]([SubResource("Resource_xqaxn"), SubResource("Resource_7aymi"), SubResource("Resource_sody7"), SubResource("Resource_jmr10"), SubResource("Resource_hxof6"), SubResource("Resource_dodap"), SubResource("Resource_ca2ws"), SubResource("Resource_m03re"), SubResource("Resource_rtlqo"), SubResource("Resource_xhcgg"), SubResource("Resource_uql5p"), SubResource("Resource_npy58"), SubResource("Resource_l5o2h"), SubResource("Resource_f16qq"), SubResource("Resource_k7xja"), SubResource("Resource_fytxs"), SubResource("Resource_8csqp"), SubResource("Resource_nkh32"), SubResource("Resource_ydk3f"), SubResource("Resource_tkq3m"), SubResource("Resource_hcpb8"), SubResource("Resource_o2sax"), SubResource("Resource_nb5v0"), SubResource("Resource_jyxig"), SubResource("held_guard_node"), SubResource("Resource_rx5s2")])
 variables = Array[Resource]([SubResource("Resource_it1hx"), SubResource("Resource_demm2"), SubResource("Resource_cvu17")])

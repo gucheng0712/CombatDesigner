@@ -159,7 +159,8 @@ func _sample_hero(action: StringName, clip: StringName, time: float, tilt: float
 	_body.rotation.x = move_toward(_body.rotation.x,tilt,.125)
 	_body.rotation.y = rotate_toward(_body.rotation.y,yaw,.28)
 	_body.rotation.z = move_toward(_body.rotation.z,bank,.06)
-	if clip!=_old_clip or (_old_action!=action and clip!=&"Running_A"):
+	# Running strides and successful deflections continue across logical states.
+	if clip!=_old_clip or (_old_action!=action and clip not in [&"Running_A",&"roles/blade_counter"]):
 		_blend.clear()
 		if _old_clip!=&"":
 			for b in _rig.get_bone_count(): _blend.append(_rig.get_bone_pose(b))

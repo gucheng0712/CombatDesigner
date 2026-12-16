@@ -1,6 +1,7 @@
 extends "storm_fx.gd"
 ## Short, world-space accents for the freestyle combo. Origins are contact points.
-const FLOW_LIVES := {&"rebound": 20, &"step": 13, &"plunge": 26, &"climb": 18}
+const FLOW_LIVES := {&"rebound": 20, &"step": 13, &"plunge": 26, &"climb": 18, &"parry": 17,
+	&"deflect":14, &"drive":13, &"wall":18}
 
 
 func _effect_lifetime(kind: StringName) -> int:
@@ -15,6 +16,34 @@ func _draw_extra(e: Effect, t: float) -> void:
 		&"step": _footstep(e, t)
 		&"plunge": _plunge(e, t)
 		&"climb": _climb(e, t)
+		&"parry": _parry(e, t)
+		&"deflect":
+			var side := e.facing.cross(UP)
+			var end := smoothstep(.06,.66,t)
+			_arc(e.pos+UP*1.08,e.facing*1.06,side*1.33+UP*.48,
+					-.48+1.71*smoothstep(.34,1.,t),-.38+1.85*end,.15,sin(PI*t))
+		&"drive":
+			for i in 5:
+				var offset := e.facing.cross(UP)*(.19*(i-2))+UP*(.25*cos(4.*i))
+				var a := e.pos+offset+e.facing*(t*1.94-.42)
+				_beam(a,a+e.facing*(1.35-.11*absf(i-2)),.092,1.-t)
+		&"wall":
+			var side := e.facing.cross(UP)
+			var p := e.pos+e.facing*.055
+			var r := .24+.72*smoothstep(0,.83,t)
+			_arc(p,side*r,UP*r,0,TAU,.145,1.-t)
+			_glint(p+_eye*.2,.76,1.-smoothstep(.1,.52,t),.85)
+			_spray(e,p,t,1.08,.72,11)
+
+
+func _parry(e: Effect, t: float) -> void:
+	var p := e.pos+_eye*.2
+	var flash := 1.-smoothstep(.08,.55,t)
+	_glint(p,.94,flash,.37)
+	for angle: float in [.37,1.96]:
+		var axis := (_right*cos(angle)+_top*sin(angle))*(.55+.86*smoothstep(0,.34,t))
+		_beam(p-axis,p+axis,.089,flash)
+	_spray(e,p,t,1.78,.64,13)
 
 
 func _rebound(e: Effect, t: float) -> void:

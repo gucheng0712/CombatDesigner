@@ -8,6 +8,10 @@ const HUD = preload("flow_hud.gd")
 const HERO := Match.HERO
 const KEYS := {KEY_1:&"dash",KEY_2:&"pull",KEY_3:&"burst",KEY_E:&"storm",
 	KEY_F:&"rise",KEY_SHIFT:&"dodge",KEY_SPACE:&"jump"}
+## 训练魔像开局拥有无限生命。练习中按 H 切换，只影响魔像。
+@export var start_with_infinite_golem_health := false
+## 高韧性魔像仍可格挡，但不会被弹开或开放反击。
+@export var golem_resists_parry := false
 var game: Match
 var camera := Camera3D.new()
 const Court := preload("courtyard.gd")
@@ -45,6 +49,10 @@ func _ready() -> void:
 	layer.add_child(hud)
 	var flags := OS.get_cmdline_user_args()
 	reel = flags.has("--reel")
+	# The automated route checks that the final blow clears the arena.
+	game.training.infinite_golem_health = start_with_infinite_golem_health and not reel
+	game.golem_resists_parry = golem_resists_parry
+	get_window().focus_exited.connect(_release_guard)
 	_reset(0,reel or flags.has("--demo"))
 
 func _reset(mode: int, demo := false) -> void:
@@ -100,8 +108,14 @@ func _take_over() -> void:
 	route = null
 	hud.watch = false
 
+func _release_guard() -> void:
+	game.guard_held=false
+
 func _input(event: InputEvent) -> void:
-	if reel or not event.is_pressed() or event.is_echo():return
+	if reel or event.is_echo():return
+	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_RIGHT:
+		game.guard_held=event.pressed
+	if not event.is_pressed():return
 	if event is InputEventMouseButton:
 		if event.button_index not in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT]:return
 		_take_over()
@@ -110,8 +124,15 @@ func _input(event: InputEvent) -> void:
 		var code: Key = event.keycode
 		match code:
 			KEY_R:_reset(game.drill)
+			KEY_T:
+				game.lineup=true
+				_reset(2)
 			KEY_TAB:_reset((game.drill+1)%Match.SETS.size())
 			KEY_P:_reset(mini(game.drill,1),true)
+			KEY_H:
+				game.training.infinite_golem_health = not game.training.infinite_golem_health
+				if game.training.infinite_golem_health and game.alive()==0:
+					_reset(game.drill)
 			KEY_Q:
 				_take_over()
 				_locked = not _locked
@@ -151,7 +172,9 @@ func _physics_process(_delta: float) -> void:
 		move = _screen_move(move)
 		aim = _aim()
 	var report := game.advance(move,aim)
-	var struck := false
+	var dealt_hit := false
+	var took_hit := false
+	var blocked := false
 	for event: Dictionary in report.events:
 		var id: StringName = event.actor
 		var view: View = _views[id]
@@ -163,9 +186,12 @@ func _physics_process(_delta: float) -> void:
 				_effects(action,event.frame)
 				if not move.is_zero_approx() and (action==&"idle" or (action==&"dodge" and event.frame>=14)):
 					action=&"run"
+			elif game.push.velocity.has(id):
+				action=&"tumble"
 			view.pose(action,event.frame,def.frame_count,-game.space.bodies[id].basis.z,game.pos(id).y>.09)
 		elif event.kind=="hit":
-			struck = true
+			if id==HERO:took_hit=true
+			else:dealt_hit=true
 			view.hit()
 			fx.cast(&"hit",game.pos(id)+Vector3.UP*.88,game.face)
 			if game.world.values.health(id)<=0 and id!=HERO and not _deaths.has(id):
@@ -174,9 +200,17 @@ func _physics_process(_delta: float) -> void:
 					away=(game.face+.35*away).normalized()
 				_deaths[id] = [game.world.world_step,game.pos(id),away]
 		elif event.kind=="block":
-			sounds.play(&"guard")
-			fx.cast(&"hit",game.pos(id)+Vector3.UP,game.face)
-	if struck:
+			var perfect: bool = event.source in game.parried
+			var contact := game.pos(id).lerp(game.pos(event.source),.42)+Vector3.UP*1.03
+			view.guard_impact(perfect)
+			blocked=true
+			fx.cast(&"parry" if perfect else &"hit",contact,game.face)
+			_shake=maxf(_shake,.105 if perfect else .035)
+	if blocked:
+		sounds.play(&"guard")
+		if not game.parried.is_empty():
+			fx.cast(&"deflect",game.pos(HERO),game.face)
+	if took_hit or dealt_hit:
 		sounds.play(&"hit")
 		_shake = maxf(_shake,.059)
 	for e: Dictionary in report.events:
@@ -184,10 +218,29 @@ func _physics_process(_delta: float) -> void:
 		if game.action==&"break_cut":
 			fx.cast(&"rebound",Match.flat(game.pos(e.actor)),game.face)
 		if game.action in [&"cut3",&"break_cut",&"plunge"]:_shake=.098
+		if game.action==&"counter":
+			_shake=.135
+			fx.cast(&"drive",game.pos(e.actor)+Vector3.UP*.81,game.face)
+	_push_feedback()
+	for id in game.bounced:
+		fx.cast(&"rebound",Match.flat(game.pos(id)),game.face)
 	_present()
 	_camera()
 	fx.tick()
 	hud.tick()
+
+func _push_feedback() -> void:
+	var wall := false
+	for bump in game.push.impacts:
+		var view: View = _views[bump.target]
+		view.hit()
+		if bump.kind==&"wall":
+			wall=true
+			fx.cast(&"wall",bump.point,bump.direction)
+		else:
+			fx.cast(&"hit",bump.point,bump.direction)
+	if wall:
+		_shake=maxf(_shake,.093)
 
 func _present() -> void:
 	for id: StringName in _views:
@@ -232,7 +285,7 @@ func _effects(action: StringName, f: int) -> void:
 	if not View.CONTACT.has(action):
 		match action:
 			&"counter":
-				if f==14:_cast(&"cut",p,3)
+				if f==12:_cast(&"cut",p,2)
 			&"pull":
 				if f==13:_cast(&"pull",game.focus)
 			&"dodge":

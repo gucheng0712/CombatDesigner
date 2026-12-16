@@ -4,6 +4,7 @@ extends Node3D
 const World = preload("res://addons/combat_designer/world.gd")
 const Space = preload("res://addons/combat_designer/spatial/arena_space.gd")
 const Courtyard := preload("courtyard.gd")
+const CounterPush := preload("counter_push.gd")
 const FOE := preload("sentinel.tres")
 const HERO := &"player"
 const CHARGE := 5
@@ -12,6 +13,10 @@ const RUN_STEP := .092
 var origin := Vector3.ZERO
 var evade_heading := Vector3.ZERO
 const COMBO_TIME := 105
+# This only controls the launcher physics. A falling target is still eligible.
+const LAUNCH_HOLD_STEPS := 180
+const REBOUND_HOLD_STEPS := 84
+const COUNTER_STEPS := 60
 const SETS := [1,8,3]
 const SLOTS := [Vector3(0,0,0),Vector3(1.7,0,-1.65),Vector3(-0.2,0,1.9),
 	Vector3(-1.75,0,-1.88),Vector3(3.4,0,0.64),Vector3(-2.6,0,1.12),
@@ -20,6 +25,7 @@ var world: World
 var space: Space
 var config: CDCharacterConfig
 var targets: Array[StringName] = []
+var training := TrainingValues.new()
 var drill := 0
 var target_health := 225
 var move := Vector3.ZERO
@@ -30,8 +36,18 @@ var start := Vector3.ZERO
 var destination := Vector3.ZERO
 var report := {}
 var combo := 0
+var combo_moves := {}
 var last_hit := -500
 var counter_end := -1
+var counter_target: StringName
+var push := CounterPush.new()
+var lineup := false
+var guard_held := false
+var golem_resists_parry := false
+var parried: Array[StringName] = []
+var block_step := -100
+var _pending_bounces := {}
+var bounced: Array[StringName] = []
 var target: StringName
 var _intents: Array[StringName] = []
 var _scored := {}
@@ -56,11 +72,22 @@ var hold_rise := false
 var can_step := false
 var air_chain_spent := false
 var lift_target: StringName
+var can_follow := false
+var _chase_rule: CDBehaviorTransition
 var _auto_follow := false
 var _pinned: StringName
 var _pin_end := -1
 var _entry_height := 0.0
 var _air_anchor := 0.0
+
+class TrainingValues extends "res://addons/combat_designer/value_rules.gd":
+	var infinite_golem_health := false
+
+	func evaluate_contact(contact: Dictionary, available: int, effects: Dictionary) -> Dictionary:
+		var result := super(contact, available, effects)
+		if infinite_golem_health and contact.target != HERO and result.settles:
+			result["health_loss"] = 0
+		return result
 
 func _ready() -> void:
 	Courtyard.courtyard(self)
@@ -88,7 +115,8 @@ func _setup(mode: int, hp: int) -> void:
 		_bodies.queue_free()
 	_bodies = Node3D.new()
 	add_child(_bodies)
-	world = World.new()
+	training.reset()
+	world = World.new(training)
 	space = Space.new()
 	world.trace_capacity = 0
 	world.impact_step = space.set_velocity
@@ -96,10 +124,24 @@ func _setup(mode: int, hp: int) -> void:
 	space.can_contact = _opposing
 	drill = mode
 	config = loadout
+	_chase_rule = null
+	var launcher := config.graph.node_for(&"rise")
+	if launcher:
+		for rule: CDBehaviorTransition in launcher.rules:
+			if rule.target==&"chase":
+				_chase_rule = rule
+				break
 	targets.clear()
 	_intents.clear()
 	_pull.clear()
 	_lifted.clear()
+	_pending_bounces.clear()
+	bounced.clear()
+	parried.clear()
+	push=CounterPush.new()
+	guard_held = false
+	block_step = -100
+	counter_target = &""
 	_scored.clear()
 	_last_action = -1
 	was_blocked = false
@@ -111,12 +153,13 @@ func _setup(mode: int, hp: int) -> void:
 	_hits = 0
 	frame = 0
 	_step = 0
-	combo = 0
+	_clear_combo()
 	last_hit = -500
 	counter_end = -1
 	action = &"idle"
 	var spawn: Vector3 = [Vector3(1.04,0,-.52),Vector3(-3.65,0,1.26),Vector3(-1.5,0,0)][mode]
-	face = -spawn.normalized()
+	if lineup:spawn=Vector3(-1.9,0,-1)
+	face = Vector3.RIGHT if lineup else -spawn.normalized()
 	aim = Vector3.ZERO
 	move = Vector3.ZERO
 	focus = Vector3.ZERO
@@ -127,12 +170,15 @@ func _setup(mode: int, hp: int) -> void:
 		targets.append(id)
 		var p: Vector3 = -spawn if mode==0 else SLOTS[i]
 		if mode==2 and i>0: p = Vector3(3.3,0,-2.9 if i==1 else 2.9)
+		if lineup:p=Vector3(-.2+i*1.48,0,-1)
 		_body(id,p,(pos(HERO)-p).normalized())
 		if not world.add_graph_actor(id,FOE,100,hp): push_error("training golem graph")
 	report = world.snapshot()
 	target = targets[0]
 
 func _opposing(source: StringName, victim: StringName) -> bool:
+	if push.velocity.has(source):return false
+	if source==HERO and action==&"counter":return victim==counter_target
 	return (source==HERO) != (victim==HERO)
 
 func pos(id: StringName) -> Vector3:
@@ -173,7 +219,7 @@ func _nearest_target() -> void:
 	_crowd_center = sum/count if count>0 else p+face*1.45
 
 func _ground_intent(value: StringName) -> StringName:
-	if value in [&"attack",&"storm"] and counter_end >= _step and action in [&"guard",&"idle"]:
+	if value in [&"attack",&"storm"] and counter_end >= _step and _live(counter_target) and world.node_for(HERO) in [&"guard",&"guard_hold",&"idle"]:
 		return &"riposte"
 	if value==&"burst" and action==&"burst" and frame>=16:return &"retrace"
 	return value
@@ -184,35 +230,79 @@ func _step_world(move_direction: Vector3, aim_direction: Vector3) -> Dictionary:
 	_step = world.world_step+1
 	_select()
 	var inputs := []
+	var current := world.node_for(HERO)
+	# Holding the button can restore cover after a roll but never rearms a parry.
+	if current==&"guard_hold" and not guard_held:
+		inputs.append({"actor":HERO,"intent":&"lower_guard","ttl":1})
+	elif current==&"idle" and guard_held and not _intents.has(&"guard"):
+		inputs.append({"actor":HERO,"intent":&"resume_guard","ttl":1})
+	for id in parried:
+		# The graph consumes this once on the first unfrozen attack frame.
+		inputs.append({"actor":id,"intent":&"parried","ttl":1})
+	parried.clear()
 	for key in _intents:
+		if key==&"guard" and current in [&"guard",&"guard_hold"]:continue
 		var intent := _intent(key)
 		var heading := move if intent in [&"dodge",&"jump"] else aim
+		if intent==&"riposte":heading=Vector3.ZERO
 		if intent==&"dodge" and heading.is_zero_approx(): heading=-face
 		var ttl := _lifetime(intent)
 		inputs.append({"actor":HERO,"intent":intent,"ttl":ttl,"aim_direction":heading})
 	_intents.clear()
 	if drill==2 and _step%157==48:
 		for id in targets:
-			if world.values.health(id)>0 and flat(pos(HERO)-pos(id)).length()<2.35:
+			if push.velocity.has(id):continue
+			if world.node_for(id)==&"idle" and _live(id) and not _airborne(id) and flat(pos(HERO)-pos(id)).length()<2.35:
 				inputs.append({"actor":id,"intent":&"attack","ttl":1})
 				break
 	report = world.step(inputs)
-	if _step-last_hit>=COMBO_TIME: combo=0
+	for bump in push.impacts:
+		var pushed: StringName = bump.target
+		_pull.erase(pushed)
+		_lifted.erase(pushed)
+	if combo>0 and _step-last_hit>=COMBO_TIME and not _airborne(lift_target):
+		_clear_combo()
 	was_blocked = false
 	for e: Dictionary in report.events:
 		if e.actor==HERO:
 			if e.kind=="block":
-				if action==&"guard":counter_end = _step+44
 				was_blocked = true
+				if action==&"guard" and not golem_resists_parry and _live(e.source):
+					parried.append(e.source)
+					counter_target=e.source
+					counter_end=_step+COUNTER_STEPS
+				else:
+					block_step=_step
 			elif e.kind=="hit":
-				combo=0
+				_clear_combo()
 				counter_end=-1
 		elif e.kind=="hit" and e.source==HERO:
 			_register_hit(e)
+	_resolve_bounces()
 	return report
+
+func _resolve_bounces() -> void:
+	bounced.clear()
+	for id: StringName in _pending_bounces.keys():
+		if not _live(id):
+			_pending_bounces.erase(id)
+			continue
+		if not report.spatial.movement[id].grounded:continue
+		# One floor contact per confirmed plunge. A new hit is needed for another bounce.
+		var direction: Vector3 = _pending_bounces[id]
+		_pending_bounces.erase(id)
+		space.set_velocity(id,direction*.85+Vector3.UP*7.85)
+		_lifted[id]=_step+REBOUND_HOLD_STEPS
+		bounced.append(id)
+		if id==target or not _live(lift_target):lift_target=id
+
+func _clear_combo() -> void:
+	combo=0
+	combo_moves.clear()
 
 func _score_hit(e: Dictionary) -> void:
 	combo+=1
+	combo_moves[action]=true
 	last_hit=_step
 	_hits+=1
 	var id: StringName = e.actor
@@ -228,7 +318,6 @@ func _score_hit(e: Dictionary) -> void:
 		var point := focus+face.cross(Vector3.UP)*lateral+face*depth
 		_pull[id] = {"end":_step+26,"point":on_deck(point)}
 	elif action==&"rise":
-		_lifted[id] = _step+54
 		space.set_velocity(id,Vector3.UP*8.2)
 	elif action==&"chase" and pos(id).y>0.2:
 		_lifted[id] = _step+12
@@ -244,7 +333,7 @@ func _start_action(actor: World.Actor) -> void:
 	var to := flat(pos(target))-start if not target.is_empty() else face*1.5
 	var heading := flat(actor.execution_aim_direction)
 	if not to.is_zero_approx(): face = to.normalized()
-	if not heading.is_zero_approx() and (action in [&"dodge",&"jump"] or target.is_empty() or heading.dot(face)<0.3):
+	if action!=&"counter" and not heading.is_zero_approx() and (action in [&"dodge",&"jump"] or target.is_empty() or heading.dot(face)<0.3):
 		face = heading.normalized()
 	if action in [&"pull",&"burst",&"storm",&"chase",&"rise"] and start.distance_to(_crowd_center)>0.3:
 		face = (_crowd_center-start).normalized()
@@ -266,7 +355,9 @@ func _start_action(actor: World.Actor) -> void:
 		&"jump":
 			destination=start+move*2.8
 			space.set_velocity(HERO,Vector3.UP*7.4)
-		&"cut1",&"cut2",&"cut3",&"counter":
+		&"counter":
+			destination=start+face*clampf(distance-.91,0,2.3)
+		&"cut1",&"cut2",&"cut3":
 			destination = start+face*clampf(distance-1.38,0,1.85)
 		&"rise",&"pull",&"storm",&"chase":
 			destination = start+face*clampf(start.distance_to(_crowd_center)-1.55,0,2.7)
@@ -274,7 +365,7 @@ func _start_action(actor: World.Actor) -> void:
 	destination=on_deck(destination)
 	if action==&"burst" and start.distance_to(destination)>.001:
 		face=start.direction_to(destination)
-	if action not in [&"idle",&"guard"]:counter_end=-1
+	if action not in [&"idle",&"guard",&"guard_hold"]:counter_end=-1
 
 func _slip() -> Vector3:
 	# Spend the impulse immediately. Steering replaces momentum instead of stacking with it.
@@ -301,6 +392,9 @@ func _move_character(actor: World.Actor) -> void:
 		&"dash":
 			goal=start.lerp(destination,smoothstep(7,24,frame))
 		&"dodge":goal=flat(p)+_slip()
+		&"counter":
+			goal=start.lerp(destination,smoothstep(5,14,frame))
+			goal-=face*.18*sin(PI*smoothstep(0,11,frame))
 		&"jump":goal=start.lerp(destination,smoothstep(0,45,frame))
 		&"storm",&"chase":
 			# Small weight transfers, feet on the deck except during the chase.
@@ -329,7 +423,11 @@ func _move_target(id: StringName, actor: World.Actor) -> void:
 	var wish := Vector3.ZERO
 	var v := space.bodies[id].velocity
 	var node := actor.behavior.behavior_id
-	if node==&"idle" and drill==2 and delta.length()>1.88:
+	if push.velocity.has(id):
+		space.drive(id,Vector3.ZERO,delta.normalized())
+		space.set_velocity(id,push.motion_velocity(id,v.y,actor.behavior.gravity_scale))
+		return
+	if node==&"idle" and drill==2 and not lineup and delta.length()>1.88:
 		wish = delta.normalized()*1.48
 	if _pull.has(id) and _pull[id].end>=_step:
 		wish = (Vector3(_pull[id].point)-flat(p))*8.5
@@ -341,24 +439,32 @@ func _move_target(id: StringName, actor: World.Actor) -> void:
 		if away.length()<0.94:wish+=away.normalized()*(0.94-away.length())*9.0
 	if _lifted.get(id,0)>=_step and v.y<.32 and p.y>1.38:
 		v.y=Space.GRAVITY/60
-	var new_p := on_deck(flat(p)+wish.limit_length(10.0)/60)
+	var new_p := flat(p)+wish.limit_length(10.0)/60
+	# A counter can reach the actual rim beyond the normal walking area.
+	new_p.x=clampf(new_p.x,minf(-LIMIT,p.x),maxf(LIMIT,p.x))
+	new_p.z=clampf(new_p.z,minf(-LIMIT,p.z),maxf(LIMIT,p.z))
 	var speed := (new_p-flat(p))*60
 	speed.y=v.y
 	space.drive(id,Vector3.ZERO,delta.normalized())
 	space.set_velocity(id,speed)
 
 func _motion(step: int, actors: Dictionary) -> Dictionary:
+	push.begin_step(space,targets)
 	_hero_motion(actors[HERO])
 	for id in targets: _enemy_motion(id,actors[id])
-	return space.advance(step,actors)
+	var result := space.advance(step,actors)
+	push.resolve(space,targets,actors,result.movement)
+	return result
 
 func reset(mode: int) -> void:
+	if mode!=2:lineup=false
 	target_health = 225 if mode==0 else 175
 	_setup(mode,target_health)
 	hold_rise=false
 	can_step=false
 	air_chain_spent=false
 	lift_target=&""
+	can_follow=false
 	_pinned=&""
 	_pin_end=-1
 	_auto_follow=false
@@ -367,6 +473,9 @@ func reset(mode: int) -> void:
 
 func _live(id: StringName) -> bool:
 	return not id.is_empty() and world.values.health(id)>0
+
+func _airborne(id: StringName) -> bool:
+	return _live(id) and report.has("spatial") and not report.spatial.movement[id].grounded
 
 func _near_lift() -> bool:
 	if not _live(lift_target):return false
@@ -380,6 +489,9 @@ func _select() -> void:
 		target=_pinned
 	if _live(lift_target) and (world.node_for(HERO) in AIR or world.node_for(HERO)==&"rise"):
 		target=lift_target
+	if _live(counter_target) and (counter_end>=_step or world.node_for(HERO)==&"counter" or
+			(aim.is_zero_approx() and push.in_rebound(counter_target))):
+		target=counter_target
 
 func _lifetime(intent: StringName) -> int:
 	match intent:
@@ -387,12 +499,18 @@ func _lifetime(intent: StringName) -> int:
 		&"dodge":return 12
 		&"step":return 10
 		&"double_jump":return 6
-		&"riposte",&"ignore":return 1
-		&"storm":return 23 if world.node_for(HERO)==&"rise" else 16
+		&"riposte",&"ignore",&"late_chase":return 1
+		&"follow":return 23
+		&"storm":return 16
 		_:return 18
 
 func _intent(value: StringName) -> StringName:
 	var current := world.node_for(HERO)
+	if value in [&"rise",&"storm"]:
+		# Early taps wait for the graph's confirmed hit. After recovery the
+		# ground follow is sampled only while the original victim is airborne.
+		if current==&"rise":return &"follow"
+		if can_follow:return &"late_chase"
 	if current in AIR:
 		if value==&"jump":
 			if can_step:return &"step"
@@ -403,24 +521,52 @@ func _intent(value: StringName) -> StringName:
 func advance(direction: Vector3, aim_direction: Vector3) -> Dictionary:
 	if world.node_for(HERO)==&"rise" and hold_rise and not _auto_follow and _live(lift_target) and pos(lift_target).y>.12:
 		_auto_follow=true
-		if not _intents.has(&"storm"):_intents.append(&"storm")
+		if not _intents.has(&"storm") and not _intents.has(&"rise"):_intents.append(&"storm")
 	var result := _step_world(direction,aim_direction)
 	var state: Dictionary=result.actors[HERO]
 	var vars: Dictionary=state.variables
 	air_chain_spent=not bool(vars.get(&"can_air_attack",true))
 	can_step=state.behavior in AIR and state.behavior!=&"step" and int(vars.get(&"air_steps_left",0))>0 and _near_lift()
-	if state.behavior in [&"idle",&"hurt",&"dead"] and pos(HERO).y<.04:
-		lift_target=&""
+	_update_follow(state)
 	return result
+
+func _update_follow(state: Dictionary) -> void:
+	can_follow=false
+	# The last airborne input can commit on the landing step, one step before
+	# frame zero of the chase. Keep that already accepted target until entry.
+	if state.behavior==&"chase" and state.frame==0 and action!=&"chase":return
+	var launcher: bool = state.behavior==&"rise"
+	var on_ground: bool = report.spatial.movement[HERO].grounded and state.behavior not in AIR
+	if not _airborne(lift_target):
+		if _live(lift_target) and (lift_target in bounced or _pending_bounces.has(lift_target) or
+				(report.actors[lift_target].freeze>0 and _lifted.get(lift_target,0)>=_step)):return
+		# During hit stop the launcher has connected but the impulse hasn't moved the victim yet.
+		if launcher and _live(lift_target) and not report.spatial.movement[lift_target].landed:return
+		lift_target=&""
+		# Other attacks can also send the selected opponent airborne.
+		if launcher or not on_ground or not _airborne(target):return
+		lift_target=target
+	if not on_ground or not _chase_rule:return
+	var node := config.graph.node_for(world.node_for(HERO))
+	if not launcher and &"late_chase" in node.blocked_globals:return
+	var reach := _chase_rule.target_distance
+	if reach>0.0 and flat(pos(HERO)-pos(lift_target)).length()>reach:return
+	var link := node.definition.find_window(_chase_rule.window_id if launcher else &"link")
+	can_follow=link!=null and state.frame>=link.start_frame and state.frame<link.end_frame
 
 func _register_hit(event: Dictionary) -> void:
 	_score_hit(event)
 	var id: StringName = event.actor
+	push.velocity.erase(id)
 	if not _live(id):return
 	if id==target or not _live(_pinned) or _pin_end<_step:
 		_pinned=id
 		_pin_end=_step+70
 	match action:
+		&"counter":
+			_lifted.erase(id)
+			_pull.erase(id)
+			push.launch(id,face,pos(HERO))
 		&"cut1",&"cut2",&"dash":
 			# Short glancing recoil gives the next step somewhere to travel.
 			var push := 2.62
@@ -431,8 +577,9 @@ func _register_hit(event: Dictionary) -> void:
 			_pull.erase(id)
 			space.set_velocity(id,face*1.9+Vector3.UP*5.55)
 		&"rise":
-			if id==target or not _live(lift_target):lift_target=id
-			_lifted[id]=_step+66
+			if id==target or not _live(lift_target):
+				lift_target=id
+			_lifted[id]=_step+LAUNCH_HOLD_STEPS
 			_pull.erase(id)
 		&"chase",&"air1",&"air2",&"air3":
 			if pos(id).y>.12:
@@ -442,9 +589,16 @@ func _register_hit(event: Dictionary) -> void:
 				space.set_velocity(id,face*response+Vector3.UP*.95)
 		&"plunge":
 			_lifted.erase(id)
-			space.set_velocity(id,face*7.6+Vector3.DOWN*10.0)
+			_pull.erase(id)
+			_pending_bounces[id]=face
+			if id==target or not _live(lift_target):lift_target=id
+			space.set_velocity(id,Vector3.DOWN*16.0)
 
 func _begin(actor: World.Actor) -> void:
+	if actor.behavior.behavior_id==&"chase" and _live(lift_target):
+		target=lift_target
+		# Carry the victim through the approach even on the last valid press.
+		_lifted[target]=maxi(_lifted.get(target,0),_step+12)
 	_start_action(actor)
 	_entry_height=pos(HERO).y
 	var to := flat(pos(target))-start if _live(target) else face*1.4
@@ -456,8 +610,6 @@ func _begin(actor: World.Actor) -> void:
 			if _near_lift():
 				_lifted[lift_target]=_step+43
 				space.set_velocity(lift_target,Vector3.ZERO)
-		&"plunge":
-			if _live(lift_target):_lifted.erase(lift_target)
 	if action in CUTS or action in [&"dash",&"rise",&"chase",&"plunge",&"step"]:
 		if not to.is_zero_approx() and (actor.execution_aim_direction.is_zero_approx() or action in AIR or action==&"plunge"):
 			face=to.normalized()
@@ -465,6 +617,10 @@ func _begin(actor: World.Actor) -> void:
 		if action==&"dash":reach=5.85
 		if action==&"chase":reach=4.6
 		if action==&"step":reach=.22
+		# Aim for where the returning golem will be during the active swing.
+		if action in [&"cut1",&"rise",&"chase"] and push.in_rebound(target):
+			var projected := push.intercept_gap(target,to,14)
+			reach=clampf(projected-2.,0.,reach)
 		var stop := .73 if action==&"plunge" else 1.28
 		destination=on_deck(start+face*clampf(to.length()-stop,0,reach))
 		focus=on_deck(destination+face*1.16)
@@ -509,8 +665,6 @@ func _hero_motion(actor: World.Actor) -> void:
 		&"plunge":
 			goal=start.lerp(destination,smoothstep(0,12,frame))
 			if frame<=14:height=_entry_height*(1.-smoothstep(3,14,frame))
-			if _live(lift_target) and frame>=4 and frame<=14:
-				space.set_velocity(lift_target,Vector3.DOWN*14)
 		_:return
 	if height>=0:
 		v.y=clampf((height-p.y)*60,-23.0,17.0)+Space.GRAVITY/60
@@ -522,9 +676,12 @@ func _enemy_motion(id: StringName, actor: World.Actor) -> void:
 	if action in AIR and id==lift_target:
 		var p := pos(id)
 		var v := space.bodies[id].velocity
-		if p.y>1.08:
+		# Catch the last part of the descent before the thrust becomes active.
+		if action==&"chase" and frame==0 and v.y<=0.0 and p.y<1.38:
+			v.y=minf(9.0,(HEIGHT-p.y)*8.0)+Space.GRAVITY/60
+		elif p.y>1.08:
 			v.y=clampf((HEIGHT-p.y)*9,-3.0,3.5)+Space.GRAVITY/60
 		var gap:=flat(pos(HERO)-p)
-		if gap.length()>1.45 and gap.length()<2.9:
+		if not push.velocity.has(id) and gap.length()>1.45 and gap.length()<2.9:
 			v+=gap.normalized()*minf((gap.length()-1.45)*6,2.7)
 		space.set_velocity(id,v)

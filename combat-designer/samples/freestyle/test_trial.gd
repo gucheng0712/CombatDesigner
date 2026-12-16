@@ -82,7 +82,7 @@ func _input(event: InputEvent) -> void:
 			KEY_F8:
 				_save_trace()
 				return
-	if not _paused:
+	if not _paused or (event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_RIGHT and not event.pressed):
 		super(event)
 
 

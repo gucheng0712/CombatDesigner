@@ -134,7 +134,12 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 	var strike := smoothstep(36,42,frame)*(1.-smoothstep(50,71,frame)) if attacking else 0.
 	var fall := smoothstep(0,31,frame) if down else 0.
 	var fade := smoothstep(.66,1.,float(frame)/maxi(1,duration-1)) if down else 0.
-	var stagger := _recoil+.3*_lift
+	var sliding := action==&"tumble"
+	var stagger := _recoil+.3*_lift+(.77 if sliding else 0.)
+	# The fists spring apart, then the exposed golem buckles forward.
+	var broken := action==&"stagger"
+	var fling := (1.-smoothstep(4,16,frame)) if broken else 0.
+	var buckle := smoothstep(4,18,frame)*(1.-smoothstep(duration-16,duration,frame)) if broken else 0.
 	_stone.emission=Color(1.9,1.03,.48)*_flash*_flash
 	_fists.emission=_stone.emission+Color(1.6,.18,.012)*(wind+.36*strike)
 	_chest.position=Vector3(0,.79+.016*idle-.107*_landing-.08*wind-.075*strike-.48*fall,
@@ -142,6 +147,9 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 	_chest.rotation=Vector3(.28*stagger+.3*_lift-.33*strike+.18*wind+1.53*fall,.064*idle,-.21*_recoil)
 	_head.position=Vector3(0,.524+.008*idle,-.024)
 	_head.rotation=Vector3(.27-.18*wind+.14*strike+.18*stagger,.06*idle,0)
+	_chest.position+=Vector3(0,.095*fling-.15*buckle,.22*fling-.17*buckle)
+	_chest.rotation+=Vector3(.46*fling-.56*buckle,.19*fling,.14*buckle)
+	_head.rotation.x+=.26*fling-.34*buckle
 	for i in 2:
 		var side := -1. if i==0 else 1.
 		var gait := side*stride
@@ -149,6 +157,8 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 		fist.position=_chest.position+Vector3(side*(.471+.15*wind-.215*strike+.064*stagger),
 				-.09+.45*wind+.25*strike+.087*stagger+.035*gait+.092*fall,.105*gait-.14+.46*wind-1.17*strike+.18*stagger)
 		fist.rotation=Vector3(-.51+.6*strike+.77*wind-.25*stagger,.11*side,side*(-.093-.27*wind))
+		fist.position+=Vector3(side*(.37*fling+.09*buckle),.29*fling-.23*buckle,.25*fling-.23*buckle)
+		fist.rotation.z+=side*(.61*fling-.23*buckle)
 		var arm := _arms[i]
 		arm.position=_chest.transform*Vector3(side*.31,.155,0)
 		var reach := fist.position-arm.position
@@ -156,4 +166,7 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 		var boot := _feet[i]
 		boot.position=Vector3(side*.18,.091*maxf(gait,0.)+.18*_lift+.183*fall,.148*gait-.165*_lift-.5*fall)
 		boot.rotation=Vector3(.37*_lift+.19*gait+1.43*fall,-side*.14,.16*side*_lift)
+		if sliding:
+			boot.rotation.x+=.42
+			boot.position.z-=.2
 	scale=Vector3.ONE*maxf(.001,1.-fade)

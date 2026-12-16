@@ -7,18 +7,18 @@
 script = ExtResource("2_cvuww")
 track_id = &"link"
 kind = &"window"
-end_frame = 51
+end_frame = 18
 
 [sub_resource type="Resource" id="Resource_2yn5d"]
 script = ExtResource("2_cvuww")
 track_id = &"guard"
 kind = &"effect"
-end_frame = 25
+end_frame = 18
 on_enter = true
 
 [resource]
 script = ExtResource("1_7mfx2")
 behavior_id = &"guard"
-frame_count = 51
-end_behavior = &"idle"
+frame_count = 18
+end_behavior = &"guard_hold"
 tracks = Array[Resource]([SubResource("Resource_g8c7i"), SubResource("Resource_2yn5d")])

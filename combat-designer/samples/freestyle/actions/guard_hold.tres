@@ -1,0 +1,23 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="1_def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="2_track"]
+
+[sub_resource type="Resource" id="link"]
+script = ExtResource("2_track")
+track_id = &"link"
+kind = &"window"
+
+[sub_resource type="Resource" id="guard"]
+script = ExtResource("2_track")
+track_id = &"guard"
+kind = &"effect"
+on_enter = true
+
+[resource]
+script = ExtResource("1_def")
+behavior_id = &"guard_hold"
+free_action = true
+loop = true
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("link"), SubResource("guard")])

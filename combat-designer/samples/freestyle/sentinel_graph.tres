@@ -83,21 +83,50 @@ start_frame = 42
 end_frame = 51
 regions = Array[Resource]([SubResource("Resource_vwlud")])
 
+[sub_resource type="Resource" id="reversal_window"]
+script = ExtResource("2_fd247")
+track_id = &"reversal"
+kind = &"window"
+start_frame = 42
+end_frame = 52
+
 [sub_resource type="Resource" id="Resource_embcv"]
 script = ExtResource("1_4g35y")
 behavior_id = &"cut1"
 frame_count = 88
 end_behavior = &"idle"
-tracks = Array[Resource]([SubResource("Resource_n8stn")])
+tracks = Array[Resource]([SubResource("Resource_n8stn"), SubResource("reversal_window")])
+
+[sub_resource type="Resource" id="parry_response"]
+script = ExtResource("3_j73tb")
+rule_id = &"parried"
+intent = &"parried"
+target = &"stagger"
+window_id = &"reversal"
+priority = 100
 
 [sub_resource type="Resource" id="Resource_i4n65"]
 script = ExtResource("4_o4r52")
 node_id = &"cut1"
 display_name = "蓄力撞击"
 definition = SubResource("Resource_embcv")
+rules = Array[Resource]([SubResource("parry_response")])
+end_target = &"idle"
+
+[sub_resource type="Resource" id="stagger"]
+script = ExtResource("1_4g35y")
+behavior_id = &"stagger"
+frame_count = 78
+end_behavior = &"idle"
+
+[sub_resource type="Resource" id="stagger_node"]
+script = ExtResource("4_o4r52")
+node_id = &"stagger"
+display_name = "被弹反 · 破绽"
+definition = SubResource("stagger")
 end_target = &"idle"
 
 [resource]
 script = ExtResource("6_2shpp")
 graph_id = &"sentinel"
-nodes = Array[Resource]([SubResource("Resource_iw2k3"), SubResource("Resource_772u2"), SubResource("Resource_si31q"), SubResource("Resource_i4n65")])
+nodes = Array[Resource]([SubResource("Resource_iw2k3"), SubResource("Resource_772u2"), SubResource("Resource_si31q"), SubResource("Resource_i4n65"), SubResource("stagger_node")])
