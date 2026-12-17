@@ -50,7 +50,7 @@ target = &"substitute"
 window_id = &"link"
 priority = 50
 cost = 1
-cooldown_steps = 240
+cooldown_steps = 210
 footing = 1
 
 [sub_resource type="Resource" id="idle_to_stealth"]
@@ -152,7 +152,7 @@ target = &"substitute"
 window_id = &"link"
 priority = 50
 cost = 1
-cooldown_steps = 240
+cooldown_steps = 210
 footing = 1
 
 [sub_resource type="Resource" id="dodge_to_stealth"]
@@ -202,12 +202,22 @@ cost = 2
 cooldown_steps = 180
 footing = 1
 
+[sub_resource type="Resource" id="knife1_to_dodge"]
+script = ExtResource("rule")
+rule_id = &"dodge"
+intent = &"dodge"
+target = &"dodge"
+window_id = &"link"
+priority = 100
+required_hit = &"knife1"
+footing = 1
+
 [sub_resource type="Resource" id="node_knife1"]
 script = ExtResource("node")
 node_id = &"knife1"
 display_name = "短刀一段"
 definition = ExtResource("knife1")
-rules = Array[Resource]([SubResource("knife1_to_knife2"), SubResource("knife1_to_launch")])
+rules = Array[Resource]([SubResource("knife1_to_knife2"), SubResource("knife1_to_launch"), SubResource("knife1_to_dodge")])
 end_target = &"idle"
 
 [sub_resource type="Resource" id="knife2_to_knife3"]
@@ -230,19 +240,40 @@ cost = 2
 cooldown_steps = 180
 footing = 1
 
+[sub_resource type="Resource" id="knife2_to_dodge"]
+script = ExtResource("rule")
+rule_id = &"dodge"
+intent = &"dodge"
+target = &"dodge"
+window_id = &"link"
+priority = 100
+required_hit = &"knife2"
+footing = 1
+
 [sub_resource type="Resource" id="node_knife2"]
 script = ExtResource("node")
 node_id = &"knife2"
 display_name = "短刀二段"
 definition = ExtResource("knife2")
-rules = Array[Resource]([SubResource("knife2_to_knife3"), SubResource("knife2_to_launch")])
+rules = Array[Resource]([SubResource("knife2_to_knife3"), SubResource("knife2_to_launch"), SubResource("knife2_to_dodge")])
 end_target = &"idle"
+
+[sub_resource type="Resource" id="knife3_to_dodge"]
+script = ExtResource("rule")
+rule_id = &"dodge"
+intent = &"dodge"
+target = &"dodge"
+window_id = &"link"
+priority = 100
+required_hit = &"knife3"
+footing = 1
 
 [sub_resource type="Resource" id="node_knife3"]
 script = ExtResource("node")
 node_id = &"knife3"
 display_name = "短刀三段"
 definition = ExtResource("knife3")
+rules = Array[Resource]([SubResource("knife3_to_dodge")])
 end_target = &"idle"
 
 [sub_resource type="Resource" id="stealth_to_jump"]

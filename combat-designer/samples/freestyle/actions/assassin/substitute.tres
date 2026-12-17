@@ -8,6 +8,7 @@ script = ExtResource("track")
 track_id = &"counter"
 kind = &"window"
 end_frame = 12
+anchor_hold_frames = 15
 
 [sub_resource type="Resource" id="link"]
 script = ExtResource("track")

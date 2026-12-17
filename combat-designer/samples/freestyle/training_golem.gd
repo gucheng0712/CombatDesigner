@@ -31,6 +31,7 @@ var _lift := 0.
 var _landing := 0.
 var strike: CDBehaviorTrack
 var strike_from := 0
+var _guard_distance := INF
 var _elite := false
 
 func make_elite() -> void:
@@ -56,21 +57,33 @@ func make_elite() -> void:
 		_hands[i].scale = Vector3.ONE * 1.18
 
 
-func prepare_strike(definition: CDBehaviorDef, frame: int) -> void:
+func prepare_strike(definition: CDBehaviorDef, frame: int, guard_distance := INF) -> void:
+	_guard_distance = guard_distance
 	strike = Duel.strike(definition, frame)
 	var first := Duel.strike(definition)
 	strike_from = first.end_frame if first and first != strike else 0
 
 
-func sample(definition: CDBehaviorDef, frame: int) -> Dictionary:
+func sample(definition: CDBehaviorDef, frame: int, guard_distance := INF) -> Dictionary:
 	# Deterministic seek with the unsaved Timeline snapshot.
-	prepare_strike(definition,frame)
+	prepare_strike(definition,frame,guard_distance)
 	position.y = Duel.leap_height(Duel.leap_progress(strike.start_frame,frame)) if definition.behavior_id == &"leap" and strike else 0.
 	_wave = frame * .077
 	_stride = 0.
 	_last = Vector3.INF
 	pose(definition.behavior_id, frame, definition.frame_count, Vector3.FORWARD, false)
 	return {"clip":definition.behavior_id, "time":frame / 60.0}
+
+
+func sample_air(at: Vector3, yaw: float, action: StringName, age: int) -> void:
+	# Clear history-dependent motion before an arbitrary seek or rewind.
+	transform = Transform3D(Basis(Vector3.UP,yaw),at)
+	_last = Vector3.INF
+	_stride = 0.
+	_lift = 1. if action!=&"stun" else 0.
+	_landing = 0.
+	_wave = age*.077
+	pose(action,age,32 if action==&"stun" else 24,Vector3.ZERO,action not in [&"stun",&"down"])
 
 
 func sample_throw(frame: int) -> void:
@@ -131,13 +144,15 @@ func _elite_attack(action: StringName, frame: int, duration: int) -> void:
 		elif not heavy:
 			var punching := i == (0 if left else 1)
 			raised = Vector3(.76*turn,1.05,.59) if punching else Vector3(-.39*turn,1.02,-.64)
-			impact = Vector3(.1*turn,.97,-1.72) if punching else Vector3(-.70*turn,.65,.21)
+			# Stop the visible knuckles at the braced blade. The swept
+			# attack region and the timing of the two contacts stay intact.
+			var reach := clampf(_guard_distance-.66,.57,1.88 if combo else 1.72)
+			impact = Vector3(.1*turn,.97,-reach) if punching else Vector3(-.70*turn,.65,.21)
 			if combo:
 				raised.y += .28
-				if punching:impact.z = -1.88
 			if strike_from > 0 and frame < strike_from + 9:
 				# Recover the first fist as the second winds up.
-				var prior := Vector3(-.1,.97,-1.88) if i == 0 else Vector3(.70,.65,.21)
+				var prior := Vector3(-.1,.97,-reach) if i == 0 else Vector3(.70,.65,.21)
 				hand.position = prior.lerp(hand.position,smoothstep(strike_from,strike_from+9,frame))
 		hand.position = hand.position.lerp(raised,load_up).lerp(impact,commit).lerp(hand.position,release)
 		hand.rotation.x += -1.3*wind + .73*slam
@@ -289,7 +304,7 @@ func _react(braced: bool) -> void:
 
 
 func pose(action: StringName, frame: int, duration: int, direction: Vector3, airborne: bool) -> void:
-	var down := action==&"dead"
+	var down := action in [&"dead",&"slam_defeat"]
 	if not down and not direction.is_zero_approx():
 		rotation.y=atan2(-direction.x,-direction.z)
 	var at := global_position if is_inside_tree() else Vector3.ZERO
@@ -360,6 +375,7 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 		&"stun", &"paralyzed": _controlled(action,frame,duration)
 		&"launched", &"kick1_hit", &"kick2_hit", &"kick3_hit": _juggle(action,frame)
 		&"grabbed", &"down": _throw(action,frame)
+		&"slam_defeat": _throw(&"down",mini(frame,Lotus.RELEASE))
 	# Join the final shoulder and fist positions once, after all pose layers.
 	for i in 2:
 		var side := -1. if i==0 else 1.
@@ -373,17 +389,28 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 
 func _controlled(action: StringName, frame: int, duration: int) -> void:
 	var kneel := action==&"paralyzed"
-	var weight := smoothstep(-2,6,frame)*(1.-smoothstep(duration-9,duration,frame))
-	_chest.position.y -= (.36 if kneel else .055)*weight
-	_chest.rotation += (Vector3(-.71,.1,.17) if kneel else Vector3(-.33,.44,-.28))*weight
-	_head.rotation.x -= (.7 if kneel else .43)*weight
+	var weight := smoothstep(-2,7 if kneel else 4,frame)*(1.-smoothstep(duration-7,duration,frame))
+	var beat := sin(PI*clampf(frame/10.,0.,1.))
+	if kneel:
+		# The lead leg buckles. Catch the weight on both fists, then settle.
+		var sink := .395*weight + .045*beat
+		_chest.position += Vector3(.07*weight,-sink,-.135*weight)
+		_chest.rotation += Vector3(-.86,.13,.10)*weight
+		_head.rotation.x -= .62*weight
+	else:
+		# Snap upright before clutching the struck shoulder. Keep the boots
+		# planted and the head high enough to see the opening for a launcher.
+		_chest.position += Vector3(-.055,.035,.06)*weight
+		_chest.rotation += Vector3(.19+.19*beat,.51,-.23)*weight
+		_head.rotation += Vector3(-.37,-.32,-.28)*weight
 	for i in 2:
 		var side := 1. if i else -1.
-		var reach := Vector3(-.34,.98,-.332) if i else Vector3(-.67,.427,-.025)
+		var reach := Vector3(-.25,1.13,-.39) if i else Vector3(-.67,.445,.13)
 		if kneel:
-			reach = Vector3(.55*side,.246,-.43-.094*i)
-			_feet[i].rotation.x += 1.3*weight
-			_feet[i].position += Vector3(0,.11,.13)*weight
+			reach = Vector3(.52*side,.209,-.51-.19*i)
+			_feet[i].rotation.x += (1.35 if i else .92)*weight
+			_feet[i].position += Vector3(.055*side,.112,.31 if i else .12)*weight
+			_hands[i].rotation = _hands[i].rotation.lerp(Vector3(0,.13*side,0),weight)
 		_hands[i].position = _hands[i].position.lerp(reach,weight)
 
 

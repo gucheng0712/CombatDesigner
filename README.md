@@ -2,9 +2,11 @@
 
 本分支是 CombatDesigner 的 Godot 实现，使用 GD-SNG 开发。打开 [工程](combat-designer/project.godot)，按 F5 运行唯一的可玩示例 [演武庭 · 自由连段](combat-designer/samples/freestyle/README.md)。
 
-**[第十阶段 · P10-04b 刺客试玩](docs/godot/第十阶段开发计划.md)**　[36 秒实机演示](docs/godot/evidence/phase10/assassin.mp4) · [七招与连招](docs/godot/刺客战斗与连招设计.md) · [实测记录](docs/godot/evidence/phase10/README.md)
+**[第十阶段已验收 · 双职业实战](docs/godot/第十阶段开发计划.md#phase10-signoff)**　[剑士与刺客实战对比 · 41 秒](docs/godot/evidence/phase10/duel.mp4) · [七招与连招](docs/godot/刺客战斗与连招设计.md) · [实测记录](docs/godot/evidence/phase10/README.md)
 
-F5 默认进入 Iris 单靶。按 **J** 切到刺客，按 **P** 看完整连招，或按 **6** 迎战左右连拳。第一拳将至时按 **2**，换位入隐后左键背刺，**F** 挑空。松开 **F**，看到目标浮空后再按一次，燕飞腿就会自动连出三段穿梭。挑空后可直接按左键接里莲华，也可等任一脚命中后按左键收尾。
+F5 默认进入 Iris 单靶。在训练场按 **J** 切职业，按 **B → P** 从满血看到精英对决结算，按 **6 → P** 对照两种左右连拳应对。移动或按战斗键即可接管，**B** 返回训练。
+
+切到刺客后，训练场按 **P** 看完整连招，或按 **6** 手动迎战左右连拳。第一拳将至时按 **2**，换位入隐后左键背刺，**F** 挑空。松开 **F**，看到目标浮空后再按一次，燕飞腿就会自动连出三段穿梭。挑空后可直接按左键接里莲华，也可等任一脚命中后按左键收尾。
 
 [第八阶段已完成](docs/godot/第八阶段开发计划.md#phase8-signoff)。[第九阶段开发计划](docs/godot/第九阶段开发计划.md)已加入横扫、跳砸和连拳，等待试玩验收。按 **B** 开始五招精英对决，训练场按 **4 / 5 / 6** 可指定新招开局。**R** 再战，**B** 或 **Tab** 返回单靶。
 

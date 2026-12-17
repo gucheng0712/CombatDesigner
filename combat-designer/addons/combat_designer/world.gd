@@ -962,6 +962,18 @@ func _clear_same_batch(actor: Actor, input: Dictionary) -> void:
 				_note(actor, "input_invalid", other.intent, {"input_id": other.id, "reason": "same_batch"})
 
 
+## Release unconsumed commands on controller handoff without interrupting
+## the current execution or discarding another actor's input.
+func clear_buffered_inputs(actor_id: StringName) -> void:
+	var actor := _actors.get(actor_id) as Actor
+	if not actor:return
+	if trace_capacity > 0:
+		for input: Dictionary in actor.inputs:
+			_detail(actor, "input", "handoff", null, input)
+	actor.inputs.clear()
+	actor.release_pairs.clear()
+
+
 func _discard_interrupted(actor: Actor) -> void:
 	for index: int in range(actor.inputs.size() - 1, -1, -1):
 		var input: Dictionary = actor.inputs[index]

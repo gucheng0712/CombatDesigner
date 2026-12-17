@@ -221,6 +221,77 @@ func crowd() -> void:
 			and game.world.values.health(a)==game.target_health-12 and game._hits==2, "B takes the knife, A stays asleep")
 
 
+func knife_exits() -> void:
+	# Short tap during hit stop. Releasing direction before the link must
+	# not turn a chosen escape into the default backwards dodge.
+	await fresh()
+	tick(&"attack")
+	run_steps(5)
+	check(game.report.actors[P].freeze>0 and game.assassin.can_slip(),"hit confirms exit during stop")
+	tick(&"dodge",Vector3.ZERO,Vector3.FORWARD)
+	run_steps(6)
+	check(game.action==&"dodge" and game.evade_heading.is_equal_approx(Vector3.FORWARD),"buffer keeps slip direction")
+
+	# A missed cut has the same animation window but no required_hit.
+	await fresh()
+	game.space.teleport(P,Vector3(5,.008,0),Vector3.LEFT)
+	await physics_frame
+	tick(&"attack")
+	at_frame(&"knife1",10)
+	tick(&"dodge")
+	run_steps(8)
+	check(not game.assassin.can_slip() and game.world.node_for(P)==&"knife1"
+			and game.world.values.stamina(P)==5,"no slip or resource on whiff")
+
+	await fresh()
+	tick(&"attack")
+	at_frame(&"knife1",18)
+	tick(&"dodge")
+	run_steps(3)
+	check(game.world.node_for(P)==&"idle","expired cancel does not leak to idle")
+
+	# A full chain earns the five points needed to fund a new substitute
+	# route. The next chain at the cap must never overflow.
+	await fresh()
+	game.world.values.commit(P,-5,0)
+	for n in 3:
+		tick(&"attack")
+		at_frame(&"knife1",9)
+		tick(&"attack")
+		at_frame(&"knife2",10)
+		tick(&"attack")
+		at_frame(&"knife3",14)
+		check(game.world.values.stamina(P)==mini(10,5*(n+1)),"full knife income and cap")
+		check(game.assassin.can_slip(),"third hit allows recovery cut")
+		at_frame(&"idle",0)
+	await fresh()
+	tick(&"substitute")
+	check(game.assassin.cooldown(&"substitute")==210,"counter uses full cooldown even on miss")
+	run_steps(28)
+	check(game.world.node_for(P)==&"substitute" and not game.assassin.hidden,"unconfirmed seal recovery")
+	run_steps(181)
+	tick(&"substitute")
+	check(game.world.node_for(P)==&"idle" and game.world.values.stamina(P)==4,"last cooldown step refused")
+	tick(&"substitute")
+	check(game.world.node_for(P)==&"substitute" and game.world.values.stamina(P)==3,"reopened counter pays again")
+
+
+# These patterns must leave openings in the ordinary B duel. Do not fix
+# the exact defeat tick: minor movement tuning may change the last punch.
+func pressure() -> void:
+	for pattern in [[&"attack"],[&"substitute"],[&"stealth"],[&"dodge"],[&"substitute",&"attack"]]:
+		await fresh(&"",Match.SHADOW,Match.DUEL)
+		var sent := 0
+		for i in 1200:
+			if i % 5 == 0:
+				tick(pattern[sent % pattern.size()])
+				sent += 1
+			else:tick()
+			if not game.duel.result.is_empty():break
+		check(game.duel.result==&"loss" and game.world.values.health(E)>0,
+				"repeating %s does not suppress the elite" % [pattern])
+
+
 func _run() -> void:
 	root.add_child(game)
 	await timing()
@@ -228,5 +299,7 @@ func _run() -> void:
 	await flurry()
 	await refill()
 	await crowd()
+	await knife_exits()
+	await pressure()
 	print("ASSASSIN STEALTH checks=",checks," failures=",failures)
 	quit(1 if failures else 0)

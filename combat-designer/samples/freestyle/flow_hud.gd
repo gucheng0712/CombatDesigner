@@ -259,7 +259,9 @@ func _status(extent: Vector2, hp: int, gauge: int, remaining: int) -> void:
 	var status := "精英对决    /    B 或 Tab 返回训练"
 	if not game.duel:status = "演武庭    /    %s    ·    Tab 切换练习" % PRACTICE[game.drill]
 	if game.lineup:status="反击列阵    /    T 重排    ·    Tab 返回"
-	if watch:status = "连招演示中    ·    按战斗键接管"
+	if watch:
+		var full := game.duel and game.duel.opening.is_empty()
+		status = ("实战演示中" if full else "连招演示中") + "    ·    移动或攻击接管"
 	_txt(status, center + Vector2(0, 29), 17, _accent if watch else MILK, true, true, 1)
 	if not watch and not game.duel:
 		var switch_hint := "" if editor_test else "J  切换职业       "
@@ -272,7 +274,9 @@ func _status(extent: Vector2, hp: int, gauge: int, remaining: int) -> void:
 		var replay := "G  固定架招     Shift + G  晚 6 帧"
 		if game.trial_opening in [&"leap",&"sweep"]:replay = "G  弹反     Shift + G  后撤"
 		if game.trial_opening == &"flurry":replay = "G  弹反首拳     Shift + G  先挡后反"
-		_txt(replay, center+Vector2(0,70),16,MILK,true)
+		if not watch:_txt(replay, center+Vector2(0,70),16,MILK,true)
+	if editor_test and not watch:
+		_txt("Ctrl + P  完整实战     F8  保存 Trace",center+Vector2(0,118),15,MILK,true)
 	var x := extent.x - 277.
 	var hp_left := game.world.values.health(game.target) if not game.target.is_empty() else 0
 	var unlimited := game.training.infinite_golem_health and not game.duel
@@ -329,7 +333,11 @@ func _controls(extent: Vector2) -> void:
 	if not game.is_assassin():camera += "    F3  回锋推近" + ("开" if _zoom_test else "关")
 	_txt(camera, corner - Vector2(0,30),14,_accent,true)
 	_txt("Q  自动选敌" if auto_aim else "Q  鼠标选敌", corner, 16, MILK, true)
-	_txt("P  演示     R  重置     F1  隐藏", corner + Vector2(0, 32), 15, MILK, true)
+	var demo := "P  连招"
+	if game.duel and game.trial_opening.is_empty():
+		if game.duel.opening.is_empty():demo = "P  完整实战"
+		elif game.duel.opening == &"flurry":demo = "P  连拳应对"
+	_txt(demo + "     R  重置     F1  隐藏", corner + Vector2(0, 32), 15, MILK, true)
 
 # Input history at the bottom includes failed presses. The list at the left
 # uses executed actions and settled damage, keeping grab and slam on one row.
@@ -422,6 +430,8 @@ func _assassin_duel() -> String:
 		return ""
 	var move: String = Match.Duel.NAMES[duel.cue]
 	if duel.frame >= duel.segment.end_frame:
+		if game.assassin.cooldown(&"stealth") > 0 or game.assassin.protection(game.target) > 0:
+			return "收势    ·    左键短刀回内"
 		return "收势    ·    从背后按 1 潜行"
 	if duel.cue in [&"ram", &"flurry"] and _ready_counter():
 		var left := duel.segment.start_frame - duel.frame - 1
@@ -476,6 +486,10 @@ func _assassin_hint(gauge: int, hp: int, remaining: int) -> String:
 		return "替身术    ·    换位"
 	if game.action in [&"launch", &"grab", &"slam", &"fall", &"jump", &"hurt"]:
 		return ""
+	if a.can_slip():
+		if game.action == &"knife3":
+			return "第三刀命中    ·    Shift 错步脱身"
+		return "短刀命中    ·    Shift 错步脱身    /    左键继续"
 	if game.duel:
 		var cue := _assassin_duel()
 		if not cue.is_empty():
@@ -524,6 +538,8 @@ func _assassin_panel(base: Vector2, gauge: int, hp: int, remaining: int) -> void
 	var skills := [&"whirl" if a.hidden else &"stealth", &"substitute", &"backstab" if a.hidden else &"knife1", &"launch"]
 	var labels := ["木叶旋风" if a.hidden else "潜行", "替身术", "背刺" if a.hidden else "短刀", "影舞叶"]
 	var notes := ["瘫痪" if a.hidden else "背后入隐", "迎拳换位", "眩晕" if a.hidden else "命中回内", "眩晕挑空"]
+	if current == &"knife2":
+		notes[2] = "三段回 3"
 	var can_cut := current in [&"knife1", &"knife2", &"backstab"] and not a.hidden
 	var enabled := [open or (a.hidden and control), open, open or (a.hidden and control) or can_cut, a.can_launch()]
 	if air:

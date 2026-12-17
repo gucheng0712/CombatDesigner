@@ -1,3 +1,4 @@
+@tool
 extends "storm_fx.gd"
 ## Short, world-space accents for the freestyle combo. Origins are contact points.
 const Strikes = preload("strikes.gd")
@@ -11,7 +12,7 @@ const SHADOW := 15
 const STREAK := 16
 const FLOW_LIVES := {&"rebound": 20, &"step": 13, &"plunge": 26, &"climb": 18, &"parry": 17,
 	&"deflect":14, &"drive":13, &"wall":18, &"danger":18, &"finish":16, &"wound":10, &"swipe":6,
-	&"guard":9, &"veil":7, &"swap":21, &"knife":7, &"backstab":12, &"whirl":16, &"launch":13,
+	&"guard":9, &"veil":7, &"knife":7, &"backstab":12, &"whirl":16, &"launch":13,
 	&"kick1":8, &"kick2":10, &"kick3":12, &"vortex":1, &"slam":30, &"shadow":10, &"wake_kick":7, &"turn_kick":6}
 var _kick_execution := -1
 var _last_kick := Vector3.INF
@@ -26,6 +27,23 @@ func reset() -> void:
 func sample_kick(execution: int, point: Vector3) -> void:
 	sample_blade(execution, point)
 	_kick_execution = execution
+
+
+static func clash_track(definition: CDBehaviorDef) -> CDBehaviorTrack:
+	for item in definition.tracks:
+		var track := item as CDBehaviorTrack
+		if track and track.kind == &"effect" and track.signal_key() == &"guard":
+			return track
+	return null
+
+
+func clash(at: Vector3, forward: Vector3, perfect: bool, track: CDBehaviorTrack, age := 0) -> void:
+	var kind := &"parry" if perfect else &"guard"
+	var life := track.anchor_hold_frames if track and track.anchor_hold_frames >= 0 else _effect_lifetime(kind)
+	if age >= life: return
+	var spark := cast(kind,at,forward)
+	spark.life = life
+	spark.age = age
 
 
 # A single step of wind follows the inverted victim. An interrupted throw
@@ -45,31 +63,39 @@ func assassin_move(action: StringName, frame: int, p: Vector3, forward: Vector3,
 			&"stealth", &"grab":
 				sounds.play(&"veil")
 			&"swap":
-				cast(&"swap", p, forward)
 				sounds.play(&"swap")
 			&"dodge":
 				cast(&"slip", p, forward)
 				sounds.play(&"slip")
+	if (action == &"knife1" and frame == 3) or (action == &"knife2" and frame == 4) or (action == &"knife3" and frame == 7):
+		sounds.play(&"flick")
 	# Sample actual world travel. Facing may already be reversed on exit.
 	# A stopped pose, interruption or change of action cannot paint a shortcut.
 	if action in [&"kick1",&"kick2",&"kick3"]:
 		if frame>0 and _last_kick.is_finite() and p.distance_squared_to(_last_kick)>.0025:
-			var wake := cast(&"wake_kick",(_last_kick + p)*.5 + UP*.82,forward)
+			var wake := cast(&"wake_kick",(_last_kick + p)*.5 + UP*.82,forward,
+					1 if action==&"kick1" else (2 if action==&"kick2" else 3))
 			wake.force = p - _last_kick
 		_last_kick = p
 	else:
 		_last_kick = Vector3.INF
 	if action == &"kick1" and frame <= 6 and frame % 2 == 0:
 		cast(&"shadow", p + UP * .73, forward, frame)
-	if (action == &"swap" or (action == &"stealth" and frame < 10)) and frame % 2 == 0:
+	if action == &"stealth" and frame < 10 and frame % 2 == 0:
 		cast(&"veil", p, forward)
 
 
 func assassin_hit(action: StringName, point: Vector3, forward: Vector3, feet: Vector3, first: bool, sounds: Strikes) -> void:
 	var kind := &"knife" if action in [&"knife1", &"knife2", &"knife3"] else action
 	if first:
-		sounds.play(kind)
-	cast(kind, feet if kind == &"slam" else point, forward)
+		var accent := kind
+		if action == &"knife2":
+			accent = &"knife2"
+		elif action == &"knife3":
+			accent = &"thrust"
+		sounds.play(accent)
+	var style := {&"knife1":1, &"knife2":2, &"knife3":3}.get(action,0) as int
+	cast(kind, feet if kind == &"slam" else point, forward, style)
 
 
 func _effect_lifetime(kind: StringName) -> int:
@@ -89,11 +115,17 @@ func _draw_extra(e: Effect, t: float) -> void:
 		&"wake_kick":
 			var travel := e.force.slide(_eye)
 			var axis := travel.normalized()
-			var width := .30 + .20*smoothstep(.05,.45,travel.length())
+			var width := .22 + .15*smoothstep(.05,.45,travel.length())
 			var center := e.pos - _eye*.56
 			var fade := smoothstep(.02,.28,e.force.length()) * (1.-smoothstep(.1,1.,t))
-			_billboard(center,axis*(.58+.55*travel.length()),
-					axis.cross(_eye)*width*(1.+.34*t),STREAK,.89*fade)
+			var normal := axis.cross(_eye)
+			_billboard(center,axis*(.44+.55*travel.length()),
+					normal*width*(1.+.34*t),STREAK,.82*fade)
+			# A narrow edge along the actual passage, behind the feet. Fade
+			# before the return pass so its direction is unambiguous.
+			_tint = ROSE if e.variant == 2 else ICE
+			var edge := center + normal * width * .59
+			_beam(edge-travel*.76,edge+travel*.60,.047,fade*(1.-t)*.85)
 		&"shadow":
 			var axis := (UP * (1.32 - e.variant * .19) + .54 * e.facing).normalized()
 			var across := axis.cross(_eye).normalized()
@@ -109,15 +141,6 @@ func _draw_extra(e: Effect, t: float) -> void:
 			_tint = ROSE
 			var tip := e.pos + UP * (.42 + .17 * sin(e.seed_angle))
 			_beam(tip - e.facing * .65, tip + e.facing * .23, .095, .9 * (1. - t))
-		&"swap":
-			_tint = ROSE
-			var fade := 1. - smoothstep(.32, .98, t)
-			for i in 6:
-				var wind := e.facing.rotated(UP, i * TAU / 6 + 1.2 * t)
-				var smoke := e.pos + UP * (.28 + .65 * t) + wind * (.15 + .65 * t)
-				var size := .33 + .25 * t
-				_billboard(smoke, _right * size, _top * size, GLOW, .6 * fade)
-			_spray(e, e.pos + UP * .16, t, 1.1, .72, 9)
 		&"kick1", &"kick2", &"kick3":
 			_kick_hit(e, t)
 		&"knife", &"backstab", &"whirl", &"launch":
@@ -149,12 +172,18 @@ func _draw_extra(e: Effect, t: float) -> void:
 		&"guard":
 			# Both fighters overlap at the pier. Depth bias along the sight
 			# line keeps the clash visible without shifting its screen point.
-			_tint.r = .83
+			_tint.r = 1.
 			var p := e.pos+_eye*.84
 			var alpha := 1.-smoothstep(.15,.94,t)
-			var radius := .32+.24*smoothstep(0.,.7,t)
-			_arc(p,_top*radius,_right*radius,-1.22,1.22,.19,alpha)
-			_glint(p,.42,alpha,.26)
+			var radius := .39+.19*smoothstep(0.,.7,t)
+			# The compact guard bows back towards the braced wrist.
+			var outward := _right if e.facing.dot(_right) >= 0. else -_right
+			_arc(p-outward*.24,outward*.33,_top*radius,-1.5,1.5,.145,alpha)
+			_glint(p,.34,alpha,.26)
+			for i in 5:
+				var v := outward*(.24+.10*i) + _top*(.41-.17*i)
+				var end := p + v*t - _top*.60*t*t
+				_beam(end-(v-_top*1.2*t)*.17,end,.046,alpha)
 		&"deflect":
 			var side := e.facing.cross(UP)
 			var end := smoothstep(.06,.66,t)
@@ -228,15 +257,15 @@ func _vortex(e: Effect) -> void:
 	for i in 2:
 		_tint = ICE if i == 0 else ROSE
 		var path := PackedVector3Array()
-		var length := (3.6 + 2.55 * fall - i * .78) * open
+		var length := (3.18 + 2.42 * fall - i * .78) * open
 		for j in 49:
 			var tail := 1. - j / 48.
 			var angle := sweep + PI * i - length * tail
 			var radial := e.facing.rotated(UP, angle)
-			var radius := .77 + .34 * tail + .055 * i
+			var radius := .86 + .43 * tail + .055 * i
 			var height := .29 + i * .27 + (1.13 + 1.21 * fall) * tail * open
 			path.append(e.pos + radial * radius + UP * height)
-		_silk(path, .12 if i == 0 else .078, open * (.89 - .18 * i))
+		_silk(path, .145 if i == 0 else .09, open * (.88 - .16 * i))
 
 
 # The toe supplies the arc. Only add the brief contact fan here.
@@ -266,18 +295,30 @@ func _assassin_strike(e: Effect, t: float) -> void:
 	_glint(p, .39 + .21 * open, flash, .38)
 	match e.kind:
 		&"knife":
+			# Two opposing short cuts, then a driving thrust.
+			var axis := (e.facing + UP*.2).normalized()
+			if e.variant != 3:
+				axis = (_right + _top*(.48 if e.variant == 1 else -.48)).normalized()
+			var size := .83 if e.variant == 3 else .5
+			_beam(p-axis*size*(1.-open),p+axis*size*(.58+open),.095,flash)
+			_tint = ROSE
 			_impact(e, t)
 		&"backstab":
 			var axis := (e.facing + UP * .18).normalized()
-			_beam(p - axis * .74, p + axis * (.84 + .74 * open), .19, flash)
+			# A single point through the shoulder, with two short barbs.
+			var tip := p + axis * (.46 + .91 * open)
+			_beam(p - axis * .64,tip,.16,flash)
+			for sign_y: float in [-1.,1.]:
+				_beam(tip-axis*.46+_top*.105*sign_y,tip,.053,flash)
 			_tint = ROSE
-			_impact(e, t)
+			_glint(p,.48*(1.-t),flash,.22)
 		&"whirl":
-			var pivot := p - e.facing * .79
-			var span := 2.9
+			# Both low ribbons follow the ankle sweep, below the torso.
+			var pivot := p - e.facing * .79 - UP*.29
+			var span := 3.55
 			var a := -.83 + t * span
 			var b := .71 + open * span
-			var across := side * 1.15 + UP * .04
+			var across := side * 1.15 + UP * .13
 			_arc(pivot, e.facing, across, a, b, .24, flash)
 			_tint = ROSE
 			_arc(pivot, e.facing * 1.14, across * 1.16, a + .18, b, .086, flash)
@@ -342,12 +383,23 @@ func _debris(e: Effect, base: Vector3, t: float) -> void:
 
 func _parry(e: Effect, t: float) -> void:
 	var p := e.pos+_eye*.84
-	var flash := 1.-smoothstep(.08,.55,t)
-	_glint(p,.94,flash,.37)
-	for angle: float in [.37,1.96]:
-		var axis := (_right*cos(angle)+_top*sin(angle))*(.55+.86*smoothstep(0,.34,t))
-		_beam(p-axis,p+axis,.089,flash)
-	_spray(e,p,t,1.78,.64,13)
+	var flash := 1.-smoothstep(.1,.56,t)
+	var side := _right if e.facing.dot(_right) >= 0. else -_right
+	var lift := (side*.57+_top*.82).normalized()
+	var open := smoothstep(0,.36,t)
+	_glint(p,.79,flash,.37)
+	_beam(p-lift*.63,p+lift*(.67+open*.97),.13,flash)
+	_beam(p-side*.42,p+side*.94,.07,flash)
+	# The sword throws the incoming force back up and out, away from Iris.
+	for i in 11:
+		var a := -.43 + .19*i
+		var v := (side*cos(a)+_top*sin(a))*(1.19+.51*sin(2.3*i))
+		var q := t*(1.62-.62*t)
+		var tip := p + v*q + _top*(.43*t-.74*t*t)
+		var alpha := 1.-smoothstep(.36,1.,t)
+		var tangent := (v*(1.62-1.24*t)+_top*(.43-1.48*t)).normalized()
+		_beam(tip-tangent*(.13+.32*(1.-t)),tip,.055,alpha)
+		_billboard(tip,tangent*.075,_eye.cross(tangent)*.033,SHARD,alpha)
 
 
 func _rebound(e: Effect, t: float) -> void:

@@ -62,6 +62,7 @@ func _play(count: int, sweep := false) -> void:
 	var tracks_travel := true
 	var pursuit := 0.
 	var shade := 0.
+	var swap_frames := []
 	var model = trial._views[Match.HERO].assassin
 	for tick in 220:
 		var before := game.pos(Match.HERO)
@@ -70,7 +71,13 @@ func _play(count: int, sweep := false) -> void:
 		if not hud._history.is_empty() and hud._history.back().at == game.world.world_step - 1:
 			keys.append(hud._history.back().label)
 		pursuit = maxf(pursuit,trial._air_focus)
-		shade = maxf(shade,model.surface.get_shader_parameter("pursuit"))
+		var mix_amount: float = model.surface.get_shader_parameter("shadow_mix")
+		if game.action == &"swap":
+			swap_frames.append(game.frame)
+			check(is_equal_approx(mix_amount,1.-smoothstep(2,5,game.frame))
+					and is_zero_approx(trial._air_focus),"swap fades in on the ground")
+		else:
+			shade = maxf(shade,mix_amount)
 		if game.action in KICKS:
 			# Compare rendered torsos in the unshaken camera. A trailing
 			# boot, a particle or a turning rig cannot count as a crossing.
@@ -110,9 +117,10 @@ func _play(count: int, sweep := false) -> void:
 	check(wakes.keys() == KICKS.slice(0, count) and tracks_travel,
 			"each executed pass leaves a trail along the real displacement")
 	check((pursuit>.9)==(count>0) and is_zero_approx(trial._air_focus) and
-			is_zero_approx(model.surface.get_shader_parameter("pursuit")),"release aerial framing and tint")
+			is_zero_approx(model.surface.get_shader_parameter("shadow_mix")),"release aerial framing and tint")
 	check(route.complete and route.failure.is_empty(), "demo ended normally")
-	check(flashes.get(&"swap") == 1, "one swap")
+	check(not flashes.has(&"swap") and swap_frames == range(6) and model._log and not model._log.visible,
+			"one six-step swap with a solid log, no burst or lingering pieces")
 	if sweep:
 		check(flashes.get(&"whirl") == 1 and not flashes.has(&"slam") and windows.is_empty()
 				and hud._combo_damage == 12, "whirl does not advertise aerial moves")
@@ -142,7 +150,7 @@ func _samples() -> void:
 	# The headless audio driver skips the bank at startup.
 	var sounds := trial.sounds
 	sounds._noise.seed = 62753
-	for kind in [&"veil", &"swap", &"knife", &"backstab", &"whirl", &"launch", &"kick1", &"kick2", &"kick3", &"spiral", &"slam"]:
+	for kind in [&"veil", &"swap", &"knife", &"thrust", &"backstab", &"whirl", &"launch", &"kick1", &"kick2", &"kick3", &"spiral", &"slam"]:
 		var sample := sounds._synth(kind)
 		var data := sample.data
 		var peak := 0

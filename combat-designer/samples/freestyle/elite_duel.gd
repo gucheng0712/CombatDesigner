@@ -241,7 +241,9 @@ func observe(report: Dictionary, config: CDCharacterConfig, parried: bool, count
 			outcome = &"parry" if parried else StringName(event.kind)
 			_connected = true
 			if record:
-				_log(report.step, &"exchange", outcome, {"target_actor":PLAYER,
+				# Record the defensive choice without changing the AI's last outcome.
+				var reaction := &"substitute" if outcome == &"block" and event.behavior == &"substitute" else outcome
+				_log(report.step, &"exchange", reaction, {"target_actor":PLAYER,
 						"defender_action":event.behavior, "defender_frame":event.frame,
 						"defender_execution":event.execution, "damage":event.damage,
 						"counter_end":counter_end if parried else -1})
@@ -284,7 +286,10 @@ func _log(step: int, phase: StringName, reason: StringName, details: Dictionary)
 			match reason:
 				&"parry":detail += "    弹反成功，反击至第 %d 步" % details.counter_end
 				&"block":detail += "    持续格挡，无反击机会"
+				&"substitute":detail += "    替身术接住攻击，尝试绕背"
 				&"hit":detail += "    受击，扣血 %d" % details.damage
+		elif reason == &"interrupted":
+			detail += "    出招被打断"
 		row["summary"] = detail
 	_history.append(row)
 

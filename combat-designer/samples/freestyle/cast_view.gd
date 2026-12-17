@@ -96,8 +96,8 @@ func toe_edge(action: StringName) -> Vector3:
 func set_hidden_stance(active: bool) -> void:
 	if assassin: assassin.hidden_stance = active
 
-func decoy() -> void:
-	if assassin: assassin.decoy()
+func decoy(at: Vector3, away: Vector3, hold: int) -> void:
+	if assassin: assassin.decoy(at,away,hold)
 
 func hit() -> void:
 	if target:

@@ -1,0 +1,59 @@
+演武庭战斗音效素材来源与许可说明
+
+本目录下全部 36 条双声道战斗音效均由以下 CC0 1.0 Universal（公有领域）素材经剪辑、变调、均衡、分层叠加与总线压缩混音制作而成：
+https://creativecommons.org/publicdomain/zero/1.0/
+
+原始素材包清单：
+
+1. 37 hits/punches — Independent.nu
+   https://opengameart.org/content/37-hitspunches
+   选用：hits/hit01, hit02, hit10, hit11, hit12, hit13, hit18, hit19, hit20,
+   hit23, hit24, hit27, hit28, hit34, hit36, hit37
+   用于剑击肉感冲击层、刺客拳脚连踢、背刺重击与玩家受击。
+
+2. 20 Sword Sound Effects (Attacks and Clashes) — StarNinjas
+   https://opengameart.org/content/20-sword-sound-effects-attacks-and-clashes
+   选用：sword.1..10, sword_clash.1, 3, 6, 7, 8
+   用于单手剑轻重斩切、格挡、弹反、逆刃与回锋金属交鸣。
+
+3. Swish - bamboo stick weapon swhoshes — qubodup (Iwan Gabovitch)
+   https://opengameart.org/content/swish-bamboo-stick-weapon-swhoshes
+   选用：swosh-01, 04, 07, 10, 15, 22, 30, 38
+   用于挥剑破风、错步滑步、腿风甩动与里莲华空中旋转。
+
+4. RPG Sound Pack — artisticdude
+   https://opengameart.org/content/rpg-sound-pack
+   选用：battle/sword-unsheathe, sword-unsheathe2, sword-unsheathe4, swing2,
+   inventory/cloth, inventory/metal-ringing
+   用于拔刀闪光、潜行衣料摩擦与锁向金属预警。
+
+5. 150 Combat Sound Effects (CC0 Compilation) — Kenney & lentikula
+   https://opengameart.org/content/150-combat-sound-effects
+   - Kenney Impact Sounds / RPG Audio / Sci-fi Sounds (https://kenney.nl):
+     knife_slice, knife_slice2, draw_knife2, impact_punch_heavy_000..004,
+     explosion_crunch_000
+   - lentikula Basic & Druid Spell Impacts (CC0):
+     Wind Spell Impact 1, 2, 3, 5; Water Spell Impact 1;
+     Earth Spell Impact 1, 2; Ice Spell Impact 1; Lightning Spell Impact 1, 3
+   用于短刀锋利切削、折潮浪涌、聚怪吸风、挑空气浪与砸地碎石冲击。
+
+6. 35 wooden cracks/hits/destructions — Independent.nu
+   https://opengameart.org/content/35-wooden-crackshitsdestructions
+   选用：wood_impact/crack01, impactwood03, impactwood12
+   用于刺客替身术木桩脆响与撞墙木石受力。
+
+7. 10 Impact/Shield Blocks — StarNinjas
+   https://opengameart.org/content/10-impactshield-blocks
+   选用：impact.1, impact.5
+   用于格挡承力、直撞与撞墙碰撞。
+
+8. 25 CC0 bang / firework SFX — rubberduck
+   https://opengameart.org/content/25-cc0-bang-firework-sfx
+   选用：bang_01, bang_04
+   用于回锋终结与里莲华砸地爆发瞬态。
+
+9. Swishes Sound Pack & Battle Sound Effects — artisticdude
+   https://opengameart.org/content/swishes-sound-pack
+   https://opengameart.org/content/battle-sound-effects
+   选用：swish-4, swish-7, swish-11, swish_3
+   用于重斩破风、潜行步风与魔像蓄力/直撞气浪。

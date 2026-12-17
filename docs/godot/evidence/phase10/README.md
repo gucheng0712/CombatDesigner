@@ -1,29 +1,45 @@
-# P10-04b · 刺客连招试玩记录
+# 第十阶段 · 剑士与刺客实战对比
 
-2026-12-17，macOS arm64，Apple M4，GD-SNG 4.8.rc.custom_build.a98fd89c1，基于 `godot@3bdfd6f3` 的工作区。战斗按 60 Hz 运行。该版本覆盖 P10-01 至 P10-04b。P10-05 的完整通关与演出调优、P10-06 的双平台包和真人验收仍在后续计划中。
+[观看 41 秒原速实战](duel.mp4) · [操作说明](../../../../combat-designer/samples/freestyle/README.md) · [正式签收](../../第十阶段开发计划.md#phase10-signoff) · [检查结果](checks.txt) · [技能帧表](../../刺客战斗与连招设计.md#timing)
 
-[观看 36.4 秒实机演示](assassin.mp4) · [试玩操作](../../../../combat-designer/samples/freestyle/README.md) · [阶段计划](../../第十阶段开发计划.md) · [技能帧表](../../刺客战斗与连招设计.md#timing)
+2026 年 12 月 18 日，负责人确认第十阶段验收通过。演示和回归来自 P10-05d-4 工作区，基于 `godot@f46d2a5e`，使用 macOS arm64、Apple M4 和 GD-SNG 4.8.rc.custom_build.a98fd89c1。未单独组织新一轮真人对照或双平台发行包实机验收。
 
-## 演示章节
-
-| 开始时间 | 画面 |
+| 开始时间 | 观察重点 |
 |---|---|
-| 00:00.0 | 精英左右连拳开局，原速完成替身、背刺、影舞叶、三脚燕飞腿和里莲华 |
-| 00:03.4 | 四分之一速度回看。第一段由 F 启动，第二、三段标注「自动」 |
-| 00:15.4 | 同一次挑空后，四种收尾同步对照。每格独立运行到落地恢复，结束较早的画面保留末帧 |
-| 00:23.4 | V 固定训练靶，WASD 绕背，1 潜行，再按 1 木叶旋风 |
-| 00:28.8 | 同一组左右连拳。Iris 格挡第一拳，弹反第二拳后逆刃。刺客用替身换位，再以旋踢打断 |
-| 00:32.9 | 开启 HUD，原速回看输入、剩余内力和伤害 |
+| 00:00.00 | 同按 6 再按 P。两边第 20 步接住第一拳。左侧 Iris 格挡后弹反第二拳，右侧刺客用替身换位后背刺、挑空、抱摔 |
+| 00:02.98 | Iris 原速全程。逆刃击退，借石墩回弹接三剑。滑步、挑空、踩敌续连、折潮回锋，挡第一拳再弹第二拳 |
+| 00:23.33 | 刺客原速全程。三段穿梭抱摔后短刀回内，绕背旋踢，第二次挑空在折返后提前抱摔。最后穿过跳砸，主动潜行并完成致命里莲华 |
 
-Godot MovieWriter 录制 8 次独立运行。录制脚本给 [flow_trial](../../../../combat-designer/samples/freestyle/flow_trial.gd) 发送按键及鼠标按下、松开事件。伤害、控制、命中和世界步来自游戏。慢放、分屏、字幕与画面裁剪在导出后完成。成片为 1280×720、60 fps、H.264、AAC 双声道，共 2184 帧。已完整解码并抽查各章节。
+两场完整实战均用 **B → P** 进入普通对决，场地和出生点相同，玩家初始 100 HP，精英魔像初始 450 HP。AI 自主选择招式。战斗时钟为 60 Hz，结果仅代表两条固定输入路线。
 
-SHA-256 `6b1fc8528d1e43ee5dd851da801d159dcd1d7f15c2c38633b576732567971456`
+| 普通对决 | 胜利步数 | 实际时长 | 剩余 HP | 剩余资源 | 接触数 |
+|---|---:|---:|---:|---:|---:|
+| 单手剑剑士 Iris | 1132 | 18.87 s | 88 | 蓄力 5 / 5 | 30 |
+| 刺客 | 970 | 16.17 s | 100 | 内力 1 / 10 | 31 |
 
-## 一次 F 的三次穿梭
+[录制驱动](../../../../combat-designer/tests/phase10/finale_check.gd)在可玩场景中启动 P 演示。[独立键鼠回放](../../../../combat-designer/tests/phase10/duel_check.gd)另行复核两条路线，Iris 沿用[第九阶段的 41 次输入](../phase9/impact/fixed.json)，刺客按键见 `SHADOW_INPUTS`。两场都经历直撞、蓄势重击、回身横扫、左右连拳和跃进重砸。
+
+Godot MovieWriter 在 Metal 上录制。原速画面保留从开局到胜利姿态的全过程，HP 与职业资源来自录制时的实际记录。成片为 1920×1080、60 fps、2459 帧，H.264 视频和 48 kHz AAC 双声道音频，True Peak 为 −1.8 dBTP。
+
+SHA-256 `ec70492a205d2392c039cab668d76a525a326e29cdd447d2ecb7c481f9ce64c9`
+
+## 第一次落地之后
+
+- 第 210 步，三段穿梭接里莲华，敌人剩 330 HP，刺客内力为 0。第 244、258 步短刀命中，内力回到 2。
+- 键鼠回放另测第 262 步的分支。继续出第三刀时，第 266 步被直撞打断，损失 12 HP，第三刀没有回内。向前错步时，攻击穿过无敌帧。下一轮三刀从 2 回到 7，刚好在蓄势重击前脱身。
+- 第 377 步，绕背潜行后用木叶旋风使魔像瘫痪。第 413 步，第一刀唤醒魔像并开始 60 步控制保护。第 565 步替身接第一拳，背刺打断第二拳，第 686 步二段提前抱摔，剩 3 内力。
+- 第 717 步补刀后拉开距离，引出跃进重砸。错步穿到落点后侧，背后潜行起手。第 970 步砸地致胜。测试核对倒悬停顿、原地翻倒和退场，结算后战斗时钟停止。
+- 反例每 5 步按一次，分别重复普攻、替身术、潜行、错步，或交替输入替身术与普攻。五种模式都在 1200 步内被击败。另测短刀挥空、过窗、Hit Stop 中松开方向、内力上限和替身术失败后的冷却。
+
+## P10-04b 历史基线
+
+[36.4 秒连招视频保留在提交 f46d2a5e](https://github.com/gucheng0712/CombatDesigner/blob/f46d2a5e045e266280a984b5522f577afc3e2967/docs/godot/evidence/phase10/assassin.mp4)。以下四种收尾的伤害、穿梭和消耗在 P10-05c 复测通过。
+
+### 一次 F 的三次穿梭
 
 按下第一个 F 触发影舞叶，挑空后松开再按一次 F。精英演示中刺客从画面右边出发，斜穿到左边，折返到右边，最后下潜、倒立反踢穿到左边。每段的起止位置在世界坐标和屏幕投影中都要位于目标两侧。伤害判定和第三人阻挡使用实际角色位置。未按左键时三击完成后自然落地，在精英演示中保留 3 点内力。
 
-## 四条收尾实测
+### 四条收尾实测
 
 单靶从背面潜行开局，精英以替身接住第一拳开局。两者都从 5 内力起步，背刺 18、影舞叶 16。下表从挑空成功后比较。最快抓住按首次空中派生提交到双人绑定计算，包含 Hit Stop。视频为便于看清动作，按键略晚于最早可用帧。
 
@@ -45,8 +61,9 @@ SHA-256 `6b1fc8528d1e43ee5dd851da801d159dcd1d7f15c2c38633b576732567971456`
 ```bash
 export engine="$PWD/../GD-SNG/bin/godot.macos.editor.arm64"
 "$engine" --headless --editor --path combat-designer --import
-for test in phase10/{assassin_graph,stealth,air_combo,assassin_presentation,pose,test_trial}_check \
-            freestyle/{flow,courtyard}_check phase9/{duel,impact,impact_reaction,editor,impact_editor,play}_check
+for test in phase10/{assassin_graph,stealth,air_combo,assassin_presentation,pose,test_trial,duel}_check \
+            phase10/{decoy,ground,ground_editor,sky,finale,finale_editor}_check \
+            freestyle/{flow,courtyard}_check phase9/{duel,impact,impact_reaction,editor,impact_editor,play}_check phase9/impact_camera
 do
   "$engine" --headless --path combat-designer --fixed-fps 60 --script "res://tests/$test.gd" || exit 1
 done
@@ -57,26 +74,35 @@ done
 
 | 检查 | 通过 | 本次观察 |
 |---|---:|---|
-| Graph | 92 | 20 个动作。缩短影舞叶离地窗和二段抱摔窗后，边界输入被拒绝，仍能自动接第三段。有效的抱摔输入优先 |
-| 入隐与控制 | 62 | 反制第 0、11、12 帧，受阻、AI 记忆位置、背击、唤醒、补刀与八靶转火 |
+| Graph | 95 | 20 个动作。缩短影舞叶离地窗和二段抱摔窗后，边界输入被拒绝，仍能自动接第三段。有效的抱摔输入优先 |
+| 入隐与控制 | 81 | 反制第 0、11、12 帧，受阻、AI 记忆位置、背击、唤醒、补刀与八靶转火 |
 | 空中连招 | 819 | 两种起手各四条收尾，抓取时间、三次换边、挥空、穿出受阻、扣费、打断及自然落地 |
-| HUD、特效和音效 | 163 | 按键数量和伤害统计，胸口投影换侧、鞋尖闪光、残影跟随、落地事件与音效 |
-| 姿态 | 238 | 替身位置、三脚轨迹、双腿长度、抱腰与倒悬、头盔触地、翻身与 Timeline 回跳 |
-| Editor Test | 39 | 直撞对照，G、Shift+G、F6、F7、F8 和 Trace |
+| HUD、特效和音效 | 200 | 按键数量和伤害统计，胸口投影换侧、鞋尖闪光、残影跟随、落地事件与音效 |
+| 姿态 | 316 | 替身位置、三脚轨迹、双腿长度、抱腰与倒悬、头盔触地、翻身与 Timeline 回跳 |
+| Editor Test | 65 | 直撞对照，G、Shift+G、F6、F7、F8 和 Trace |
+| 双职业对决 | 46 | 两场普通对决胜利、第三刀反例、致命投技落地 |
+| 替身与地面交锋 | 101 + 48 + 29 | 小木桩落点、同招反制、地面控制与 Editor 预览 |
+| 空中预览 | 1522 | 逐步对照四种收尾与中断处理 |
+| 实战演示与 Trace | 57 + 92 | 接管、重开、F8 保存，逐步对照关闭 Trace、提示、镜头冲击与声音的结果 |
 | 演武庭 | 709 + 99 | 20 次切职、重开、训练、Iris 回放 |
-| 第九阶段 | 107 + 36 + 29 + 95 + 53 + 49 | 精英对决、受击、镜头、Editor 与场景操作 |
-| Iris 固定输入 | 50 | 41 次输入、30 条接触，第 1132 步胜利，剩余 88 HP |
+| 第九阶段 | 107 + 36 + 29 + 95 + 53 + 51 + 51 | 精英对决、受击、镜头、Editor 与场景操作 |
 
-六组第十阶段测试共 1413 项。Iris 单靶 `--reel` 在改动前后都于第 428 步完成，14 击清场。有限生命八靶回放 23 击。所有列出的用例均通过。
+以上 22 组共 4701 项通过。另在 Editor 中分别定位剑士 30 次和刺客 31 次关键接触，Timeline 均停在对应攻击段首帧。上面的额外 `--replay` 和 `--reel` 命令供单独复查历史基线，不计入 4701 项。
 
 ## 重录
 
-macOS 上设置 `ff` 为含 drawtext、libx264 的 FFmpeg 可执行文件，默认从 PATH 查找 ffmpeg。字体默认使用 Hiragino Sans GB，可用 `MOVIE_FONT` 指向其他中文字体。运行下列命令会重录并替换本目录的 MP4，原始 AVI 和中间剪辑留在被忽略的 `build/phase10/` 中。
+macOS 使用带 drawtext、libx264 的 FFmpeg，默认从 PATH 查找 ffmpeg，也可设置环境变量 `ff`。字体默认使用 Hiragino Sans GB，可用 `MOVIE_FONT` 指向其他中文字体。保持项目本身的视口设置不变，录制时在本地副本里指定 2560×1440。
 
 ```bash
 export engine="$PWD/../GD-SNG/bin/godot.macos.editor.arm64"
-python3 tools/phase10/movie.py
+mkdir -p build/phase10
+take="$(mktemp -d "$PWD/build/phase10/take.XXXXXX")"
+cp -R combat-designer "$take/game"
+printf '[display]\nwindow/size/viewport_width=2560\nwindow/size/viewport_height=1440\n' > "$take/game/override.cfg"
+"$engine" --headless --editor --path "$take/game" --import
+"$engine" --path "$take/game" --fixed-fps 60 --write-movie "$take/fight.avi" \
+  --script res://tests/phase10/finale_check.gd -- --movie --evidence-dir="$take"
+python3 tools/phase10/finale.py "$take"
 ```
 
-
-另录 14.4 秒穿梭演示时，运行 `python3 tools/phase10/movie.py --passes`。结果放在 `build/phase10/assassin-passes.mp4`。前 3 秒为固定镜头原速，接下来 8 秒为同一段的四分之一速度，最后回到实战镜头演示里莲华。固定镜头只改变录制视角，第二次 F 之后无任何输入。
+输出为 `build/phase10/finale.mp4`。同一目录的 `duel.mp4` 可以用 `python3 tools/phase10/duel.py` 生成 P10-05c 旧版对照。两条命令都保留仓库中的签收视频。

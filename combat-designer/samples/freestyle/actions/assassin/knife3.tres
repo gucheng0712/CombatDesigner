@@ -33,9 +33,16 @@ start_frame = 9
 end_frame = 12
 regions = Array[Resource]([SubResource("strike")])
 
+[sub_resource type="Resource" id="link"]
+script = ExtResource("track")
+track_id = &"link"
+kind = &"window"
+start_frame = 14
+end_frame = 23
+
 [resource]
 script = ExtResource("definition")
 behavior_id = &"knife3"
 frame_count = 28
 end_behavior = &"idle"
-tracks = Array[Resource]([SubResource("attack")])
+tracks = Array[Resource]([SubResource("attack"), SubResource("link")])

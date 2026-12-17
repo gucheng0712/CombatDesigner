@@ -128,6 +128,24 @@ func comparison() -> void:
 	await replay(restored,false,true)
 
 
+func finish_replay() -> void:
+	for count in 4:
+		press(KEY_P)
+		trial.route.finish_after = count
+		await physics_frame
+		tick(158)
+		press(KEY_F8)
+		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
+		var moments := []
+		for row in data.records:
+			if row.phase != "assassin" or row.reason not in ["launched","pass_exit","catch","touchdown"]:continue
+			check(row.target_actor == E and row.launch_execution>0,"F8 preserves the original victim and launcher")
+			moments.append(int(row.world_step))
+		var impact: int = [107,117,132,153][count]
+		check(moments==[60]+[93,108,124].slice(0,count)+[impact-20,impact],"F8 pairs the P route with Timeline")
+		check(trial.game.trial_opening==&"ram","G keeps its original opening")
+
+
 func _run() -> void:
 	var previous: Variant = ProjectSettings.get_setting(TRACE_SETTING)
 	ProjectSettings.set_setting(TRACE_SETTING,path)
@@ -154,6 +172,7 @@ func _run() -> void:
 	press(KEY_F6)
 	tick(2)
 	check(trial.game.world.world_step == 6, "F6 resumes")
+	await finish_replay()
 	await comparison()
 	aerial_input()
 	trial.free()

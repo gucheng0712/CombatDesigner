@@ -1,0 +1,27 @@
+freestyle_courtyard checks=99 failures=0
+freestyle_flow checks=709 failures=0
+phase10_air_combo checks=819 failures=0
+phase10_assassin_graph checks=95 failures=0
+phase10_assassin_presentation checks=200 failures=0
+phase10_decoy checks=101 failures=0
+phase10_duel checks=46 failures=0
+phase10_finale checks=57 failures=0
+phase10_finale_editor checks=92 failures=0
+phase10_ground checks=48 failures=0
+phase10_ground_editor checks=29 failures=0
+phase10_pose checks=316 failures=0
+phase10_sky checks=1522 failures=0
+phase10_stealth checks=81 failures=0
+phase10_test_trial checks=65 failures=0
+phase9_duel checks=107 failures=0
+phase9_editor checks=95 failures=0
+phase9_impact checks=36 failures=0
+phase9_impact_camera checks=51 failures=0
+phase9_impact_editor checks=53 failures=0
+phase9_impact_reaction checks=29 failures=0
+phase9_play checks=51 failures=0
+22 suites, 4701 checks
+
+LOCATE iris 30
+LOCATE assassin 31
+TIMELINE START FRAMES 61 errors=0

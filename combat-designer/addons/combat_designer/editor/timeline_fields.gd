@@ -759,6 +759,15 @@ func _track(def: Def) -> void:
 			_number_pair(I18n.t("f_start_frame"), "start_frame", I18n.t("f_end_frame"), "end_frame", t, path, true, 1.0, "f")
 		if t.kind == &"effect":
 			_bool(I18n.t("f_on_enter"), "on_enter", t, path)
+		if t.anchor_hold_frames >= 0:
+			var hold := _spin(t.anchor_hold_frames, true, 1., "f")
+			hold.name = "Field_anchor_hold_frames"
+			hold.min_value = 0
+			hold.max_value = 120
+			hold.value_changed.connect(func(v: float) -> void: _set_value(path, "anchor_hold_frames", int(v)))
+			var effect := t.kind == &"effect"
+			_row(I18n.t("anchor_effect" if effect else "anchor_hold"), hold)
+			_target.add_child(_muted_label(I18n.t("anchor_effect_note" if effect else "anchor_note"), true))
 	elif not t.is_built_in():
 		return
 

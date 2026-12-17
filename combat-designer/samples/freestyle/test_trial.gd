@@ -91,14 +91,29 @@ func _components() -> void:
 
 
 func _reset(mode: int, demo := false) -> void:
+	# P needs the flurry used by the practice route. Do not replace G's
+	# configured opener or leave the demonstration active on a reset.
+	var opening := game.trial_opening
+	if demo and game.loadout.graph.graph_id == &"assassin":
+		game.trial_opening = &"flurry"
 	super(mode, demo)
-	game.world.trace_capacity = 8192
+	game.trial_opening = opening
+	game.world.trace_capacity = 32768 if game.duel else 8192
 	_auto_guard = -1
 	_step_once = false
 
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_P and event.ctrl_pressed:
+			# Keep the selected role and revision. G still owns its original opener.
+			game.trial_opening = &""
+			game.practice_opening = &""
+			_duel_demo()
+			game.trial_opening = _opening
+			_paused = false
+			_title()
+			return
 		match event.keycode:
 			KEY_G:
 				if game.duel and not _opening.is_empty():
@@ -184,10 +199,6 @@ func _title() -> void:
 		get_window().title = "%s · %s · F6 暂停 / 继续   F7 单步   F8 保存追踪" % [status, _revision.left(8)]
 
 
-func _root_path() -> String:
-	return ProjectSettings.globalize_path("res://").simplify_path().trim_suffix("/")
-
-
 func _save_trace() -> void:
 	if not is_instance_valid(game) or not game.world or game.world.world_step == 0:
 		return
@@ -201,21 +212,7 @@ func _save_trace() -> void:
 
 
 func _trace_report() -> Dictionary:
-	var report := game.world.trace_report()
-	for row: Dictionary in report.records:
-		if row.actor == HERO:
-			row["graph_path"] = game.config.graph.resource_path
-		else:
-			row["graph_path"] = game.elite_config.graph.resource_path if game.duel else Match.FOE.graph.resource_path
-		if row.get("phase") == "contact" and not row.has("track"):
-			row["track"] = row.get("segment", "")
-	if game.duel:
-		game.duel.append_trace(report, game.elite_config.graph.resource_path)
-	impact_camera.append_trace(report)
-	if game.is_assassin():game.assassin.append_trace(report)
-	report.merge({"schema": 1, "project_path": _root_path(),
-		"graph_path": _selection.graph.resource_path, "revision": _revision}, true)
-	return report
+	return build_trace(_selection.graph, _revision)
 
 
 func _exit_tree() -> void:

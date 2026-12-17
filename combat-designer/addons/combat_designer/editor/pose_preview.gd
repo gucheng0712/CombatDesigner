@@ -48,6 +48,15 @@ var _hurt: Hurt
 var _frame := 0
 var _selected_track := &""
 var _selected_region := &""
+var _anchor_row: HBoxContainer
+var _anchor_toggle: Button
+var _anchor_step: HSlider
+var _anchor_time: Label
+var _pair_row := HBoxContainer.new()
+var _pair_choice := OptionButton.new()
+var _pair_step := HSlider.new()
+var _pair_time := Label.new()
+var _samples: Array[Dictionary] = []
 var _heading := DEFAULT_HEADING
 var _pitch := DEFAULT_PITCH
 var _zoom := DEFAULT_ZOOM
@@ -129,6 +138,41 @@ func _ready() -> void:
 		var fc := get_theme_color("font_color", "Editor")
 		status.add_theme_color_override("font_color", Color(fc.r, fc.g, fc.b, 0.72))
 	toolbar.add_child(status)
+
+	# The effect may outlive its triggering window or even the whole action.
+	# Scrub it separately, keeping the behavior cursor and draft untouched.
+	_anchor_row = HBoxContainer.new()
+	add_child(_anchor_row)
+	_anchor_toggle = Button.new()
+	_anchor_toggle.name = "AnchorPreview"
+	_anchor_toggle.text = I18n.t("anchor_preview")
+	_anchor_toggle.toggle_mode = true
+	_anchor_toggle.toggled.connect(func(_active: bool) -> void: _refresh())
+	_anchor_row.add_child(_anchor_toggle)
+	_anchor_step = HSlider.new()
+	_anchor_step.name = "AnchorStep"
+	_anchor_step.size_flags_horizontal = SIZE_EXPAND_FILL
+	_anchor_step.value_changed.connect(func(_age: float) -> void: _refresh())
+	_anchor_row.add_child(_anchor_step)
+	_anchor_time = Label.new()
+	_anchor_row.add_child(_anchor_time)
+	_anchor_row.hide()
+
+	# A paired reference uses its own clock. Editing a behavior or
+	# inspecting collision shapes still uses the primary frame cursor.
+	add_child(_pair_row)
+	_pair_row.hide()
+	_pair_choice.name = "PairChoice"
+	_pair_choice.tooltip_text = I18n.t("pair_tip")
+	_pair_choice.item_selected.connect(func(_index: int) -> void:
+		_samples.clear()
+		_refresh())
+	_pair_row.add_child(_pair_choice)
+	_pair_step.name = "PairStep"
+	_pair_step.size_flags_horizontal = SIZE_EXPAND_FILL
+	_pair_step.value_changed.connect(func(_step: float) -> void: _refresh())
+	_pair_row.add_child(_pair_step)
+	_pair_row.add_child(_pair_time)
 
 	# Single crisp 1px border directly on the 3D canvas (no outer wrapper box).
 	var stage_frame := PanelContainer.new()
@@ -454,6 +498,14 @@ func _add_volume_sphere(center: Vector3, radius: float, mat: Material) -> void:
 
 func show_frame(definition: Def, frame: int, target_hurt: Resource = null,
 		selected_track: StringName = &"", selected_region: StringName = &"") -> void:
+	_samples.clear()
+	if definition == null or _definition == null or definition.behavior_id != _definition.behavior_id \
+			or frame != _frame or selected_track != _selected_track:
+		_pair_choice.clear()
+		_pair_step.set_value_no_signal(0.)
+	if _anchor_toggle and (definition == null or _definition == null or definition.behavior_id != _definition.behavior_id
+			or selected_track != _selected_track or frame != _frame):
+		_anchor_toggle.set_pressed_no_signal(false)
 	_definition = definition
 	_hurt = target_hurt as Hurt
 	_selected_track = selected_track
@@ -509,6 +561,64 @@ func _mount(area: Resource) -> Variant:
 	return null
 
 
+func _anchor_preview() -> Track:
+	var track: Track
+	var last := -1
+	if _definition and model and model.has_method("anchor_preview_end") and model.has_method("preview_anchor"):
+		for item: Resource in _definition.tracks:
+			var row := item as Track
+			if row and row.track_id == _selected_track and row.anchor_hold_frames >= 0:
+				track = row
+				last = model.call("anchor_preview_end", _definition, track)
+				break
+	_anchor_row.visible = last >= 0
+	if last < 0:
+		_anchor_toggle.set_pressed_no_signal(false)
+		return null
+	_anchor_step.set_value_no_signal(minf(last, _anchor_step.value))
+	_anchor_step.max_value = last
+	_anchor_step.editable = _anchor_toggle.button_pressed
+	_anchor_time.visible = _anchor_toggle.button_pressed
+	_anchor_time.text = I18n.t("anchor_age", [int(_anchor_step.value), last])
+	return track if _anchor_toggle.button_pressed else null
+
+
+func _show_pair() -> bool:
+	_pair_row.hide()
+	if not _definition or not model or not model.has_method("pair_options"):return false
+	if _pair_choice.item_count==0:
+		var options: PackedStringArray = model.call("pair_options",_definition)
+		if options.is_empty():return false
+		_pair_choice.add_item(I18n.t("pair_off"))
+		for option in options:_pair_choice.add_item(option)
+	_pair_row.show()
+	var active := _pair_choice.selected>0
+	_pair_step.visible = active
+	_pair_time.visible = active
+	if not active:return false
+	if _samples.is_empty():
+		_samples = model.call("pair_samples",_definition,_pair_choice.selected-1)
+	if _samples.is_empty():
+		_pair_time.text = I18n.t("pair_missing")
+		return false
+	var last := _samples.size()-1
+	_pair_step.set_value_no_signal(minf(_pair_step.value,last))
+	_pair_step.max_value = last
+	var at := int(_pair_step.value)
+	_pair_time.text = I18n.t("anchor_age",[at,last])
+	model.show()
+	model.position = Vector3.ZERO
+	_pose_state = model.call("preview_pair",_samples[at])
+	status.text = _pose_state.label
+	status.tooltip_text = status.text + "\n" + I18n.t("pair_tip")
+	var bounds: AABB = _pose_state.bounds
+	_focus = bounds.get_center()
+	_extent = maxf(1.05, bounds.size.length()*.48)
+	_update_camera()
+	_request_render(2)
+	return true
+
+
 func _refresh() -> void:
 	stop_impulse()
 	_mount_warning = ""
@@ -518,6 +628,8 @@ func _refresh() -> void:
 	_endpoint = Vector3.ZERO
 	_lines.clear_surfaces()
 	_clear_spheres()
+	var anchor_track := _anchor_preview()
+	if _show_pair():return
 
 	if _definition == null and _hurt == null:
 		status.text = I18n.t("preview_empty")
@@ -616,8 +728,12 @@ func _refresh() -> void:
 	if model != null:
 		model.show()
 		model.position = _endpoint
-		if _definition != null and model.has_method("preview_pose"):
+		if anchor_track != null:
+			_pose_state = model.call("preview_anchor", _definition, anchor_track, int(_anchor_step.value))
+			bounds = bounds.merge(_pose_state.get("bounds", bounds))
+		elif _definition != null and model.has_method("preview_pose"):
 			_pose_state = model.call("preview_pose", _definition, _frame)
+			bounds = bounds.merge(_pose_state.get("bounds", bounds))
 		elif model.has_method("reset_pose"):
 			model.call("reset_pose", model.position)
 
@@ -625,7 +741,10 @@ func _refresh() -> void:
 	_extent = maxf(1.05, bounds.size.length() * 0.55)
 	_update_camera()
 
-	if _definition == null:
+	if anchor_track:
+		status.text = I18n.t("anchor_preview")
+		status.tooltip_text = I18n.t("anchor_effect_note" if anchor_track.kind == &"effect" else "anchor_note")
+	elif _definition == null:
 		status.text = I18n.t("preview_hurt_status", [_hurt.part])
 		status.tooltip_text = status.text
 	else:

@@ -1,6 +1,7 @@
 extends "flow_route.gd"
 ## A small input-only sparring partner for P and the movie capture. The
 ## selected branch counts real hits, never modifies HP, positions or poses.
+const PURSUE_FRAME := 25
 const FINISH_FRAME := {&"kick1":10, &"kick2":7, &"kick3":14}
 var finish_after := 3
 var sweep := false
@@ -30,7 +31,7 @@ func tick(game: Match) -> StringName:
 		&"backstab":
 			if hero.frame >= 15:key = &"launch"
 		&"launch":
-			if hero.frame >= 25:key = &"attack" if finish_after==0 else &"launch"
+			if hero.frame >= PURSUE_FRAME:key = &"attack" if finish_after==0 else &"launch"
 		&"kick1",&"kick2",&"kick3":
 			# Only the finisher needs another input. Buffer the two early
 			# exits during the crossing, then let the combat rules catch.

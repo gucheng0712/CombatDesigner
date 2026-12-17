@@ -18,6 +18,7 @@ var selected: Dictionary = {}
 var dialog := EditorFileDialog.new()
 var monitor := Monitor.new()
 var monitor_toggle := CheckButton.new()
+var contacts_only := CheckButton.new()
 var filterbar := HFlowContainer.new()
 
 
@@ -48,7 +49,14 @@ func _ready() -> void:
 	monitor_toggle.name = "MonitorVariables"
 	monitor_toggle.text = UI.t("Variable monitor", "变量监视")
 	monitor_toggle.toggled.connect(_toggle_monitor)
-	add_child(monitor_toggle)
+	var options := HBoxContainer.new()
+	add_child(options)
+	options.add_child(monitor_toggle)
+	contacts_only.name = "ResolvedContacts"
+	contacts_only.text = UI.t("Resolved contacts", "关键接触")
+	contacts_only.tooltip_text = UI.t("Show hits and blocks only, then locate the attack segment", "只看已结算的命中和防御，选中后可定位攻击段")
+	contacts_only.toggled.connect(func(_on: bool) -> void: refresh())
+	options.add_child(contacts_only)
 	monitor.size_flags_vertical = SIZE_EXPAND_FILL
 	monitor.locate.connect(locate.emit)
 	add_child(monitor)
@@ -107,6 +115,7 @@ func _ready() -> void:
 
 
 func _toggle_monitor(active: bool) -> void:
+	contacts_only.visible = not active
 	filterbar.visible = not active
 	rows.visible = not active
 	detail.visible = not active
@@ -115,6 +124,7 @@ func _toggle_monitor(active: bool) -> void:
 
 
 func _clear_filters() -> void:
+	contacts_only.set_pressed_no_signal(false)
 	for key: String in filters:
 		(filters[key] as LineEdit).text = ""
 	refresh()
@@ -154,6 +164,10 @@ func open_report(path: String) -> bool:
 	return true
 
 
+static func resolved_contact(record: Dictionary) -> bool:
+	return record.get("phase") == "contact" and record.get("reason") in ["hit", "block"]
+
+
 func refresh() -> void:
 	rows.clear()
 	detail.text = ""
@@ -177,6 +191,7 @@ func refresh() -> void:
 	var err_col := get_theme_color("error_color", "Editor") if has_theme_color("error_color", "Editor") else Color("#d96b6b")
 
 	for record: Dictionary in report.get("records", []):
+		if contacts_only.button_pressed and not resolved_contact(record):continue
 		var include := true
 		for key: String in filters:
 			var query := (filters[key] as LineEdit).text.strip_edges()
@@ -211,8 +226,11 @@ func refresh() -> void:
 				record.get("rule", record.get("phase", "")),
 				reason,
 			]
-			if record.has("target_actor"):
-				label+="  ·  %s → %s" % [record.get("segment",""),record.target_actor]
+			if contacts_only.button_pressed:
+				label = "#%d · %s / %s / %s → %s · %s" % [record.world_step, record.actor,
+						record.get("source",""), record.get("segment",""), record.get("target_actor",""), reason]
+			elif record.has("target_actor"):
+				label+="  ·  %s → %s" % [record.get("segment",record.get("source","")),record.target_actor]
 			if record.has("variable_id"):
 				label = "W%d · %s · %s" % [int(record.world_step), record.actor, _variable_summary(record)]
 				if record.get("phase") == "condition":
@@ -249,11 +267,11 @@ func _select(i: int) -> void:
 		detail.text = summary + "\n\n" + detail.text
 
 
-# The sample may add a high-level exchange after a contact (e.g. a parry).
+# The sample may add a reaction or control summary after a contact.
 # Join by the recorded attack instance, never the currently open resource.
 static func feedback_line(row: Dictionary, records: Array) -> String:
 	var contact := row
-	if row.get("phase") == "exchange":
+	if row.get("phase") == "exchange" or (row.has("summary") and row.has("segment") and row.has("execution")):
 		for item: Dictionary in records:
 			if item.get("phase") == "contact" and item.has("attacker_freeze") \
 					and item.world_step == row.world_step and item.actor == row.actor \
@@ -265,9 +283,10 @@ static func feedback_line(row: Dictionary, records: Array) -> String:
 		return ""
 	var text := "%s / %s / %s   ·   %s %d/%df" % [contact.actor, contact.segment,
 			contact.get("region", "—"), UI.t("Hit stop", "攻/受顿帧"), contact.attacker_freeze, contact.target_freeze]
-	if row.has("camera_fired"):
+	var camera := row if row.has("camera_fired") else contact
+	if camera.has("camera_fired"):
 		text += "   ·   %s %s" % [UI.t("Camera", "镜头"),
-				row.get("camera_reason", UI.t("On", "已触发") if row.camera_fired else UI.t("Off", "未触发"))]
+				camera.get("camera_reason", UI.t("On", "已触发") if camera.camera_fired else UI.t("Off", "未触发"))]
 	return text
 
 

@@ -102,10 +102,11 @@ func _pose_hero(action: StringName, frame: int, f: float, airborne: bool) -> voi
 		return
 	if action in [&"guard",&"guard_hold"]:
 		var raise := smoothstep(-1,6,frame) if action==&"guard" else 1.0
-		var impact := smoothstep(0,3,age)*(1.0-smoothstep(4,16,age))
-		var phase := .025+.39*raise-.13*impact
-		var tilt := -.085*raise+.36*impact
-		var yaw := .11*raise+.26*impact
+		var impact := smoothstep(0,3,age)*(1.0-smoothstep(5,15,age))
+		_body.position = Vector3(0.,-.065,.135) * impact
+		var phase := .025+.545*raise-.105*impact
+		var tilt := -.085*raise+.33*impact
+		var yaw := -.26*raise+.15*impact
 		_sample_hero(action,&"roles/parry",phase,tilt,yaw,-.16*impact)
 		return
 	_guard_contact=-100
@@ -163,7 +164,7 @@ func _deflect(action: StringName, age: int) -> void:
 	var brace := 1.-smoothstep(2,8,age)
 	var beat := smoothstep(1,7,age)*(1.-smoothstep(11,22,age))
 	var lift := smoothstep(5,14,age)
-	_body.position=Vector3(-.13*beat,-.07*brace,.13*brace-.065*beat)
+	_body.position=Vector3(-.15*beat,-.065*brace+.04*beat,.11*brace-.14*beat)
 	_sample_hero(action,&"roles/blade_counter",.04+.18*beat+.53*lift,
 			.16*brace-.18*beat,.24*brace-.83*beat,.19*beat)
 

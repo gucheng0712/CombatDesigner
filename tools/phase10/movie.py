@@ -9,7 +9,7 @@ OUT = ROOT / "build/phase10"
 FF = os.environ.get("ff", "ffmpeg")
 ENGINE = os.environ.get("engine", "godot")
 FONT = os.environ.get("MOVIE_FONT", "/System/Library/Fonts/Hiragino Sans GB.ttc")
-VIDEO = ROOT / "docs/godot/evidence/phase10/assassin.mp4"
+VIDEO = OUT / "assassin.mp4"
 INK, WHITE, BLUE, PINK = "0x151626", "0xfffbf4", "0x92f5ff", "0xff9fc4"
 
 
@@ -127,11 +127,11 @@ def edit():
     return assemble(1, 7, VIDEO)
 
 
-def assemble(start, stop, destination):
+def assemble(start, stop, destination, crf=18):
     listing = OUT / f"cuts-{start}.txt"
     listing.write_text("".join(f"file cut{i}.mkv\n" for i in range(start, stop)))
     destination.parent.mkdir(parents=True, exist_ok=True)
-    ffmpeg("-f", "concat", "-safe", "0", "-i", listing, "-c:v", "libx264", "-crf", "18", "-preset", "fast",
+    ffmpeg("-f", "concat", "-safe", "0", "-i", listing, "-c:v", "libx264", "-crf", str(crf), "-preset", "fast",
            "-pix_fmt", "yuv420p", "-r", "60", "-c:a", "aac", "-b:a", "160k", "-movflags", "+faststart", destination)
     return destination
 

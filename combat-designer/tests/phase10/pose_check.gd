@@ -30,19 +30,33 @@ func _combat() -> void:
 	victim.target.make_elite()
 	var golem := victim.target
 	hero.position = Vector3(2,0,1)
-	hero.decoy()
-	var log_piece := hero.assassin._log.get_child(0) as Node3D
+	var hold: int = Role.graph.node_for(&"substitute").definition.find_window(&"counter").anchor_hold_frames
+	hero.decoy(hero.position,Vector3.LEFT,hold)
+	var log_piece := hero.assassin._log
 	var anchor := log_piece.global_position
+	check(hold == 15 and log_piece.trunk.mesh is CylinderMesh and not hero.assassin.rig.visible,
+			"one trunk replaces the character on contact")
 	hero.position = Vector3(-2,0,1)
 	hero.pose(&"swap",0,6,Vector3.BACK,false)
 	check(anchor.is_equal_approx(log_piece.global_position),"decoy stays at the counter")
 	hero.set_hidden_stance(true)
 	check(hero.assassin.surface.get_shader_parameter("concealed") and
-			not log_piece.material_override.get_shader_parameter("concealed"),"clone and actor materials")
+			is_equal_approx(log_piece.trunk.material_override.get_shader_parameter("opacity"),1.),"opaque wood stays behind")
 	hero.set_hidden_stance(false)
 	hero.position = Vector3.ZERO
-	for frame in 24:hero.pose(&"idle",frame,24,Vector3.FORWARD,false)
-	check(not hero.assassin._log.visible,"clone clears on actor ticks")
+	var previous := log_piece.trunk.position.y
+	check(previous > .9 and log_piece.HEIGHT < .65 and log_piece.RADIUS < .2,"small log starts at waist height")
+	for frame in range(2,35):
+		hero.pose(&"idle",frame,35,Vector3.BACK,false)
+		check(log_piece.age == frame and log_piece.global_position == anchor and log_piece.visible == (frame<34),
+				"age and origin are independent of the hero")
+		var y := log_piece.trunk.position.y
+		if frame <= 13:
+			check(y < previous and log_piece.trunk.position.is_equal_approx(Vector3.UP*y),"straight drop")
+		if frame == 13 or frame in range(18,34):
+			check(is_equal_approx(y,log_piece.HEIGHT*.5),"rests on the deck")
+		if frame == 15:check(y > log_piece.HEIGHT*.5 and y < .35,"one small bounce")
+		previous = y
 	var rig := hero.assassin
 	check(is_equal_approx(hero.sword_edge().distance_to(rig.gloves[1].global_position),rig.EDGE),"dagger socket")
 	for name: StringName in [&"whirl",&"launch",&"kick1",&"kick2",&"kick3"]:
@@ -59,6 +73,22 @@ func _combat() -> void:
 		if name==&"kick2":check(rig.torso.basis.y.dot(Vector3.UP)<.5 and absf(rig.torso.rotation.y)>.75,"turned hips")
 		if name==&"kick3":
 			check(toe.y>1.80 and rig.torso.global_basis.y.y<-.9,"inverted vertical kick")
+	for name: StringName in [&"knife1",&"knife2",&"knife3",&"backstab"]:
+		var def := Role.graph.node_for(name).definition
+		var contact := def.attack_for(name).start_frame
+		var tip := Vector3.ZERO
+		var travel := Vector3.ZERO
+		for frame in def.frame_count:
+			hero.pose(name,frame,def.frame_count,Vector3.FORWARD,false)
+			if frame==contact-2:travel = -hero.sword_edge()
+			if frame==contact:tip = hero.sword_edge()
+			if frame==contact+2:travel += hero.sword_edge()
+		var region := def.attack_for(name).regions[0] as CDAttackRegion
+		check(tip.distance_to(region.offset)<region.radius,"blade meets "+name)
+		check(travel.dot(region.motion)>0.,"hand follows sweep "+name)
+	for frame in 6:
+		hero.pose(&"swap",frame,6,Vector3.FORWARD,false)
+		check(rig.rig.visible == (frame>2),"vanish then emerge")
 	victim.pose(&"stun",10,32,Vector3.FORWARD,false)
 	var shoulder := golem._hands[1].position
 	victim.pose(&"paralyzed",10,60,Vector3.FORWARD,false)
@@ -93,7 +123,7 @@ func _footwork() -> void:
 				if name==&"kick1":check(start.z-toe.z>.45,"knee leads the heel")
 				if name==&"kick2":check(absf(start.x-toe.x)>.34,"instep sweeps across the victim")
 				if name==&"kick3":check(toe.y-start.y>.8,"low-to-high strike")
-			var shade: float = model.surface.get_shader_parameter("pursuit")
+			var shade: float = model.surface.get_shader_parameter("shadow_mix")
 			if f==0:check(shade==1.,"%s enters as a shadow"%name)
 			if f==contact:check(shade==0. and model.rig.visible,"%s solid at contact"%name)
 			if f in [contact+1,contact+2]:

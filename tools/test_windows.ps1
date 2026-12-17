@@ -51,3 +51,12 @@ foreach ($suite in @('phase9/duel_check.gd','phase9/editor_check.gd','phase9/pla
     'phase9/impact_check.gd','phase9/impact_reaction_check.gd','phase9/impact_camera.gd','phase9/impact_editor_check.gd')) {
     Invoke-CombatChecks $suite @("--evidence-dir=$out/phase9")
 }
+foreach ($suite in @('phase10/assassin_graph_check.gd','phase10/stealth_check.gd','phase10/air_combo_check.gd',
+    'phase10/assassin_presentation_check.gd','phase10/pose_check.gd','phase10/test_trial_check.gd',
+    'phase10/decoy_check.gd','phase10/ground_editor_check.gd','phase10/duel_check.gd')) {
+    Invoke-CombatChecks $suite @("--evidence-dir=$out/phase10")
+}
+Invoke-CombatChecks 'phase10/ground_check.gd' @("--evidence-dir=$out/phase10/ground")
+Invoke-CombatChecks 'phase10/sky_check.gd' @("--evidence-dir=$out/phase10/sky")
+Invoke-CombatChecks 'phase10/finale_check.gd' @("--evidence-dir=$out/phase10/finale")
+Invoke-CombatChecks 'phase10/finale_editor_check.gd' @("--evidence-dir=$out/phase10/finale")

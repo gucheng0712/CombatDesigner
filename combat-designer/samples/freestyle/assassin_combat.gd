@@ -12,8 +12,7 @@ const REVERSIBLE := [&"ram_strike", &"flurry_left", &"flurry_right", &"cut1_42"]
 const Lotus = preload("lotus_pose.gd")
 const FALL_STEPS := Lotus.IMPACT + 1
 const BUFFER := 6
-const PASS_REACH := 2.0
-const UPPER_REACH := 1.28
+const Air = preload("air_motion.gd")
 
 var g: Node3D
 var hidden_steps := 0
@@ -24,11 +23,13 @@ var _notice_until := 0
 var _seen := Vector3.ZERO
 var _anchor: StringName
 var _back_entry := false
-var _swap_ok := false
+var swap_ok := false
 var _countered: StringName
 var _controls := {}
 var _protection := {}
 var _pending := {}
+var _slip_heading := Vector3.ZERO
+var _cut_execution := -1
 var _sample_execution := -1
 var _sample_target: StringName
 var _victim: StringName
@@ -55,7 +56,7 @@ func _log(what: String, id: StringName = &"", extra: Dictionary = {}) -> void:
 			"phase":"assassin", "reason":what, "target_actor":id,
 			"launch_execution":launch_execution, "air_steps":air_steps, "kicks":kicks,
 			"hidden":hidden_steps, "stamina":g.world.values.stamina(HERO)}
-	row.merge(extra)
+	row.merge(extra,true)
 	_trace.append(row)
 
 func append_trace(report: Dictionary) -> void:
@@ -91,12 +92,25 @@ func protection(id: StringName) -> int:
 
 func _control(id: StringName, kind: StringName, duration := 0) -> void:
 	_controls[id] = {"kind":kind, "left":duration, "age":0}
-	_log(String(kind),id,{"duration":duration})
+	var info := {"duration":duration}
+	if kind in [&"stun",&"paralyzed"] or (kind == &"launched" and g.action == &"launch"):
+		info.merge({"execution":g._last_action,"segment":g.action,"track":g.action})
+		if kind == &"stun":
+			info.summary = "背刺命中 %s，眩晕 %d 步。可对该目标接影舞叶。" % [id,duration]
+		elif kind == &"paralyzed":
+			info.summary = "木叶旋风命中 %s，瘫痪 %d 步。受伤会醒，无法接影舞叶。" % [id,duration]
+		else:
+			info.summary = "影舞叶挑空 %s，消耗原目标的眩晕。" % id
+	_log(String(kind),id,info)
 
 func _release(id: StringName, why: String) -> void:
 	_controls.erase(id)
 	_protection[id] = 60
-	_log(why,id,{"protection":60})
+	var info := {"protection":60}
+	if why=="awakened":
+		info.merge({"execution":g._last_action,"segment":g.action,"track":g.action,
+				"summary":"%s 受伤解除瘫痪，进入 60 步控制保护。" % id})
+	_log(why,id,info)
 	if id == _victim:_unlink()
 
 func _unlink() -> void:
@@ -128,7 +142,7 @@ func _gain(points: int) -> void:
 func _conceal() -> void:
 	hidden_steps = 120
 	_hidden_start = g._step
-	_log("hidden",_anchor)
+	_log("hidden",_anchor,{"position":g.pos(HERO)})
 
 func _behind(id: StringName) -> bool:
 	var away: Vector3 = g.flat(g.pos(HERO)-g.pos(id)).normalized()
@@ -182,9 +196,15 @@ func can_kick() -> bool:
 func can_grab() -> bool:
 	return _air_choice(&"grab")
 
+func can_slip() -> bool:
+	var hero: Dictionary = g.report.actors[HERO]
+	if hero.behavior not in KNIVES or _cut_execution != hero.execution:return false
+	var window := _def(hero.behavior).find_window(&"link")
+	return window != null and hero.frame < window.end_frame and hero.frame + BUFFER > window.start_frame
+
 func _input(intent: StringName) -> Dictionary:
-	var heading: Vector3 = g.move if intent in [&"dodge",&"jump"] else Vector3.ZERO
-	if intent == &"dodge" and heading.is_zero_approx():heading = -g.face
+	var heading: Vector3 = g.move if intent == &"jump" else Vector3.ZERO
+	if intent == &"dodge":heading = _slip_heading
 	return {"actor":HERO, "intent":intent, "ttl":1, "aim_direction":heading,
 		"aim_target":&"" if intent in [&"dodge",&"jump"] else g.target, "locked_at_press":g.target}
 
@@ -202,10 +222,23 @@ func _map(key: StringName, node: StringName) -> StringName:
 		&"stealth":return &"whirl" if hidden else &"stealth"
 		&"substitute":return &"" if hidden else &"substitute"
 		&"launch":
-			if can_launch():return &"launch"
+			var allowed := can_launch()
+			if g.world.trace_capacity > 0:
+				var control := status(g.target)
+				var why := "目标缺少背刺眩晕"
+				if allowed:why = "原目标仍在眩晕，满足挑空前置条件"
+				elif control == &"paralyzed":why = "目标处于瘫痪，不能挑空"
+				elif control == &"stun":why = "目标或当前招式不允许衔接"
+				_log("launch_gate",g.target,{"control":control,"remaining":remaining(g.target),
+						"eligible":allowed,"source":node,"execution":g.report.actors[HERO].execution,
+						"summary":"F · 影舞叶    %s    %s" % [g.target,why]})
+			if allowed:return &"launch"
 			_notice("需要背刺眩晕")
 		&"dodge",&"jump":return key
 	return &""
+
+func clear_buffered_inputs() -> void:
+	_pending.clear()
 
 func sample(inputs: Array, keys: Array) -> void:
 	if g._step >= _notice_until:reason = ""
@@ -232,6 +265,10 @@ func sample(inputs: Array, keys: Array) -> void:
 			if hero.stamina < rule.cost:
 				_notice("还差 %d 点内力" % (rule.cost-hero.stamina))
 				break
+			# Keep the direction of a brief Shift tap across hit stop and
+			# the link buffer, including when the stick returns to neutral.
+			if intent == &"dodge":
+				_slip_heading = -g.face if g.move.is_zero_approx() else g.move
 			_pending[intent] = BUFFER
 			break
 	if hero.freeze>0:return
@@ -286,6 +323,7 @@ func begin(actor: World.Actor) -> void:
 	if node == &"idle":return
 	if node not in KICKS and node not in [&"grab",&"slam"]:
 		_anchor = g.target
+	if node == &"swap":swap_ok = false
 	if not g._live(_anchor):return
 	var toward: Vector3 = g.flat(g.pos(_anchor)-g.pos(HERO))
 	if node not in [&"dodge",&"jump"] and not toward.is_zero_approx():g.face = toward.normalized()
@@ -293,8 +331,8 @@ func begin(actor: World.Actor) -> void:
 		_back_entry = _behind(_anchor)
 		g.destination = g.start+g.face*maxf(0.,toward.length()-1.15)
 	elif node == &"swap":
-		_swap_ok = _swap_point()
-		if not _swap_ok:_notice("背后受阻")
+		swap_ok = _swap_point()
+		if not swap_ok:_notice("背后受阻")
 	elif node in KNIVES:
 		g.destination = g.start+g.face*clampf(toward.length()-1.05,0.,1.45)
 	elif node in KICKS:
@@ -307,9 +345,8 @@ func _fall(id: StringName) -> Vector3:
 	var origin: Vector3 = _fall_origin[id]
 	# Let the victim invert at the apex, then accelerate towards the
 	# courtyard. Both capsules end their sweep on the same physical tick.
-	var fraction := maxf(0.,float(g.frame-Lotus.INVERT)/(Lotus.IMPACT-Lotus.INVERT))
 	var goal := origin
-	goal.y = origin.y*(1.-fraction*fraction)
+	goal.y = Air.drop_height(origin.y,g.frame)
 	return (goal-g.pos(id))*60.+Vector3.UP*Space.GRAVITY/60.
 
 func hold(id: StringName) -> void:
@@ -338,37 +375,10 @@ func _break_pair(actor: World.Actor, cause := "unsafe_landing") -> void:
 func _pass_point(actor: World.Actor, target: CharacterBody3D) -> Vector3:
 	var action: StringName = g.action
 	var hit := actor.behavior.attack_for(action).start_frame
-	var age: int = g.frame-hit
-	var upper := action==&"kick3"
 	var center := target.position
 	center.y += (target.velocity.y-Space.GRAVITY/60.)/60.
-	var side := _axis.cross(Vector3.UP)
-	var reach := .55 if upper else .90
-	if age<=0:
-		var t := float(g.frame+1)/(hit+1)
-		var start_gap: float = (g.start-g.flat(center)).dot(_axis)
-		var point := center + _axis*lerpf(start_gap,-reach,t*t)
-		if upper:
-			# Drop underneath before firing upwards. A low launch must not
-			# let the pursuit touch the floor and start a new ground combo.
-			point.y += lerpf(_entry_y,-.55,t)-.95*sin(PI*t)
-			point.y = maxf(.28,point.y)
-		else:
-			point.y += _entry_y*pow(1.-t,1.72)
-		return point
-
-	# Continue beyond the strike, then face back towards the original
-	# victim. The last pass is steeper and ends closer, ready for a catch.
-	var exit_frame := 4 if upper else 5
-	var t := minf(1.,float(age)/exit_frame)
-	var point := center + _axis*lerpf(-reach,UPPER_REACH if upper else PASS_REACH,1.-pow(1.-t,1.6))
-	point += side*(.36*sin(PI*t))
-	if upper:
-		point.y += lerpf(-.55,.27,t)
-	else:
-		point.y += (.33 if action==&"kick1" else -.21)*sin(PI*t)
-	if age >= (2 if upper else 5):g.face = -_axis
-	return point
+	if Air.turns_back(action,g.frame-hit):g.face = -_axis
+	return Air.pass_point(action,g.frame,hit,_axis,center,(g.start-g.flat(center)).dot(_axis),_entry_y)
 
 func motion(actor: World.Actor) -> bool:
 	var action: StringName = g.action
@@ -429,15 +439,10 @@ func motion(actor: World.Actor) -> bool:
 			var other: CharacterBody3D = g.space.bodies[_victim]
 			var toward: Vector3 = g.flat(other.position-p)
 			if not toward.is_zero_approx():g.face = toward.normalized()
-			var stop := .75
 			var next := other.position.y+(other.velocity.y-Space.GRAVITY/60.)/60.
-			goal += (toward-g.face*stop)/(n-f)
-			# Close the height gap briskly at takeoff and match the target's
-			# vertical velocity on contact instead of accelerating into the last tick.
-			var remaining := float(n-f)
-			var lift := 1.-pow((remaining-1.)/remaining,1.72)
-			var height := next-(other.position.y-p.y)*(1.-lift)
-			y = (height-p.y)*60.+Space.GRAVITY/60.
+			var point := Air.close_point(p,other.position,next,g.face,n-f)
+			goal = g.flat(point)
+			y = (point.y-p.y)*60.+Space.GRAVITY/60.
 		elif f==n:
 			# A missed chase must not carry the last tracking velocity aloft.
 			y = minf(y,0.)
@@ -527,8 +532,15 @@ func contacts(actors: Dictionary, result: Dictionary) -> void:
 func _hit(event: Dictionary) -> void:
 	var id: StringName = event.actor
 	var action: StringName = event.id
+	# A lethal throw also has a touchdown. Capture it before releasing
+	# the victim, while the original launcher execution is still known.
+	if action == &"slam":
+		_air_event("touchdown",id,"里莲华首次触地，造成 %d 伤害。" % event.damage)
 	if status(id) == &"paralyzed":_release(id,"awakened")
-	if action in KNIVES:_gain(2 if action == &"knife3" else 1)
+	if action in KNIVES:
+		_cut_execution = event.source_execution
+		_gain(3 if action == &"knife3" else 1)
+		_log("knife_hit",id,{"execution":_cut_execution})
 	if not g._live(id):
 		_controls.erase(id)
 		_reveal()
@@ -556,10 +568,20 @@ func _hit(event: Dictionary) -> void:
 			_confirmed = event.source_execution
 			g.space.set_velocity(HERO,Vector3.UP*g.space.bodies[id].velocity.y)
 			_controls[id].age = 0
-			_log(String(action),id,{"execution":_confirmed})
+			_air_event(String(action),id,"燕飞腿第 %d 段命中。" % kicks)
 		&"slam":
 			_control(id,&"down",24)
 			_unlink()
+
+func _air_event(what: String, id: StringName, summary: String) -> void:
+	if g.world.trace_capacity<=0:return
+	var track: StringName = g.action
+	if track == &"grab":track = &"close" if kicks else &"direct"
+	var detail := {"execution":g._last_action, "track":track, "summary":summary,
+			"position":g.pos(HERO), "target_position":g.pos(id)}
+	if what != "catch":
+		detail.segment = g.action
+	_log(what,id,detail)
 
 func _age_controls() -> void:
 	for id: StringName in _protection.keys():
@@ -594,7 +616,8 @@ func resolve() -> void:
 			_anchor = e.source
 			g.target = _anchor
 			_seen = g.pos(HERO)
-			_log("substitute",_anchor,{"segment":e.id})
+			_log("substitute",_anchor,{"segment":e.id, "track":&"counter", "anchor":_seen,
+					"anchor_hold_frames":_def(&"substitute").find_window(&"counter").anchor_hold_frames})
 	if interrupted:
 		_reveal()
 		_unlink()
@@ -609,7 +632,7 @@ func resolve() -> void:
 					_conceal()
 				else:_notice("正面贴近  +1")
 			else:_notice("潜行受阻")
-		elif action == &"swap" and node != action and _swap_ok and g._live(_anchor):
+		elif action == &"swap" and node != action and swap_ok and g._live(_anchor):
 			if g.flat(g.pos(HERO)).distance_to(g.destination)<.08 and _behind(_anchor):_conceal()
 			else:_notice("背后受阻")
 		elif action in [&"backstab",&"whirl"] and g.frame >= _def(action).attack_for(action).end_frame-1:
@@ -617,6 +640,12 @@ func resolve() -> void:
 		elif action == &"grab" and node == &"slam":
 			_fall_origin = {HERO:g.pos(HERO),_victim:g.pos(_victim)}
 			_control(_victim,&"grabbed")
+			_air_event("catch",_victim,"里莲华合身，锁定 %s。" % _victim)
+		elif action in KICKS and _confirmed == g._last_action and not _victim.is_empty():
+			var age: int = g.frame - _def(action).attack_for(action).start_frame
+			if age == Air.exit_steps(action):
+				_air_event("pass_exit",_victim,"第 %d 段穿出，沿本段方向越过目标 %.2f m。" %
+						[kicks,(g.pos(HERO)-g.pos(_victim)).dot(_axis)])
 		elif action == &"slam" and status(_victim)==&"grabbed":
 			if g.frame>=FALL_STEPS-1 or g.report.spatial.movement[_victim].landed:
 				_release(_victim,"throw_interrupted")

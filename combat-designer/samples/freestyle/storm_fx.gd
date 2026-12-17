@@ -1,3 +1,4 @@
+@tool
 extends Node3D
 ## World-space effects for the courtyard. The host advances this once per combat step.
 ## No wall-clock animation. Sparks, shards and cut angles are deterministic.

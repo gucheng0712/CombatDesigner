@@ -31,9 +31,8 @@ var arms: Array[MeshInstance3D] = []
 var sleeves: Array[MeshInstance3D] = []
 var gloves: Array[MeshInstance3D] = []
 var ribbons: Array[MeshInstance3D] = []
-var _log: Node3D
-var _log_at := Transform3D.IDENTITY
-var _log_age := 0
+const Log = preload("substitute_log.gd")
+var _log: Log
 
 
 # The same bevel as the sparring dolls, with elliptical profiles for the cowl,
@@ -154,36 +153,15 @@ func toe_tip(action: StringName) -> Vector3:
 	return boot.to_global(TOE)
 
 
-# The clone stays behind in world space. Keep its clock on actor ticks so
-# Hit Stop, F6 and F7 work without timers, tweens or a second simulation.
-func decoy() -> void:
+func decoy(at: Vector3, away: Vector3, hold: int, age := 0) -> void:
+	if hold < 0: return
 	if not _log:
-		_log = Node3D.new()
+		_log = Log.new()
 		add_child(_log)
-		_log.top_level = true
-		var wood := surface.duplicate() as ShaderMaterial
-		wood.set_shader_parameter("concealed",false)
-		wood.set_shader_parameter("decoy",true)
-		for i in 3:
-			var piece := _part(_log,&"log_top" if i==2 else &"log",[
-				[Vector3(0,0,0),Vector3(.52,.458,.52),Color("8c4827"),.144],
-				[Vector3(0,.226,0),Vector3(.472,.016,.472),Color("ffc185"),.148],
-				[Vector3(0,0,0),Vector3(.541,.12,.54),SILK if i==2 else BRASS,.138]])
-			piece.material_override = wood
-	_log.visible = true
-	rig.visible = false
-	_log_at = global_transform
-	_log_age = 0
-	_animate_decoy()
+	if age == 0: rig.visible = false
+	_log.place(at,away,hold,age)
 
 
 func _animate_decoy() -> void:
-	if not _log or not _log.visible: return
-	var t := smoothstep(2,19,_log_age)
-	_log_age += 1
-	for i in 3:
-		var part := _log.get_child(i) as Node3D
-		var offset := Vector3(.59*float(i-1)*t, (.24+.455*i)*(1.-t*t)+.23*sin(PI*t), (.41+.36*i)*t)
-		part.global_transform = _log_at * Transform3D(Basis.from_euler(Vector3(i,-1.,1.-i)*t*2.1),offset)
-		part.scale = Vector3.ONE*maxf(.01,1.-smoothstep(.46,1.,t))
-	if t>=1.: _log.visible = false
+	if _log and _log.visible:
+		_log.seek(_log.age + 1)

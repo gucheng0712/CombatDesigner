@@ -233,6 +233,14 @@ func alive() -> int:
 func queue(intent: StringName) -> void:
 	_intents.append(intent)
 
+# Transfer control without cancelling an already committed animation or
+# the automatic follow-ups of a confirmed aerial pursuit.
+func release_demo_inputs() -> void:
+	guard_held = false
+	_intents.clear()
+	world.clear_buffered_inputs(HERO)
+	if assassin:assassin.clear_buffered_inputs()
+
 func _nearest_target() -> void:
 	target = &""
 	var p := flat(pos(HERO))

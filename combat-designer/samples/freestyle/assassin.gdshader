@@ -2,9 +2,8 @@ shader_type spatial;
 render_mode cull_back, diffuse_burley, specular_schlick_ggx;
 
 uniform float flash = 0.;
-uniform float pursuit = 0.;
+uniform float shadow_mix = 0.;
 uniform bool concealed = false;
-uniform bool decoy = false;
 
 void fragment() {
 	vec3 base = COLOR.rgb;
@@ -24,12 +23,9 @@ void fragment() {
 	}
 	// Fade all materials together so the weapon and cloth never float
 	// loose in the ink. At full shade the rig gives way to the wake.
-	if (pursuit > 0. && !decoy) {
-		base = mix(base,vec3(.009,.006,.034),pursuit);
-		glow = mix(glow,vec3(.14,.07,.42) * rim,pursuit);
-	}
-	if (decoy) {
-		glow = vec3(.4,.048,.015) * rim;
+	if (shadow_mix > 0.) {
+		base = mix(base,vec3(.009,.006,.034),shadow_mix);
+		glow = mix(glow,vec3(.14,.07,.42) * rim,shadow_mix);
 	}
 	ALBEDO = mix(base,vec3(1.,.92,.78),flash);
 	EMISSION = glow + vec3(1.65) * flash;

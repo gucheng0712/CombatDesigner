@@ -223,7 +223,7 @@ func append_trace(report: Dictionary) -> void:
 		index[entry.key] = entry
 	for row: Dictionary in report.records:
 		if row.phase not in ["contact", "exchange"] or not row.has("target_actor"):continue
-		if row.reason not in ["hit", "block", "parry"]:continue
+		if row.reason not in ["hit", "block", "parry", "substitute"]:continue
 		var key := [row.world_step, row.actor, row.execution, row.segment, row.target_actor]
 		if index.has(key):
 			row.camera_fired = index[key].camera_fired

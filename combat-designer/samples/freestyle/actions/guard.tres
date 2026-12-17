@@ -13,6 +13,7 @@ end_frame = 18
 script = ExtResource("2_cvuww")
 track_id = &"guard"
 kind = &"effect"
+anchor_hold_frames = 17
 end_frame = 18
 on_enter = true
 

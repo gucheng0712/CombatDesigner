@@ -56,18 +56,25 @@ func pose(action: StringName, frame: int, duration: int, airborne: bool, clock: 
 	_stance(clock,airborne)
 	var shade := _shade(action,frame)
 	rig.visible = shade<1.
-	surface.set_shader_parameter("pursuit",shade)
+	surface.set_shader_parameter("shadow_mix",shade)
 	match action:
-		&"run", &"dodge", &"stealth", &"swap":
+		&"run", &"dodge":
 			_dash(action,frame,stride)
+		&"stealth", &"swap":
+			_vanish(action,frame)
 		&"knife1", &"knife2", &"knife3", &"backstab":
 			_cut(action,frame)
 		&"substitute":
-			var seal := smoothstep(-2,2,frame)*(1.-smoothstep(12,25,frame))
-			_hip.y -= .17*seal
-			_tilt = _tilt.lerp(Vector3(-.38,0,0),seal)
+			# The crossed guard breaks at the end of the actual counter.
+			var seal := smoothstep(-2,2,frame)*(1.-smoothstep(11,15,frame))
+			var miss := smoothstep(11,16,frame)*(1.-smoothstep(18,29,frame))
+			_hip += Vector3(0,-.16*seal-.26*miss,.09*seal-.12*miss)
+			_tilt = _tilt.lerp(Vector3(-.13,-.18,.12),seal).lerp(Vector3(-.68,.42,-.2),miss)
+			_ankles[1].z += .14*seal
 			for i in 2:
-				_hands[i] = _hands[i].lerp(Vector3(.055 if i==0 else -.055,1.08-.12*i,-.43),seal)
+				var side := 1. if i else -1.
+				var cross := Vector3(-side*.074,1.18-.17*i,-.43)
+				_hands[i] = _hands[i].lerp(cross,seal).lerp(Vector3(side*.50,.57,-.28),miss)
 			_point = _point.lerp(Vector3.LEFT,seal)
 		&"whirl", &"launch":
 			_ground_kick(action,frame)
@@ -118,46 +125,90 @@ func _dash(action: StringName, frame: int, stride: float) -> void:
 	_point = Vector3(.32,.11,.91)
 
 
+func _vanish(action: StringName, frame: int) -> void:
+	# Enter with the lead foot tucked and brake on the other foot. In a
+	# swap the decoy stays solid until the attacker clears the opponent.
+	var swap := action == &"swap"
+	var u := smoothstep(0,5 if swap else 9,frame)
+	var weight := 1.-smoothstep(4 if swap else 10,7 if swap else 20,frame)
+	var flight := sin(PI*u)
+	_hip += Vector3(.065*flight,-.18-.105*flight,.12-.28*flight)*weight
+	_tilt = _tilt.lerp(Vector3(-.65-.56*flight,.71-.92*u,-.33*flight),weight)
+	_ankles[0] = _ankles[0].lerp(Vector3(-.21,.09+.26*flight,.37-.87*u),weight)
+	_ankles[1] = _ankles[1].lerp(Vector3(.17,.09+.09*flight,-.36+.74*u),weight)
+	_soles[1].x = -.85*flight
+	_hands[0] = _hands[0].lerp(Vector3(-.38,.50-.34*flight,-.59+.37*u),weight)
+	_hands[1] = _hands[1].lerp(Vector3(.38,.65,.41-.30*u),weight)
+	_point = _point.lerp(Vector3(.16,.05,.95),weight)
+	_wind = weight*(.42+.8*flight)
+
+
 func _cut(action: StringName, frame: int) -> void:
 	var hard := action==&"knife3"
 	var stab := action==&"backstab"
-	var right := action!=&"knife2"
 	var hit := 9 if hard else (5 if action==&"knife1" else 6)
 	var load := smoothstep(-1,hit-3,frame)
 	var strike := smoothstep(hit-3,hit,frame)
-	var ease := 1.-smoothstep(hit+4,hit+14,frame)
+	var ease := 1.-smoothstep(hit+4,hit+(17 if hard else 14),frame)
 	var drive := strike*ease
 	var wind := load*(1.-strike)
-	_hip += Vector3(0,-.16*wind-.063*drive,-.125*drive)
-	_tilt.x -= .21*drive
-	_hands[0] = _hands[0].lerp(Vector3(-.47,.93,.16),drive)
-	_ankles[0].z -= .29*drive
-	_ankles[1].z -= .055*drive
-	if stab:
-		_hands[1] = _hands[1].lerp(Vector3(.39,1.04,.22),wind).lerp(Vector3(.01,1.02,-.80),drive)
-		_point = _point.lerp(Vector3(0,.15,-1.),load*ease)
-		_tilt.y -= .83*drive
+	# Forward weight transfer. Plant the lead foot before contact, keep
+	# the rear foot anchored until the finishing thrust rolls off its toe.
+	var plant := smoothstep(0,hit-1,frame)*ease
+	_hip += Vector3(-.07*wind,-.14*wind-.085*drive,-(.24 if hard or stab else .14)*drive)
+	_ankles[0] += Vector3(0,.115*sin(PI*plant),-.29*plant)
+	_ankles[1].z -= .085*drive
+	_soles[1].x -= .32*drive
+	if stab or hard:
+		# Backstab comes in under the ribs and snaps back. The third
+		# knife uses the longer low-to-high drive of its swept region.
+		var sink := smoothstep(hit,hit+3,frame)
+		var draw := smoothstep(hit+3,hit+8,frame)
+		var lane := 1.10 if stab else .87
+		_tilt = _tilt.lerp(Vector3(-.33,.98,-.17),wind)
+		_tilt = _tilt.lerp(Vector3(-.47,-.69,.18 if stab else -.17),drive)
+		var chamber := Vector3(.39,1.16 if stab else .57,.23)
+		var wrist := Vector3(.038,lane-.05+.13*sink,-.74-.13*sink)
+		_hands[1] = _hands[1].lerp(chamber,wind).lerp(wrist,drive*(1.-.78*draw))
+		_hands[0] = _hands[0].lerp(Vector3(-.31,1.31,-.58) if stab else Vector3(-.54,.84,.28),drive)
+		_point = _point.lerp(Vector3(0,.08 if stab else .21,-1.),load*ease)
 	else:
+		# Knife one and two sweep through opposite sides of the same arc.
+		# A buffered link starts on the side where the previous cut ended.
+		var right := action==&"knife1"
 		var side := 1. if right else -1.
-		var angle := side*(1.34-2.60*smoothstep(hit-3,hit+3,frame))
-		var axis := Vector3(sin(angle),-.65*angle if hard else angle*.17,-cos(angle))
-		_tilt.y += (angle-.41)*load*ease
-		_hands[1] = _hands[1].lerp(Vector3(.11,1.,-.28)+axis*.58,load*ease)
+		var cut := smoothstep(hit-4,hit+4,frame)
+		var angle := side*lerpf(1.30,-1.30,cut)
+		var axis := Vector3(sin(angle),angle*.16 if right else angle*.31,-cos(angle))
+		_tilt.y = lerpf(_tilt.y,.71*angle-.37,load*ease)
+		_tilt.z = .17*angle*load*ease
+		_tilt.x -= .18*drive
+		_hands[1] = _hands[1].lerp(Vector3(.07,.96,-.21)+axis*.56,load*ease)
+		_hands[0] = _hands[0].lerp(Vector3(-.33,.98,.11-.24*angle),load*ease)
 		_point = _point.lerp(axis,load*ease)
 	_wind = drive
+	for i in 2:
+		var socket := _hip + _leg_socket(i)
+		_ankles[i] = socket + (_ankles[i]-socket).limit_length(.796)
 
 
 func _ground_kick(action: StringName, frame: int) -> void:
 	if action==&"whirl":
 		var crouch := smoothstep(0,5,frame)*(1.-smoothstep(16,31,frame))
 		# Wind away first, cross forward on frame 9 and finish facing forward.
-		var spin := -2.47*smoothstep(-1,5,frame)+(TAU+2.47)*smoothstep(3.5,19.2,frame)
-		var reach := smoothstep(3,8,frame)*(1.-smoothstep(14,20,frame))
+		var spin := -1.95*smoothstep(-1,4,frame)+TAU*smoothstep(4,16.5,frame)
+		spin += 1.95*smoothstep(16,27,frame)
+		var reach := smoothstep(4,8,frame)*(1.-smoothstep(15,22,frame))
 		rig.rotation.y = spin
 		_hip = _hip.lerp(Vector3(0,.36,-.205),crouch)
-		_tilt = _tilt.lerp(Vector3(1.15,.21,.58),crouch)
+		_tilt = _tilt.lerp(Vector3(.94,.21,.58),crouch)
+		_poles[0] = Vector3(-.83,.09,-.88)
 		_ankles[0] = _ankles[0].lerp(Vector3(-.08,.09,.09),crouch)
 		_ankles[1] = _ankles[1].lerp(Vector3(.08,.26,-.99),reach)
+		_soles[0].y -= spin*crouch
+		# Pivot over the supporting boot instead of tracing a circle with it.
+		var pivot := Vector3(-.08,0,.09)
+		rig.position = pivot-rig.basis*pivot
 		_soles[1] = Vector3(0,0,1.35*reach)
 		_hands[0] = _hands[0].lerp(Vector3(-.68,.088,.13),crouch)
 		_hands[1] = _hands[1].lerp(Vector3(.08,.85,.59),crouch)
@@ -195,12 +246,17 @@ func _ground_kick(action: StringName, frame: int) -> void:
 func _shade(action: StringName, frame: int) -> float:
 	var hit: int
 	match action:
+		&"swap":return 1.-smoothstep(2,5,frame)
 		&"kick1": hit = 7
 		&"kick2": hit = 4
 		&"kick3": hit = 5
 		_: return 0.
 	var age := frame-hit
-	if age <= 0: return 1.-smoothstep(-4,0,age)
+	# Show the bent knee before the last upward kick. The two fully
+	# concealed crossing frames still separate its hit and exit poses.
+	if age <= 0:
+		if action == &"kick3":return 1.-smoothstep(0,3,frame)
+		return 1.-smoothstep(-4,0,age)
 	return 1.-smoothstep(2,4,age)
 
 

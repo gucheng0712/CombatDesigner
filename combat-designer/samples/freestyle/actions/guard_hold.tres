@@ -12,6 +12,7 @@ kind = &"window"
 script = ExtResource("2_track")
 track_id = &"guard"
 kind = &"effect"
+anchor_hold_frames = 10
 on_enter = true
 
 [resource]

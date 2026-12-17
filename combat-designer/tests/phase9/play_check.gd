@@ -124,7 +124,12 @@ func modes() -> void:
 	check(game.lineup and not game.duel and game.drill == 2, "T bypasses duel")
 	key(KEY_B)
 	key(KEY_P)
-	check(not game.duel and not game.lineup and trial.route != null and game.drill == 0, "P demo")
+	check(game.duel and not game.lineup and trial.route is Stage.DuelRoute and trial.hud.watch,
+			"P in a duel starts the full encounter")
+	key(KEY_B)
+	check(not game.duel and not trial.route and not trial.hud.watch, "exit duel demo before training")
+	key(KEY_P)
+	check(not game.duel and not game.lineup and trial.route != null and game.drill == 0, "training P demo")
 	button(true,true)
 	button(true,false)
 	check(not trial.route and not trial.hud.watch, "manual takeover")
