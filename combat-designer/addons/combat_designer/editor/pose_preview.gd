@@ -5,6 +5,7 @@ extends VBoxContainer
 
 const Def = preload("res://addons/combat_designer/behavior_def.gd")
 const Track = preload("res://addons/combat_designer/behavior_track.gd")
+const Impulse = preload("../camera_impulse.gd")
 const Region = preload("res://addons/combat_designer/spatial/attack_region.gd")
 const Hurt = preload("res://addons/combat_designer/spatial/hurt_region.gd")
 const Rig = preload("../spatial/pose_rig.gd")
@@ -69,6 +70,9 @@ var _overlay_btn: Button
 var _view_popup: PopupMenu
 var _overlay_popup: PopupMenu
 var _redraw_frames := 0
+var _impulse: Impulse
+var _impulse_elapsed := 0.0
+var _impulse_axis := Vector2.ZERO
 var _connected_window: Window
 
 
@@ -252,15 +256,20 @@ func _request_render(frames: int = 2) -> void:
 	set_process(true)
 
 
-func _process(_delta: float) -> void:
+func _process(delta: float) -> void:
 	if viewport == null:
 		set_process(false)
 		return
 	if not is_visible_in_tree():
+		stop_impulse()
 		set_process(false)
 		return
 	if viewport.size.x <= 0 or viewport.size.y <= 0:
 		return
+	if _impulse != null:
+		# The first delta belongs to the editor frame preceding the click.
+		_impulse_elapsed = 0.0 if _impulse_elapsed < 0.0 else _impulse_elapsed + delta
+		_sample_impulse(floori(_impulse_elapsed * 60.0))
 	if _redraw_frames > 0:
 		viewport.render_target_update_mode = SubViewport.UPDATE_ONCE
 		_redraw_frames -= 1
@@ -501,6 +510,7 @@ func _mount(area: Resource) -> Variant:
 
 
 func _refresh() -> void:
+	stop_impulse()
 	_mount_warning = ""
 	_visible_areas.clear()
 	_target_area.clear()
@@ -693,11 +703,69 @@ func _navigate(event: InputEvent) -> void:
 
 
 func _update_camera() -> void:
+	_impulse = null
+	view_camera.h_offset = 0.0
+	view_camera.v_offset = 0.0
 	var target := _focus + _pan_offset
 	var back := Vector3(sin(_heading) * cos(_pitch), sin(_pitch), cos(_heading) * cos(_pitch))
 	view_camera.position = target + back * (_extent + 6.0)
 	view_camera.look_at(target)
 	view_camera.size = 2.0 * _extent * _zoom
+
+
+func has_camera_adapter() -> bool:
+	return model != null and model.has_method("preview_camera_impulse")
+
+
+func camera_profile(def: Def, track: Track, region: Region, outcome: StringName) -> Impulse:
+	if has_camera_adapter():
+		return model.call("preview_camera_impulse", def.behavior_id, track.track_id, outcome, region.camera_impulse) as Impulse
+	if region.camera_impulse != null and (not region.camera_impulse.enabled or outcome == &"hit"):
+		return region.camera_impulse
+	var example := Impulse.new()
+	if outcome == &"block":
+		example.strength = 0.20
+		example.steps = 4
+	elif outcome == &"parry":
+		example.direction = Impulse.Direction.BACK
+		example.strength = 0.75
+		example.steps = 6
+	return example
+
+
+## A one-shot preview on this isolated viewport. Leave the document, playhead,
+## pose and collision overlays untouched. A new pose or navigation cancels it.
+func simulate_impulse(def: Def, track: Track, region: Region, outcome: StringName) -> void:
+	stop_impulse()
+	var profile := camera_profile(def, track, region, outcome)
+	if profile == null or not profile.enabled or not profile.diagnostics().is_empty():
+		return
+	var u := clampf(float(_frame + 1 - track.start_frame) / maxi(1, track.end_frame - track.start_frame), 0., 1.)
+	var tangent := Vector3.UP.cross(region.local_center(u)) * signf(region.yaw_travel_degrees)
+	var world_axis := Impulse.axis(profile.direction, Basis.IDENTITY, tangent)
+	_impulse_axis = Impulse.project_axis(world_axis, view_camera.basis, Vector3.FORWARD)
+	_impulse = profile
+	_impulse_elapsed = -1.0
+	_sample_impulse(0)
+
+
+func _sample_impulse(age: int) -> void:
+	if age >= _impulse.steps:
+		stop_impulse()
+		return
+	var weight := Impulse.sample(age, _impulse.steps)
+	view_camera.size = 2.0 * _extent * _zoom * (1.0 - weight.y * _impulse.zoom * 0.01)
+	var offset := _impulse_axis * weight.x * _impulse.strength * 0.01 * view_camera.size
+	view_camera.h_offset = -offset.x
+	view_camera.v_offset = offset.y
+	_request_render()
+
+
+func stop_impulse() -> void:
+	if _impulse == null:
+		return
+	_update_camera()
+	_request_render()
 
 
 func observation() -> Dictionary:

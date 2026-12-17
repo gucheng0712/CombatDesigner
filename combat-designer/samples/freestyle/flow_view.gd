@@ -1,12 +1,14 @@
 @tool
 extends "cast_view.gd"
 ## Contact poses from the baked 60 Hz clips.
+# Fractional clip ticks at contact and release. The action timeline stays
+# integer-valued. Sample the crossing between keys, not the nearest wrist pose.
 const CONTACT_POSES := {
-	&"roles/blade_first":Vector2i(13,17), &"roles/blade_second":Vector2i(13,17),
-	&"roles/blade_third":Vector2i(18,23), &"roles/blade_stab":Vector2i(7,13),
-	&"roles/blade_rush":Vector2i(13,19), &"roles/blade_air":Vector2i(9,14),
-	&"roles/blade_air_second":Vector2i(8,13), &"roles/blade_air_third":Vector2i(10,15),
-	&"roles/blade_lift":Vector2i(11,16),
+	&"roles/blade_first":Vector2(13.65,17), &"roles/blade_second":Vector2(13.75,17),
+	&"roles/blade_third":Vector2(18.60,23), &"roles/blade_stab":Vector2(7,13),
+	&"roles/blade_rush":Vector2(13.60,19), &"roles/blade_air":Vector2(10.65,14),
+	&"roles/blade_air_second":Vector2(8.85,13), &"roles/blade_air_third":Vector2(10.75,15),
+	&"roles/blade_lift":Vector2(10.1,16),
 }
 const CUTS := {
 	&"cut1": "first", &"cut2": "second", &"cut3": "third",
@@ -23,6 +25,7 @@ var _legs_in_flight: Array[Vector2i] = []
 var _guard_contact := -100
 var _deflected := false
 var _silhouette: ShaderMaterial
+var _force := Vector3.ZERO
 
 
 func show_silhouette(amount: float) -> void:
@@ -37,6 +40,23 @@ func show_silhouette(amount: float) -> void:
 func guard_impact(perfect: bool) -> void:
 	_guard_contact=_clock
 	_deflected=perfect
+
+
+func hit() -> void:
+	_force = Vector3.ZERO
+	super()
+
+
+func impact(action: StringName, force: Vector3) -> void:
+	if target:
+		target.impact(action,force)
+		return
+	var heavy := action in [&"leap", &"crush"]
+	_guard_contact = -100
+	_force = force.normalized() * (1. if heavy else .67)
+	_flash = 3
+	_surface.set_shader_parameter("flash",.35 if heavy else .23)
+
 
 func build(is_hero: bool, index: int = 0) -> void:
 	super(is_hero,index)
@@ -53,6 +73,15 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 
 func _pose_hero(action: StringName, frame: int, f: float, airborne: bool) -> void:
 	_body.position=Vector3.ZERO
+	if not _force.is_zero_approx():
+		if action==&"hurt":
+			var facing := global_basis if is_inside_tree() else basis
+			var push := facing.orthonormalized().inverse() * _force
+			_force = _force.move_toward(Vector3.ZERO,.10)
+			_body.position = .09*push
+			_sample_hero(action,&"Hit_A",f,.23*push.z+.20*push.y,.28*push.x,-.18*push.x)
+			return
+		_force=Vector3.ZERO
 	# The player can release RMB before contact. Carry the successful beat
 	# across the guard/idle seam without delaying any follow-up input.
 	if action == &"victory":
@@ -107,6 +136,8 @@ func _pose_hero(action: StringName, frame: int, f: float, airborne: bool) -> voi
 	var bank := -.055*side*follow
 	var tilt := .06*load-.105*follow
 	match action:
+		&"cut2",&"air2":
+			tilt = .16*follow
 		&"cut3",&"air3":
 			yaw *= 1.35
 			tilt -= .087*follow
@@ -115,9 +146,9 @@ func _pose_hero(action: StringName, frame: int, f: float, airborne: bool) -> voi
 			yaw *= .55
 		&"chase":
 			tilt = -.26*load+.063*follow
-			yaw = -.21*follow
+			yaw = .14*follow
 		&"dash":
-			tilt = -.14*load-.18*follow
+			tilt = -.14*load+.04*follow
 			yaw *= .53
 	_sample_hero(action,clip,time,tilt,yaw,bank)
 	# Keep the upper-body cut while drawing the legs up off the ground.
@@ -140,15 +171,14 @@ func _riposte(frame: int) -> void:
 	var wind := smoothstep(0,9,frame)
 	var strike := smoothstep(9,18,frame)
 	var settle := smoothstep(20,43,frame)
-	var time := .12+.20*wind+.27*smoothstep(10,14,frame)+.21*smoothstep(14,19,frame)+.20*settle
+	var time := .12+.16*wind+.118*smoothstep(10,14,frame)+.30*smoothstep(14,21,frame)+.302*settle
 	_body.position.y=-.085*wind*(1.-settle)
 	_sample_hero(&"counter",&"roles/blade_third",time,
 			.09*wind-.34*strike+.25*settle,(.64*wind-1.39*strike)*(1.-settle),.15*(strike-settle))
 
-# Keep the authored contact poses from the 60 Hz role library. Compress the
-# release, not the pause before it. Do not ease to a stop at the hit itself.
+# Preserve velocity through the contact tick while compressing the release.
 func _strike_time(clip: StringName, frame: int, contact: int, through: int) -> float:
-	var marks: Vector2i = CONTACT_POSES[clip]
+	var marks: Vector2 = CONTACT_POSES[clip]
 	var ticks := 60.0*_player.get_animation(clip).length
 	var wind := maxf(1.0,marks.x-4.0)
 	if frame < contact-3:
@@ -161,17 +191,18 @@ func _strike_time(clip: StringName, frame: int, contact: int, through: int) -> f
 	return lerpf(marks.y/ticks,1.0,tail*(1.6-.6*tail))
 
 func _downstroke(action: StringName, frame: int, contact: int) -> void:
-	# The source chop loads until 50%, then crosses horizontal at 58%.
+	# The tip crosses chest height just after the overhead windup.
 	var plunge := action==&"plunge"
 	var load := smoothstep(0,contact-6,frame)
 	var drop := smoothstep(contact-4,contact+1,frame)
 	var settle := smoothstep(contact+4,_last_frame,frame)
 	var time := .46*load+.04*smoothstep(contact-6,contact-3,frame)
-	time += .08*clampf((frame-contact+3)/3.0,0.0,1.0)
-	time += .05*smoothstep(contact,contact+4,frame)+.37*settle
+	var crossing := .032 if plunge else .048
+	time += crossing*clampf((frame-contact+3)/3.0,0.0,1.0)
+	time += (.13-crossing)*smoothstep(contact,contact+4,frame)+.37*settle
 	var rebound := sin(PI*smoothstep(contact+1,contact+10,frame))
 	var tilt := .14*load*(1.0-drop)-(.40 if plunge else .29)*drop*(1.0-settle)+.16*rebound
-	var yaw := -.23*load*(1.0-drop)
+	var yaw := -.23*load*(1.0-drop)+(.68 if plunge else .37)*drop*(1.-settle)
 	_sample_hero(action,&"1H_Melee_Attack_Chop",time,tilt,yaw,.055*rebound)
 
 func _rebound(action: StringName, frame: int, f: float) -> void:

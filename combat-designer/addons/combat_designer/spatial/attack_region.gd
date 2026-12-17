@@ -2,6 +2,8 @@
 class_name CDAttackRegion
 extends "region_reference.gd"
 
+const Impulse = preload("../camera_impulse.gd")
+
 ## Spherical local volume. motion is the local travel over the owning track.
 @export var region_id: StringName = &"weapon"
 @export var offset := Vector3(0.0, 0.95, -0.9)
@@ -18,6 +20,7 @@ extends "region_reference.gd"
 @export var interrupt: bool = true
 @export var attacker_freeze: int = 3
 @export var target_freeze: int = 4
+@export var camera_impulse: Impulse
 @export_enum("Default", "Normal", "Launch", "Heavy") var reaction_type: int = 0
 @export var priority: int = 0
 ## Legacy resources did not distinguish an unset impulse from a zero vector.
@@ -36,6 +39,7 @@ func revision_default_fields() -> Dictionary:
 	var defaults := super.revision_default_fields()
 	defaults[&"reaction_type"] = 0
 	defaults[&"impact_mode"] = ImpactMode.AUTO
+	defaults[&"camera_impulse"] = null
 	return defaults
 
 

@@ -453,6 +453,9 @@ func _advance(inputs: Array, contacts: Array, movement: Dictionary) -> Dictionar
 			source.segment_results[segment] = hit_record
 		if trace_capacity > 0:
 			var details := hit_record.duplicate()
+			details.region = item.contact.get("region", &"")
+			details.attacker_freeze = item.attacker_freeze
+			details.target_freeze = item.target_freeze
 			if explain:
 				details.contact = item.contact.duplicate(true)
 				details.settlement = item.result.duplicate()
@@ -829,6 +832,8 @@ func _commit_contacts(batch: Batch) -> void:
 					"damage": result.get("damage", 0), "block_cost": result.get("stamina_cost", 0)}
 			if contact.has("region"):
 				detail["region"] = contact.region
+			if contact.has("surface_point"):
+				detail["surface_point"] = contact.surface_point
 			if contact.has("time") and spatial_step.is_valid():
 				detail["time"] = contact.time
 			if contact.has("entity"):

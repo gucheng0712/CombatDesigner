@@ -47,6 +47,7 @@ foreach ($suite in @('phase6/rules.gd','phase7/rules.gd','phase8/rules.gd','phas
     'freestyle/flow_check.gd','freestyle/courtyard_check.gd')) {
     Invoke-CombatChecks $suite
 }
-foreach ($suite in @('phase9/duel_check.gd','phase9/editor_check.gd','phase9/play_check.gd')) {
+foreach ($suite in @('phase9/duel_check.gd','phase9/editor_check.gd','phase9/play_check.gd',
+    'phase9/impact_check.gd','phase9/impact_reaction_check.gd','phase9/impact_camera.gd','phase9/impact_editor_check.gd')) {
     Invoke-CombatChecks $suite @("--evidence-dir=$out/phase9")
 }

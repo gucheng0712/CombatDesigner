@@ -2,6 +2,8 @@ extends SceneTree
 ## Verify the playable entry, its camera, controls, collision and on-screen actors.
 const Stage = preload("res://samples/freestyle/flow_trial.gd")
 const P := Stage.HERO
+# The demo hands control back on the tick after its 428-step route.
+const DEMO_TICKS := 429
 var trial := Stage.new()
 var errors := 0
 var checks := 0
@@ -213,12 +215,12 @@ func _run() -> void:
 	tick(30)
 	check(game.pos(P).x>3.5 and game.pos(P).x<4.74,"pier stops a dash")
 	key(KEY_P)
-	tick(423)
+	tick(DEMO_TICKS)
 	check(not trial.route and game._hits==14 and game.alive()==0 and game.drill==0,"demo completes without changing role")
 	key(KEY_H)
 	check(game.training.infinite_golem_health and game.alive()==1,"enable after clearing respawns a target")
 	key(KEY_P)
-	tick(423)
+	tick(DEMO_TICKS)
 	check(not trial.route and game._hits==14 and game.alive()==1 and trial._deaths.is_empty(),"practice demo keeps target alive")
 	key(KEY_R)
 	check(game.training.infinite_golem_health and game.alive()==1 and game._hits==0 and game.world.world_step==0,"reset keeps training option")
@@ -240,7 +242,7 @@ func _run() -> void:
 	key(KEY_H)
 	key(KEY_TAB)
 	key(KEY_P)
-	tick(423)
+	tick(DEMO_TICKS)
 	check(game.drill==1 and game.alive()==8 and game._hits>8 and game.targets.all(func(foe: StringName) -> bool:
 		return game.world.values.health(foe)==game.target_health),"all crowd targets protected")
 	key(KEY_TAB)

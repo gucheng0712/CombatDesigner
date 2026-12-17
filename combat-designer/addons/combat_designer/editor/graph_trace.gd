@@ -93,6 +93,8 @@ func _ready() -> void:
 	detail.editable = false
 	detail.wrap_mode = TextEdit.LINE_WRAPPING_BOUNDARY
 	detail.custom_minimum_size.y = 92
+	detail.size_flags_vertical = Control.SIZE_EXPAND_FILL
+	detail.size_flags_stretch_ratio = 0.6
 	if has_theme_font("source", "EditorFonts"):
 		detail.add_theme_font_override("font", get_theme_font("source", "EditorFonts"))
 	add_child(detail)
@@ -233,6 +235,9 @@ func _select(i: int) -> void:
 	var summary_line := "%s → %s   ·   %s %s   ·   %s %s" % [selected.get("source",""),selected.get("target",""),
 			UI.t("Evidence","命中依据"),selected.get("contributors",selected.get("target_actor",absent)),
 			UI.t("Action target","行动对象"),selected.get("motion_target",absent)]
+	var feedback := feedback_line(selected, report.records)
+	if not feedback.is_empty():
+		detail.text = feedback + "\n" + detail.text
 	detail.text = str(selected.get("summary", summary_line)) + "\n" + detail.text
 	detail.scroll_vertical = 0
 	if selected.has("variable_id"):
@@ -242,6 +247,28 @@ func _select(i: int) -> void:
 			summary += "\n" + UI.t("Last write", "上次修改") + " · W%d · %s · %s" % [
 					int(last.world_step), last.source, VariableForm.trigger_label(last.reason)]
 		detail.text = summary + "\n\n" + detail.text
+
+
+# The sample may add a high-level exchange after a contact (e.g. a parry).
+# Join by the recorded attack instance, never the currently open resource.
+static func feedback_line(row: Dictionary, records: Array) -> String:
+	var contact := row
+	if row.get("phase") == "exchange":
+		for item: Dictionary in records:
+			if item.get("phase") == "contact" and item.has("attacker_freeze") \
+					and item.world_step == row.world_step and item.actor == row.actor \
+					and item.execution == row.execution and item.segment == row.segment \
+					and item.target_actor == row.get("target_actor"):
+				contact = item
+				break
+	if not contact.has("attacker_freeze"):
+		return ""
+	var text := "%s / %s / %s   ·   %s %d/%df" % [contact.actor, contact.segment,
+			contact.get("region", "—"), UI.t("Hit stop", "攻/受顿帧"), contact.attacker_freeze, contact.target_freeze]
+	if row.has("camera_fired"):
+		text += "   ·   %s %s" % [UI.t("Camera", "镜头"),
+				row.get("camera_reason", UI.t("On", "已触发") if row.camera_fired else UI.t("Off", "未触发"))]
+	return text
 
 
 func _variable_summary(record: Dictionary) -> String:

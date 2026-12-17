@@ -127,6 +127,8 @@ static func diagnostics(value: Resource, legacy_rules: bool = true) -> Array[Dic
 				issues.append(_issue(prefix + ".skill", "%s/%s/%s/%s" % [definition.behavior_id, track.track_id, track.skill.skill_id if track.skill else &"", reason], track.track_id))
 		if track.kind == &"window":
 			windows[track.track_id] = track
+		if track.kind != &"attack" and track.attacker_freeze_once:
+			issues.append(_issue(prefix + ".attacker_freeze_once", "仅攻击段可设置首次顿帧", track.track_id))
 		if track.kind != &"attack" and not track.regions.is_empty():
 			issues.append(_issue(prefix + ".regions", "仅攻击段可拥有攻击区域", track.track_id))
 		var region_ids: Dictionary = {}
@@ -144,6 +146,12 @@ static func diagnostics(value: Resource, legacy_rules: bool = true) -> Array[Dic
 				issues.append(_issue(location + ".reference_mode", ref_error, track.track_id))
 			if not region.offset.is_finite() or not region.motion.is_finite() or region.radius <= 0.0 or not is_finite(region.radius):
 				issues.append(_issue(location + ".radius / offset", "攻击球需要有限的几何与正半径", track.track_id))
+			if region.attacker_freeze < 0 or region.target_freeze < 0:
+				issues.append(_issue(location + ".attacker_freeze / target_freeze", "顿帧不能为负", track.track_id))
+			if region.camera_impulse != null:
+				var errors := region.camera_impulse.diagnostics()
+				for field: String in errors:
+					issues.append(_issue(location + ".camera_impulse." + field, errors[field], track.track_id))
 			if region.impact_mode < Region.ImpactMode.AUTO or region.impact_mode > Region.ImpactMode.KEEP:
 				issues.append(_issue(location + ".impact_mode", "受击速度模式无效", track.track_id))
 			if not is_finite(region.yaw_start_degrees) or not is_finite(region.yaw_travel_degrees) or not region.knockback.is_finite():

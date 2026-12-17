@@ -22,6 +22,10 @@ var _stride := 0.
 var _last := Vector3.INF
 var _flash := 0.
 var _recoil := 0.
+var _glint: StandardMaterial3D
+var _impact_steps := 0
+var _force := Vector3.ZERO
+var _twist := 0.
 var _lift := 0.
 var _landing := 0.
 var strike: CDBehaviorTrack
@@ -126,11 +130,6 @@ func _elite_attack(action: StringName, frame: int, duration: int) -> void:
 				hand.position = prior.lerp(hand.position,smoothstep(strike_from,strike_from+9,frame))
 		hand.position = hand.position.lerp(raised,load_up).lerp(impact,commit).lerp(hand.position,release)
 		hand.rotation.x += -1.3*wind + .73*slam
-		var arm := _arms[i]
-		arm.position = _chest.transform * Vector3(side*.31,.155,0)
-		var reach := hand.position - arm.position
-		var up := Vector3.FORWARD if absf(reach.normalized().y) > .98 else Vector3.UP
-		arm.basis = Basis.looking_at(reach, up) * Basis.from_scale(Vector3(1, 1, reach.length()))
 		_feet[i].position.z -= (.22 if i == 0 else -.10) * (wind + slam)
 
 # Each rigid part shares one mesh across the crowd. Octagonal blocks have
@@ -215,10 +214,66 @@ func build(index: int) -> void:
 	pose(&"idle",0,1,Vector3.FORWARD,false)
 
 func hit() -> void:
+	_impact_steps=0
+	_chest.material_override=_stone
+	_head.material_override=_stone
 	_flash=1.
 	_recoil=1.
 	_stone.emission=Color(1.9,1.03,.48)
 	_fists.emission=_stone.emission
+
+# Keep the fists' authored warning colour. Only the armour catches the light.
+func impact(action: StringName, force: Vector3) -> void:
+	var weight := .62
+	match action:
+		&"pull", &"storm": weight=.40
+		&"cut3", &"air3", &"rise", &"burst", &"break_cut": weight=.88
+		&"plunge", &"counter", &"final": weight=1.15
+	var facing := global_basis if is_inside_tree() else basis
+	var axes := facing.orthonormalized()
+	# A dash can cross the target. Fix torque at contact and keep the
+	# translational impulse in world space even if the target turns around.
+	_force = axes.z if force.is_zero_approx() else force.normalized()
+	var lateral := axes.x.dot(_force)
+	_twist = .32*lateral
+	match action:
+		&"cut1", &"cut2", &"cut3", &"air1", &"air2", &"air3", &"final":
+			var side := signf(lateral)
+			if absf(lateral)<.22: side=-1. if action in [&"cut2",&"air2",&"final"] else 1.
+			_twist = side * (.51 if action==&"final" else .36)
+	_force *= weight
+	_twist *= weight
+	_impact_steps=11
+	_recoil=0.
+	_flash=0.
+	_stone.emission=Color.BLACK
+	if not _glint: _glint=_stone.duplicate()
+	_glint.emission=Color(.78,.36,.14)*weight
+	_chest.material_override=_glint
+	_head.material_override=_glint
+
+
+func _react(braced: bool) -> void:
+	_impact_steps-=1
+	if _impact_steps>=9:
+		_glint.emission *= .30
+	elif _impact_steps==8:
+		_chest.material_override=_stone
+		_head.material_override=_stone
+	# The glint arrives on contact. Recoil follows as the actor thaws.
+	var ease := smoothstep(0,9,_impact_steps) * (.26 if braced else 1.)
+	var facing := global_basis if is_inside_tree() else basis
+	var push := facing.orthonormalized().inverse() * _force * ease
+	var turn := _twist * ease
+	var pitch := .27*push.z + .32*push.y
+	_chest.position += Vector3(.10*push.x,.12*push.y,.11*push.z)
+	_chest.rotation += Vector3(pitch,turn,-.24*push.x)
+	_head.rotation += Vector3(.5*pitch,.34*turn,-.12*push.x)
+	if braced: return
+	for i in 2:
+		var side := -1. if i==0 else 1.
+		_hands[i].position += .13*push - Vector3(0,.08*push.x,.36*turn)*side
+
 
 func pose(action: StringName, frame: int, duration: int, direction: Vector3, airborne: bool) -> void:
 	var down := action==&"dead"
@@ -275,10 +330,6 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 		fist.position+=Vector3(side*(.37*fling+.09*buckle),.29*fling-.23*buckle,.25*fling-.23*buckle)
 		fist.position += Vector3(.16*side,-.17,.13)*weight
 		fist.rotation.z+=side*(.61*fling-.23*buckle+.45*weight)
-		var arm := _arms[i]
-		arm.position=_chest.transform*Vector3(side*.31,.155,0)
-		var reach := fist.position-arm.position
-		arm.basis=Basis.looking_at(reach,Vector3.UP)*Basis.from_scale(Vector3(1.,1.,reach.length()))
 		var boot := _feet[i]
 		boot.position=Vector3(side*.18,.091*maxf(gait,0.)+.18*_lift+.183*fall,.148*gait-.165*_lift-.5*fall)
 		boot.rotation=Vector3(.37*_lift+.19*gait+1.43*fall,-side*.14,.16*side*_lift)
@@ -287,6 +338,17 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 		if sliding:
 			boot.rotation.x+=.42
 			boot.position.z-=.2
-	if _elite and strike and Duel.LOCK_LEAD.has(action):
+	var committed := _elite and Duel.LOCK_LEAD.has(action)
+	if committed and strike:
 		_elite_attack(action, frame, duration)
+	if _impact_steps>0:
+		_react(attacking or committed or broken or down)
+	# Join the final shoulder and fist positions once, after all pose layers.
+	for i in 2:
+		var side := -1. if i==0 else 1.
+		var arm := _arms[i]
+		arm.position = _chest.transform * Vector3(side*.31,.155,0)
+		var reach := _hands[i].position - arm.position
+		var up := Vector3.FORWARD if absf(reach.normalized().y) > .98 else Vector3.UP
+		arm.basis = Basis.looking_at(reach, up) * Basis.from_scale(Vector3(1, 1, reach.length()))
 	scale=Vector3.ONE*maxf(.001,1.-fade)

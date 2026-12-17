@@ -1,6 +1,6 @@
 # 第九阶段复测
 
-从仓库根目录执行。示例使用 macOS arm64、PowerShell 7、Python 3 和同级目录的 GD-SNG。留存结果在[五招版](../../docs/godot/evidence/phase9/arsenal)。[两招修订版](../../docs/godot/evidence/phase9/revision)和第一次[候选版](../../docs/godot/evidence/phase9/candidate)保留作对照，操作说明见[演武庭](../../combat-designer/samples/freestyle/README.md)。
+从仓库根目录执行。示例使用 macOS arm64、PowerShell 7、Python 3 和同级目录的 GD-SNG。最新结果在[打击感专项](../../docs/godot/evidence/phase9/impact)。[五招版](../../docs/godot/evidence/phase9/arsenal)、[两招修订版](../../docs/godot/evidence/phase9/revision)和第一次[候选版](../../docs/godot/evidence/phase9/candidate)保留作对照，操作说明见[演武庭](../../combat-designer/samples/freestyle/README.md)。
 
 ## 工程、录像与战报
 
@@ -8,6 +8,7 @@
 engine="$PWD/../GD-SNG/bin/godot.macos.editor.arm64"
 out="$PWD/build/phase9/recheck"
 ev="$PWD/docs/godot/evidence/phase9/arsenal"
+fixed="$PWD/docs/godot/evidence/phase9/impact/fixed.json"
 old="$PWD/docs/godot/evidence/phase9/candidate/play/victory.json"
 mkdir -p "$out"
 pwsh -NoProfile -File tools/test_windows.ps1 -EngineBin "$(dirname "$engine")" -OutputDirectory "$out/tests"
@@ -15,12 +16,14 @@ pwsh -NoProfile -File tools/test_windows.ps1 -EngineBin "$(dirname "$engine")" -
 python3 tools/phase9/check_editor.py "$engine" "$out/editor" --movie
 "$engine" --headless --path combat-designer --fixed-fps 60 --script res://tests/phase9/play_check.gd -- --pier-replay="$old" --evidence-dir="$out/pier"
 "$engine" --path combat-designer --fixed-fps 60 --write-movie "$out/edge.avi" --script "$PWD/tools/phase9/pier_view.gd"
-"$engine" --headless --path combat-designer --fixed-fps 60 --script res://tests/phase9/play_check.gd -- --replay="$ev/play/victory.json" --no-tips
-"$engine" --path combat-designer --fixed-fps 60 --write-movie "$out/duel.avi" --script res://tests/phase9/play_check.gd -- --movie --replay="$ev/play/victory.json"
+"$engine" --headless --path combat-designer --fixed-fps 60 --script res://tests/phase9/play_check.gd -- --replay="$fixed" --no-tips
+"$engine" --path combat-designer --fixed-fps 60 --write-movie "$out/duel.avi" --script "$PWD/tools/phase9/impact_view.gd" -- --input="$ev/play/victory.json" --evidence-dir="$out/impact"
+"$engine" --path combat-designer --fixed-fps 60 --write-movie "$out/training.avi" --script "$PWD/tools/phase9/impact_view.gd" -- --training
 "$engine" --path combat-designer --fixed-fps 60 --write-movie "$out/still.avi" --script "$PWD/tools/phase9/move_view.gd"
 "$engine" --path combat-designer --fixed-fps 60 --write-movie "$out/respond.avi" --script "$PWD/tools/phase9/move_view.gd" -- --respond
 ```
 
+- `impact_view.gd` 按五招版 41 次键鼠输入复现对决，跨版本只比较输入和 30 条接触。新顿帧改变了 Iris 的图修订，严格重放请读本版 `fixed.json`。单独加 `--quiet` 关镜头，或 `--zoom` 开回锋推近，分别输出到不同 AVI。用 `--training` 录制相同世界步输入下的单靶和八靶。要重录旧版画面，给 `--path` 传入从 `52500591` 独立提取、导入后的工程，继续用当前仓库的录制脚本，省略镜头切换参数。
 - `duel_check.gd` 使用普通意图和场地物理。只有边界用例另设初始生命、位置和首招。`pattern_0` 不操作，`pattern_-1` 从第一步起长按格挡，正数表示每隔对应步数输入一次普攻。`pressure_*` 保存完整意图序列，`air_loop` 按可追击、空中、地面区分输入。
 - `play_check.gd` 通过键鼠事件操控默认场景。重放时逐步读取 `victory.json` 的 `inputs`，核对接触、血量、决策、结算和图修订。首步为 1。录像跳过前置模式检查，完整保留对决。归档 MP4 保留游戏音效和结算后的收招。
 - `--pier-replay` 读取旧录像前 645 步，检查空中第三刀到回锋的四次伤害及能量消耗。加 `--movie` 和 `--write-movie` 可重录。`pier_view.gd` 复现石墩边的近身反击。用旧 PCK 加载同一脚本并传 `-- --before` 可验证原版反击落空。

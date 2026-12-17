@@ -1186,8 +1186,10 @@ func _locate(i: int) -> void:
 				fields.reveal_section("regions", 1)
 				if field_name.contains("yaw"):
 					fields.reveal_section("sweep", 1)
-				if field_name.contains("knockback") or field_name.contains("damage"):
+				if field_name.contains("knockback") or field_name.contains("damage") or field_name.contains("freeze"):
 					fields.reveal_section("hit", 1)
+				if field_name.contains(".camera_impulse."):
+					fields.reveal_section("camera", 1)
 				refresh()
 		elif field_name.contains("transitions") or not StringName(issue.get("rule_id", &"")).is_empty():
 			fields.reveal_section("rules", 0)

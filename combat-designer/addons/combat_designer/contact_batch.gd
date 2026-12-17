@@ -49,7 +49,9 @@ func collect(contacts: Array, actors: Dictionary, values: ValueRules) -> void:
 		var target: Actor = actors[contact.target]
 		var available: int = values.stamina(target.id) - spent.get(target.id, 0)
 		var result := values.evaluate_contact(contact, available, target.effects)
-		results.append({"contact": contact, "result": result, "source_execution": contact.get("execution",source.execution)})
+		var entry := {"contact": contact, "result": result, "source_execution": contact.get("execution",source.execution),
+				"attacker_freeze": 0, "target_freeze": 0}
+		results.append(entry)
 		if not result.settles:
 			continue
 		if contact.has("entity"): trials[contact.entity][contact.target] = true
@@ -57,9 +59,18 @@ func collect(contacts: Array, actors: Dictionary, values: ValueRules) -> void:
 		spent[target.id] = spent.get(target.id, 0) + int(result.stamina_cost)
 		# Death checks and commits use the same loss. Hit events retain the evaluated damage.
 		damage[target.id] = damage.get(target.id, 0) + int(result.get("health_loss", result.damage))
-		if not contact.has("entity") or source.execution == contact.execution:
-			_merge_freeze(source.id, int(contact.get("attacker_freeze", 0)))
-		_merge_freeze(target.id, int(contact.get("target_freeze", 0)))
+		# The per-execution ledger contains only PRIOR steps. Contacts with
+		# different victims on this step still contribute their maximum.
+		var freeze_source: bool = not contact.has("entity") or source.execution == contact.execution
+		if not contact.has("entity") and not targets.is_empty():
+			var track := source.behavior.attack_for(contact.segment)
+			if track != null and track.attacker_freeze_once:
+				freeze_source = false
+		if freeze_source:
+			entry.attacker_freeze = int(contact.get("attacker_freeze", 0))
+			_merge_freeze(source.id, entry.attacker_freeze)
+		entry.target_freeze = int(contact.get("target_freeze", 0))
+		_merge_freeze(target.id, entry.target_freeze)
 		if result.interrupt:
 			_select_reaction(target.id, contact)
 

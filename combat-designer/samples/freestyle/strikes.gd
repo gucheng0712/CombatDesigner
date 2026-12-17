@@ -8,11 +8,13 @@ const MIN_HIT_GAP := 4
 const LENGTHS := {
 	&"cut":0.38, &"dash":0.54, &"pull":0.87, &"rise":0.72, &"slip":0.28,
 	&"final":1.34, &"land":0.54, &"hit":0.27, &"guard":0.78, &"ram":.38, &"windup":.28, &"sweep":.49,
+	&"parry":.30,
 }
 # Each direct signal has its own peak ceiling before the quiet room returns.
 const PEAKS := {
 	&"cut":0.27, &"dash":0.30, &"pull":0.31, &"rise":0.30, &"slip":0.17,
 	&"final":0.46, &"land":0.29, &"hit":0.26, &"guard":0.31, &"ram":.31, &"windup":.16, &"sweep":.31,
+	&"parry":.31,
 }
 
 static var _bank: Dictionary[StringName,AudioStreamWAV] = {}
@@ -163,6 +165,10 @@ func _synth(kind:StringName) -> AudioStreamWAV:
 			_thump(0,.63,1.49)
 			_chime(0,937,.84,.74)
 			_chime(.008,1163.,.25,.51)
+		&"parry":
+			_thump(0,.34,1.55)
+			_chime(0,1568.,.86,.26)
+			_chime(.012,2093.,.35,.19)
 	return _wave(PEAKS[kind])
 
 func _wave(peak:float) -> AudioStreamWAV:

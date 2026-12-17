@@ -3,6 +3,8 @@ extends Node3D
 ## Sample the same poses as the playable swordsman. Seeking must not blend
 ## from the previous frame selected in the editor.
 
+const FlowCamera = preload("flow_camera.gd")
+
 class ScrubView extends "flow_view.gd":
 	var _state: Dictionary
 
@@ -48,3 +50,7 @@ func preview_pose(definition: CDBehaviorDef, frame: int) -> Dictionary:
 		return _elite.sample(definition, clampi(frame, 0, definition.frame_count - 1))
 	var action := definition.pose_profile if not definition.pose_profile.is_empty() else definition.behavior_id
 	return _actor.sample(action, clampi(frame, 0, definition.frame_count - 1), definition.frame_count)
+
+
+func preview_camera_impulse(action: StringName, segment: StringName, outcome: StringName, custom: CDCameraImpulse) -> CDCameraImpulse:
+	return FlowCamera.profile(action, segment, outcome, custom)

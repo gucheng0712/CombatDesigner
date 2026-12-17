@@ -19,13 +19,14 @@ radius = 1.78
 sweep = true
 damage = 85
 block_cost = 0
-attacker_freeze = 1
+attacker_freeze = 5
 target_freeze = 1
 
 [sub_resource type="Resource" id="Resource_by6mn"]
 script = ExtResource("2_ojern")
 track_id = &"final_08"
 kind = &"attack"
+attacker_freeze_once = true
 start_frame = 8
 end_frame = 23
 regions = Array[Resource]([SubResource("Resource_220eo")])

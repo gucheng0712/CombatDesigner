@@ -1,7 +1,8 @@
 extends "storm_fx.gd"
 ## Short, world-space accents for the freestyle combo. Origins are contact points.
 const FLOW_LIVES := {&"rebound": 20, &"step": 13, &"plunge": 26, &"climb": 18, &"parry": 17,
-	&"deflect":14, &"drive":13, &"wall":18, &"danger":18, &"finish":24, &"wound":10, &"swipe":6}
+	&"deflect":14, &"drive":13, &"wall":18, &"danger":18, &"finish":16, &"wound":10, &"swipe":6,
+	&"guard":9}
 
 
 func _effect_lifetime(kind: StringName) -> int:
@@ -22,18 +23,27 @@ func _draw_extra(e: Effect, t: float) -> void:
 			_spray(e,center,t,radius,.57,9)
 		&"finish":
 			# Cross flash only on confirmed damage, never on a whiff.
-			var span := .42 + 1.42*smoothstep(0,.41,t)
-			var flash := 1.-smoothstep(.14,.77,t)
+			var span := (.16 + 1.24*smoothstep(.04,.45,t)) * (1. if e.variant == 0 else .6)
+			var flash := .91*(1.-smoothstep(.2,.78,t))
 			for side: float in [-1.,1.]:
 				var slash := (_right + _top*side*.54) * span
-				_beam(e.pos-slash,e.pos+slash,.18,flash)
-			_glint(e.pos+_eye*.3,1.45,flash,.5)
-			_spray(e,e.pos,t,2.,.92,14)
+				_beam(e.pos-slash,e.pos+slash,.095,flash)
+			_glint(e.pos+_eye*.24,.66,flash,.5)
+			if e.variant == 0:_spray(e,e.pos,t,1.52,.67,8)
 		&"rebound": _rebound(e, t)
 		&"step": _footstep(e, t)
 		&"plunge": _plunge(e, t)
 		&"climb": _climb(e, t)
 		&"parry": _parry(e, t)
+		&"guard":
+			# Both fighters overlap at the pier. Depth bias along the sight
+			# line keeps the clash visible without shifting its screen point.
+			_tint.r = .83
+			var p := e.pos+_eye*.84
+			var alpha := 1.-smoothstep(.15,.94,t)
+			var radius := .32+.24*smoothstep(0.,.7,t)
+			_arc(p,_top*radius,_right*radius,-1.22,1.22,.19,alpha)
+			_glint(p,.42,alpha,.26)
 		&"deflect":
 			var side := e.facing.cross(UP)
 			var end := smoothstep(.06,.66,t)
@@ -54,7 +64,7 @@ func _draw_extra(e: Effect, t: float) -> void:
 
 
 func _parry(e: Effect, t: float) -> void:
-	var p := e.pos+_eye*.2
+	var p := e.pos+_eye*.84
 	var flash := 1.-smoothstep(.08,.55,t)
 	_glint(p,.94,flash,.37)
 	for angle: float in [.37,1.96]:

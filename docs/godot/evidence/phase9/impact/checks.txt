@@ -1,0 +1,83 @@
+2026-12-17 · macOS arm64 · GD-SNG 4.8.rc.custom_build.a98fd89c1 · 60 Hz
+Godot branch · baseline 52500591 + working tree changes
+
+tools/test_windows.ps1 (macOS)
+PASS import
+PASS phase1/run_rules.gd
+PASS phase2/collision_suite.tscn
+PASS phase2/fight_check.tscn
+PASS phase2/input_motion_check.tscn
+PASS phase3/document_check.gd
+PASS phase4/run_graph_rules.gd
+PASS phase3/prepare_fixtures.gd
+PASS phase3/authoring_runtime_check.tscn
+PASS phase4/charge_check.gd
+PASS phase5/air/rule_edges.gd
+PASS phase5/motion/run.gd
+PASS phase5/poses/pose_suite.tscn
+PASS phase6/rules.gd
+PASS phase7/rules.gd
+PASS phase8/rules.gd
+PASS phase8/edges.gd
+PASS phase8/editor.gd
+PASS freestyle/flow_check.gd
+PASS freestyle/courtyard_check.gd
+PASS phase9/duel_check.gd
+PASS phase9/editor_check.gd
+PASS phase9/play_check.gd
+PASS phase9/impact_check.gd
+PASS phase9/impact_reaction_check.gd
+PASS phase9/impact_camera.gd
+PASS phase9/impact_editor_check.gd
+
+COURTYARD checks=69 failures=0
+FLOW checks=709 failures=0
+DUEL checks=107 failures=0
+EDITOR_DUEL checks=95 failures=0
+IMPACT_CAMERA checks=51 failures=0
+DRILL mode=0 hits=14 freezesteps={ &"burst": 2, &"final": 5 } samples=68 max_gap=0.0 tip_drift=0.0
+DRILL mode=1 hits=23 freezesteps={ &"burst": 2, &"final": 5 } samples=68 max_gap=0.0 tip_drift=0.0
+IMPACT checks=36 failures=0
+IMPACT_EDITOR checks=53 failures=0
+REACTION checks=29 failures=0
+PLAY win step=1135 HP=88/0 contacts=30 inputs=41
+PLAY checks=49 failures=0
+
+Original five-move inputs, compare inputs and contacts
+PLAY win step=1132 HP=88/0 contacts=30 inputs=41
+IMPACT VIEW checks=13 failures=0
+
+Current revision, exact replay, tips hidden
+PLAY win step=1132 HP=88/0 contacts=30 inputs=41
+PLAY checks=50 failures=0
+
+Old pier route, through step 645
+PLAY  step=645 HP=88/107 contacts=19 inputs=24
+PLAY checks=40 failures=0
+
+Live EditorPlugin
+P9_RESULT original parry c4662a601281 frame=24
+P9_RESULT delayed block 5cf209d5af9b frame=30
+P9_RESULT later parry 5cf209d5af9b frame=30
+P9_RESULT restored parry c4662a601281 frame=24
+P9_RESULT sweep parry c4662a601281 frame=34
+P9_RESULT leap parry c4662a601281 frame=52
+P9_RESULT flurry parry c4662a601281 frame=50
+P9_EDITOR checks=92 failures=0
+
+macOS arm64 app · Metal
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)
+FREESTYLE step=428 hits=14 alive=0 error=
+
+Windows PCK replay on macOS · adaptive route
+PLAY win step=1135 HP=88/0 contacts=30 inputs=41
+PLAY checks=50 failures=0
+
+Windows native playtest pending.
+The MP4 uses the right-hand take for audio in split screen.
+
+d2126029678a09ecd3e3faa6cac57c779e3b2fa246019fbc6429231c4acde340  impact.mp4
+7c7bb4d3dbbe45587e61713d459bffe0ae2bce510b5a985401f02ea091569ede  fixed.json
+d3886400295cd5a3f7f5ecd266ad97896fd60601b0dcd8916dba30a989aacbe8  CombatDesigner-impact-macOS-arm64.zip
+ed323671f992bc0d7161b9d268b2759a3dd4a2904dbd8a3ed580bfbefd327c4b  CombatDesigner-impact-win64.zip
+bdfa2b832e853cb05ca99b78efc9e42a9e2514458742f4402d6fff50b7414219  CombatDesigner.pck

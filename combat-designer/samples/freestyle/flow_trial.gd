@@ -4,6 +4,7 @@ const Match = preload("flow_match.gd")
 const Route = preload("flow_route.gd")
 const View = preload("flow_view.gd")
 const FX = preload("flow_fx.gd")
+const ImpactCamera = preload("flow_camera.gd")
 const HUD = preload("flow_hud.gd")
 const HERO := Match.HERO
 const KEYS := {KEY_1:&"dash",KEY_2:&"pull",KEY_3:&"burst",KEY_E:&"storm",
@@ -25,7 +26,9 @@ var _views := {}
 var _shadows := {}
 var _deaths := {}
 var _look := Vector3.ZERO
-var _shake := 0.0
+var impact_camera := ImpactCamera.new()
+var _last_accent := {}
+var _finish_hold := 0
 var _finish_age := 0
 var _overlap := 0.
 var _danger: Node3D
@@ -48,6 +51,7 @@ func _ready() -> void:
 	add_child(camera)
 	camera.projection = Camera3D.PROJECTION_ORTHOGONAL
 	camera.size = 12.7
+	impact_camera.mount(camera)
 	add_child(game)
 	add_child(fx)
 	add_child(sounds)
@@ -97,8 +101,11 @@ func _reset(mode: int, demo := false) -> void:
 	_fan.visible = false
 	fx.duel = mode == Match.DUEL
 	_look = Vector3.UP*.65
-	_shake = 0
+	impact_camera.reset()
+	_finish_hold = 0
+	_last_accent.clear()
 	game.reset(mode)
+	game.space.sample_impacts = true
 	_markers.clear()
 	fx.reset()
 	sounds.reset()
@@ -186,16 +193,22 @@ func _input(event: InputEvent) -> void:
 				_locked = not _locked
 				hud.auto_aim = _locked
 			KEY_F1:hud.tips = not hud.tips
+			KEY_F2:
+				impact_camera.cycle()
+				hud.camera_setting(impact_camera.level, impact_camera.final_zoom)
+			KEY_F3:
+				impact_camera.final_zoom = not impact_camera.final_zoom
+				hud.camera_setting(impact_camera.level, impact_camera.final_zoom)
 			KEY_W,KEY_A,KEY_S,KEY_D:_take_over()
 			_:
 				if KEYS.has(code):
 					_take_over()
 					_send(KEYS[code])
 
-func _aim() -> Vector3:
+func _aim(mouse := get_viewport().get_mouse_position()) -> Vector3:
 	if _locked:return Vector3.ZERO
-	var mouse := get_viewport().get_mouse_position()
-	var point = Plane(Vector3.UP,0).intersects_ray(camera.project_ray_origin(mouse),camera.project_ray_normal(mouse))
+	var input_camera := impact_camera.base
+	var point = Plane(Vector3.UP,0).intersects_ray(input_camera.project_ray_origin(mouse),input_camera.project_ray_normal(mouse))
 	if point==null:return Vector3.ZERO
 	return Match.flat(point-game.pos(HERO)).normalized()
 
@@ -207,7 +220,7 @@ func _physics_process(_delta: float) -> void:
 			hud.finish_age = _finish_age
 			hud.queue_redraw()
 			_present()
-			fx.tick()
+			fx.tick(_finish_age <= _finish_hold)
 			_camera()
 		return
 	var move := Vector3.ZERO
@@ -230,8 +243,8 @@ func _physics_process(_delta: float) -> void:
 		move = _screen_move(move)
 		aim = _aim()
 	var report := game.advance(move,aim)
-	var dealt_hit := false
-	var took_hit := false
+	var hit_sound := false
+	var actions := {}
 	var blocked := false
 	for event: Dictionary in report.events:
 		var id: StringName = event.actor
@@ -240,8 +253,9 @@ func _physics_process(_delta: float) -> void:
 			view.position = game.pos(id)
 			var def := game.world.definition_for_node(id,event.get("node",event.id))
 			var action: StringName = event.id
+			actions[id] = action
 			if id==HERO:
-				_effects(action,event.frame)
+				_effects(action,event.frame,event.execution)
 				if not move.is_zero_approx() and (action==&"idle" or (action==&"dodge" and event.frame>=14)):
 					action=&"run"
 			elif game.push.velocity.has(id):
@@ -253,12 +267,17 @@ func _physics_process(_delta: float) -> void:
 					sounds.play(&"windup")
 				_enemy_effects(action,event.frame,segment)
 			view.pose(action,event.frame,def.frame_count,-game.space.bodies[id].basis.z,game.pos(id).y>.09)
+			if id==HERO:
+				fx.follow_wake(event.execution,game.pos(id))
+				_trace_sword(view,event)
 		elif event.kind=="hit":
-			if id==HERO:took_hit=true
-			else:dealt_hit=true
-			view.hit()
-			var spark := &"wound" if game.duel and id==HERO else &"hit"
-			fx.cast(spark,game.pos(id)+Vector3.UP*.88,game.face)
+			var action: StringName = actions.get(event.source, &"")
+			var direction := ImpactCamera.contact_direction(game,event)
+			view.impact(action,direction)
+			var contact: Vector3 = event.get("surface_point",game.pos(id)+Vector3.UP*.88)
+			var first := _accent_once(event)
+			_impact(event,action,contact,direction,first)
+			if first and action not in [&"burst",&"final"]:hit_sound=true
 			if game.world.values.health(id)<=0 and id!=HERO and not _deaths.has(id):
 				var away := Match.flat(game.pos(id)-game.focus).normalized()
 				if game.action in [&"burst",&"final"]:
@@ -269,53 +288,59 @@ func _physics_process(_delta: float) -> void:
 			var contact := game.pos(id).lerp(game.pos(event.source),.42)+Vector3.UP*1.03
 			view.guard_impact(perfect)
 			blocked=true
-			fx.cast(&"parry" if perfect else &"hit",contact,game.face)
-			_shake=maxf(_shake,.105 if perfect else .035)
+			fx.cast(&"parry" if perfect else &"guard",contact,game.face)
 	if blocked:
-		sounds.play(&"guard")
-		if not game.parried.is_empty():
+		if game.parried.is_empty():
+			sounds.play(&"guard")
+		else:
+			sounds.play(&"parry")
 			fx.cast(&"deflect",game.pos(HERO),game.face)
-	if took_hit or dealt_hit:
-		sounds.play(&"hit")
-		_shake = maxf(_shake,.059)
-	for e: Dictionary in report.events:
-		if e.kind!="hit" or e.source!=HERO:continue
-		if game.duel and game.action in [&"burst", &"final"]:
-			var contact := game.pos(e.actor)+Vector3.UP*.93
-			if game.action == &"final":
-				fx.cast(&"finish",contact,game.face)
-				sounds.play(&"final")
-				_shake=.16
-			else:
-				fx.cast(&"drive",contact,game.face)
-				sounds.play(&"land")
-				_shake=.10
-		if game.action==&"break_cut":
-			fx.cast(&"rebound",Match.flat(game.pos(e.actor)),game.face)
-		if game.action in [&"cut3",&"break_cut",&"plunge"]:_shake=.098
-		if game.action==&"counter":
-			_shake=.135
-			fx.cast(&"drive",game.pos(e.actor)+Vector3.UP*.81,game.face)
+	if hit_sound:sounds.play(&"hit")
+	if game.duel and not game.duel.result.is_empty():
+		_finish_hold = mini(5,report.actors[HERO].freeze)
 	_push_feedback()
 	for id in game.bounced:
 		fx.cast(&"rebound",Match.flat(game.pos(id)),game.face)
 	_present()
 	_camera()
-	fx.tick()
+	fx.tick(game._frozen)
 	hud.tick()
 
+# A segment sweeping successive opponents has one audio accent. Keep the
+# contact spark and local reaction for every target, even on the same step.
+func _accent_once(event: Dictionary) -> bool:
+	var segments: Dictionary = _last_accent.get_or_add(event.source,{})
+	if segments.get(event.id) == event.source_execution:return false
+	segments[event.id] = event.source_execution
+	return true
+
+
+func _impact(event: Dictionary, action: StringName, point: Vector3, direction: Vector3, first: bool) -> void:
+	var forward := -game.space.bodies[event.source].basis.z
+	var spark := &"wound" if event.actor == HERO else &"hit"
+	if event.source == HERO:
+		match action:
+			&"final":
+				fx.cast(&"finish",point,forward,0 if first else 1)
+				if first:sounds.play(&"final")
+				return
+			&"burst",&"counter":
+				if first:fx.cast(&"drive",point,forward)
+				if first and action == &"burst":sounds.play(&"land")
+			&"break_cut":
+				fx.cast(&"rebound",Match.flat(game.pos(event.actor)),forward)
+	fx.cast(spark,point,forward,0 if first else 1).force = direction
+
+
 func _push_feedback() -> void:
-	var wall := false
 	for bump in game.push.impacts:
 		var view: View = _views[bump.target]
-		view.hit()
+		view.impact(&"counter",bump.direction)
 		if bump.kind==&"wall":
-			wall=true
 			fx.cast(&"wall",bump.point,bump.direction)
 		else:
-			fx.cast(&"hit",bump.point,bump.direction)
-	if wall:
-		_shake=maxf(_shake,.093)
+			fx.cast(&"hit",bump.point,bump.direction).force = bump.direction
+
 
 func _enemy_effects(action: StringName, tick: int, attack: CDBehaviorTrack) -> void:
 	if tick < attack.start_frame or tick >= attack.end_frame or attack.regions.is_empty():return
@@ -335,8 +360,6 @@ func _enemy_effects(action: StringName, tick: int, attack: CDBehaviorTrack) -> v
 	fx.cast(&"danger", point, game.duel.heading, roundi(region.radius*10))
 	if action == &"leap":
 		fx.cast(&"danger", point, -game.duel.heading, roundi(region.radius*6))
-		_shake = maxf(_shake,.14)
-	elif heavy:_shake = maxf(_shake,.08)
 
 
 func _telegraph() -> void:
@@ -377,11 +400,12 @@ func _telegraph() -> void:
 
 func _recover(view: View, p: Vector3) -> Vector3:
 	var age := _finish_age
+	if age <= _finish_hold:return p
 	var clip := game.config.graph.node_for(game.action).definition
 	var angle := game.face.signed_angle_to(Vector3(.74,0,.67).normalized(), Vector3.UP)
 	var turn := game.face.rotated(Vector3.UP,angle*smoothstep(22,47,age))
 	if age <= 24:
-		var tick := roundi(lerpf(game.frame, clip.frame_count - 1, age / 24.))
+		var tick := roundi(lerpf(game.frame, clip.frame_count - 1, float(age-_finish_hold) / (24-_finish_hold)))
 		view.pose(game.action, tick, clip.frame_count, game.face, p.y>.1)
 	elif age <= 76:
 		view.pose(&"victory", age-25, 52, turn, false)
@@ -425,11 +449,27 @@ func _cast(kind: StringName, p: Vector3, variant := 0) -> void:
 
 func _screen_move(axes: Vector3) -> Vector3:
 	# Camera yaw is fixed, so screen up stays consistent throughout a juggle.
-	var right := Match.flat(camera.basis.x).normalized()
-	var back := Match.flat(camera.basis.z).normalized()
+	var right := Match.flat(impact_camera.base.basis.x).normalized()
+	var back := Match.flat(impact_camera.base.basis.z).normalized()
 	return right*axes.x+back*axes.z
 
-func _effects(action: StringName, f: int) -> void:
+# Feed actual posed sword tips only during the moving part of each stroke.
+# A frozen attacker has no frame event, so no speculative point is appended.
+func _trace_sword(view: View, event: Dictionary) -> void:
+	var f: int = event.frame
+	var strike: int = View.CONTACT.get(event.id,-1)
+	var through := 4
+	match event.id:
+		&"counter":strike = 14
+		&"storm":strike = 14 if f<22 else (30 if f<38 else 46)
+		&"burst",&"final":
+			strike = 16 if event.id==&"burst" else 8
+			through = 14
+	if strike >= 0 and f >= strike-3 and f <= strike+through:
+		fx.sample_blade(event.execution, view.sword_edge())
+
+
+func _effects(action: StringName, f: int, execution: int) -> void:
 	var p:=game.pos(HERO)
 	var forward:=game.face
 	if action==&"step":
@@ -440,17 +480,17 @@ func _effects(action: StringName, f: int) -> void:
 	if not View.CONTACT.has(action):
 		match action:
 			&"counter":
-				if f==12:_cast(&"cut",p,2)
+				if f==12:sounds.play(&"cut")
 			&"pull":
 				if f==13:_cast(&"pull",game.focus)
 			&"dodge":
 				if f==0:_cast(&"slip",game.start)
 			&"storm":
-				if f in [14,30,46]:_cast(&"cut",p,[14,30,46].find(f))
+				if f in [14,30,46]:sounds.play(&"cut")
 			&"burst":
-				if f==16:_wake()
+				if f==16:_wake(execution)
 			&"final":
-				if f==8:_wake()
+				if f==8:_wake(execution)
 		return
 	var active: int=View.CONTACT[action]
 	var travel := roundi(game.start.distance_to(game.destination)*10)
@@ -465,25 +505,19 @@ func _effects(action: StringName, f: int) -> void:
 	match action:
 		&"rise":_cast(&"rise",game.focus)
 		&"break_cut":
-			_cast(&"cut",p,2)
+			sounds.play(&"cut")
 			sounds.play(&"land")
 		&"plunge":
 			fx.cast(&"plunge",Match.flat(p),forward)
 			sounds.play(&"land")
 		_:
-			var side := 0
-			if action in [&"cut2",&"air2"]:side=1
-			if action in [&"cut3",&"air3"]:side=2
-			_cast(&"cut",p,side)
+			sounds.play(&"cut")
 
-func _wake() -> void:
+func _wake(execution: int) -> void:
 	var travel := game.start.distance_to(game.destination)
-	if game.duel and travel<=.4:
-		fx.cast(&"cut",game.pos(HERO),game.face,2)
-	elif travel>.08:
-		fx.cast(&"wake",game.start,game.face,roundi(travel*10))
+	if travel > (.4 if game.duel else .08):
+		fx.wake(game.start,game.face,execution)
 	sounds.play(&"dash" if game.action==&"burst" else &"cut")
-	_shake=.085
 
 func _camera() -> void:
 	# Stable scale within each drill, with a small vertical follow for aerial play.
@@ -501,9 +535,7 @@ func _camera() -> void:
 	var base:=midpoint+Vector3.UP*(.76+minf(1.55,p.y*.81))
 	if game.world.world_step==0:_look=base
 	_look=_look.lerp(base,.114)
-	var t:=float(game.world.world_step)
-	var center:=_look+Vector3(sin(t*1.7),cos(t*2.5)*.61,0)*_shake
-	_shake*=.69
+	var center:=_look
 	# Raise the pitch when the foreground golem covers Iris. Keep yaw
 	# constant so an evasive input never rotates with the framing.
 	if game.duel:
@@ -521,3 +553,4 @@ func _camera() -> void:
 			camera.size = lerpf(camera.size,5.8,settle)
 	camera.position=center+Vector3(2.6,7.8+6.6*_overlap,8.5)
 	camera.look_at(center)
+	impact_camera.apply(game,_finish_age)

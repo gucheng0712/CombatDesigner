@@ -198,6 +198,7 @@ func _trace_report() -> Dictionary:
 			row["track"] = row.get("segment", "")
 	if game.duel:
 		game.duel.append_trace(report, game.elite_config.graph.resource_path)
+	impact_camera.append_trace(report)
 	report.merge({"schema": 1, "project_path": _root_path(),
 		"graph_path": _selection.graph.resource_path, "revision": _revision}, true)
 	return report

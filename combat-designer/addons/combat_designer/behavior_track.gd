@@ -13,6 +13,8 @@ extends Resource
 @export var end_frame: int = 1
 @export var on_enter: bool = false
 @export var regions: Array[Resource] = []
+## Suppress further attacker hit stop after this segment's first settled step.
+@export var attacker_freeze_once := false
 @export var extension: Resource
 const Skill = preload("skill_def.gd")
 @export var skill: Skill
@@ -22,7 +24,7 @@ const Skill = preload("skill_def.gd")
 
 
 func revision_default_fields() -> Dictionary:
-	return {&"follow_attack":&"", &"skill": null, &"spawn_offset": Vector3(0, 0.95, 0), &"socket": &"", &"direction_policy": 0}
+	return {&"attacker_freeze_once":false, &"follow_attack":&"", &"skill": null, &"spawn_offset": Vector3(0, 0.95, 0), &"socket": &"", &"direction_policy": 0}
 
 
 func signal_key() -> StringName:

@@ -4,6 +4,7 @@ extends VBoxContainer
 
 const Def = preload("../behavior_def.gd")
 const Track = preload("../behavior_track.gd")
+const Impulse = preload("../camera_impulse.gd")
 const Extension = preload("../extension_ref.gd")
 const Region = preload("../spatial/attack_region.gd")
 const Hurt = preload("../spatial/hurt_region.gd")
@@ -32,6 +33,7 @@ var _dir_preset_popup: PopupMenu
 var _collapsed: Dictionary = {
 	"anim": true,
 	"hit": true,
+	"camera": true,
 	"sweep": true,
 	"direction": true,
 }
@@ -128,7 +130,7 @@ func _current_tab_sections() -> Array[String]:
 		0:
 			return ["basic", "rules", "anim"]
 		1:
-			return ["track_meta", "win_refs", "regions", "hit", "sweep"]
+			return ["track_meta", "win_refs", "regions", "hit", "camera", "sweep"]
 		2:
 			return ["curve", "keypoints", "direction"]
 	return []
@@ -657,8 +659,9 @@ func _number_pair(t1: String, k1: String, t2: String, k2: String, obj: Resource,
 		row.add_child(field)
 
 
-func _bool(title: String, key: String, obj: Resource, path: Array) -> void:
+func _bool(title: String, key: String, obj: Resource, path: Array, tip := "") -> void:
 	var toggle := CheckButton.new()
+	toggle.tooltip_text = tip
 	toggle.name = "Field_" + key
 	toggle.button_pressed = bool(obj.get(key))
 	toggle.size_flags_horizontal = SIZE_SHRINK_BEGIN
@@ -835,9 +838,12 @@ func _track(def: Def) -> void:
 
 	# Collapsible Hit & Hitstop with live numerical summary.
 	var hit_sum := I18n.t("sum_hit", [active_r.damage, active_r.attacker_freeze, active_r.target_freeze])
+	if t.attacker_freeze_once:
+		hit_sum += " · ×1"
 	if _begin_section("hit", I18n.t("sec_hit"), true, hit_sum):
 		_number_pair(I18n.t("f_damage"), "damage", I18n.t("f_block_cost"), "block_cost", active_r, active_rp, true, 1.0)
 		_number_pair(I18n.t("f_atk_freeze"), "attacker_freeze", I18n.t("f_tgt_freeze"), "target_freeze", active_r, active_rp, true, 1.0, "f")
+		_bool(I18n.t("freeze_once"), "attacker_freeze_once", t, ["tracks", i], I18n.t("freeze_once_tip"))
 		_bool(I18n.t("f_interrupt"), "interrupt", active_r, active_rp)
 		_number("反应优先级" if I18n.is_zh() else "Reaction priority","priority",active_r,active_rp,true,1.0)
 		var reaction := OptionButton.new()
@@ -857,6 +863,8 @@ func _track(def: Def) -> void:
 		if active_r.impact_mode != CDAttackRegion.ImpactMode.KEEP:
 			_vec(I18n.t("f_knockback"), "knockback", active_r, active_rp, 0.25)
 
+	_camera_form(def, t, active_r, active_rp)
+
 	# Collapsible Sweep & Path Check with live summary.
 	var sweep_sum := I18n.t("sum_sweep_on") if active_r.sweep else I18n.t("sum_sweep_off")
 	if not is_zero_approx(active_r.yaw_travel_degrees):
@@ -865,6 +873,112 @@ func _track(def: Def) -> void:
 		_bool(I18n.t("f_sweep"), "sweep", active_r, active_rp)
 		_vec(I18n.t("f_sweep_motion"), "motion", active_r, active_rp, 0.05)
 		_number_pair(I18n.t("f_yaw_start"), "yaw_start_degrees", I18n.t("f_yaw_travel"), "yaw_travel_degrees", active_r, active_rp, false, 5.0, "°")
+
+
+# Apply the whole embedded profile on a new snapshot. Presets and mode changes
+# are single undoable edits and never write through a shared resource.
+func _camera_form(def: Def, track: Track, region: Region, path: Array) -> void:
+	var profile := region.camera_impulse
+	var mode := 0 if profile == null else (2 if profile.enabled else 1)
+	var modes := [I18n.t("camera_inherit"), I18n.t("camera_off"), I18n.t("camera_custom")]
+	var summary: String = modes[mode]
+	if mode == 2:
+		summary = "%.2f%% · %df · +%.2f%%" % [profile.strength, profile.steps, profile.zoom]
+	if not _begin_section("camera", I18n.t("sec_camera"), true, summary):
+		return
+	var picker := OptionButton.new()
+	picker.name = "Field_camera_mode"
+	for label: String in modes:
+		picker.add_item(label)
+	picker.select(mode)
+	_row(I18n.t("camera_mode"), picker)
+	var shared := profile != null and not profile.is_built_in()
+	picker.disabled = shared
+	if shared:
+		_target.add_child(_muted_label(I18n.t("camera_shared"), true))
+	else:
+		picker.item_selected.connect(func(index: int) -> void:
+			if index == mode: return
+			var next: Impulse
+			if index != 0:
+				var base: Impulse = workspace.preview.camera_profile(def, track, region, &"hit")
+				next = base.duplicate() if base != null else Impulse.new()
+				next.enabled = index == 2
+			_set_value(path, "camera_impulse", next))
+		if mode == 2:
+			_camera_custom(profile, path)
+	if mode == 1:
+		return
+	var preview := HFlowContainer.new()
+	preview.name = "CameraPreview"
+	_target.add_child(_muted_label(I18n.t("camera_preview"), true))
+	_target.add_child(preview)
+	for outcome: StringName in [&"hit", &"block", &"parry", &"stop"]:
+		var button := Button.new()
+		button.name = "CameraPreview_" + outcome
+		button.text = I18n.t("camera_" + outcome)
+		button.disabled = outcome != &"stop" and profile != null and not profile.diagnostics().is_empty()
+		button.pressed.connect(func() -> void:
+			if outcome == &"stop":
+				workspace.preview.stop_impulse()
+				return
+			workspace._stop_play()
+			workspace.preview.simulate_impulse(def, track, region, outcome))
+		preview.add_child(button)
+	if not workspace.preview.has_camera_adapter():
+		_target.add_child(_muted_label(I18n.t("camera_preview_fallback"), true))
+
+
+func _camera_custom(profile: Impulse, path: Array) -> void:
+	var preset := OptionButton.new()
+	preset.name = "Field_camera_preset"
+	preset.add_item(I18n.t("camera_preset_pick"))
+	preset.fit_to_longest_item = false
+	for item: String in (["横切", "挑空", "下砸", "回锋", "回锋 · 推近"] if I18n.is_zh() else
+			["Slash", "Launch", "Slam", "Finisher", "Finisher + push"]):
+		preset.add_item(item)
+	preset.set_item_disabled(0, true)
+	preset.item_selected.connect(func(index: int) -> void:
+		var values: Array = [
+			[Impulse.Direction.LEFT, 0.35, 5, 0.0],
+			[Impulse.Direction.UP, 0.55, 7, 0.0],
+			[Impulse.Direction.DOWN, 0.85, 9, 0.0],
+			[Impulse.Direction.FORWARD, 1.2, 12, 0.0],
+			[Impulse.Direction.FORWARD, 1.2, 12, 1.8]][index - 1]
+		var next := Impulse.new()
+		next.direction = values[0]
+		next.strength = values[1]
+		next.steps = values[2]
+		next.zoom = values[3]
+		_set_value(path, "camera_impulse", next))
+	_row(I18n.t("camera_preset"), preset)
+	var direction := OptionButton.new()
+	direction.name = "Field_camera_direction"
+	for label: String in (["向前", "向后", "向左", "向右", "上提", "下压", "刀路切线", "斜上挑"] if I18n.is_zh() else
+			["Forward", "Back", "Left", "Right", "Up", "Down", "Sweep tangent", "Rising"]):
+		direction.add_item(label)
+	direction.select(profile.direction if profile.direction >= 0 and profile.direction < direction.item_count else -1)
+	direction.item_selected.connect(func(index: int) -> void: _camera_value(path, "direction", index))
+	_row(I18n.t("camera_dir"), direction)
+	for setting: Array in [["strength", 0.0, 1.4], ["steps", 3, 18], ["zoom", 0.0, 2.0]]:
+		var key: String = setting[0]
+		var integer := key == "steps"
+		var field := _spin(profile.get(key), integer, 0.05, "" if integer else "%")
+		field.name = "Field_camera_" + key
+		field.min_value = setting[1]
+		field.max_value = setting[2]
+		field.value_changed.connect(func(v: float) -> void: _camera_value(path, key, int(v) if integer else v))
+		_row(I18n.t("camera_" + key), field)
+
+
+func _camera_value(path: Array, key: String, value: Variant) -> void:
+	var track := workspace.doc.draft.tracks[path[1]] as Track
+	var region := track.regions[path[3]] as Region
+	if region.camera_impulse == null or not region.camera_impulse.is_built_in() or region.camera_impulse.get(key) == value:
+		return
+	var copy := region.camera_impulse.duplicate() as Impulse
+	copy.set(key, value)
+	_set_value(path, "camera_impulse", copy)
 
 
 func _region_change(add: bool) -> void:

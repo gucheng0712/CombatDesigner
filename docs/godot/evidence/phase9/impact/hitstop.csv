@@ -1,0 +1,17 @@
+case,burst_atk,burst_tgt,final_atk,final_tgt,attacker_policy,burst_step,final_step,sweep_step,sweep_result,left_step,left_result,right_step,right_result,last_step,player_hp,elite_hp,contacts_equal_to_base,leap_distance_m,single_reel_end,eight_target_hit_count,eight_target_burst_freeze_steps,eight_target_final_freeze_steps
+A,0,1,1,1,per_contact,611,642,729,block,787,block,820,parry,1132,88,0,1,6.95558404922485,422,23,0,3
+B,2,2,6,6,per_contact,611,642,738,hit,796,hit,829,parry,1132,66,0,0,6.95111799240112,429,24,10,24
+C,0,1,6,6,per_contact,611,642,734,hit,792,hit,825,parry,1132,66,0,0,6.95558404922485,,,,
+D,1,2,5,5,per_contact,611,642,737,hit,795,hit,828,parry,1132,66,0,0,6.95111608505249,,,,
+E,0,2,5,6,per_contact,611,642,738,hit,796,hit,829,parry,1132,66,0,0,6.95111608505249,,,,
+F,0,1,5,5,per_contact,611,642,733,hit,791,hit,824,parry,1132,66,0,0,6.95558404922485,,,,
+G,0,1,4,1,per_contact,611,642,729,block,787,block,820,parry,1132,88,0,1,6.95559549331665,425,23,0,12
+H,2,1,5,1,per_contact,611,642,729,block,787,block,820,parry,1132,88,0,1,6.9555835723877,428,24,10,20
+I,0,1,3,2,per_contact,611,642,730,hit,788,hit,821,parry,1132,66,0,0,6.95558404922485,,,,
+J,0,1,2,2,per_contact,611,642,730,hit,788,hit,821,parry,1132,66,0,0,6.95558404922485,,,,
+K,1,1,4,2,per_contact,611,642,730,hit,788,hit,821,parry,1132,66,0,0,6.9555835723877,,,,
+L,2,2,5,5,per_contact,611,642,737,hit,795,hit,828,parry,1132,66,0,0,6.95111608505249,,,,
+M,2,1,5,2,per_contact,611,642,730,hit,788,hit,821,parry,1132,66,0,0,6.95559549331665,,,,
+N,2,1,5,3,per_contact,611,642,731,hit,789,hit,822,parry,1132,66,0,0,6.95558404922485,,,,
+onceB,2,2,6,6,first_step,611,642,738,hit,796,hit,829,parry,1132,66,0,0,6.95111799240112,429,23,2,6
+onceH,2,1,5,1,first_step,611,642,729,block,787,block,820,parry,1132,88,0,1,6.9555835723877,428,23,2,5

@@ -14,6 +14,9 @@ var _surface := ShaderMaterial.new()
 var _stride := 0.0
 var _last_position := Vector3.ZERO
 var _rig: Skeleton3D
+var _sword: MeshInstance3D
+var _sword_bone: int
+var _tip_height: float
 var _player: AnimationPlayer
 var _model: Node3D
 var _old_clip := &""
@@ -48,10 +51,13 @@ func _make_hero() -> void:
 		part.material_override = _surface
 	_rig.get_node("handslot_l/Badge_Shield").visible = false
 	_rig.get_node("chest/Knight_Cape").scale *= Vector3(1.16,1.13,1.07)
-	_rig.get_node("handslot_r/1H_Sword").scale *= Vector3(1.18,1.18,1.18)
+	_sword = _rig.get_node("handslot_r/1H_Sword")
+	_sword.scale *= Vector3(1.18,1.18,1.18)
+	_sword_bone = (_sword.get_parent() as BoneAttachment3D).bone_idx
+	_tip_height = _sword.get_aabb().end.y
 	var enamel := _surface.duplicate() as ShaderMaterial
 	enamel.set_shader_parameter("steel",Color("ccfff4"))
-	_rig.get_node("handslot_r/1H_Sword").material_override = enamel
+	_sword.material_override = enamel
 	var helm: Node3D = _rig.get_node("head/Knight_Helmet")
 	var trim := StandardMaterial3D.new()
 	trim.albedo_color = Color("bcfff5")
@@ -67,6 +73,12 @@ func _make_hero() -> void:
 		crest.rotation = Vector3(-.62,0,-sign_x*.42)
 		crest.position = Vector3(sign_x*.455,1.032,-.20)
 		helm.add_child(crest)
+
+## BoneAttachment3D catches up at render time. Sample the pose just evaluated
+## by the physics step, including the blend from the previous clip.
+func sword_edge() -> Vector3:
+	var blade := _rig.global_transform * _rig.get_bone_global_pose(_sword_bone) * _sword.transform
+	return blade * (Vector3.UP * _tip_height)
 
 func hit() -> void:
 	if target:
@@ -135,13 +147,15 @@ func _pose_hero(action: StringName, frame: int, f: float, airborne: bool) -> voi
 			tilt = -.14*sin(PI*f)
 		&"burst":
 			clip = &"roles/blade_rush"
-			time = .17*smoothstep(0,16,frame)+.17*smoothstep(16,22,frame)+.43*smoothstep(22,30,frame)+.23*smoothstep(33,64,frame)
-			tilt = -.34*smoothstep(0,16,frame)*(1.0-smoothstep(27,47,frame))
+			# The pier and the front row can be struck on the first active
+			# frame. Reach the blade's forward pose before hit stop starts.
+			time = .17*smoothstep(0,11,frame)+.18*smoothstep(11,16,frame)+.42*smoothstep(16,30,frame)+.23*smoothstep(33,64,frame)
+			tilt = -.14*smoothstep(16,23,frame)*(1.0-smoothstep(27,47,frame))
 			yaw = .46*sin(PI*smoothstep(0,27,frame))-.31*sin(PI*smoothstep(19,60,frame))
 		&"final":
 			clip = &"roles/blade_second"
-			time = .14*smoothstep(0,8,frame)+.17*smoothstep(8,14,frame)+.38*smoothstep(14,22,frame)+.31*smoothstep(22,47,frame)
-			tilt = -.30*smoothstep(0,8,frame)*(1.0-smoothstep(21,36,frame))
+			time = .14*smoothstep(0,3,frame)+.153*smoothstep(3,8,frame)+.397*smoothstep(8,22,frame)+.31*smoothstep(22,47,frame)
+			tilt = .23*smoothstep(2,8,frame)-.40*smoothstep(8,16,frame)+.17*smoothstep(21,36,frame)
 			yaw = -.37*sin(PI*smoothstep(0,17,frame))+.45*sin(PI*smoothstep(12,46,frame))
 		&"land": clip = &"Jump_Land"
 		&"jump": clip = &"Jump_Idle" if airborne else &"Jump_Start"

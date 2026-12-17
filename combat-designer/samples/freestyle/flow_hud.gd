@@ -13,6 +13,10 @@ var auto_aim := true
 var last_key: StringName
 var pressed_at := -100
 var _damage: Array[Dictionary] = []
+var _recent_hits := {}
+var _camera_level := 2
+var _zoom_test := false
+var _camera_notice := -1
 var _accent := Color("67ffe8")
 var _time := 0
 var _font: Font
@@ -67,10 +71,18 @@ func reset() -> void:
 	finish_age = 0
 	practice_notice = -1
 	_damage.clear()
+	_recent_hits.clear()
+	_camera_notice = -1
 	pressed_at=-100
 	_time=0
 	queue_redraw()
 	_history.clear()
+
+func camera_setting(level: int, zoom_test: bool) -> void:
+	_camera_level = level
+	_zoom_test = zoom_test
+	_camera_notice = _time + 100
+	queue_redraw()
 
 func key(value: StringName) -> void:
 	last_key=value
@@ -86,6 +98,8 @@ func tick() -> void:
 	for e: Dictionary in game.report.events:
 		if e.kind!="hit":continue
 		var i := game.targets.find(e.actor)
+		if i >= 0 and game.drill == 1 and not game.training.infinite_golem_health:
+			_recent_hits[e.actor] = [_time,e.damage]
 		# Replace the previous popup on rapid hits. Scoring still uses all contacts.
 		for at in range(_damage.size()-1,-1,-1):
 			if _damage[at].i==i:
@@ -124,6 +138,11 @@ func _draw() -> void:
 	var camera := get_viewport().get_camera_3d()
 	if camera:
 		_contacts(camera, zoom)
+	if _time < _camera_notice:
+		var label: String = "镜头冲击  " + ["关闭","低","标准"][_camera_level]
+		if _zoom_test:label += "    /    回锋推近" + ("开启" if _camera_level == 2 else "仅标准档生效")
+		_tile(Vector2(extent.x*.5-180,extent.y-202),360,38,PANEL)
+		_txt(label,Vector2(extent.x*.5,extent.y-176),16,_accent,true,true,1)
 
 func _finish(extent: Vector2) -> void:
 	var center := Vector2(extent.x * .5, extent.y * .3)
@@ -237,6 +256,8 @@ func _controls(extent: Vector2) -> void:
 			p.x += w + 3
 	_txt("Shift  滑步      右键  弹反 / 长按格挡", Vector2(28, extent.y - 29), 16)
 	var corner := Vector2(extent.x - 159, extent.y - 62)
+	_txt("F2  镜头" + ["关闭","低","标准"][_camera_level] + "    F3  回锋推近" + ("开" if _zoom_test else "关"),
+			corner - Vector2(0,30),14,_accent,true)
 	_txt("Q  自动选敌" if auto_aim else "Q  鼠标选敌", corner, 16, MILK, true)
 	_txt("P  演示     R  重置     F1  隐藏", corner + Vector2(0, 32), 15, MILK, true)
 
@@ -392,11 +413,33 @@ func _stagger_meter(id: StringName, mark: Vector2) -> void:
 		draw_line(mark-Vector2(36,0),mark+Vector2(72*left-36,0),_accent,5)
 
 
+func _target_bars(camera: Camera3D, zoom: float) -> void:
+	# The loss segment catches up after the initial flash. Bars follow the
+	# moving targets, while floating numbers stay at the point of impact.
+	for id: StringName in _recent_hits:
+		var hit: Array = _recent_hits[id]
+		var age: int = _time - hit[0]
+		if age >= 55:continue
+		var hp := game.world.values.health(id)
+		if hp <= 0:continue
+		var alpha := 1. - smoothstep(34,55,age)
+		var anchor := camera.unproject_position(game.pos(id)+Vector3.UP*2.02) / zoom
+		var left := (anchor - Vector2(24,5)).round()
+		var scale_x := 48. / game.target_health
+		var trail := minf(48.,scale_x*(hp+float(hit[1])*(1.-smoothstep(6,22,age))))
+		draw_rect(Rect2(left-Vector2.ONE,Vector2(50,6)), Color(INK,.91*alpha))
+		draw_rect(Rect2(left,Vector2(trail,4)),Color(MILK,alpha))
+		draw_rect(Rect2(left,Vector2(scale_x*hp,4)),Color(Color("ff9958"),alpha))
+
+
 func _contacts(camera: Camera3D, zoom: float) -> void:
+	var bars := tips and game.drill == 1 and not game.training.infinite_golem_health
+	if bars:_target_bars(camera,zoom)
 	var printed: Array[Vector2] = []
 	for row in _damage:
 		var age: int = _time + finish_age - row.at
 		var p := camera.unproject_position(row.place) / zoom
+		if bars:p.y -= 28
 		p += Vector2((row.i % 3 - 1) * (9 + age * .59), -age * 1.4 - 9 * (row.i % 2))
 		for other in printed:
 			if absf(p.x - other.x) < 28 and absf(p.y - other.y) < 21:
