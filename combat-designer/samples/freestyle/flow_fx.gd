@@ -1,8 +1,75 @@
 extends "storm_fx.gd"
 ## Short, world-space accents for the freestyle combo. Origins are contact points.
+const Strikes = preload("strikes.gd")
+const Lotus = preload("lotus_pose.gd")
+const ROSE := Color(0,0,1)
+const ICE := Color(0,1,1)
+const SILK := 12
+const DUST := 13
+const CHIP := 14
+const SHADOW := 15
+const STREAK := 16
 const FLOW_LIVES := {&"rebound": 20, &"step": 13, &"plunge": 26, &"climb": 18, &"parry": 17,
 	&"deflect":14, &"drive":13, &"wall":18, &"danger":18, &"finish":16, &"wound":10, &"swipe":6,
-	&"guard":9}
+	&"guard":9, &"veil":7, &"swap":21, &"knife":7, &"backstab":12, &"whirl":16, &"launch":13,
+	&"kick1":8, &"kick2":10, &"kick3":12, &"vortex":1, &"slam":30, &"shadow":10, &"wake_kick":7, &"turn_kick":6}
+var _kick_execution := -1
+var _last_kick := Vector3.INF
+
+
+func reset() -> void:
+	super.reset()
+	_kick_execution = -1
+	_last_kick = Vector3.INF
+
+
+func sample_kick(execution: int, point: Vector3) -> void:
+	sample_blade(execution, point)
+	_kick_execution = execution
+
+
+# A single step of wind follows the inverted victim. An interrupted throw
+# cannot leave a detached vortex, and only confirmed touchdown casts slam.
+func lotus_spin(frame: int, feet: Vector3, forward: Vector3) -> void:
+	if frame >= Lotus.INVERT and frame < Lotus.IMPACT:
+		cast(&"vortex", feet, forward, frame)
+
+
+# Wind and footwork follow the caster. Impact accents have a separate entry
+# point so a missed kick, a rejected grab or an interrupted fall stays quiet.
+func assassin_move(action: StringName, frame: int, p: Vector3, forward: Vector3, sounds: Strikes) -> void:
+	if frame == 0:
+		match action:
+			&"kick2", &"kick3":
+				cast(&"turn_kick", p + UP*.84, forward)
+			&"stealth", &"grab":
+				sounds.play(&"veil")
+			&"swap":
+				cast(&"swap", p, forward)
+				sounds.play(&"swap")
+			&"dodge":
+				cast(&"slip", p, forward)
+				sounds.play(&"slip")
+	# Sample actual world travel. Facing may already be reversed on exit.
+	# A stopped pose, interruption or change of action cannot paint a shortcut.
+	if action in [&"kick1",&"kick2",&"kick3"]:
+		if frame>0 and _last_kick.is_finite() and p.distance_squared_to(_last_kick)>.0025:
+			var wake := cast(&"wake_kick",(_last_kick + p)*.5 + UP*.82,forward)
+			wake.force = p - _last_kick
+		_last_kick = p
+	else:
+		_last_kick = Vector3.INF
+	if action == &"kick1" and frame <= 6 and frame % 2 == 0:
+		cast(&"shadow", p + UP * .73, forward, frame)
+	if (action == &"swap" or (action == &"stealth" and frame < 10)) and frame % 2 == 0:
+		cast(&"veil", p, forward)
+
+
+func assassin_hit(action: StringName, point: Vector3, forward: Vector3, feet: Vector3, first: bool, sounds: Strikes) -> void:
+	var kind := &"knife" if action in [&"knife1", &"knife2", &"knife3"] else action
+	if first:
+		sounds.play(kind)
+	cast(kind, feet if kind == &"slam" else point, forward)
 
 
 func _effect_lifetime(kind: StringName) -> int:
@@ -13,6 +80,50 @@ func _effect_lifetime(kind: StringName) -> int:
 
 func _draw_extra(e: Effect, t: float) -> void:
 	match e.kind:
+		&"turn_kick":
+			var side := _right * signf(e.facing.dot(_right))
+			var center := e.pos - _eye*.33
+			var fade := 1.-smoothstep(.08,1.,t)
+			_billboard(center,_right*(.85+.36*t),_top*.68,SHADOW,.98*fade)
+			_billboard(center-side*.16,_top*(.52+.34*t),_right*.46,SHADOW,.96*fade)
+		&"wake_kick":
+			var travel := e.force.slide(_eye)
+			var axis := travel.normalized()
+			var width := .30 + .20*smoothstep(.05,.45,travel.length())
+			var center := e.pos - _eye*.56
+			var fade := smoothstep(.02,.28,e.force.length()) * (1.-smoothstep(.1,1.,t))
+			_billboard(center,axis*(.58+.55*travel.length()),
+					axis.cross(_eye)*width*(1.+.34*t),STREAK,.89*fade)
+		&"shadow":
+			var axis := (UP * (1.32 - e.variant * .19) + .54 * e.facing).normalized()
+			var across := axis.cross(_eye).normalized()
+			var center := e.pos - _eye * .18 + axis * (.17 + .32 * t)
+			var fade := 1. - smoothstep(.10,.96,t)
+			_billboard(center,axis*(.83+.35*t),across*(.65+.12*t),SHADOW,.94*fade)
+			_billboard(center + across * (.17*sin(e.seed_angle)+.22*t),axis*.88,across*.32,SHADOW,.85*fade)
+			if e.variant == 0:
+				_billboard(center+_eye*.63,axis*.97,across*.83,SHADOW,.8*fade)
+		&"vortex":
+			_vortex(e)
+		&"veil":
+			_tint = ROSE
+			var tip := e.pos + UP * (.42 + .17 * sin(e.seed_angle))
+			_beam(tip - e.facing * .65, tip + e.facing * .23, .095, .9 * (1. - t))
+		&"swap":
+			_tint = ROSE
+			var fade := 1. - smoothstep(.32, .98, t)
+			for i in 6:
+				var wind := e.facing.rotated(UP, i * TAU / 6 + 1.2 * t)
+				var smoke := e.pos + UP * (.28 + .65 * t) + wind * (.15 + .65 * t)
+				var size := .33 + .25 * t
+				_billboard(smoke, _right * size, _top * size, GLOW, .6 * fade)
+			_spray(e, e.pos + UP * .16, t, 1.1, .72, 9)
+		&"kick1", &"kick2", &"kick3":
+			_kick_hit(e, t)
+		&"knife", &"backstab", &"whirl", &"launch":
+			_assassin_strike(e, t)
+		&"slam":
+			_lotus(e, t)
 		&"swipe":
 			_beam(e.pos-e.facing*.44,e.pos+e.facing*.42,.22,1.-t)
 			_glint(e.pos,.31,1.-t,.17)
@@ -61,6 +172,172 @@ func _draw_extra(e: Effect, t: float) -> void:
 			_arc(p,side*r,UP*r,0,TAU,.145,1.-t)
 			_glint(p+_eye*.2,.76,1.-smoothstep(.1,.52,t),.85)
 			_spray(e,p,t,1.08,.72,11)
+
+
+func _blade_ribbon() -> void:
+	if _swing != _kick_execution:
+		super._blade_ribbon()
+		return
+	# Reuse the weapon sampler's execution boundary and Hit Stop. As the
+	# foot retracts the trail shortens from the tail, keeping its tip pinned.
+	var n := _blade.size()
+	var curve := _blade.duplicate()
+	for i in range(1, n - 1):
+		curve[i] = .68 * _blade[i] + .16 * (_blade[i - 1] + _blade[i + 1])
+	var path := PackedVector3Array()
+	for i in range(_fade, n - 1):
+		var a := curve[maxi(0, i - 1)]
+		var b := curve[i]
+		var c := curve[i + 1]
+		var d := curve[mini(n - 1, i + 2)]
+		for j in 4:
+			path.append(b.cubic_interpolate(c, a, d, j * .25))
+	if path.is_empty(): return
+	path.append(_blade[-1])
+	_tint = ICE
+	var fade := 1. - smoothstep(0., 5., _fade)
+	_silk(path, .31, .82 * fade, SHADOW)
+	_silk(path, .165, fade)
+	_glint(_blade[-1] + _eye * .068, .21, .74 * fade, .35)
+
+
+# Camera-facing edges stay narrow at grazing angles. Preserve the edge
+# orientation through a turn to avoid a bow tie in the projected ribbon.
+func _silk(path: PackedVector3Array, width: float, opacity: float, brush := SILK) -> void:
+	var count := path.size() - 1
+	var edge := Vector3.ZERO
+	for i in count + 1:
+		var tangent := path[mini(i + 1, count)] - path[maxi(i - 1, 0)]
+		var normal := tangent.normalized().cross(_eye)
+		var projection := normal.length()
+		normal *= width / maxf(.50, projection)
+		if normal.dot(edge) < 0.: normal = -normal
+		if i > 0:
+			_brush(brush, opacity * smoothstep(.04, .34, projection))
+			_panel(path[i - 1] - edge, path[i] - normal, path[i] + normal, path[i - 1] + edge,
+					float(i - 1) / count, float(i) / count)
+		edge = normal
+
+
+# Two offset wakes follow the same yaw as the paired pose. Their narrow
+# heads descend first, leaving longer, wider tails as the fall accelerates.
+func _vortex(e: Effect) -> void:
+	var sweep := Lotus.spin(e.variant)
+	var fall := inverse_lerp(Lotus.INVERT, Lotus.IMPACT, e.variant)
+	var open := smoothstep(Lotus.INVERT - 1, Lotus.INVERT + 3, e.variant)
+	for i in 2:
+		_tint = ICE if i == 0 else ROSE
+		var path := PackedVector3Array()
+		var length := (3.6 + 2.55 * fall - i * .78) * open
+		for j in 49:
+			var tail := 1. - j / 48.
+			var angle := sweep + PI * i - length * tail
+			var radial := e.facing.rotated(UP, angle)
+			var radius := .77 + .34 * tail + .055 * i
+			var height := .29 + i * .27 + (1.13 + 1.21 * fall) * tail * open
+			path.append(e.pos + radial * radius + UP * height)
+		_silk(path, .12 if i == 0 else .078, open * (.89 - .18 * i))
+
+
+# The toe supplies the arc. Only add the brief contact fan here.
+func _kick_hit(e: Effect, t: float) -> void:
+	var p := e.pos + _eye * .54
+	var direction := e.facing
+	if e.kind == &"kick2": direction += e.facing.cross(UP) * 1.3
+	if e.kind == &"kick3": direction += UP * 2.2
+	var angle := atan2(direction.dot(_top), direction.dot(_right))
+	var reach := .72 if e.kind == &"kick1" else (.88 if e.kind == &"kick2" else 1.07)
+	var flash := 1. - smoothstep(.13, .85, t)
+	_tint = ICE
+	_glint(p, .46, 1. - smoothstep(1., 5., e.age), angle + .38)
+	for i in range(-2, 3):
+		_tint = ROSE if absi(i) == 1 else ICE
+		var ray := _right.rotated(_eye, angle + .48 * i)
+		var tip := ray * reach * (.42 + .65 * smoothstep(0., .54, t)) * (1. - .17 * absi(i))
+		_beam(p + tip * t, p + tip, .062 if i else .115, flash)
+
+
+func _assassin_strike(e: Effect, t: float) -> void:
+	var p := e.pos + _eye * .54
+	var side := e.facing.cross(UP)
+	var flash := 1. - smoothstep(.13, .85, t)
+	var open := smoothstep(0., .54, t)
+	_tint = ICE
+	_glint(p, .39 + .21 * open, flash, .38)
+	match e.kind:
+		&"knife":
+			_impact(e, t)
+		&"backstab":
+			var axis := (e.facing + UP * .18).normalized()
+			_beam(p - axis * .74, p + axis * (.84 + .74 * open), .19, flash)
+			_tint = ROSE
+			_impact(e, t)
+		&"whirl":
+			var pivot := p - e.facing * .79
+			var span := 2.9
+			var a := -.83 + t * span
+			var b := .71 + open * span
+			var across := side * 1.15 + UP * .04
+			_arc(pivot, e.facing, across, a, b, .24, flash)
+			_tint = ROSE
+			_arc(pivot, e.facing * 1.14, across * 1.16, a + .18, b, .086, flash)
+		&"launch":
+			var pivot := p - e.facing * .69
+			var a := -1.3 + t * 1.75
+			var b := .41 + open * .99
+			var lift := UP * 1.62 + side * .32
+			_arc(pivot, e.facing * .83, lift, a, b, .24, flash)
+			_tint = ROSE
+			_arc(pivot, e.facing, lift, a + .12, b, .14, flash)
+			_spray(e, e.pos, t, .62, .86, 5)
+
+
+# The flash and leading edge clear the centre within Hit Stop. Dust rolls
+# behind the rim, then the last fragments fall back onto the deck.
+func _lotus(e: Effect, t: float) -> void:
+	var base := e.pos + UP * .058
+	var swell := 1. - pow(1. - t, 4.)
+	var fade := 1. - smoothstep(.17, .72, t)
+	var radius := .36 + 2.47 * swell
+	var flash := 1. - smoothstep(.01, .23, t)
+	var side := e.facing.cross(UP)
+	_tint = ICE
+	_glint(base + _eye * .42, 1.17, flash, .04)
+	_beam(base - _right * 1.65, base + _right * 1.65, .24, flash)
+	_billboard(base, e.facing * radius, side * radius, GLOW, .66 * flash)
+	_arc(base, e.facing * radius, side * radius, 0., TAU, .18, fade)
+	var dust := (.44 + .37 * smoothstep(0., .26, t)) * (1. - smoothstep(.28, .97, t))
+	for i in 18:
+		var radial := e.facing.rotated(UP, TAU * i / 18. + .07 * sin(i * 7.1))
+		var size := (.30 + .59 * swell) * (.85 + .24 * sin(i * 5.1))
+		var spread := radius * (.79 + .09 * cos(i * 4.3))
+		var lift := size * (.05 + .08 * sin(PI * t))
+		var center := base + radial * spread + UP * lift
+		_tint = ICE if i % 2 else ROSE
+		_billboard(center, _right * size * 1.14, _top * size * .49, DUST, dust)
+		if i % 3 == 0:
+			var crest := radial * radius + UP * (.13 + .19 * sin(PI * swell))
+			_arc(base, crest, radial.cross(UP) * radius, -.42, .61, .14, fade)
+	_debris(e, base, t)
+
+
+func _debris(e: Effect, base: Vector3, t: float) -> void:
+	for i in 23:
+		var angle := e.seed_angle + i * 2.39996
+		var radial := e.facing.rotated(UP, angle)
+		var flight := t * (1.24 + .24 * cos(i * 7.8))
+		if flight >= 1.: continue
+		# Throw the tallest splinters to either side of the bodies.
+		var height := (.77 + .37 * sin(i * 4.9)) * (.45 + .62 * absf(radial.dot(_right)))
+		var span := radial * (2.82 + .61 * cos(i * 9.1))
+		var head := base + span * flight + UP * (4. * height * flight * (1. - flight))
+		var spin := angle + flight * (4.1 + i * .23)
+		var axis := (_right * cos(spin) + _top * sin(spin)) * (.079 + .032 * sin(i * 8.7))
+		_tint = ROSE if i % 3 else ICE
+		var style := SHARD if i % 4 == 0 else CHIP
+		_billboard(head, axis, _eye.cross(axis) * .62, style, 1. - smoothstep(.67, 1., flight))
+		var speed := span + UP * (4. * height * (1. - 2. * flight))
+		_beam(head - speed * minf(.16, flight), head, .062, 1. - smoothstep(.04, .45, flight))
 
 
 func _parry(e: Effect, t: float) -> void:

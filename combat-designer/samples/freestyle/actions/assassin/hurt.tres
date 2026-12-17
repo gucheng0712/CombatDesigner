@@ -1,0 +1,10 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="definition"]
+
+[resource]
+script = ExtResource("definition")
+behavior_id = &"hurt"
+pose_profile = &"assassin/hurt"
+frame_count = 24
+end_behavior = &"idle"

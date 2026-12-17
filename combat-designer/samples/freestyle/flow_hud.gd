@@ -9,6 +9,7 @@ var game: Match
 var tips := true
 var practice_notice := -1
 var watch := false
+var editor_test := false
 var auto_aim := true
 var last_key: StringName
 var pressed_at := -100
@@ -26,10 +27,32 @@ const PRACTICE := ["单靶", "八靶", "迎击"]
 const INPUT_LABELS := {
 	&"attack":"左键", &"guard":"右键", &"dodge":"Shift", &"jump":"空格",
 	&"dash":"1", &"pull":"2", &"storm":"E", &"rise":"F", &"burst":"3",
+	&"stealth":"1", &"substitute":"2", &"launch":"F",
 }
 const AIR := [&"chase", &"air1", &"air2", &"air3", &"step", &"double_jump", &"jump", &"fall"]
 const PANEL := Color(INK, .87)
 var _history: Array[Dictionary] = []
+const ICE := Color("88f6ff")
+const ROSE := Color("ff9ac3")
+const VIOLET := Color("221d38e8")
+const MUTED := Color("a4a2b2")
+const ASSASSIN_KEYS := {
+	&"stealth":"1", &"substitute":"2", &"whirl":"1", &"backstab":"左键",
+	&"knife1":"左键", &"knife2":"左键", &"knife3":"左键", &"launch":"F",
+	&"kick1":"F", &"kick2":"自动", &"kick3":"自动", &"grab":"左键",
+}
+const CONTROL_NAMES := {
+	&"stun":"眩晕", &"paralyzed":"瘫痪", &"launched":"浮空",
+	&"grabbed":"被抓", &"down":"倒地",
+}
+var _moves: Array[Dictionary] = []
+var _air_damage := 0
+var _combo_damage := 0
+var _can_kick := false
+var _can_grab := false
+var _costs: Dictionary[StringName, int] = {}
+var _notice := ""
+var _notice_until := -1
 
 func _ready() -> void:
 	mouse_filter = Control.MOUSE_FILTER_IGNORE
@@ -70,6 +93,19 @@ func _glyph(p: Vector2, idx: int, c: Color) -> void:
 func reset() -> void:
 	finish_age = 0
 	practice_notice = -1
+	_notice_until = -1
+	_accent = ICE if game.is_assassin() else Color("67ffe8")
+	_heavy.variation_embolden = .42 if game.is_assassin() else .9
+	_air_damage = 0
+	_combo_damage = 0
+	_can_kick = false
+	_can_grab = false
+	_costs.clear()
+	if game.is_assassin():
+		for node: CDBehaviorNode in game.config.graph.nodes:
+			for rule: CDBehaviorTransition in node.rules:
+				_costs[rule.intent] = rule.cost
+	_moves.clear()
 	_damage.clear()
 	_recent_hits.clear()
 	_camera_notice = -1
@@ -77,6 +113,11 @@ func reset() -> void:
 	_time=0
 	queue_redraw()
 	_history.clear()
+
+func notice(message: String, steps := 90) -> void:
+	_notice = message
+	_notice_until = _time + steps
+	queue_redraw()
 
 func camera_setting(level: int, zoom_test: bool) -> void:
 	_camera_level = level
@@ -89,11 +130,13 @@ func key(value: StringName) -> void:
 	pressed_at=game.world.world_step
 	if INPUT_LABELS.has(value):
 		_history.append({"at": pressed_at, "label": INPUT_LABELS[value]})
-		if _history.size() > 5:
+		if _history.size() > (7 if game.is_assassin() else 5):
 			_history.pop_front()
 
 func tick() -> void:
 	_time=game.world.world_step
+	if game.is_assassin():
+		_record_moves()
 	while not _damage.is_empty() and _time-_damage.front().at>27:_damage.pop_front()
 	for e: Dictionary in game.report.events:
 		if e.kind!="hit":continue
@@ -116,6 +159,8 @@ func _draw() -> void:
 	var zoom := minf(size.x / 1280., size.y / 720.)
 	if zoom <= 0.:
 		return
+	if game.is_assassin() and not tips and (not game.duel or game.duel.result.is_empty()):
+		return
 	var extent := size / zoom
 	draw_set_transform(Vector2.ZERO, 0., Vector2.ONE * zoom)
 	if game.duel and not game.duel.result.is_empty():
@@ -131,16 +176,22 @@ func _draw() -> void:
 		_status(extent, hp, gauge, remaining)
 		_controls(extent)
 		var center := Vector2(extent.x * .5, extent.y - 50.)
-		_shortcuts(center, gauge)
-		_prompt(center - Vector2(0, 63), hp, remaining, gauge)
+		if game.is_assassin():
+			_assassin_panel(center, gauge, hp, remaining)
+		else:
+			_shortcuts(center, gauge)
+			_prompt(center - Vector2(0, 63), hp, remaining, gauge)
 	if game.combo > 0:
 		_chain(Vector2(extent.x - 104, extent.y * .43))
 	var camera := get_viewport().get_camera_3d()
 	if camera:
 		_contacts(camera, zoom)
-	if _time < _camera_notice:
+	if _time < _notice_until:
+		_tile(Vector2(extent.x*.5-220,extent.y-202),440,38,PANEL)
+		_txt(_notice,Vector2(extent.x*.5,extent.y-176),16,_accent,true,true,1)
+	elif _time < _camera_notice:
 		var label: String = "镜头冲击  " + ["关闭","低","标准"][_camera_level]
-		if _zoom_test:label += "    /    回锋推近" + ("开启" if _camera_level == 2 else "仅标准档生效")
+		if _zoom_test and not game.is_assassin():label += "    /    回锋推近" + ("开启" if _camera_level == 2 else "仅标准档生效")
 		_tile(Vector2(extent.x*.5-180,extent.y-202),360,38,PANEL)
 		_txt(label,Vector2(extent.x*.5,extent.y-176),16,_accent,true,true,1)
 
@@ -186,24 +237,33 @@ func _duel_prompt() -> String:
 
 
 func _status(extent: Vector2, hp: int, gauge: int, remaining: int) -> void:
-	_tile(Vector2(21, 20), 256, 72, PANEL)
-	_tile(Vector2(21, 20), 11, 72, _accent)
-	_txt("单手剑剑士", Vector2(46, 46), 18, MILK, false, true, 1)
+	var shadow := game.is_assassin()
+	_tile(Vector2(21, 20), 256, 72, VIOLET if shadow else PANEL)
+	_tile(Vector2(21, 20), 11, 72, ROSE if shadow else _accent)
+	_txt("刺客" if shadow else "单手剑剑士", Vector2(46, 46), 18, MILK, false, true, 1)
 	_txt("%d / 100" % hp, Vector2(220, 46), 15, MILK, true)
 	_tile(Vector2(45, 55), 212, 8, Color("564c53"))
 	if hp > 0:
 		_tile(Vector2(45, 55), maxf(8., hp * 2.12), 8, Color("8befb1"))
-	for j in Match.CHARGE:
-		_tile(Vector2(43 + 42 * j, 70), 43, 8, _accent if j < gauge else Color("54656b"))
+	if shadow:
+		if game.assassin.hidden:
+			_txt("隐身 %.1f s" % (ceilf(game.assassin.hidden_steps / 6.) * .1), Vector2(98, 46), 15, ROSE)
+		_txt("内力 %d" % gauge, Vector2(44, 83), 14, ICE, false, true, 1)
+		for j in 10:
+			_tile(Vector2(106 + 15 * j, 72), 16, 10, ICE if j < gauge else Color("514a65"))
+	else:
+		for j in Match.CHARGE:
+			_tile(Vector2(43 + 42 * j, 70), 43, 8, _accent if j < gauge else Color("54656b"))
 	var center := Vector2(extent.x * .5, 20)
-	_tile(center - Vector2(176, 0), 352, 46, PANEL)
+	_tile(center - Vector2(176, 0), 352, 46, VIOLET if shadow else PANEL)
 	var status := "精英对决    /    B 或 Tab 返回训练"
 	if not game.duel:status = "演武庭    /    %s    ·    Tab 切换练习" % PRACTICE[game.drill]
 	if game.lineup:status="反击列阵    /    T 重排    ·    Tab 返回"
 	if watch:status = "连招演示中    ·    按战斗键接管"
 	_txt(status, center + Vector2(0, 29), 17, _accent if watch else MILK, true, true, 1)
 	if not watch and not game.duel:
-		_txt("T  反击列阵       B  精英对决",center+Vector2(0,70),16,MILK,true)
+		var switch_hint := "" if editor_test else "J  切换职业       "
+		_txt(switch_hint + "T  反击列阵       B  精英对决",center+Vector2(0,70),16,MILK,true)
 		if game.trial_opening.is_empty():
 			_txt("指定起手    4 横扫    5 跳砸    6 连拳",center+Vector2(0,94),15,MILK,true)
 	elif game.duel and not game.practice_opening.is_empty():
@@ -217,7 +277,7 @@ func _status(extent: Vector2, hp: int, gauge: int, remaining: int) -> void:
 	var hp_left := game.world.values.health(game.target) if not game.target.is_empty() else 0
 	var unlimited := game.training.infinite_golem_health and not game.duel
 	var orange := Color("ffbd78")
-	_tile(Vector2(x,20),256,72,PANEL)
+	_tile(Vector2(x,20),256,72,VIOLET if shadow else PANEL)
 	_tile(Vector2(x+245,20),11,72,orange)
 	_txt("精英魔像" if game.duel else "训练魔像", Vector2(x+21,46),18,MILK,false,true,1)
 	var life_text := "无限生命" if unlimited else "%d / %d" % [hp_left,game.target_health]
@@ -227,6 +287,12 @@ func _status(extent: Vector2, hp: int, gauge: int, remaining: int) -> void:
 		_tile(Vector2(x+20,55),212,8,_accent)
 	elif hp_left>0:
 		_tile(Vector2(x+20,55),maxf(8.,212.*hp_left/game.target_health),8,orange)
+	if shadow and hp_left > 0 and (game.assassin.held(game.target) or game.assassin.protection(game.target) > 0):
+		_assassin_target(x)
+		if game.duel:
+			return
+	elif game.drill in [0, 1] and not watch:
+		_txt("V  恢复跟随" if game.fixed_facing else "V  固定朝向",Vector2(x+128,116),15,MILK,true)
 	if game.duel:
 		var cue := game.duel.cue
 		if not cue.is_empty():
@@ -251,15 +317,259 @@ func _controls(extent: Vector2) -> void:
 			var active: bool = i == _history.size() - 1 and _time - item.at < 22
 			var opacity := 1. - smoothstep(111, 150, _time - item.at)
 			var w := 38. if item.label.length() == 1 else 59.
+			if game.is_assassin():
+				w = 33. if item.label.length() == 1 else 46.
 			_tile(p - Vector2(1, 23), w, 33, Color(_accent if active else INK, .92 * opacity))
 			_txt(item.label, p + Vector2(w * .5 - 1, 0), 16, Color(INK if active else MILK, opacity), true, true, 0)
 			p.x += w + 3
-	_txt("Shift  滑步      右键  弹反 / 长按格挡", Vector2(28, extent.y - 29), 16)
+	var action_help := "Shift  错步      挑空后按 F 自动三段" if game.is_assassin() else "Shift  滑步      右键  弹反 / 长按格挡"
+	_txt(action_help, Vector2(28, extent.y - 29), 16)
 	var corner := Vector2(extent.x - 159, extent.y - 62)
-	_txt("F2  镜头" + ["关闭","低","标准"][_camera_level] + "    F3  回锋推近" + ("开" if _zoom_test else "关"),
-			corner - Vector2(0,30),14,_accent,true)
+	var camera: String = "F2  镜头" + ["关闭","低","标准"][_camera_level]
+	if not game.is_assassin():camera += "    F3  回锋推近" + ("开" if _zoom_test else "关")
+	_txt(camera, corner - Vector2(0,30),14,_accent,true)
 	_txt("Q  自动选敌" if auto_aim else "Q  鼠标选敌", corner, 16, MILK, true)
 	_txt("P  演示     R  重置     F1  隐藏", corner + Vector2(0, 32), 15, MILK, true)
+
+# Input history at the bottom includes failed presses. The list at the left
+# uses executed actions and settled damage, keeping grab and slam on one row.
+func _record_moves() -> void:
+	# These query physical clearance, so sample them during the physics step.
+	_can_kick = game.assassin.can_kick()
+	_can_grab = game.assassin.can_grab()
+	if not _moves.is_empty() and _time - _moves.back().at > 155:
+		_moves.clear()
+	if game.combo == 0:
+		_air_damage = 0
+		_combo_damage = 0
+	for event: Dictionary in game.report.events:
+		if event.kind == "frame" and event.actor == Match.HERO and event.frame == 0:
+			var action: StringName = event.id
+			if action == &"slam" and not _moves.is_empty() and _moves.back().action == &"grab":
+				_moves.back().execution = event.execution
+			if not ASSASSIN_KEYS.has(action):
+				continue
+			if action in [&"stealth", &"substitute"]:
+				_moves.clear()
+			if action in [&"stealth", &"substitute", &"launch"]:
+				_air_damage = 0
+			var title := game.config.graph.node_for(action).display_name
+			_moves.append({"at":_time, "action":action, "label":title, "damage":0, "execution":event.execution})
+			if _moves.size() > 8:
+				_moves.pop_front()
+		elif event.kind == "hit" and event.source == Match.HERO and not _moves.is_empty():
+			if game.combo == 1:
+				_combo_damage = event.damage
+			elif game.combo > 1:
+				_combo_damage += event.damage
+			var row: Dictionary = _moves.back()
+			if row.execution != event.source_execution:
+				continue
+			row.damage += event.damage
+			if row.action == &"grab":
+				row.label = game.config.graph.node_for(&"slam").display_name
+			if row.action in Match.Assassin.KICKS or row.action == &"grab":
+				_air_damage += event.damage
+
+
+func _move_list(top: Vector2) -> void:
+	if _moves.is_empty():
+		return
+	var alpha := 1. - smoothstep(121, 155, _time - _moves.back().at)
+	for i in _moves.size():
+		var row := _moves[i]
+		var active := i == _moves.size() - 1
+		var color := ROSE if row.action == &"grab" else ICE
+		var p := top + Vector2(0, 33 * i)
+		_tile(p, 249, 31, Color(color if active else VIOLET, alpha * .91))
+		_tile(p + Vector2(7, 3), 47, 25, Color(VIOLET if active else color, alpha * .92))
+		_txt(ASSASSIN_KEYS[row.action], p + Vector2(30, 21), 15, Color(color if active else INK, alpha), true, true, 0)
+		_txt(row.label, p + Vector2(62, 21), 16, Color(INK if active else MILK, alpha), false, active, 0)
+		if row.damage > 0:
+			_txt(str(row.damage), p + Vector2(223, 21), 16, Color(INK if active else color, alpha), true, true, 0)
+
+
+func _assassin_target(x: float) -> void:
+	var state := game.assassin.status(game.target)
+	var guard := game.assassin.protection(game.target)
+	var steps := guard if guard > 0 else game.assassin.remaining(game.target)
+	var title: String = CONTROL_NAMES.get(state, "")
+	if guard > 0:
+		title = "控制保护"
+	if steps > 0:
+		title += "    %.1f s" % (ceilf(steps / 6.) * .1)
+	var tint := ROSE if state in [&"stun", &"grabbed"] else ICE
+	if game.duel:
+		_txt(title, Vector2(x + 21, 84), 15, tint, false, true, 0)
+	else:
+		_tile(Vector2(x + 40, 97), 176, 31, VIOLET)
+		_txt(title, Vector2(x + 128, 118), 16, tint, true, true, 0)
+
+
+func _ready_counter() -> bool:
+	return not game.assassin.hidden and game.assassin.cooldown(&"substitute") == 0 \
+		and game.world.values.stamina(Match.HERO) >= _costs[&"substitute"]
+
+
+func _counter_window(steps_to_hit: int) -> bool:
+	var counter := game.config.graph.node_for(&"substitute").definition.find_window(&"counter")
+	return counter and steps_to_hit >= counter.start_frame and steps_to_hit < counter.end_frame
+
+
+func _assassin_duel() -> String:
+	var duel := game.duel
+	if duel.cue.is_empty():
+		return ""
+	var move: String = Match.Duel.NAMES[duel.cue]
+	if duel.frame >= duel.segment.end_frame:
+		return "收势    ·    从背后按 1 潜行"
+	if duel.cue in [&"ram", &"flurry"] and _ready_counter():
+		var left := duel.segment.start_frame - duel.frame - 1
+		if _counter_window(left):
+			return move + "    ·    按 2 替身术"
+		if left >= 0:
+			return move + "    ·    等出拳再按 2"
+	if duel.cue == &"leap":
+		return "跃进重砸    ·    Shift 离开落点"
+	if duel.cue == &"sweep":
+		return "回身横扫    ·    后撤离开扇面"
+	return move + "    ·    Shift 错步绕背"
+
+
+func _assassin_hint(gauge: int, hp: int, remaining: int) -> String:
+	var a := game.assassin
+	var state := a.status(game.target)
+	if hp <= 0 or remaining == 0:
+		return ("倒地" if hp <= 0 else "清场完成") + "     R  重练"
+	if practice_notice > _time:
+		return "无限生命仅限训练"
+	if _can_kick or _can_grab:
+		var choices := PackedStringArray()
+		if _can_kick:
+			choices.append("F  燕飞腿三段")
+		if _can_grab:
+			var lack := _costs[&"grab"] - gauge
+			var grab := "左键  提前接里莲华" if a.kicks in [1, 2] else "左键  里莲华"
+			choices.append(grab if lack <= 0 else "里莲华还差 %d 点内力" % lack)
+		var label := "已挑空" if a.kicks == 0 else "燕飞腿  %d / 3" % a.kicks
+		return label + "     ·     " + "   /   ".join(choices)
+	if game.world.node_for(Match.HERO) == &"launch" or game.action in Match.Assassin.KICKS:
+		return ""
+	if a.can_launch() and a.cooldown(&"launch") == 0:
+		if gauge < _costs[&"launch"] + _costs[&"grab"]:
+			return "眩晕    ·    左键补一刀回内，再按 F 挑空"
+		return "背刺眩晕    ·    按 F 影舞叶挑空"
+	if not a.reason.is_empty():
+		return a.reason
+	if state == &"paralyzed":
+		return "瘫痪    ·    可换目标，受击后解除"
+	if a.hidden:
+		if a.protection(game.target) > 0:
+			return "目标处于控制保护"
+		if gauge < _costs[&"backstab"]:
+			return "内力不足    ·    Shift 破隐后用短刀回内"
+		return "隐身    ·    左键背刺眩晕    /    1 木叶旋风瘫痪"
+	if game.action == &"substitute":
+		var window := game.config.graph.node_for(&"substitute").definition.find_window(&"counter")
+		return "替身术    ·    等待接拳" if window and game.frame < window.end_frame else "替身术    ·    反制时间已过"
+	if game.action == &"swap":
+		return "替身术    ·    换位"
+	if game.action in [&"launch", &"grab", &"slam", &"fall", &"jump", &"hurt"]:
+		return ""
+	if game.duel:
+		var cue := _assassin_duel()
+		if not cue.is_empty():
+			return cue
+	if game.action in Match.Assassin.KNIVES or gauge == 0:
+		return "左键短刀三连    ·    命中回复内力"
+	if game.drill == 2:
+		return "直拳接近时按 2    ·    替身换位" if _ready_counter() else "Shift 错步避拳    ·    左键回内"
+	if a.cooldown(&"stealth") > 0:
+		return "潜行冷却中    ·    左键短刀回内"
+	if game.drill in [0, 1] and not game.fixed_facing and not watch:
+		return "V 固定魔像朝向    ·    绕到背后按 1 潜行"
+	return "从背后按 1 潜行    ·    左键背刺"
+
+
+func _lotus_strip(base: Vector2) -> void:
+	var status := game.assassin.status(game.target)
+	var label := "合身" if game.action == &"grab" else "翻身下砸"
+	if status == &"down" or (not _moves.is_empty() and _moves.back().damage > 0):
+		var hits := PackedStringArray()
+		for row in _moves:
+			if row.action == &"launch":
+				hits.clear()
+			if row.action in Match.Assassin.KICKS or row.action == &"grab":
+				hits.append(str(row.damage))
+		var result := "  =  %d" % _air_damage if hits.size() > 1 else ""
+		label = "空连伤害    " + " + ".join(hits) + result
+	elif status != &"grabbed" and not game.assassin.reason.is_empty():
+		label = game.assassin.reason
+	_tile(base - Vector2(263, 29), 526, 58, VIOLET)
+	_tile(base - Vector2(263, 29), 121, 58, ROSE)
+	_txt("里莲华", base + Vector2(-202, 8), 22, INK, true, true, 0)
+	_txt(label, base + Vector2(60, 7), 20, MILK, true, true, 0)
+
+
+func _assassin_panel(base: Vector2, gauge: int, hp: int, remaining: int) -> void:
+	_move_list(Vector2(23, 134))
+	var a := game.assassin
+	var current := game.world.node_for(Match.HERO)
+	if game.action in [&"grab", &"slam"]:
+		_lotus_strip(base)
+		return
+	var air := current in Match.Assassin.KICKS or current == &"launch" or current == &"grab"
+	var control := a.protection(game.target) == 0
+	var open := not a.hidden and current in [&"idle", &"stealth", &"dodge"]
+	var skills := [&"whirl" if a.hidden else &"stealth", &"substitute", &"backstab" if a.hidden else &"knife1", &"launch"]
+	var labels := ["木叶旋风" if a.hidden else "潜行", "替身术", "背刺" if a.hidden else "短刀", "影舞叶"]
+	var notes := ["瘫痪" if a.hidden else "背后入隐", "迎拳换位", "眩晕" if a.hidden else "命中回内", "眩晕挑空"]
+	var can_cut := current in [&"knife1", &"knife2", &"backstab"] and not a.hidden
+	var enabled := [open or (a.hidden and control), open, open or (a.hidden and control) or can_cut, a.can_launch()]
+	if air:
+		_tile(base - Vector2(263, 29), 263, 58, VIOLET)
+		_txt("燕飞腿", base + Vector2(-199, 7), 18, MILK, true, true, 0)
+		_txt("%d / 3" % a.kicks, base + Vector2(-85, -1), 16, ICE, true, true, 0)
+		for j in 3:
+			_tile(base + Vector2(-143 + j * 40, 9), 39, 8, ICE if j < a.kicks else Color("514a65"))
+		skills[2] = &"grab"
+		skills[3] = current if current in Match.Assassin.KICKS else &"kick1"
+		labels[2] = "里莲华"
+		labels[3] = "燕飞腿"
+		notes[2] = "抱摔"
+		notes[3] = "自动三段"
+		if current in Match.Assassin.KICKS:
+			notes[3] = ["一段斜穿", "二段折返", "三段反踢"][Match.Assassin.KICKS.find(current)]
+		enabled[2] = _can_grab
+		enabled[3] = _can_kick
+	for i in range(2 if air else 0, skills.size()):
+		var key: String = ASSASSIN_KEYS[skills[i]]
+		if i == 3 and current in Match.Assassin.KICKS:
+			key = "自动"
+		var cd := a.cooldown(skills[i])
+		var cost: int = _costs.get(skills[i], 0)
+		var ready: bool = enabled[i] and cd == 0 and gauge >= cost
+		var highlight := ready and (a.hidden or air or i == 3)
+		var tint := ROSE if i == 2 and air else ICE
+		var color := INK if highlight else (MILK if ready else MUTED)
+		var p := base + Vector2((i - 1.5) * 132, 0)
+		var note: String = notes[i]
+		if cd > 0:
+			note = "%.1f s" % (ceilf(cd / 6.) * .1)
+		elif cost > 0:
+			note = "差 %d 内力" % (cost - gauge) if cost > gauge else "消耗 %d" % cost
+		_tile(p - Vector2(65, 29), 131, 58, tint if highlight else VIOLET)
+		_txt(key, p + Vector2(-38, 18 if a.hidden and i == 0 else 6), 17, color, true, true, 0)
+		_txt(labels[i], p + Vector2(17, -2), 16, color, true, true, 0)
+		_txt(note, p + Vector2(17, 18), 14, tint if ready and not highlight else color, true, false, 0)
+		if a.hidden and i == 0:
+			_glyph(p + Vector2(-38, -11), 1, color)
+	var hint := _assassin_hint(gauge, hp, remaining)
+	if not hint.is_empty():
+		var urgent := _can_kick or (_can_grab and gauge >= _costs[&"grab"]) or hint.contains("按 2 替身术")
+		_tile(base - Vector2(262, 86), 524, 44, ICE if urgent else VIOLET)
+		_txt(hint, base - Vector2(0, 58), 18, INK if urgent else MILK, true, true, 0)
+
 
 func _shortcuts(base: Vector2, gauge: int) -> void:
 	if game.action in AIR:
@@ -394,12 +704,13 @@ func _beat(p: Vector2) -> void:
 
 func _chain(p: Vector2) -> void:
 	var age := _time - game.last_hit
-	_tile(p - Vector2(78, 64), 156, 114, Color(INK, .75))
+	_tile(p - Vector2(78, 64), 156, 114, VIOLET if game.is_assassin() else Color(INK, .75))
 	var count := str(game.combo)
 	var fs := 51 if count.length() < 3 else 40
 	_txt(count, p + Vector2(-18, -3), fs + roundi(7 * (1. - smoothstep(0, 9, age))), _accent, true, true, 3)
 	_txt("连击", p + Vector2(45, -7), 16, MILK, true, true, 2)
-	_txt("变化    %02d" % game.combo_moves.size(), p + Vector2(0, 24), 16, MILK, true, true, 1)
+	var detail := "连击伤害   %d" % _combo_damage if game.is_assassin() else "变化    %02d" % game.combo_moves.size()
+	_txt(detail, p + Vector2(0, 24), 16, MILK, true, true, 1)
 	if game.can_follow:return
 	var a := p + Vector2(-55, 37)
 	draw_line(a, a + Vector2(110, 0), Color(MILK, .2), 3)
@@ -455,20 +766,26 @@ func _contacts(camera: Camera3D, zoom: float) -> void:
 		return
 	if game.drill != 2:
 		return
+	var strike := Match.FOE.graph.node_for(&"cut1").definition.attack_for(&"cut1_42")
+	if not strike:
+		return
+	var impact := strike.start_frame
 	for id in game.targets:
 		var actor: Dictionary = game.report.actors[id]
 		if actor.behavior == &"stagger":
 			var mark := camera.unproject_position(game.pos(id) + Vector3.UP * 2.1) / zoom
 			_stagger_meter(id, mark)
 			continue
-		if actor.behavior != &"cut1" or actor.frame > 42:
+		if actor.behavior != &"cut1" or actor.frame > impact:
 			continue
 		var p := camera.unproject_position(game.pos(id) + Vector3.UP * 2.1) / zoom
 		draw_line(p - Vector2(36, 0), p + Vector2(36, 0), INK, 8)
-		draw_line(p - Vector2(36, 0), p + Vector2(72 * actor.frame / 42. - 36, 0), Color("ff9962"), 5)
+		draw_line(p - Vector2(36, 0), p + Vector2(72. * actor.frame / maxi(1, impact) - 36, 0), Color("ff9962"), 5)
 		var prompt := "蓄势"
+		if game.is_assassin() and _counter_window(impact - actor.frame):
+			prompt = "2  替身术" if _ready_counter() else "Shift  错步"
 		var guard := game.config.graph.node_for(&"guard")
-		if guard and actor.frame >= 43-guard.definition.frame_count:
+		if guard and actor.frame >= impact + 1 - guard.definition.frame_count:
 			if game.action==&"guard_hold":
 				prompt = "格挡中"
 			elif game.action==&"guard":

@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="definition"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+[ext_resource type="Script" path="res://addons/combat_designer/camera_impulse.gd" id="impulse"]
+
+[sub_resource type="Resource" id="camera"]
+script = ExtResource("impulse")
+direction = 0
+strength = 0.55
+steps = 6
+zoom = 0.2
+
+[sub_resource type="Resource" id="strike"]
+script = ExtResource("region")
+region_id = &"backstab"
+offset = Vector3(0.04, 1.08, -1.01)
+radius = 0.52
+motion = Vector3(0, 0.06, -0.36)
+sweep = true
+damage = 18
+block_cost = 0
+attacker_freeze = 2
+target_freeze = 2
+camera_impulse = SubResource("camera")
+
+[sub_resource type="Resource" id="attack"]
+script = ExtResource("track")
+track_id = &"backstab"
+kind = &"attack"
+start_frame = 6
+end_frame = 9
+regions = Array[Resource]([SubResource("strike")])
+
+[sub_resource type="Resource" id="link"]
+script = ExtResource("track")
+track_id = &"link"
+kind = &"window"
+start_frame = 11
+end_frame = 23
+
+[resource]
+script = ExtResource("definition")
+behavior_id = &"backstab"
+frame_count = 28
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("attack"), SubResource("link")])

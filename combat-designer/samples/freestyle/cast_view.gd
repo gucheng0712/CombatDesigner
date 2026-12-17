@@ -1,12 +1,14 @@
 @tool
 extends Node3D
-## A single visual root for the swordsman or the articulated training target.
+## A single visual root for either fighter or the articulated training target.
 const KNIGHT = preload("motion/knight.glb")
 const ATLAS = preload("motion/knight_knight_texture.png")
 const LIBRARY = preload("motion/blade.res")
 const SURFACE = preload("cast_surface.gdshader")
 const Golem = preload("training_golem.gd")
+const Assassin = preload("assassin_view.gd")
 var target: Golem
+var assassin: Assassin
 var _clock := 0
 var _flash := 0
 var _body := Node3D.new()
@@ -24,12 +26,19 @@ var _blend: Array[Transform3D] = []
 var _blend_steps := 0
 var _old_action := &""
 
-func build(is_hero: bool, index: int = 0) -> void:
+func build(is_hero: bool, index: int = 0, is_assassin := false) -> void:
 	add_child(_body)
 	if not is_hero:
 		target=Golem.new()
 		_body.add_child(target)
 		target.build(index)
+		return
+	if is_assassin:
+		assassin = Assassin.new()
+		_body.add_child(assassin)
+		assassin.build()
+		_surface = assassin.surface
+		pose(&"idle",0,1,Vector3.FORWARD,false)
 		return
 	_surface.shader = SURFACE
 	_surface.set_shader_parameter("atlas",ATLAS)
@@ -77,8 +86,18 @@ func _make_hero() -> void:
 ## BoneAttachment3D catches up at render time. Sample the pose just evaluated
 ## by the physics step, including the blend from the previous clip.
 func sword_edge() -> Vector3:
+	if assassin: return assassin.blade_tip()
 	var blade := _rig.global_transform * _rig.get_bone_global_pose(_sword_bone) * _sword.transform
 	return blade * (Vector3.UP * _tip_height)
+
+func toe_edge(action: StringName) -> Vector3:
+	return assassin.toe_tip(action) if assassin else global_position
+
+func set_hidden_stance(active: bool) -> void:
+	if assassin: assassin.hidden_stance = active
+
+func decoy() -> void:
+	if assassin: assassin.decoy()
 
 func hit() -> void:
 	if target:
@@ -99,7 +118,13 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 		_flash -= 1
 		_surface.set_shader_parameter("flash",pow(_flash/6.0,1.9))
 	var f := clampf(float(frame)/maxi(duration-1,1),0,1)
-	_pose_hero(action,frame,f,airborne)
+	if assassin:
+		if action == &"run":
+			if _old_action != action: _stride = 0.
+			_stride = fposmod(_stride + minf(.13,position.distance_to(_last_position)) / 2.2, 1.)
+		assassin.pose(action, frame, duration, airborne, _clock, _stride)
+	else:
+		_pose_hero(action,frame,f,airborne)
 	_last_position = position
 	_old_action = action
 

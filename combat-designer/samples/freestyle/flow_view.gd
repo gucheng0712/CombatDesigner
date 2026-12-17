@@ -32,7 +32,8 @@ func show_silhouette(amount: float) -> void:
 	if not _silhouette:
 		_silhouette = ShaderMaterial.new()
 		_silhouette.shader = preload("silhouette.gdshader")
-		for part: MeshInstance3D in _rig.find_children("*","MeshInstance3D",true,false):
+		var model: Node3D = assassin if assassin else _rig
+		for part: MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
 			part.material_overlay = _silhouette
 	_silhouette.set_shader_parameter("amount", amount)
 
@@ -58,9 +59,9 @@ func impact(action: StringName, force: Vector3) -> void:
 	_surface.set_shader_parameter("flash",.35 if heavy else .23)
 
 
-func build(is_hero: bool, index: int = 0) -> void:
-	super(is_hero,index)
-	if not is_hero: return
+func build(is_hero: bool, index: int = 0, is_assassin := false) -> void:
+	super(is_hero,index,is_assassin)
+	if not is_hero or assassin: return
 	_jump = _player.get_animation(&"Jump_Idle")
 	for leg in ["upperleg.l","lowerleg.l","foot.l","upperleg.r","lowerleg.r","foot.r"]:
 		var track := _jump.find_track(NodePath("Rig/Skeleton3D:"+leg),Animation.TYPE_ROTATION_3D)

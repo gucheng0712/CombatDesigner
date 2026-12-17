@@ -65,7 +65,9 @@ func _select_request(request: Dictionary) -> String:
 	if not source.is_empty() and not graph.nodes.any(func(n: CDBehaviorNode) -> bool:
 		return n.definition.resource_path == source):
 		return "所选行为不在试招连招图中。\n" + source
-	if role == Match.ELITE:
+	if graph.graph_id == &"assassin":
+		_opening = &"ram"
+	elif role == Match.ELITE:
 		var problem := Match.Duel.problem(_selection)
 		if not problem.is_empty():return problem
 		_opening = &"ram"
@@ -77,7 +79,11 @@ func _select_request(request: Dictionary) -> String:
 
 func _components() -> void:
 	super()
-	if _opening.is_empty():
+	hud.editor_test = true
+	if _selection.graph.graph_id == &"assassin":
+		game.loadout = _selection
+		game.trial_opening = _opening
+	elif _opening.is_empty():
 		game.loadout = _selection
 	else:
 		game.elite_config = _selection
@@ -113,7 +119,9 @@ func _input(event: InputEvent) -> void:
 			KEY_F8:
 				_save_trace()
 				return
-	if not _paused or (event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_RIGHT and not event.pressed):
+	# A release during F6/F7 must clear the held edge. Otherwise the F used
+	# to launch swallows the next F that starts the aerial pursuit.
+	if not _paused or ((event is InputEventMouseButton or event is InputEventKey) and not event.pressed):
 		super(event)
 
 
@@ -124,6 +132,9 @@ func _prepare_inputs(alternate: bool) -> void:
 	_auto_evade = alternate and opening in [&"leap",&"sweep"]
 	_second_guard = alternate and opening == &"flurry"
 	_pause_after = maxi(37,first.start_frame+7)
+	if game.is_assassin():
+		_auto_guard = 18 if alternate else 14
+		return
 	if opening == &"ram":
 		# Fixed reference press for the original six-frame edit comparison.
 		_auto_guard = 13 if alternate else 7
@@ -145,7 +156,9 @@ func _physics_process(delta: float) -> void:
 	if _auto_guard >= 0 and not game.duel.decision.is_empty():
 		var offset := game.world.world_step + 1 - int(game.duel.decision.world_step)
 		if offset == _auto_guard:
-			if _auto_evade:
+			if game.is_assassin():
+				_send(&"substitute")
+			elif _auto_evade:
 				_send(&"dodge")
 			else:
 				game.guard_held = true
@@ -199,6 +212,7 @@ func _trace_report() -> Dictionary:
 	if game.duel:
 		game.duel.append_trace(report, game.elite_config.graph.resource_path)
 	impact_camera.append_trace(report)
+	if game.is_assassin():game.assassin.append_trace(report)
 	report.merge({"schema": 1, "project_path": _root_path(),
 		"graph_path": _selection.graph.resource_path, "revision": _revision}, true)
 	return report

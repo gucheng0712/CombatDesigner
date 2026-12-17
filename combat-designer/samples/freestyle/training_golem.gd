@@ -2,6 +2,7 @@
 extends Node3D
 ## Articulated sparring stone. The match supplies facing, vertical travel and contacts.
 const Duel = preload("elite_duel.gd")
+const Lotus = preload("lotus_pose.gd")
 const CHALK := Color("a4b0b7")
 const STONE := Color("717f88")
 const IRON := Color("303947")
@@ -70,6 +71,16 @@ func sample(definition: CDBehaviorDef, frame: int) -> Dictionary:
 	_last = Vector3.INF
 	pose(definition.behavior_id, frame, definition.frame_count, Vector3.FORWARD, false)
 	return {"clip":definition.behavior_id, "time":frame / 60.0}
+
+
+func sample_throw(frame: int) -> void:
+	position = Lotus.OFFSET
+	_wave = frame * .077
+	_lift = 0.
+	_landing = 0.
+	var landed := frame > Lotus.IMPACT
+	pose(&"down" if landed else &"grabbed", frame-Lotus.IMPACT if landed else frame,
+		24, Vector3.BACK, not landed)
 
 
 func _elite_attack(action: StringName, frame: int, duration: int) -> void:
@@ -227,8 +238,8 @@ func impact(action: StringName, force: Vector3) -> void:
 	var weight := .62
 	match action:
 		&"pull", &"storm": weight=.40
-		&"cut3", &"air3", &"rise", &"burst", &"break_cut": weight=.88
-		&"plunge", &"counter", &"final": weight=1.15
+		&"cut3", &"air3", &"rise", &"burst", &"break_cut", &"knife3", &"launch", &"kick3": weight=.88
+		&"plunge", &"counter", &"final", &"slam": weight=1.15
 	var facing := global_basis if is_inside_tree() else basis
 	var axes := facing.orthonormalized()
 	# A dash can cross the target. Fix torque at contact and keep the
@@ -237,6 +248,8 @@ func impact(action: StringName, force: Vector3) -> void:
 	var lateral := axes.x.dot(_force)
 	_twist = .32*lateral
 	match action:
+		&"kick2": _twist = -.91
+		&"knife1", &"knife2", &"knife3": _twist = -.41 if action==&"knife2" else .41
 		&"cut1", &"cut2", &"cut3", &"air1", &"air2", &"air3", &"final":
 			var side := signf(lateral)
 			if absf(lateral)<.22: side=-1. if action in [&"cut2",&"air2",&"final"] else 1.
@@ -343,6 +356,10 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 		_elite_attack(action, frame, duration)
 	if _impact_steps>0:
 		_react(attacking or committed or broken or down)
+	match action:
+		&"stun", &"paralyzed": _controlled(action,frame,duration)
+		&"launched", &"kick1_hit", &"kick2_hit", &"kick3_hit": _juggle(action,frame)
+		&"grabbed", &"down": _throw(action,frame)
 	# Join the final shoulder and fist positions once, after all pose layers.
 	for i in 2:
 		var side := -1. if i==0 else 1.
@@ -352,3 +369,64 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 		var up := Vector3.FORWARD if absf(reach.normalized().y) > .98 else Vector3.UP
 		arm.basis = Basis.looking_at(reach, up) * Basis.from_scale(Vector3(1, 1, reach.length()))
 	scale=Vector3.ONE*maxf(.001,1.-fade)
+
+
+func _controlled(action: StringName, frame: int, duration: int) -> void:
+	var kneel := action==&"paralyzed"
+	var weight := smoothstep(-2,6,frame)*(1.-smoothstep(duration-9,duration,frame))
+	_chest.position.y -= (.36 if kneel else .055)*weight
+	_chest.rotation += (Vector3(-.71,.1,.17) if kneel else Vector3(-.33,.44,-.28))*weight
+	_head.rotation.x -= (.7 if kneel else .43)*weight
+	for i in 2:
+		var side := 1. if i else -1.
+		var reach := Vector3(-.34,.98,-.332) if i else Vector3(-.67,.427,-.025)
+		if kneel:
+			reach = Vector3(.55*side,.246,-.43-.094*i)
+			_feet[i].rotation.x += 1.3*weight
+			_feet[i].position += Vector3(0,.11,.13)*weight
+		_hands[i].position = _hands[i].position.lerp(reach,weight)
+
+
+func _juggle(action: StringName, frame: int) -> void:
+	var force := 1.-smoothstep(1,6,frame)
+	var spin := -.92*force if action==&"kick2_hit" else 0.
+	var arch := .82*force if action==&"kick3_hit" else 0.
+	var thrust := .16*force if action==&"kick1_hit" else 0.
+	# The launch comes from behind. Keep the back exposed to the next
+	# instep instead of curling the shoulders back into the attacker's head.
+	_chest.position.z = -.065-thrust
+	_chest.rotation.x = -.28-arch-thrust
+	_chest.rotation += Vector3(0,spin,spin*.60)
+	_head.rotation += Vector3(-.28*arch,.42*spin,0)
+	for i in 2:
+		var side := 1. if i else -1.
+		_hands[i].position += Vector3(side*.14,.18*arch,-.24+.55*side*spin)
+		_feet[i].position.z = .32-side*.18*spin
+		_feet[i].rotation.x = -.59+.28*side
+
+
+func _throw(action: StringName, frame: int) -> void:
+	_lift = 0.
+	_landing = 0.
+	var down := action==&"down"
+	var turn := Lotus.topple(frame,_elite) if down else Lotus.turn(frame,true)
+	var inverted := 1. if down else smoothstep(0,Lotus.INVERT,frame)
+	var tuck := smoothstep(0,Lotus.RELEASE,frame) if down else 0.
+	var spread := 1.-tuck if down else smoothstep(0,Lotus.IMPACT,frame)
+	var stand := smoothstep(11,23,frame) if down else 0.
+	var chest := Transform3D(turn.basis, turn * Lotus.CHEST)
+	_chest.transform = chest.interpolate_with(_chest.transform,stand)
+	# The gilded fins project further than the plain helmet.
+	var neck := .53 if _elite else .581
+	var head := Vector3(0,lerpf(.52,neck,inverted*(1.-tuck)),.095*tuck if _elite else 0.)
+	_head.position = head.lerp(_head.position,stand)
+	_head.rotation = Vector3.ZERO.lerp(_head.rotation,stand)
+	for i in 2:
+		var side := 1. if i else -1.
+		var hand := Transform3D(Basis(Vector3.RIGHT,.44*(1.-tuck)),
+				Vector3((.73+.12*spread)*side,.69-.19*spread,-.085+.22*spread+.15*tuck))
+		var foot := Transform3D(Basis.from_euler(Vector3(-.17*spread,-.13*side,-.15*side*spread)),
+				Vector3(side*(.19+.057*spread),.038+.29*tuck,.045+.12*tuck-.122*side*spread))
+		_hands[i].transform = (turn*hand).interpolate_with(_hands[i].transform,stand)
+		_feet[i].transform = (turn*foot).interpolate_with(_feet[i].transform,stand)
+		_feet[i].position.y += .18*sin(PI*stand)

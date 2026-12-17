@@ -1,0 +1,560 @@
+[gd_resource type="Resource" script_class="CDBehaviorGraph" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_graph.gd" id="graph"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_node.gd" id="node"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_transition.gd" id="rule"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/assassin/idle.tres" id="idle"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/assassin/hurt.tres" id="hurt"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/assassin/dead.tres" id="dead"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/assassin/jump.tres" id="jump"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/assassin/fall.tres" id="fall"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/assassin/dodge.tres" id="dodge"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/assassin/knife1.tres" id="knife1"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/assassin/knife2.tres" id="knife2"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/assassin/knife3.tres" id="knife3"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/assassin/stealth.tres" id="stealth"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/assassin/substitute.tres" id="substitute"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/assassin/swap.tres" id="swap"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/assassin/backstab.tres" id="backstab"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/assassin/whirl.tres" id="whirl"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/assassin/launch.tres" id="launch"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/assassin/kick1.tres" id="kick1"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/assassin/kick2.tres" id="kick2"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/assassin/kick3.tres" id="kick3"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/assassin/grab.tres" id="grab"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/assassin/slam.tres" id="slam"]
+
+[sub_resource type="Resource" id="idle_to_dodge"]
+script = ExtResource("rule")
+rule_id = &"dodge"
+intent = &"dodge"
+target = &"dodge"
+window_id = &"link"
+priority = 100
+footing = 1
+
+[sub_resource type="Resource" id="idle_to_jump"]
+script = ExtResource("rule")
+rule_id = &"jump"
+intent = &"jump"
+target = &"jump"
+window_id = &"link"
+priority = 20
+footing = 1
+
+[sub_resource type="Resource" id="idle_to_substitute"]
+script = ExtResource("rule")
+rule_id = &"substitute"
+intent = &"substitute"
+target = &"substitute"
+window_id = &"link"
+priority = 50
+cost = 1
+cooldown_steps = 240
+footing = 1
+
+[sub_resource type="Resource" id="idle_to_stealth"]
+script = ExtResource("rule")
+rule_id = &"stealth"
+intent = &"stealth"
+target = &"stealth"
+window_id = &"link"
+priority = 40
+cooldown_steps = 150
+footing = 1
+
+[sub_resource type="Resource" id="idle_to_whirl"]
+script = ExtResource("rule")
+rule_id = &"whirl"
+intent = &"whirl"
+target = &"whirl"
+window_id = &"link"
+priority = 60
+cost = 3
+cooldown_steps = 240
+footing = 1
+
+[sub_resource type="Resource" id="idle_to_backstab"]
+script = ExtResource("rule")
+rule_id = &"backstab"
+intent = &"backstab"
+target = &"backstab"
+window_id = &"link"
+priority = 70
+cost = 3
+cooldown_steps = 120
+footing = 1
+
+[sub_resource type="Resource" id="idle_to_knife1"]
+script = ExtResource("rule")
+rule_id = &"knife1"
+intent = &"knife1"
+target = &"knife1"
+window_id = &"link"
+priority = 30
+footing = 1
+
+[sub_resource type="Resource" id="idle_to_launch"]
+script = ExtResource("rule")
+rule_id = &"launch"
+intent = &"launch"
+target = &"launch"
+window_id = &"link"
+priority = 80
+cost = 2
+cooldown_steps = 180
+footing = 1
+
+[sub_resource type="Resource" id="node_idle"]
+script = ExtResource("node")
+node_id = &"idle"
+display_name = "待命"
+definition = ExtResource("idle")
+rules = Array[Resource]([SubResource("idle_to_dodge"), SubResource("idle_to_jump"), SubResource("idle_to_substitute"), SubResource("idle_to_stealth"), SubResource("idle_to_whirl"), SubResource("idle_to_backstab"), SubResource("idle_to_knife1"), SubResource("idle_to_launch")])
+end_target = &"idle"
+
+[sub_resource type="Resource" id="node_hurt"]
+script = ExtResource("node")
+node_id = &"hurt"
+display_name = "受创"
+definition = ExtResource("hurt")
+end_target = &"idle"
+
+[sub_resource type="Resource" id="node_dead"]
+script = ExtResource("node")
+node_id = &"dead"
+display_name = "倒地"
+definition = ExtResource("dead")
+end_target = &"dead"
+
+[sub_resource type="Resource" id="node_jump"]
+script = ExtResource("node")
+node_id = &"jump"
+display_name = "跃起"
+definition = ExtResource("jump")
+end_target = &"fall"
+landing_target = &"idle"
+grounded_end_target = &"idle"
+
+[sub_resource type="Resource" id="node_fall"]
+script = ExtResource("node")
+node_id = &"fall"
+display_name = "下落"
+definition = ExtResource("fall")
+end_target = &"idle"
+landing_target = &"idle"
+
+[sub_resource type="Resource" id="dodge_to_substitute"]
+script = ExtResource("rule")
+rule_id = &"substitute"
+intent = &"substitute"
+target = &"substitute"
+window_id = &"link"
+priority = 50
+cost = 1
+cooldown_steps = 240
+footing = 1
+
+[sub_resource type="Resource" id="dodge_to_stealth"]
+script = ExtResource("rule")
+rule_id = &"stealth"
+intent = &"stealth"
+target = &"stealth"
+window_id = &"link"
+priority = 40
+cooldown_steps = 150
+footing = 1
+
+[sub_resource type="Resource" id="dodge_to_knife1"]
+script = ExtResource("rule")
+rule_id = &"knife1"
+intent = &"knife1"
+target = &"knife1"
+window_id = &"link"
+priority = 30
+footing = 1
+
+[sub_resource type="Resource" id="node_dodge"]
+script = ExtResource("node")
+node_id = &"dodge"
+display_name = "错步"
+definition = ExtResource("dodge")
+rules = Array[Resource]([SubResource("dodge_to_substitute"), SubResource("dodge_to_stealth"), SubResource("dodge_to_knife1")])
+end_target = &"idle"
+
+[sub_resource type="Resource" id="knife1_to_knife2"]
+script = ExtResource("rule")
+rule_id = &"knife2"
+intent = &"knife2"
+target = &"knife2"
+window_id = &"link"
+priority = 30
+footing = 1
+
+[sub_resource type="Resource" id="knife1_to_launch"]
+script = ExtResource("rule")
+rule_id = &"launch"
+intent = &"launch"
+target = &"launch"
+window_id = &"link"
+priority = 80
+cost = 2
+cooldown_steps = 180
+footing = 1
+
+[sub_resource type="Resource" id="node_knife1"]
+script = ExtResource("node")
+node_id = &"knife1"
+display_name = "短刀一段"
+definition = ExtResource("knife1")
+rules = Array[Resource]([SubResource("knife1_to_knife2"), SubResource("knife1_to_launch")])
+end_target = &"idle"
+
+[sub_resource type="Resource" id="knife2_to_knife3"]
+script = ExtResource("rule")
+rule_id = &"knife3"
+intent = &"knife3"
+target = &"knife3"
+window_id = &"link"
+priority = 30
+footing = 1
+
+[sub_resource type="Resource" id="knife2_to_launch"]
+script = ExtResource("rule")
+rule_id = &"launch"
+intent = &"launch"
+target = &"launch"
+window_id = &"link"
+priority = 80
+cost = 2
+cooldown_steps = 180
+footing = 1
+
+[sub_resource type="Resource" id="node_knife2"]
+script = ExtResource("node")
+node_id = &"knife2"
+display_name = "短刀二段"
+definition = ExtResource("knife2")
+rules = Array[Resource]([SubResource("knife2_to_knife3"), SubResource("knife2_to_launch")])
+end_target = &"idle"
+
+[sub_resource type="Resource" id="node_knife3"]
+script = ExtResource("node")
+node_id = &"knife3"
+display_name = "短刀三段"
+definition = ExtResource("knife3")
+end_target = &"idle"
+
+[sub_resource type="Resource" id="stealth_to_jump"]
+script = ExtResource("rule")
+rule_id = &"jump"
+intent = &"jump"
+target = &"jump"
+window_id = &"link"
+priority = 20
+footing = 1
+
+[sub_resource type="Resource" id="stealth_to_dodge"]
+script = ExtResource("rule")
+rule_id = &"dodge"
+intent = &"dodge"
+target = &"dodge"
+window_id = &"link"
+priority = 100
+footing = 1
+
+[sub_resource type="Resource" id="stealth_to_whirl"]
+script = ExtResource("rule")
+rule_id = &"whirl"
+intent = &"whirl"
+target = &"whirl"
+window_id = &"link"
+priority = 60
+cost = 3
+cooldown_steps = 240
+footing = 1
+
+[sub_resource type="Resource" id="stealth_to_backstab"]
+script = ExtResource("rule")
+rule_id = &"backstab"
+intent = &"backstab"
+target = &"backstab"
+window_id = &"link"
+priority = 70
+cost = 3
+cooldown_steps = 120
+footing = 1
+
+[sub_resource type="Resource" id="stealth_to_knife1"]
+script = ExtResource("rule")
+rule_id = &"knife1"
+intent = &"knife1"
+target = &"knife1"
+window_id = &"link"
+priority = 30
+footing = 1
+
+[sub_resource type="Resource" id="node_stealth"]
+script = ExtResource("node")
+node_id = &"stealth"
+display_name = "潜行"
+definition = ExtResource("stealth")
+rules = Array[Resource]([SubResource("stealth_to_jump"), SubResource("stealth_to_dodge"), SubResource("stealth_to_whirl"), SubResource("stealth_to_backstab"), SubResource("stealth_to_knife1")])
+end_target = &"idle"
+
+[sub_resource type="Resource" id="substitute_to_swap"]
+script = ExtResource("rule")
+rule_id = &"swap"
+intent = &"swap"
+target = &"swap"
+window_id = &"link"
+priority = 110
+
+[sub_resource type="Resource" id="node_substitute"]
+script = ExtResource("node")
+node_id = &"substitute"
+display_name = "替身术"
+definition = ExtResource("substitute")
+rules = Array[Resource]([SubResource("substitute_to_swap")])
+end_target = &"idle"
+
+[sub_resource type="Resource" id="node_swap"]
+script = ExtResource("node")
+node_id = &"swap"
+display_name = "替身换位"
+definition = ExtResource("swap")
+end_target = &"idle"
+
+[sub_resource type="Resource" id="backstab_to_knife1"]
+script = ExtResource("rule")
+rule_id = &"knife1"
+intent = &"knife1"
+target = &"knife1"
+window_id = &"link"
+priority = 30
+footing = 1
+
+[sub_resource type="Resource" id="backstab_to_launch"]
+script = ExtResource("rule")
+rule_id = &"launch"
+intent = &"launch"
+target = &"launch"
+window_id = &"link"
+priority = 80
+cost = 2
+cooldown_steps = 180
+required_hit = &"backstab"
+target_scope = 1
+target_alive = true
+target_clear_path = true
+target_fallback = false
+footing = 1
+
+[sub_resource type="Resource" id="node_backstab"]
+script = ExtResource("node")
+node_id = &"backstab"
+display_name = "背刺"
+definition = ExtResource("backstab")
+rules = Array[Resource]([SubResource("backstab_to_knife1"), SubResource("backstab_to_launch")])
+end_target = &"idle"
+
+[sub_resource type="Resource" id="whirl_to_dodge"]
+script = ExtResource("rule")
+rule_id = &"dodge"
+intent = &"dodge"
+target = &"dodge"
+window_id = &"link"
+priority = 100
+footing = 1
+
+[sub_resource type="Resource" id="node_whirl"]
+script = ExtResource("node")
+node_id = &"whirl"
+display_name = "木叶旋风"
+definition = ExtResource("whirl")
+rules = Array[Resource]([SubResource("whirl_to_dodge")])
+end_target = &"idle"
+
+[sub_resource type="Resource" id="launch_to_kick1"]
+script = ExtResource("rule")
+rule_id = &"kick1"
+intent = &"kick1"
+target = &"kick1"
+window_id = &"kick"
+priority = 80
+required_hit = &"launch"
+target_scope = 1
+target_alive = true
+target_airborne = true
+target_distance = 2.2
+target_clear_path = true
+target_fallback = false
+footing = 1
+
+[sub_resource type="Resource" id="launch_to_grab"]
+script = ExtResource("rule")
+rule_id = &"grab"
+intent = &"grab"
+target = &"grab"
+window_id = &"grab"
+priority = 90
+cost = 3
+required_hit = &"launch"
+target_scope = 1
+target_alive = true
+target_airborne = true
+target_distance = 2.2
+target_clear_path = true
+target_fallback = false
+footing = 1
+
+[sub_resource type="Resource" id="node_launch"]
+script = ExtResource("node")
+node_id = &"launch"
+display_name = "影舞叶"
+definition = ExtResource("launch")
+rules = Array[Resource]([SubResource("launch_to_kick1"), SubResource("launch_to_grab")])
+end_target = &"idle"
+
+[sub_resource type="Resource" id="kick1_to_kick2"]
+script = ExtResource("rule")
+rule_id = &"kick2"
+intent = &"kick2"
+target = &"kick2"
+window_id = &"kick"
+priority = 80
+required_hit = &"kick1"
+target_scope = 1
+target_alive = true
+target_airborne = true
+target_distance = 2.1
+target_clear_path = true
+target_fallback = false
+footing = 2
+
+[sub_resource type="Resource" id="kick1_to_grab"]
+script = ExtResource("rule")
+rule_id = &"grab"
+intent = &"grab"
+target = &"grab"
+window_id = &"grab"
+priority = 90
+cost = 3
+required_hit = &"kick1"
+target_scope = 1
+target_alive = true
+target_airborne = true
+target_distance = 2.1
+target_clear_path = true
+target_fallback = false
+footing = 2
+
+[sub_resource type="Resource" id="node_kick1"]
+script = ExtResource("node")
+node_id = &"kick1"
+display_name = "燕飞腿一段 · 斜穿"
+definition = ExtResource("kick1")
+rules = Array[Resource]([SubResource("kick1_to_kick2"), SubResource("kick1_to_grab")])
+end_target = &"fall"
+landing_target = &"idle"
+grounded_end_target = &"idle"
+
+[sub_resource type="Resource" id="kick2_to_kick3"]
+script = ExtResource("rule")
+rule_id = &"kick3"
+intent = &"kick3"
+target = &"kick3"
+window_id = &"kick"
+priority = 80
+required_hit = &"kick2"
+target_scope = 1
+target_alive = true
+target_airborne = true
+target_distance = 2.1
+target_clear_path = true
+target_fallback = false
+footing = 2
+
+[sub_resource type="Resource" id="kick2_to_grab"]
+script = ExtResource("rule")
+rule_id = &"grab"
+intent = &"grab"
+target = &"grab"
+window_id = &"grab"
+priority = 90
+cost = 3
+required_hit = &"kick2"
+target_scope = 1
+target_alive = true
+target_airborne = true
+target_distance = 2.1
+target_clear_path = true
+target_fallback = false
+footing = 2
+
+[sub_resource type="Resource" id="node_kick2"]
+script = ExtResource("node")
+node_id = &"kick2"
+display_name = "燕飞腿二段 · 折返"
+definition = ExtResource("kick2")
+rules = Array[Resource]([SubResource("kick2_to_kick3"), SubResource("kick2_to_grab")])
+end_target = &"fall"
+landing_target = &"idle"
+grounded_end_target = &"idle"
+
+[sub_resource type="Resource" id="kick3_to_grab"]
+script = ExtResource("rule")
+rule_id = &"grab"
+intent = &"grab"
+target = &"grab"
+window_id = &"grab"
+priority = 90
+cost = 3
+required_hit = &"kick3"
+target_scope = 1
+target_alive = true
+target_airborne = true
+target_distance = 2.1
+target_clear_path = true
+target_fallback = false
+footing = 2
+
+[sub_resource type="Resource" id="node_kick3"]
+script = ExtResource("node")
+node_id = &"kick3"
+display_name = "燕飞腿三段 · 反踢"
+definition = ExtResource("kick3")
+rules = Array[Resource]([SubResource("kick3_to_grab")])
+end_target = &"fall"
+landing_target = &"idle"
+grounded_end_target = &"idle"
+
+[sub_resource type="Resource" id="grab_to_slam"]
+script = ExtResource("rule")
+rule_id = &"slam"
+intent = &"slam"
+target = &"slam"
+window_id = &"link"
+priority = 110
+
+[sub_resource type="Resource" id="node_grab"]
+script = ExtResource("node")
+node_id = &"grab"
+display_name = "里莲华 · 合身"
+definition = ExtResource("grab")
+rules = Array[Resource]([SubResource("grab_to_slam")])
+end_target = &"fall"
+landing_target = &"idle"
+grounded_end_target = &"idle"
+
+[sub_resource type="Resource" id="node_slam"]
+script = ExtResource("node")
+node_id = &"slam"
+display_name = "里莲华 · 砸地"
+definition = ExtResource("slam")
+end_target = &"idle"
+
+[resource]
+script = ExtResource("graph")
+graph_id = &"assassin"
+nodes = Array[Resource]([SubResource("node_idle"), SubResource("node_hurt"), SubResource("node_dead"), SubResource("node_jump"), SubResource("node_fall"), SubResource("node_dodge"), SubResource("node_knife1"), SubResource("node_knife2"), SubResource("node_knife3"), SubResource("node_stealth"), SubResource("node_substitute"), SubResource("node_swap"), SubResource("node_backstab"), SubResource("node_whirl"), SubResource("node_launch"), SubResource("node_kick1"), SubResource("node_kick2"), SubResource("node_kick3"), SubResource("node_grab"), SubResource("node_slam")])

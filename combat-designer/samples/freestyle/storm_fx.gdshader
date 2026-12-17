@@ -24,6 +24,14 @@ void fragment() {
 	rim = mix(rim, vec3(.57,.79,1.), COLOR.g);
 	fire = mix(fire, vec3(.9,.95,1.25), COLOR.g);
 	core = mix(core, vec3(1.5), COLOR.g);
+	// Assassin trails share these brushes. Blue selects the palette and
+	// green blends the rose cloth accents into the cold blade edge.
+	if (COLOR.b > 0.5) {
+		ink = vec3(.037,.012,.112);
+		rim = mix(vec3(.88,.036,.29),vec3(.06,.69,1.0),COLOR.g);
+		fire = mix(vec3(1.24,.35,.78),vec3(.32,1.21,1.3),COLOR.g);
+		core = vec3(1.34,1.08,1.45);
+	}
 	vec3 light = rim;
 	float density = 0.0;
 	float aa = min(fwidth(p.y)*0.58,0.48);
@@ -88,9 +96,57 @@ void fragment() {
 		float rim_width = 1.0-smoothstep(0.0,0.11,max(0.0,1.0-max(x,y)));
 		light = mix(light,mix(rim,fire,facet),rim_width*0.89);
 		density = 1.0;
-	} else {
+	} else if (brush < 11.5) {
 		light = mix(vec3(0.49,0.68,0.68),vec3(0.67,0.57,0.44),warm);
 		density = (1.0-smoothstep(0.12,1.0,y)) * (1.0-x*x);
+	} else if (brush < 12.5) {
+		// A satin edge with a separate, finer strand in the other cloth colour.
+		float width = max(0.001, (1.0-x*x)*(0.86+0.34*p.x));
+		float d = p.y / width;
+		float edge = 1.0-smoothstep(.026*width,.09*width+aa,y);
+		float thread = 1.0-smoothstep(.012*width,.043*width+aa,abs(p.y+width*(.63-.23*UV.x)));
+		float wake = exp(-3.6 * abs(d));
+		vec3 accent = mix(vec3(.11,.81,1.12),vec3(1.15,.12,.50),COLOR.g);
+		light = mix(rim,core,edge);
+		light = mix(light,accent,smoothstep(.21,.53,-d));
+		density = (edge+0.80*wake+0.86*thread)*smoothstep(0.0,0.23,width);
+	} else if (brush < 13.5) {
+		// Vary the crest of each flattened dust bank in world space.
+		float phase = dot(deck_position, vec2(8.7,6.3));
+		float ripple = .12*sin(phase)+.08*cos(2.3*phase)+.05*sin(3.7*phase+5.0*p.y);
+		float h = p.y - ripple * (1.0-x) * smoothstep(-.25,.36,p.y);
+		float r = length(vec2(p.x, h*1.18));
+		float cap = 1.0-smoothstep(.58,.73+aa,r);
+		float haze = 1.0-smoothstep(.27,1.0,r);
+		vec3 chalk = mix(vec3(.64,.58,.48),rim,.12);
+		light = mix(vec3(.09,.083,.098),chalk,smoothstep(-.35,.53,h));
+		density = (.29*cap+.71*haze)*smoothstep(-.6,-.19,h);
+	} else if (brush < 14.5) {
+		// Irregular chips with a single reflected edge.
+		float shape = .88 - max(x + .22*y, abs(p.y+.28*p.x) + .41*x);
+		float facet = step(.09,p.y-.33*p.x);
+		light = mix(vec3(.036,.031,.048),vec3(.21,.18,.16),facet);
+		light = mix(light,rim,.72*smoothstep(.32,.71,p.y));
+		density = smoothstep(0.0,.06+aa,shape);
+	} else if (brush < 15.5) {
+		// The airborne afterimage dissipates into narrow strands at its trailing end.
+		float phase = 5.2*p.x + 1.4*sin(6.8*p.y) + dot(deck_position,vec2(1.9,2.7));
+		float strand = p.y + (.21-.17*p.x)*sin(phase);
+		float r = length(vec2(p.x,strand));
+		float fray = .56 + .44*cos(17.0*strand + 1.8*sin(phase));
+		light = mix(vec3(.009,.004,.029),vec3(.091,.041,.236),fray*r);
+		density = (1.0-smoothstep(.16,1.0,r))*(.5+.5*fray);
+	} else {
+		// Stacked short strokes follow the body's path and dissipate behind it.
+		float phase = dot(deck_position,vec2(3.2,4.7));
+		float drift = p.y + .13*sin(phase + 3.6*p.x);
+		float stroke = drift / max(.01,1.0-p.x*p.x);
+		float flank = abs(stroke);
+		float edge = 1.0-smoothstep(.0,.07+aa,abs(stroke-.50+.24*p.x));
+		float mist = 1.0-smoothstep(.02,.96,flank);
+		light = mix(vec3(.006,.003,.024),vec3(.10,.032,.21),smoothstep(.0,.61,flank));
+		light = mix(light,vec3(.46,.18,.79),edge*.65);
+		density = (mist+.26*edge)*smoothstep(.0,.44,1.0-x);
 	}
 	ALBEDO = light;
 	float distance_to_edge = deck_half_width-max(abs(deck_position.x),abs(deck_position.y));

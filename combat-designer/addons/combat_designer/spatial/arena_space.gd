@@ -38,6 +38,8 @@ func unregister_actor(id: StringName) -> void:
 var bodies: Dictionary[StringName, CharacterBody3D] = {}
 var hurtboxes: Dictionary = {}
 var trace_enabled: bool = true
+## Dot product at the first swept contact, independent of the guard hemisphere.
+var sample_bearing := false
 ## Optional visual anchor on the struck hurt sphere. Does not affect contact tests.
 var sample_impacts := false
 var max_subdivisions: int = 128
@@ -584,6 +586,8 @@ func _query_region(source: StringName, actor: Actor, track: Track, region: Regio
 						"time":time,"damage":region.damage,"block_cost":region.block_cost,"interrupt":region.interrupt,
 						"priority":region.priority,"attacker_freeze":region.attacker_freeze,"target_freeze":region.target_freeze,
 						"guard_front": defender_forward.dot(direction.normalized()) >= 0.0}
+				if sample_bearing:
+					contact["bearing"] = defender_forward.dot(direction.normalized())
 				if sample_impacts:
 					var center := _point(target_path,offset,offset,time,Vector2.ZERO,defender)
 					var normal := _point(path,local0,local1,time,spin,mounts) - center

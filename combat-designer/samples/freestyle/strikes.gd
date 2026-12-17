@@ -1,6 +1,7 @@
 extends Node
 ## Synthesised for this scene. The cached samples are shared across restarts.
-## Voicing: bright glass edge for Iris and lower, heavier attacks for Sol.
+## Iris has a bright glass edge. The assassin's dry, rising kick accents
+## leave room for the low slam that only plays on landing.
 
 const RATE := 24000
 const POLYPHONY := 12
@@ -9,12 +10,16 @@ const LENGTHS := {
 	&"cut":0.38, &"dash":0.54, &"pull":0.87, &"rise":0.72, &"slip":0.28,
 	&"final":1.34, &"land":0.54, &"hit":0.27, &"guard":0.78, &"ram":.38, &"windup":.28, &"sweep":.49,
 	&"parry":.30,
+	&"veil":.22, &"swap":.46, &"knife":.22, &"backstab":.41, &"whirl":.39,
+	&"launch":.37, &"kick1":.19, &"kick2":.22, &"kick3":.29, &"slam":.94, &"spiral":.295,
 }
 # Each direct signal has its own peak ceiling before the quiet room returns.
 const PEAKS := {
 	&"cut":0.27, &"dash":0.30, &"pull":0.31, &"rise":0.30, &"slip":0.17,
 	&"final":0.46, &"land":0.29, &"hit":0.26, &"guard":0.31, &"ram":.31, &"windup":.16, &"sweep":.31,
 	&"parry":.31,
+	&"veil":.12, &"swap":.27, &"knife":.23, &"backstab":.33, &"whirl":.31,
+	&"launch":.34, &"kick1":.28, &"kick2":.3, &"kick3":.34, &"slam":.49, &"spiral":.18,
 }
 
 static var _bank: Dictionary[StringName,AudioStreamWAV] = {}
@@ -169,6 +174,46 @@ func _synth(kind:StringName) -> AudioStreamWAV:
 			_thump(0,.34,1.55)
 			_chime(0,1568.,.86,.26)
 			_chime(.012,2093.,.35,.19)
+		&"veil":
+			_air(0,.18,.43,280,2300,.75)
+			_air(.04,.16,.24,1430,180,1.2)
+		&"swap":
+			_air(0,.07,.04,2470,310,.93)
+			_tone(0,.12,486,110,.7)
+			_air(.018,.37,.15,187,1310,.73)
+			_chime(.03,1318.51,.26,.35)
+		&"knife", &"backstab":
+			_air(0,.086,.06,3440,1040,.61)
+			_thump(0,.63,1.3)
+			_chime(.008,1975.53,.22,.17)
+			if kind == &"backstab":
+				_thump(.009,.82,.81)
+				_chime(.02,987.77,.43,.36)
+		&"whirl":
+			_thump(0,.86,.89)
+			_air(.01,.31,.19,2200,170,.91)
+		&"launch":
+			_thump(0,.96,.94)
+			_air(.01,.23,.41,395,2470,.78)
+			_tone(.008,.22,150,610,.66,.021)
+		&"kick1", &"kick2", &"kick3":
+			var stage: int = [&"kick1", &"kick2", &"kick3"].find(kind)
+			_thump(0,1.,1.39 - stage * .24)
+			_air(0,.079 + stage * .036,.08,2690,400,.91)
+			_chime(.004,[659.25,830.61,987.77][stage],.39,.16 + .03 * stage)
+		&"spiral":
+			# Two passes around the belt, the second tighter and faster.
+			# Leave the low end and the transient for actual ground contact.
+			_air(0,.183,.55,1760,348,.75)
+			_air(.128,.157,.75,2760,274,1.)
+			_air(.18,.111,.72,261,803,.64)
+		&"slam":
+			_thump(0,1.2,.73)
+			_tone(.008,.62,98,29,.93)
+			_air(.02,.76,.07,692,62,1.34)
+			_chime(.036,329.63,.36,.87)
+			for i in 7:
+				_air(.03 * i,.09,.05,1860,420,.58 - .05 * i)
 	return _wave(PEAKS[kind])
 
 func _wave(peak:float) -> AudioStreamWAV:

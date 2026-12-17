@@ -17,9 +17,9 @@ func check(ok: bool, label: String) -> void:
 		printerr("FAIL ",label," step ",trial.game.world.world_step)
 		errors+=1
 
-func key(code: Key) -> void:
+func key(code: Key, pressed := true) -> void:
 	var event := InputEventKey.new()
-	event.pressed=true
+	event.pressed=pressed
 	event.keycode=code
 	trial._input(event)
 
@@ -174,8 +174,8 @@ func _run() -> void:
 	trial.set_physics_process(false)
 	await physics_frame
 	var game := trial.game
-	check(CDCharacterConfig.configured_characters() == [game.BLADE, game.ELITE] and game.config == game.BLADE,
-			"Iris stays the player and the elite has its own editor slot")
+	check(CDCharacterConfig.configured_characters() == [game.BLADE, game.ELITE, game.SHADOW] and game.config == game.BLADE,
+			"Iris stays the default with independent elite and assassin editor slots")
 	check(game.config==game.BLADE and game.alive()==1,"entry")
 	check(trial._views[game.targets[0]].target is Stage.View.Golem,"training target")
 	var pos := game.pos(P)
@@ -185,9 +185,24 @@ func _run() -> void:
 		check(a.direction_to(b).dot(Vector2(axis.x,axis.z))>.999,"screen input "+str(axis))
 	click(MOUSE_BUTTON_LEFT)
 	tick(6)
-	key(KEY_J)
-	check(game.world.world_step==6 and game.action==&"cut1" and game.config==game.BLADE,"J does not reset or change role")
-	tick(27)
+	check(game.action==&"cut1","switch out of an active Iris attack")
+	for index in 20:
+		var shadow := index % 2 == 0
+		key(KEY_J)
+		key(KEY_J, false)
+		await physics_frame
+		check(game.config == (game.SHADOW if shadow else game.BLADE) and game.world.world_step == 0
+				and game.world.values.stamina(P) == (5 if shadow else 0) and game.report.actors[P].cooldowns.is_empty()
+				and game.alive() == 1 and game.action == &"idle", "clean role switch %d" % (index+1))
+		if shadow:
+			key(KEY_2)
+			key(KEY_2, false)
+			tick()
+			check(game.world.values.stamina(P) == 4 and game.report.actors[P].cooldowns.has(&"substitute"),
+					"substitute spends one point and starts its cooldown")
+	click(MOUSE_BUTTON_LEFT, false)
+	click(MOUSE_BUTTON_LEFT)
+	tick(33)
 	check(game._hits==1,"first swing")
 	key(KEY_R)
 	await physics_frame

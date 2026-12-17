@@ -2,9 +2,13 @@
 
 本分支是 CombatDesigner 的 Godot 实现，使用 GD-SNG 开发。打开 [工程](combat-designer/project.godot)，按 F5 运行唯一的可玩示例 [演武庭 · 自由连段](combat-designer/samples/freestyle/README.md)。
 
+**[第十阶段 · P10-04b 刺客试玩](docs/godot/第十阶段开发计划.md)**　[36 秒实机演示](docs/godot/evidence/phase10/assassin.mp4) · [七招与连招](docs/godot/刺客战斗与连招设计.md) · [实测记录](docs/godot/evidence/phase10/README.md)
+
+F5 默认进入 Iris 单靶。按 **J** 切到刺客，按 **P** 看完整连招，或按 **6** 迎战左右连拳。第一拳将至时按 **2**，换位入隐后左键背刺，**F** 挑空。松开 **F**，看到目标浮空后再按一次，燕飞腿就会自动连出三段穿梭。挑空后可直接按左键接里莲华，也可等任一脚命中后按左键收尾。
+
 [第八阶段已完成](docs/godot/第八阶段开发计划.md#phase8-signoff)。[第九阶段开发计划](docs/godot/第九阶段开发计划.md)已加入横扫、跳砸和连拳，等待试玩验收。按 **B** 开始五招精英对决，训练场按 **4 / 5 / 6** 可指定新招开局。**R** 再战，**B** 或 **Tab** 返回单靶。
 
-**[打击感分屏对比与原速实战](docs/godot/evidence/phase9/impact/impact.mp4)**　按 **F2** 切换镜头冲击，**F3** 试回锋推近。按 **Tab → P** 观察八靶穿返，或在 [Combat Timeline](docs/godot/第九阶段打击感专项设计.md#impact-build) 分段调整顿帧与镜头。参见[复测说明](tools/phase9/README.md)。
+**[打击感分屏对比与原速实战](https://github.com/gucheng0712/CombatDesigner/blob/3bdfd6f34d3f5c2f3f2d2f35c08299530a75ffda/docs/godot/evidence/phase9/impact/impact.mp4)**　按 **F2** 切换镜头冲击，**F3** 试回锋推近。按 **Tab → P** 观察八靶穿返，或在 [Combat Timeline](docs/godot/第九阶段打击感专项设计.md#impact-build) 分段调整顿帧与镜头。参见[复测说明](tools/phase9/README.md)。
 
 - [战斗插件和编辑器](combat-designer/addons/combat_designer) 可独立复用。
 - [连招图](combat-designer/samples/freestyle/iris_graph.tres) 默认使用单手剑剑士 Iris。[精英魔像](combat-designer/samples/freestyle/elite.tres)使用独立对手配置，直撞与蓄势重击可在 [Timeline](combat-designer/samples/freestyle/README.md#在-godot-editor-复现一次弹反) 修改。

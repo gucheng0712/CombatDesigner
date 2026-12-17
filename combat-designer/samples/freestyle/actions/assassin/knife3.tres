@@ -1,0 +1,41 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="definition"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+[ext_resource type="Script" path="res://addons/combat_designer/camera_impulse.gd" id="impulse"]
+
+[sub_resource type="Resource" id="camera"]
+script = ExtResource("impulse")
+direction = 0
+strength = 0.48
+steps = 6
+
+[sub_resource type="Resource" id="strike"]
+script = ExtResource("region")
+region_id = &"knife3"
+offset = Vector3(0.05, 0.87, -0.97)
+radius = 0.54
+motion = Vector3(0, 0.12, -0.34)
+sweep = true
+damage = 14
+block_cost = 0
+interrupt = false
+attacker_freeze = 2
+target_freeze = 2
+camera_impulse = SubResource("camera")
+
+[sub_resource type="Resource" id="attack"]
+script = ExtResource("track")
+track_id = &"knife3"
+kind = &"attack"
+start_frame = 9
+end_frame = 12
+regions = Array[Resource]([SubResource("strike")])
+
+[resource]
+script = ExtResource("definition")
+behavior_id = &"knife3"
+frame_count = 28
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("attack")])

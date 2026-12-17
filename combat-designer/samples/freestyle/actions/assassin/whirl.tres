@@ -1,0 +1,48 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="definition"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+[ext_resource type="Script" path="res://addons/combat_designer/camera_impulse.gd" id="impulse"]
+
+[sub_resource type="Resource" id="camera"]
+script = ExtResource("impulse")
+direction = 6
+strength = 0.45
+steps = 6
+
+[sub_resource type="Resource" id="strike"]
+script = ExtResource("region")
+region_id = &"whirl"
+offset = Vector3(0, 0.53, -0.97)
+radius = 0.6
+yaw_start_degrees = 40
+yaw_travel_degrees = -128
+sweep = true
+damage = 12
+block_cost = 0
+attacker_freeze = 2
+target_freeze = 2
+camera_impulse = SubResource("camera")
+
+[sub_resource type="Resource" id="attack"]
+script = ExtResource("track")
+track_id = &"whirl"
+kind = &"attack"
+start_frame = 9
+end_frame = 14
+regions = Array[Resource]([SubResource("strike")])
+
+[sub_resource type="Resource" id="link"]
+script = ExtResource("track")
+track_id = &"link"
+kind = &"window"
+start_frame = 17
+end_frame = 34
+
+[resource]
+script = ExtResource("definition")
+behavior_id = &"whirl"
+frame_count = 34
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("attack"), SubResource("link")])

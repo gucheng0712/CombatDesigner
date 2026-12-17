@@ -20,7 +20,7 @@ config/icon="res://icon.svg"
 timing/free_start_at_step_end=false
 authoring/graph="res://samples/freestyle/iris_graph.tres"
 authoring/character="res://samples/freestyle/iris.tres"
-authoring/characters=PackedStringArray("res://samples/freestyle/elite.tres")
+authoring/characters=PackedStringArray("res://samples/freestyle/elite.tres", "res://samples/freestyle/assassin.tres")
 authoring/test_scene="res://samples/freestyle/test_trial.tscn"
 authoring/preview_adapter="res://samples/freestyle/preview_adapter.gd"
 

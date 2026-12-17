@@ -73,6 +73,14 @@ var action: StringName = &"idle"
 var frame := 0
 var was_blocked := false
 
+const Assassin := preload("assassin_combat.gd")
+const SHADOW := preload("assassin.tres")
+var assassin: Assassin
+var fixed_facing := false
+
+func is_assassin() -> bool:
+	return assassin != null
+
 const BLADE := preload("iris.tres")
 var loadout: CDCharacterConfig = BLADE
 const AIR := [&"air1",&"air2",&"air3",&"chase",&"step",&"double_jump",&"jump",&"fall"]
@@ -94,6 +102,8 @@ class TrainingValues extends "res://addons/combat_designer/value_rules.gd":
 	var infinite_golem_health := false
 
 	func evaluate_contact(contact: Dictionary, available: int, effects: Dictionary) -> Dictionary:
+		if contact.get("substituted", false):
+			return {"kind":"block", "settles":true, "damage":0, "stamina_cost":0, "interrupt":false}
 		var result := super(contact, available, effects)
 		if infinite_golem_health and contact.target not in [HERO, Duel.ID] and result.settles:
 			result["health_loss"] = 0
@@ -134,6 +144,11 @@ func _setup(mode: int, hp: int) -> void:
 	space.can_contact = _opposing
 	drill = mode
 	config = loadout
+	assassin = Assassin.new(self) if config.graph.graph_id == &"assassin" else null
+	if assassin:
+		space.sample_bearing = true
+		world.occluded = assassin.occluded
+		world.detailed_targets = true
 	_chase_rule = null
 	var launcher := config.graph.node_for(&"rise")
 	if launcher:
@@ -179,7 +194,7 @@ func _setup(mode: int, hp: int) -> void:
 	move = Vector3.ZERO
 	focus = Vector3.ZERO
 	_body(HERO,spawn,face)
-	if not world.add_graph_actor(HERO,config,0,100): push_error("swordsman graph")
+	if not world.add_graph_actor(HERO,config,5 if assassin else 0,100): push_error("player graph")
 	var count: int = 1 if duel else SETS[mode]
 	for i: int in count:
 		var id := Duel.ID if duel else StringName("sentinel_%d"%i)
@@ -194,7 +209,8 @@ func _setup(mode: int, hp: int) -> void:
 
 func _opposing(source: StringName, victim: StringName) -> bool:
 	if push.velocity.has(source):return false
-	if duel and not Duel.obstruction(space, pos(source), pos(victim)).is_empty():
+	if assassin and source == HERO and not assassin.accepts(victim):return false
+	if (duel or assassin) and not Duel.obstruction(space, pos(source), pos(victim)).is_empty():
 		return false
 	if source==HERO and action==&"counter":return victim==counter_target
 	return (source==HERO) != (victim==HERO)
@@ -248,34 +264,22 @@ func _step_world(move_direction: Vector3, aim_direction: Vector3) -> Dictionary:
 	_step = world.world_step+1
 	_select()
 	var inputs := []
-	var current := world.node_for(HERO)
-	# Holding the button can restore cover after a roll but never rearms a parry.
-	if current==&"guard_hold" and not guard_held:
-		inputs.append({"actor":HERO,"intent":&"lower_guard","ttl":1})
-	elif current==&"idle" and guard_held and not _intents.has(&"guard"):
-		inputs.append({"actor":HERO,"intent":&"resume_guard","ttl":1})
-	for id in parried:
-		# The graph consumes this once on the first unfrozen attack frame.
-		inputs.append({"actor":id,"intent":&"parried","ttl":1})
-	parried.clear()
-	for key in _intents:
-		if key==&"guard" and current in [&"guard",&"guard_hold"]:continue
-		var intent := _intent(key)
-		var heading := move if intent in [&"dodge",&"jump"] else aim
-		if intent==&"riposte":heading=Vector3.ZERO
-		if intent==&"dodge" and heading.is_zero_approx(): heading=-face
-		var ttl := _lifetime(intent)
-		inputs.append({"actor":HERO,"intent":intent,"ttl":ttl,"aim_direction":heading})
+	if assassin:
+		assassin.sample(inputs, _intents)
+	else:
+		_sword_inputs(inputs)
 	_intents.clear()
 	if duel:
-		duel.choose(report, space, push.velocity.has(Duel.ID), inputs)
+		var busy := push.velocity.has(Duel.ID) or (is_assassin() and assassin.held(Duel.ID))
+		duel.choose(report, space, busy, inputs, _seen())
 	elif drill==2 and _step%157==48:
 		for id in targets:
-			if push.velocity.has(id):continue
-			if world.node_for(id)==&"idle" and _live(id) and not _airborne(id) and flat(pos(HERO)-pos(id)).length()<2.35:
+			if push.velocity.has(id) or (assassin and assassin.held(id)):continue
+			if world.node_for(id)==&"idle" and _live(id) and not _airborne(id) and flat(_seen()-pos(id)).length()<2.35:
 				inputs.append({"actor":id,"intent":&"attack","ttl":1})
 				break
 	report = world.step(inputs)
+	if assassin:assassin.resolve()
 	for bump in push.impacts:
 		var pushed: StringName = bump.target
 		_pull.erase(pushed)
@@ -287,6 +291,7 @@ func _step_world(move_direction: Vector3, aim_direction: Vector3) -> Dictionary:
 		if e.actor==HERO:
 			if e.kind=="block":
 				was_blocked = true
+				if assassin:continue
 				if action==&"guard" and (duel or not golem_resists_parry) and _live(e.source):
 					parried.append(e.source)
 					counter_target=e.source
@@ -345,6 +350,7 @@ func _score_hit(e: Dictionary) -> void:
 	last_hit=_step
 	_hits+=1
 	var id: StringName = e.actor
+	if assassin:return
 	if not _scored.has(e.id) and action not in [&"burst",&"final"]:
 		_scored[e.id]=true
 		if world.values.stamina(HERO)<CHARGE:
@@ -432,7 +438,13 @@ func _move_character(actor: World.Actor) -> void:
 	frame=actor.frame
 	_frozen=actor.frozen_this_step
 	if _frozen or actor.defeated: return
-	if actor.execution!=_last_action:_begin(actor)
+	if actor.execution!=_last_action:
+		if assassin:
+			_start_action(actor)
+			assassin.begin(actor)
+		else:
+			_begin(actor)
+	if assassin and assassin.motion(actor):return
 	var p := pos(HERO)
 	var goal := destination
 	var vertical := space.bodies[HERO].velocity.y
@@ -467,10 +479,16 @@ func _move_character(actor: World.Actor) -> void:
 	# Align the body and the first active frame, even after a turn.
 	if not direction.is_zero_approx(): space.bodies[HERO].rotation.y=atan2(-direction.x,-direction.z)
 
+func _seen() -> Vector3:
+	return assassin.visible_position() if assassin else pos(HERO)
+
 func _move_target(id: StringName, actor: World.Actor) -> void:
 	if actor.frozen_this_step or actor.defeated:return
 	var p := pos(id)
-	var delta := flat(pos(HERO)-p)
+	if assassin and assassin.held(id):
+		assassin.hold(id)
+		return
+	var delta := flat(_seen()-p)
 	var wish := Vector3.ZERO
 	var v := space.bodies[id].velocity
 	var node := actor.behavior.behavior_id
@@ -503,6 +521,8 @@ func _move_target(id: StringName, actor: World.Actor) -> void:
 	var speed := (new_p-flat(p))*60
 	speed.y=v.y
 	var facing := duel.facing(node, actor.frame, actor.behavior, delta) if duel else delta.normalized()
+	if drill in [0,1] and fixed_facing:
+		facing = -space.bodies[id].basis.z
 	if duel and node == &"leap":
 		speed = duel.leap_velocity(space.bodies[id],delta,actor.frame,actor.behavior)
 	space.drive(id,Vector3.ZERO,facing)
@@ -514,6 +534,7 @@ func _motion(step: int, actors: Dictionary) -> Dictionary:
 	for id in targets: _enemy_motion(id,actors[id])
 	var result := space.advance(step,actors)
 	push.resolve(space,targets,actors,result.movement)
+	if assassin:assassin.contacts(actors, result)
 	return result
 
 func reset(mode: int) -> void:
@@ -548,6 +569,9 @@ func _near_lift() -> bool:
 
 func _select() -> void:
 	_nearest_target()
+	if assassin:
+		assassin.select()
+		return
 	if _live(_pinned) and _step<=_pin_end and aim.is_zero_approx() and flat(pos(_pinned)-pos(HERO)).length()<5.8:
 		target=_pinned
 	if _live(lift_target) and (world.node_for(HERO) in AIR or world.node_for(HERO)==&"rise"):
@@ -589,6 +613,7 @@ func advance(direction: Vector3, aim_direction: Vector3) -> Dictionary:
 		_auto_follow=true
 		if not _intents.has(&"storm") and not _intents.has(&"rise"):_intents.append(&"storm")
 	var result := _step_world(direction,aim_direction)
+	if assassin:return result
 	var state: Dictionary=result.actors[HERO]
 	var vars: Dictionary=state.variables
 	air_chain_spent=not bool(vars.get(&"can_air_attack",true))
@@ -627,6 +652,7 @@ func _update_follow(state: Dictionary) -> void:
 
 func _register_hit(event: Dictionary) -> void:
 	_score_hit(event)
+	if assassin:return
 	var id: StringName = event.actor
 	push.velocity.erase(id)
 	if not _live(id):return
@@ -711,7 +737,7 @@ func _begin(actor: World.Actor) -> void:
 
 func _hero_motion(actor: World.Actor) -> void:
 	_move_character(actor)
-	if _frozen or actor.defeated:return
+	if assassin or _frozen or actor.defeated:return
 	var p := pos(HERO)
 	var v := space.bodies[HERO].velocity
 	var goal := start
@@ -764,3 +790,24 @@ func _enemy_motion(id: StringName, actor: World.Actor) -> void:
 		if not push.velocity.has(id) and gap.length()>1.45 and gap.length()<2.9:
 			v+=gap.normalized()*minf((gap.length()-1.45)*6,2.7)
 		space.set_velocity(id,v)
+
+
+func _sword_inputs(inputs: Array) -> void:
+	var current := world.node_for(HERO)
+	# Holding the button can restore cover after a roll but never rearms a parry.
+	if current==&"guard_hold" and not guard_held:
+		inputs.append({"actor":HERO,"intent":&"lower_guard","ttl":1})
+	elif current==&"idle" and guard_held and not _intents.has(&"guard"):
+		inputs.append({"actor":HERO,"intent":&"resume_guard","ttl":1})
+	for id in parried:
+		# The graph consumes this once on the first unfrozen attack frame.
+		inputs.append({"actor":id,"intent":&"parried","ttl":1})
+	parried.clear()
+	for key in _intents:
+		if key==&"guard" and current in [&"guard",&"guard_hold"]:continue
+		var intent := _intent(key)
+		var heading := move if intent in [&"dodge",&"jump"] else aim
+		if intent==&"riposte":heading=Vector3.ZERO
+		if intent==&"dodge" and heading.is_zero_approx(): heading=-face
+		var ttl := _lifetime(intent)
+		inputs.append({"actor":HERO,"intent":intent,"ttl":ttl,"aim_direction":heading})

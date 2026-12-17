@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="definition"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+[ext_resource type="Script" path="res://addons/combat_designer/camera_impulse.gd" id="impulse"]
+
+[sub_resource type="Resource" id="camera"]
+script = ExtResource("impulse")
+direction = 5
+strength = 1.08
+steps = 11
+zoom = 0.85
+
+[sub_resource type="Resource" id="strike"]
+script = ExtResource("region")
+region_id = &"slam"
+offset = Vector3(0, 0.84, -0.75)
+radius = 0.5
+damage = 54
+block_cost = 0
+attacker_freeze = 5
+target_freeze = 5
+camera_impulse = SubResource("camera")
+impact_mode = 1
+
+[sub_resource type="Resource" id="attack"]
+script = ExtResource("track")
+track_id = &"slam"
+kind = &"attack"
+start_frame = 19
+end_frame = 20
+regions = Array[Resource]([SubResource("strike")])
+
+[resource]
+script = ExtResource("definition")
+behavior_id = &"slam"
+frame_count = 38
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("attack")])

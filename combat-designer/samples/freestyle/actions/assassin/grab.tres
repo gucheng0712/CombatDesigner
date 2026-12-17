@@ -1,0 +1,32 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="definition"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+
+[sub_resource type="Resource" id="close"]
+script = ExtResource("track")
+track_id = &"close"
+kind = &"window"
+start_frame = 3
+end_frame = 4
+
+[sub_resource type="Resource" id="direct"]
+script = ExtResource("track")
+track_id = &"direct"
+kind = &"window"
+start_frame = 7
+end_frame = 8
+
+[sub_resource type="Resource" id="link"]
+script = ExtResource("track")
+track_id = &"link"
+kind = &"window"
+end_frame = 8
+
+[resource]
+script = ExtResource("definition")
+behavior_id = &"grab"
+frame_count = 8
+end_behavior = &"fall"
+tracks = Array[Resource]([SubResource("close"), SubResource("direct"), SubResource("link")])
+landing_behavior = &"idle"

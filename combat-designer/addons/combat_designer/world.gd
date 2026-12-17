@@ -407,6 +407,10 @@ func _advance(inputs: Array, contacts: Array, movement: Dictionary) -> Dictionar
 	if spatial_step.is_valid():
 		spatial = spatial_step.call(world_step, _actors)
 		contacts = spatial.get("contacts", [])
+		# A host can confirm a catch or a timed follow-up only after moving both
+		# bodies. These intents still compete with forced hits and ordinary rules.
+		if spatial.has("inputs"):
+			_sample_inputs(spatial.inputs)
 		var poses: Dictionary = spatial.get("movement", {})
 		for id: StringName in _ids:
 			if poses.has(id):

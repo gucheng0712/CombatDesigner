@@ -1,0 +1,24 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="definition"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+
+[sub_resource type="Resource" id="approach"]
+script = ExtResource("track")
+track_id = &"approach"
+kind = &"window"
+end_frame = 10
+
+[sub_resource type="Resource" id="link"]
+script = ExtResource("track")
+track_id = &"link"
+kind = &"window"
+start_frame = 10
+end_frame = 22
+
+[resource]
+script = ExtResource("definition")
+behavior_id = &"stealth"
+frame_count = 24
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("approach"), SubResource("link")])

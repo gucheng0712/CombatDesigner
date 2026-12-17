@@ -1,0 +1,57 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="definition"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+[ext_resource type="Script" path="res://addons/combat_designer/camera_impulse.gd" id="impulse"]
+
+[sub_resource type="Resource" id="camera"]
+script = ExtResource("impulse")
+direction = 6
+strength = 0.34
+steps = 5
+
+[sub_resource type="Resource" id="strike"]
+script = ExtResource("region")
+region_id = &"kick2"
+offset = Vector3(0, 0.95, -0.89)
+radius = 0.48
+yaw_start_degrees = 37
+yaw_travel_degrees = -100
+sweep = true
+damage = 10
+block_cost = 0
+attacker_freeze = 1
+target_freeze = 1
+camera_impulse = SubResource("camera")
+knockback = Vector3(0, 2.4, 0)
+
+[sub_resource type="Resource" id="attack"]
+script = ExtResource("track")
+track_id = &"kick2"
+kind = &"attack"
+start_frame = 4
+end_frame = 7
+regions = Array[Resource]([SubResource("strike")])
+
+[sub_resource type="Resource" id="kick"]
+script = ExtResource("track")
+track_id = &"kick"
+kind = &"window"
+start_frame = 13
+end_frame = 14
+
+[sub_resource type="Resource" id="grab"]
+script = ExtResource("track")
+track_id = &"grab"
+kind = &"window"
+start_frame = 9
+end_frame = 14
+
+[resource]
+script = ExtResource("definition")
+behavior_id = &"kick2"
+frame_count = 21
+end_behavior = &"fall"
+tracks = Array[Resource]([SubResource("attack"), SubResource("kick"), SubResource("grab")])
+landing_behavior = &"idle"

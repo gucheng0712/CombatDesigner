@@ -104,7 +104,7 @@ static func obstruction(space: Space, from: Vector3, to: Vector3) -> Dictionary:
 	var elevated := maxf(from.y, to.y) >= Court.PIER_HEIGHT - .01
 	var up := Vector3.UP * (.8 if elevated else .32)
 	var ray := PhysicsRayQueryParameters3D.create(from + up, to + up, 1)
-	return space.bodies[ID].get_world_3d().direct_space_state.intersect_ray(ray)
+	return space.bodies[PLAYER].get_world_3d().direct_space_state.intersect_ray(ray)
 
 
 # On the next tick dodge frame zero starts. Advertise it only if the
@@ -141,7 +141,7 @@ func _steer(at: Vector3, goal: Vector3, obstacle: Dictionary) -> Vector3:
 	return delta.normalized() * minf(SPEED, delta.length() * 60.0)
 
 
-func choose(report: Dictionary, space: Space, carried: bool, inputs: Array) -> void:
+func choose(report: Dictionary, space: Space, carried: bool, inputs: Array, seen := Vector3.INF) -> void:
 	walk = Vector3.ZERO
 	var actor: Dictionary = report.actors[ID]
 	if not result.is_empty() or carried or actor.defeated or actor.freeze > 0 or actor.behavior != &"idle":
@@ -149,7 +149,7 @@ func choose(report: Dictionary, space: Space, carried: bool, inputs: Array) -> v
 	if report.has("spatial") and not report.spatial.movement[ID].grounded:
 		return
 	var feet: Vector3 = space.bodies[ID].position
-	var opponent: Vector3 = space.bodies[PLAYER].position
+	var opponent: Vector3 = space.bodies[PLAYER].position if seen == Vector3.INF else seen
 	var at := feet * Vector3(1, 0, 1)
 	var goal := opponent * Vector3(1, 0, 1)
 	var distance := goal.distance_to(at)
