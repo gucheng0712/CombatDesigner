@@ -100,6 +100,17 @@ func apply_snapshot(value: Resource) -> void:
 	if value == null:
 		return
 	draft = value.duplicate_deep(Resource.DEEP_DUPLICATE_INTERNAL)
+	# Keep drag, numeric edits and undo in the same snapshot. Never mutate external tracks.
+	if draft is Behavior:
+		var behavior := draft as Behavior
+		for item: Resource in behavior.tracks:
+			var window := item as Track
+			if not window or window.kind != &"window" or window.follow_attack.is_empty() or not window.is_built_in():
+				continue
+			var segment := behavior.attack_for(window.follow_attack)
+			if segment:
+				window.start_frame = segment.start_frame
+				window.end_frame = segment.end_frame + 1
 	error_message = ""
 	changed.emit()
 
@@ -127,6 +138,10 @@ func fork_behavior(new_id: StringName) -> Resource:
 			var region := region_item as Region
 			if region != null and region.is_built_in():
 				region.region_id = StringName("%s_%s" % [new_id, region.region_id])
+	for item: Resource in copy.tracks:
+		var track := item as Track
+		if track and track.is_built_in() and not track.follow_attack.is_empty():
+			track.follow_attack = owned_ids.get(track.follow_attack, track.follow_attack)
 	for index: int in copy.transitions.size():
 		var rule := copy.transitions[index] as Rule
 		if rule == null:

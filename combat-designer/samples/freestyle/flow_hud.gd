@@ -4,8 +4,10 @@ const INK := Color("10262b")
 const MILK := Color("fff8e8")
 const SKILLS := [&"dash",&"pull",&"storm",&"rise",&"burst"]
 const KEYS := ["1","2","E","F","3"]
+var finish_age := 0
 var game: Match
 var tips := true
+var practice_notice := -1
 var watch := false
 var auto_aim := true
 var last_key: StringName
@@ -62,6 +64,8 @@ func _glyph(p: Vector2, idx: int, c: Color) -> void:
 				draw_colored_polygon(PackedVector2Array([p-axis,p+axis.orthogonal()*.18,p+axis,p-axis.orthogonal()*.18]),c)
 
 func reset() -> void:
+	finish_age = 0
+	practice_notice = -1
 	_damage.clear()
 	pressed_at=-100
 	_time=0
@@ -100,6 +104,12 @@ func _draw() -> void:
 		return
 	var extent := size / zoom
 	draw_set_transform(Vector2.ZERO, 0., Vector2.ONE * zoom)
+	if game.duel and not game.duel.result.is_empty():
+		if finish_age >= 48:
+			_finish(extent)
+		elif finish_age < 27 and get_viewport().get_camera_3d():
+			_contacts(get_viewport().get_camera_3d(), zoom)
+		return
 	if tips:
 		var hp := game.world.values.health(Match.HERO)
 		var gauge := game.world.values.stamina(Match.HERO)
@@ -115,6 +125,47 @@ func _draw() -> void:
 	if camera:
 		_contacts(camera, zoom)
 
+func _finish(extent: Vector2) -> void:
+	var center := Vector2(extent.x * .5, extent.y * .3)
+	var won := game.duel.result == &"win"
+	var accent := _accent if won else Color("ffc17e")
+	var label: String = {&"win":"胜利", &"draw":"同归于尽", &"loss":"落败"}[game.duel.result]
+	_tile(center - Vector2(181, 72), 362, 138, PANEL)
+	_tile(center - Vector2(164, 72), 328, 3, accent)
+	_txt("精英对决    /    %.1f 秒" % (game.world.world_step / 60.0), center - Vector2(0, 39), 15, MILK, true)
+	_txt(label, center + Vector2(0, 7), 36, accent, true, true)
+	_txt("R  再战      B  返回训练", center + Vector2(0, 44), 17, MILK, true)
+
+
+func _duel_prompt() -> String:
+	if practice_notice > _time:return "无限生命仅限训练"
+	if _time - game.block_step < 18:
+		if game.duel.cue == &"flurry" and game.duel.frame < game.duel.segment.start_frame:
+			return "挡住第一拳    ·    按住防第二拳"
+		return "普通格挡    ·    未触发反击"
+	if game.duel.cue.is_empty():return ""
+	var name_text: String = Match.Duel.NAMES[game.duel.cue]
+	if game.duel.cue == &"flurry":
+		name_text = "连拳  2 / 2" if game.duel.segment_from > 0 else "连拳  1 / 2"
+	var left := game.duel.segment.start_frame - game.duel.frame
+	var guard := game.config.graph.node_for(&"guard")
+	if game.duel.frame >= game.duel.segment.end_frame:
+		return "收势    ·    靠近后 F 挑空" if game.duel.cue in [&"crush",&"leap"] else "收势    ·    左键抢攻"
+	if game.action == &"dodge":return ""
+	if left <= 0:return name_text
+	if game.action == &"guard_hold":return name_text + "    ·    持续格挡"
+	if game.action == &"guard":return name_text + "    ·    架招中"
+	if guard and left <= guard.definition.frame_count:
+		var evade := "  /  Shift 侧滑" if game.duel.dodge_ready(game.config) else ""
+		return name_text + "    ·    右键弹反" + evade
+	match game.duel.cue:
+		&"sweep":return "横扫    ·    后撤离开弧线"
+		&"leap":return "跳砸    ·    起跳后离开落点"
+		&"flurry":return name_text + "    ·    连续防守"
+		&"crush":return "蓄势重击    ·    等待落臂"
+	return "直撞    ·    抬肩蓄势"
+
+
 func _status(extent: Vector2, hp: int, gauge: int, remaining: int) -> void:
 	_tile(Vector2(21, 20), 256, 72, PANEL)
 	_tile(Vector2(21, 20), 11, 72, _accent)
@@ -127,18 +178,29 @@ func _status(extent: Vector2, hp: int, gauge: int, remaining: int) -> void:
 		_tile(Vector2(43 + 42 * j, 70), 43, 8, _accent if j < gauge else Color("54656b"))
 	var center := Vector2(extent.x * .5, 20)
 	_tile(center - Vector2(176, 0), 352, 46, PANEL)
-	var status := "演武庭    /    %s    ·    Tab 切换练习" % PRACTICE[game.drill]
+	var status := "精英对决    /    B 或 Tab 返回训练"
+	if not game.duel:status = "演武庭    /    %s    ·    Tab 切换练习" % PRACTICE[game.drill]
 	if game.lineup:status="反击列阵    /    T 重排    ·    Tab 返回"
 	if watch:status = "连招演示中    ·    按战斗键接管"
 	_txt(status, center + Vector2(0, 29), 17, _accent if watch else MILK, true, true, 1)
-	if not game.lineup and not watch:_txt("T  反击列阵",center+Vector2(0,70),15,MILK,true)
+	if not watch and not game.duel:
+		_txt("T  反击列阵       B  精英对决",center+Vector2(0,70),16,MILK,true)
+		if game.trial_opening.is_empty():
+			_txt("指定起手    4 横扫    5 跳砸    6 连拳",center+Vector2(0,94),15,MILK,true)
+	elif game.duel and not game.practice_opening.is_empty():
+		_txt("%s开局     R 重练" % Match.Duel.NAMES[game.practice_opening],center+Vector2(0,70),16,MILK,true)
+	elif game.duel and not game.trial_opening.is_empty():
+		var replay := "G  固定架招     Shift + G  晚 6 帧"
+		if game.trial_opening in [&"leap",&"sweep"]:replay = "G  弹反     Shift + G  后撤"
+		if game.trial_opening == &"flurry":replay = "G  弹反首拳     Shift + G  先挡后反"
+		_txt(replay, center+Vector2(0,70),16,MILK,true)
 	var x := extent.x - 277.
 	var hp_left := game.world.values.health(game.target) if not game.target.is_empty() else 0
-	var unlimited := game.training.infinite_golem_health
+	var unlimited := game.training.infinite_golem_health and not game.duel
 	var orange := Color("ffbd78")
 	_tile(Vector2(x,20),256,72,PANEL)
 	_tile(Vector2(x+245,20),11,72,orange)
-	_txt("训练魔像", Vector2(x+21,46),18,MILK,false,true,1)
+	_txt("精英魔像" if game.duel else "训练魔像", Vector2(x+21,46),18,MILK,false,true,1)
 	var life_text := "无限生命" if unlimited else "%d / %d" % [hp_left,game.target_health]
 	_txt(life_text,Vector2(x+186,46),15,_accent if unlimited else MILK,true)
 	_tile(Vector2(x+20,55),212,8,Color("564c53"))
@@ -146,6 +208,16 @@ func _status(extent: Vector2, hp: int, gauge: int, remaining: int) -> void:
 		_tile(Vector2(x+20,55),212,8,_accent)
 	elif hp_left>0:
 		_tile(Vector2(x+20,55),maxf(8.,212.*hp_left/game.target_health),8,orange)
+	if game.duel:
+		var cue := game.duel.cue
+		if not cue.is_empty():
+			var first := game.duel.segment.start_frame
+			var start := game.duel.segment_from
+			_tile(Vector2(x+20,71),212,5,Color("564c53"))
+			_tile(Vector2(x+20,71),212*clampf(float(game.duel.frame+1-start)/maxi(1,first-start),0,1),5,orange)
+		else:
+			_txt("一对一    ·    正常生命", Vector2(x+21,83),14,orange)
+		return
 	_txt("剩余 %d" % remaining,Vector2(x+21,83),14,orange)
 	_txt("H  恢复扣血" if unlimited else "H  无限生命",Vector2(x+186,83),14,MILK,true)
 
@@ -185,6 +257,9 @@ func _shortcuts(base: Vector2, gauge: int) -> void:
 		var c := _accent if active or (last_key == SKILLS[i] and _time - pressed_at < 10) else MILK
 		if follow and i in [2, 3]:
 			c = _accent
+		if game.spent(SKILLS[i]) and not active and not (i == 3 and follow):
+			c = Color("a5b2b8")
+			labels[i] = "已用"
 		if i == 4:
 			c = _accent if gauge >= Match.CHARGE or retrace or active else Color("939fa6")
 		if active:
@@ -211,6 +286,7 @@ func _air_shortcuts(base: Vector2) -> void:
 
 func _prompt(p: Vector2, hp: int, remaining: int, gauge: int) -> void:
 	var hint := ""
+	var launcher := "本轮已挑空    ·    断连后恢复" if game.spent(&"rise") else "长按 F 挑空追击"
 	var urgent := false
 	if hp <= 0 or remaining == 0:
 		hint = ("倒地" if hp <= 0 else "清场完成") + "     R  重练"
@@ -223,6 +299,13 @@ func _prompt(p: Vector2, hp: int, remaining: int, gauge: int) -> void:
 	elif game.can_follow:
 		hint = "目标浮空    ·    按 F 或 E 追击"
 		urgent = true
+	elif game.duel:
+		hint = _duel_prompt()
+		urgent = hint.contains("弹反")
+		if hint.is_empty() and game.action == &"burst":
+			hint = "再按 3    ·    回斩"
+		elif hint.is_empty() and game.can_step and game.air_chain_spent:
+			hint = "空格踩敌    /    E 下砸"
 	elif game.action == &"cut2":
 		_beat(p)
 		return
@@ -235,21 +318,21 @@ func _prompt(p: Vector2, hp: int, remaining: int, gauge: int) -> void:
 				if game.frame >= 16:
 					hint = "再按 3 回锋    ·    不按则留在落点"
 					urgent = true
-			&"guard": hint = "高韧性    ·    按住格挡" if game.golem_resists_parry else "弹反    ·    按住转为格挡"
+			&"guard": hint = "高韧性    ·    按住格挡" if not game.duel and game.golem_resists_parry else "弹反    ·    按住转为格挡"
 			&"guard_hold":
 				hint = "挡住了    ·    继续按住可格挡" if _time-game.block_step<20 else "持续格挡    ·    松开右键解除"
 			&"plunge":
-				if not game._pending_bounces.is_empty(): hint = "落潮    ·    反弹后可追击"
+				if not game._pending_bounces.is_empty() and not game._chase_spent: hint = "落潮    ·    反弹后可追击"
 			&"dodge": hint = "滑步中按方向转弯    ·    左键接斩"
-			&"dash", &"pull": hint = "左键起手    ·    长按 F 挑空追击"
+			&"dash", &"pull": hint = "左键起手    ·    " + launcher if not game.spent(&"rise") else launcher
 			&"counter": hint = "逆刃    ·    击退沿途目标，撞墙回弹"
 			&"cut3", &"break_cut", &"storm":
-				hint = "3  终结技就绪" if gauge >= Match.CHARGE else "长按 F 挑空追击"
+				hint = "3  终结技就绪" if gauge >= Match.CHARGE else launcher
 			&"idle":
 				if game.drill == 2:
 					hint = "高韧性    ·    按住右键格挡" if game.golem_resists_parry else "看到「弹反」按右键    ·    成功后左键反击"
 				elif gauge >= Match.CHARGE:
-					hint = "3  终结技就绪    ·    长按 F 挑空追击"
+					hint = "3  终结技就绪" if game.spent(&"rise") else "3  终结技就绪    ·    " + launcher
 				else:
 					hint = "左键三连    ·    第二刀后稍停再点左键破浪"
 			_:
@@ -301,10 +384,18 @@ func _chain(p: Vector2) -> void:
 	draw_line(a, a + Vector2(110, 0), Color(MILK, .2), 3)
 	draw_line(a, a + Vector2(110 * clampf(1. - float(age) / Match.COMBO_TIME, 0., 1.), 0), _accent, 3)
 
+func _stagger_meter(id: StringName, mark: Vector2) -> void:
+	_txt("失衡",mark-Vector2(0,9),17,_accent,true,true)
+	if game.counter_target==id and game.counter_end>_time:
+		var left := float(game.counter_end-_time)/Match.COUNTER_STEPS
+		draw_line(mark-Vector2(36,0),mark+Vector2(36,0),INK,8)
+		draw_line(mark-Vector2(36,0),mark+Vector2(72*left-36,0),_accent,5)
+
+
 func _contacts(camera: Camera3D, zoom: float) -> void:
 	var printed: Array[Vector2] = []
 	for row in _damage:
-		var age: int = _time - row.at
+		var age: int = _time + finish_age - row.at
 		var p := camera.unproject_position(row.place) / zoom
 		p += Vector2((row.i % 3 - 1) * (9 + age * .59), -age * 1.4 - 9 * (row.i % 2))
 		for other in printed:
@@ -314,17 +405,18 @@ func _contacts(camera: Camera3D, zoom: float) -> void:
 		var col := Color("ff9477") if row.i < 0 else (Color("ffe194") if row.damage >= 18 else MILK)
 		col.a = 1. - smoothstep(12, 26, age)
 		_txt(str(row.damage), p, 21 if row.damage >= 18 else 15, col, true, true, 3)
+	if game.duel:
+		if tips and game.world.node_for(Match.Duel.ID) == &"stagger":
+			var mark := camera.unproject_position(game.pos(Match.Duel.ID) + Vector3.UP*2.25) / zoom
+			_stagger_meter(Match.Duel.ID, mark)
+		return
 	if game.drill != 2:
 		return
 	for id in game.targets:
 		var actor: Dictionary = game.report.actors[id]
 		if actor.behavior == &"stagger":
 			var mark := camera.unproject_position(game.pos(id) + Vector3.UP * 2.1) / zoom
-			_txt("失衡",mark-Vector2(0,9),17,_accent,true,true)
-			if game.counter_target==id and game.counter_end>_time:
-				var left := float(game.counter_end-_time)/Match.COUNTER_STEPS
-				draw_line(mark-Vector2(36,0),mark+Vector2(36,0),INK,8)
-				draw_line(mark-Vector2(36,0),mark+Vector2(72*left-36,0),_accent,5)
+			_stagger_meter(id, mark)
 			continue
 		if actor.behavior != &"cut1" or actor.frame > 42:
 			continue

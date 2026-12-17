@@ -23,17 +23,28 @@ class ScrubView extends "flow_view.gd":
 		return _state
 
 var _actor := ScrubView.new()
+var _elite := preload("training_golem.gd").new()
 
 
 func build(_is_player: bool) -> void:
 	add_child(_actor)
 	_actor.build(true, 0)
+	add_child(_elite)
+	_elite.build(0)
+	_elite.make_elite()
+	_elite.visible = false
 
 
 func reset_pose(_at: Vector3) -> void:
+	_elite.visible = false
+	_actor.visible = true
 	_actor.sample(&"idle", 0, 1)
 
 
 func preview_pose(definition: CDBehaviorDef, frame: int) -> Dictionary:
+	_elite.visible = preload("elite_duel.gd").LOCK_LEAD.has(definition.behavior_id)
+	_actor.visible = not _elite.visible
+	if _elite.visible:
+		return _elite.sample(definition, clampi(frame, 0, definition.frame_count - 1))
 	var action := definition.pose_profile if not definition.pose_profile.is_empty() else definition.behavior_id
 	return _actor.sample(action, clampi(frame, 0, definition.frame_count - 1), definition.frame_count)

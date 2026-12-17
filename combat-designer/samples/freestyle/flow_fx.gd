@@ -1,7 +1,7 @@
 extends "storm_fx.gd"
 ## Short, world-space accents for the freestyle combo. Origins are contact points.
 const FLOW_LIVES := {&"rebound": 20, &"step": 13, &"plunge": 26, &"climb": 18, &"parry": 17,
-	&"deflect":14, &"drive":13, &"wall":18}
+	&"deflect":14, &"drive":13, &"wall":18, &"danger":18, &"finish":24, &"wound":10, &"swipe":6}
 
 
 func _effect_lifetime(kind: StringName) -> int:
@@ -12,6 +12,23 @@ func _effect_lifetime(kind: StringName) -> int:
 
 func _draw_extra(e: Effect, t: float) -> void:
 	match e.kind:
+		&"swipe":
+			_beam(e.pos-e.facing*.44,e.pos+e.facing*.42,.22,1.-t)
+			_glint(e.pos,.31,1.-t,.17)
+		&"danger":
+			var radius := e.variant * .1 * (.32 + .68*smoothstep(0,.68,t))
+			var center := e.pos + UP*.11
+			_arc(center, _right*radius, _right.cross(UP)*radius, 0., TAU, .24, 1.-t)
+			_spray(e,center,t,radius,.57,9)
+		&"finish":
+			# Cross flash only on confirmed damage, never on a whiff.
+			var span := .42 + 1.42*smoothstep(0,.41,t)
+			var flash := 1.-smoothstep(.14,.77,t)
+			for side: float in [-1.,1.]:
+				var slash := (_right + _top*side*.54) * span
+				_beam(e.pos-slash,e.pos+slash,.18,flash)
+			_glint(e.pos+_eye*.3,1.45,flash,.5)
+			_spray(e,e.pos,t,2.,.92,14)
 		&"rebound": _rebound(e, t)
 		&"step": _footstep(e, t)
 		&"plunge": _plunge(e, t)

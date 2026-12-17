@@ -26,6 +26,14 @@ var _shadows := {}
 var _deaths := {}
 var _look := Vector3.ZERO
 var _shake := 0.0
+var _finish_age := 0
+var _overlap := 0.
+var _danger: Node3D
+var _warning := StandardMaterial3D.new()
+var _closing: MeshInstance3D
+var _fan: MeshInstance3D
+var _fan_mat := ShaderMaterial.new()
+var _landing_mark: Node3D
 var _locked := true
 
 func _components() -> void:
@@ -43,6 +51,23 @@ func _ready() -> void:
 	add_child(game)
 	add_child(fx)
 	add_child(sounds)
+	_danger = Node3D.new()
+	add_child(_danger)
+	_warning.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
+	_warning.transparency = BaseMaterial3D.TRANSPARENCY_ALPHA
+	Court.ring(_danger, 1., .034, _warning, 0.)
+	_closing = Court.ring(_danger, 1., .018, _warning, .004)
+	_landing_mark = Node3D.new()
+	_danger.add_child(_landing_mark)
+	for i in 4:
+		var tick := Court.box(_landing_mark, Vector3(.18,.006,.024),Vector3.RIGHT.rotated(Vector3.UP,i*PI*.5)*.82,_warning)
+		tick.rotation.y = i*PI*.5
+		tick.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	_fan_mat.shader = preload("sweep_warning.gdshader")
+	var plane := PlaneMesh.new()
+	plane.size = Vector2(2.,2.)
+	_fan = Court.mesh(self,plane,_fan_mat,Vector3.ZERO)
+	_fan.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
 	var layer := CanvasLayer.new()
 	add_child(layer)
 	hud.game = game
@@ -53,7 +78,8 @@ func _ready() -> void:
 	game.training.infinite_golem_health = start_with_infinite_golem_health and not reel
 	game.golem_resists_parry = golem_resists_parry
 	get_window().focus_exited.connect(_release_guard)
-	_reset(0,reel or flags.has("--demo"))
+	var duel_start := (flags.has("--duel") or not game.trial_opening.is_empty()) and not reel
+	_reset(Match.DUEL if duel_start else 0, reel or (flags.has("--demo") and not duel_start))
 
 func _reset(mode: int, demo := false) -> void:
 	for view: View in _views.values(): view.queue_free()
@@ -62,6 +88,14 @@ func _reset(mode: int, demo := false) -> void:
 	_shadows.clear()
 	_deaths.clear()
 	route = Route.new() if demo else null
+	if game.drill == Match.DUEL or mode == Match.DUEL:
+		_locked = true
+		hud.auto_aim = true
+	_finish_age = 0
+	_overlap = 0.
+	_danger.visible = false
+	_fan.visible = false
+	fx.duel = mode == Match.DUEL
 	_look = Vector3.UP*.65
 	_shake = 0
 	game.reset(mode)
@@ -74,6 +108,8 @@ func _reset(mode: int, demo := false) -> void:
 		var view := View.new()
 		add_child(view)
 		view.build(id==HERO,game.targets.find(id)+1)
+		if id == Match.Duel.ID:
+			view.target.make_elite()
 		view.position = game.pos(id)
 		view.pose(&"idle",0,1,-game.space.bodies[id].basis.z,false)
 		_views[id] = view
@@ -113,6 +149,9 @@ func _release_guard() -> void:
 
 func _input(event: InputEvent) -> void:
 	if reel or event.is_echo():return
+	if game.duel and not game.duel.result.is_empty():
+		if not event is InputEventKey or event.keycode not in [KEY_B, KEY_R, KEY_T, KEY_TAB, KEY_P, KEY_F1]:
+			return
 	if event is InputEventMouseButton and event.button_index==MOUSE_BUTTON_RIGHT:
 		game.guard_held=event.pressed
 	if not event.is_pressed():return
@@ -123,13 +162,22 @@ func _input(event: InputEvent) -> void:
 	elif event is InputEventKey:
 		var code: Key = event.keycode
 		match code:
+			KEY_4, KEY_5, KEY_6:
+				if not game.duel and not route and game.trial_opening.is_empty():
+					game.practice_opening = {KEY_4:&"sweep", KEY_5:&"leap", KEY_6:&"flurry"}[event.keycode]
+					_reset(Match.DUEL)
+			KEY_B:_reset(0 if game.duel else Match.DUEL)
 			KEY_R:_reset(game.drill)
 			KEY_T:
 				game.lineup=true
 				_reset(2)
-			KEY_TAB:_reset((game.drill+1)%Match.SETS.size())
-			KEY_P:_reset(mini(game.drill,1),true)
+			KEY_TAB:_reset(0 if game.duel else (game.drill+1)%Match.SETS.size())
+			KEY_P:_reset(0 if game.duel else mini(game.drill,1),true)
 			KEY_H:
+				if game.duel:
+					hud.practice_notice = game.world.world_step + 100
+					hud.queue_redraw()
+					return
 				game.training.infinite_golem_health = not game.training.infinite_golem_health
 				if game.training.infinite_golem_health and game.alive()==0:
 					_reset(game.drill)
@@ -152,6 +200,16 @@ func _aim() -> Vector3:
 	return Match.flat(point-game.pos(HERO)).normalized()
 
 func _physics_process(_delta: float) -> void:
+	if game.duel and not game.duel.result.is_empty():
+		# Let the impact and fall finish without advancing the settled world.
+		if _finish_age < 90:
+			_finish_age += 1
+			hud.finish_age = _finish_age
+			hud.queue_redraw()
+			_present()
+			fx.tick()
+			_camera()
+		return
 	var move := Vector3.ZERO
 	var aim := Vector3.ZERO
 	game.hold_rise=not route and Input.is_key_pressed(KEY_F)
@@ -188,12 +246,19 @@ func _physics_process(_delta: float) -> void:
 					action=&"run"
 			elif game.push.velocity.has(id):
 				action=&"tumble"
+			elif game.duel and Match.Duel.LOCK_LEAD.has(action):
+				var segment := Match.Duel.strike(def, event.frame)
+				view.target.prepare_strike(def,event.frame)
+				if event.frame == segment.start_frame - Match.Duel.LOCK_LEAD[action]:
+					sounds.play(&"windup")
+				_enemy_effects(action,event.frame,segment)
 			view.pose(action,event.frame,def.frame_count,-game.space.bodies[id].basis.z,game.pos(id).y>.09)
 		elif event.kind=="hit":
 			if id==HERO:took_hit=true
 			else:dealt_hit=true
 			view.hit()
-			fx.cast(&"hit",game.pos(id)+Vector3.UP*.88,game.face)
+			var spark := &"wound" if game.duel and id==HERO else &"hit"
+			fx.cast(spark,game.pos(id)+Vector3.UP*.88,game.face)
 			if game.world.values.health(id)<=0 and id!=HERO and not _deaths.has(id):
 				var away := Match.flat(game.pos(id)-game.focus).normalized()
 				if game.action in [&"burst",&"final"]:
@@ -215,6 +280,16 @@ func _physics_process(_delta: float) -> void:
 		_shake = maxf(_shake,.059)
 	for e: Dictionary in report.events:
 		if e.kind!="hit" or e.source!=HERO:continue
+		if game.duel and game.action in [&"burst", &"final"]:
+			var contact := game.pos(e.actor)+Vector3.UP*.93
+			if game.action == &"final":
+				fx.cast(&"finish",contact,game.face)
+				sounds.play(&"final")
+				_shake=.16
+			else:
+				fx.cast(&"drive",contact,game.face)
+				sounds.play(&"land")
+				_shake=.10
 		if game.action==&"break_cut":
 			fx.cast(&"rebound",Match.flat(game.pos(e.actor)),game.face)
 		if game.action in [&"cut3",&"break_cut",&"plunge"]:_shake=.098
@@ -242,13 +317,93 @@ func _push_feedback() -> void:
 	if wall:
 		_shake=maxf(_shake,.093)
 
+func _enemy_effects(action: StringName, tick: int, attack: CDBehaviorTrack) -> void:
+	if tick < attack.start_frame or tick >= attack.end_frame or attack.regions.is_empty():return
+	var region := attack.regions[0] as CDAttackRegion
+	var body: CharacterBody3D = game.space.bodies[Match.Duel.ID]
+	if action == &"sweep":
+		if tick == attack.start_frame:sounds.play(&"sweep")
+		var u := float(tick+1-attack.start_frame) / (attack.end_frame-attack.start_frame)
+		var center := body.transform * region.local_center(u)
+		var tangent := Vector3.UP.cross(center-body.position)*signf(region.yaw_travel_degrees)
+		fx.cast(&"swipe",center,tangent)
+		return
+	if tick != attack.start_frame:return
+	var heavy := action in [&"crush",&"leap"]
+	sounds.play(&"land" if heavy else &"ram")
+	var point := Match.flat(body.transform * region.local_center(0.))
+	fx.cast(&"danger", point, game.duel.heading, roundi(region.radius*10))
+	if action == &"leap":
+		fx.cast(&"danger", point, -game.duel.heading, roundi(region.radius*6))
+		_shake = maxf(_shake,.14)
+	elif heavy:_shake = maxf(_shake,.08)
+
+
+func _telegraph() -> void:
+	_danger.visible = false
+	_fan.visible = false
+	if not game.duel or game.duel.cue.is_empty():return
+	var segment := game.duel.segment
+	if game.duel.frame >= segment.end_frame or segment.regions.is_empty():return
+	var region := segment.regions[0] as CDAttackRegion
+	if not region:return
+	var source: CharacterBody3D = game.space.bodies[Match.Duel.ID]
+	var start := game.duel.segment_from
+	var progress := float(game.duel.frame+1-start)/maxi(1,segment.start_frame-start)
+	var locked := game.duel.frame >= segment.start_frame - int(Match.Duel.LOCK_LEAD[game.duel.cue])
+	var radius := region.radius + Match.Space.TORSO.radius
+	if game.duel.cue == &"sweep":
+		var reach := Match.flat(region.offset).length()
+		_fan.position = Match.flat(source.position)+Vector3.UP*.048
+		_fan.rotation.y = source.rotation.y
+		_fan.scale = Vector3.ONE*(radius+reach+.1)
+		_fan_mat.set_shader_parameter("angles",Vector2(region.yaw_at(0.),region.yaw_at(1.)))
+		_fan_mat.set_shader_parameter("reach",reach)
+		_fan_mat.set_shader_parameter("radius",radius)
+		_fan_mat.set_shader_parameter("locked",locked)
+		_fan_mat.set_shader_parameter("charge",minf(progress,1.))
+		_fan_mat.set_shader_parameter("swing",maxf(0.,float(game.duel.frame+1-segment.start_frame)/(segment.end_frame-segment.start_frame)))
+		_fan.visible = true
+		return
+	_landing_mark.visible = game.duel.cue == &"leap"
+	var origin := game.duel.landing if _landing_mark.visible else source.position
+	_danger.position = Match.flat(origin + source.basis * region.local_center(0.)) + Vector3.UP*.046
+	_danger.scale = Vector3.ONE * radius
+	_closing.scale = Vector3.ONE * clampf(progress, .04, 1.)
+	_closing.visible = progress < 1.
+	_warning.albedo_color = Color("ff481b") if locked else Color("ffab46b0")
+	_danger.visible = true
+
+
+func _recover(view: View, p: Vector3) -> Vector3:
+	var age := _finish_age
+	var clip := game.config.graph.node_for(game.action).definition
+	var angle := game.face.signed_angle_to(Vector3(.74,0,.67).normalized(), Vector3.UP)
+	var turn := game.face.rotated(Vector3.UP,angle*smoothstep(22,47,age))
+	if age <= 24:
+		var tick := roundi(lerpf(game.frame, clip.frame_count - 1, age / 24.))
+		view.pose(game.action, tick, clip.frame_count, game.face, p.y>.1)
+	elif age <= 76:
+		view.pose(&"victory", age-25, 52, turn, false)
+	else:
+		view.pose(&"idle", age-77, 60, turn, false)
+	p.y = maxf(0., p.y - 10.*pow(age / 60., 2.))
+	return p
+
+
 func _present() -> void:
+	_telegraph()
 	for id: StringName in _views:
 		var view: View = _views[id]
 		var p := game.pos(id)
-		if _deaths.has(id):
+		if id == HERO and game.duel and game.world.values.health(HERO) <= 0:
+			p.y = maxf(0., p.y - 10. * pow(_finish_age / 60., 2.))
+			view.pose(&"dead", _finish_age, 55, game.face, false)
+		elif id == HERO and _finish_age > 0:
+			p = _recover(view, p)
+		elif _deaths.has(id):
 			var fall: Array = _deaths[id]
-			var age: int = game.world.world_step-fall[0]
+			var age: int = game.world.world_step-fall[0]+_finish_age
 			var t := minf(age/37.0,1)
 			var from: Vector3 = fall[1]
 			p = Match.on_deck(Match.flat(from)+fall[2]*(2.8*t*(2-t)))
@@ -261,7 +416,7 @@ func _present() -> void:
 		shadow.scale = Vector3.ONE*maxf(.4,1-p.y*.17)
 		shadow.visible = view.visible
 		var marker: Node3D = _markers[id]
-		marker.visible = hud.tips and (id==HERO or id==game.target) and not _deaths.has(id)
+		marker.visible = hud.tips and (id==HERO or id==game.target) and not _deaths.has(id) and (not game.duel or game.duel.result.is_empty())
 		if id==HERO:marker.rotation.y=atan2(-game.face.x,-game.face.z)
 
 func _cast(kind: StringName, p: Vector3, variant := 0) -> void:
@@ -323,18 +478,25 @@ func _effects(action: StringName, f: int) -> void:
 
 func _wake() -> void:
 	var travel := game.start.distance_to(game.destination)
-	if travel>.08:fx.cast(&"wake",game.start,game.face,roundi(travel*10))
+	if game.duel and travel<=.4:
+		fx.cast(&"cut",game.pos(HERO),game.face,2)
+	elif travel>.08:
+		fx.cast(&"wake",game.start,game.face,roundi(travel*10))
 	sounds.play(&"dash" if game.action==&"burst" else &"cut")
 	_shake=.085
 
 func _camera() -> void:
 	# Stable scale within each drill, with a small vertical follow for aerial play.
-	camera.size=8.45 if game.drill==0 else 12.7
+	camera.size=8.45 if game.drill==0 or game.duel else 12.7
 	var p:=game.pos(HERO)
 	var midpoint:=Match.flat(p)*.58
-	if game.drill==0:
+	if game.drill==0 or game.duel:
 		midpoint=Match.flat(p)
-		if game.alive()>0:
+		if game.duel:
+			var gap := Match.flat(game.pos(Match.Duel.ID)) - midpoint
+			camera.size = clampf(8.45 + maxf(0, gap.length() - 6.) * .62, 8.45, 15.0)
+			midpoint += gap * .5
+		elif game.alive()>0:
 			midpoint+=(Match.flat(game.pos(game.targets[0]))-midpoint).limit_length(4.6)*.5
 	var base:=midpoint+Vector3.UP*(.76+minf(1.55,p.y*.81))
 	if game.world.world_step==0:_look=base
@@ -342,5 +504,20 @@ func _camera() -> void:
 	var t:=float(game.world.world_step)
 	var center:=_look+Vector3(sin(t*1.7),cos(t*2.5)*.61,0)*_shake
 	_shake*=.69
-	camera.position=center+Vector3(2.6,7.8,8.5)
+	# Raise the pitch when the foreground golem covers Iris. Keep yaw
+	# constant so an evasive input never rotates with the framing.
+	if game.duel:
+		var gap: Vector3 = _views[Match.Duel.ID].position - _views[HERO].position
+		var along := gap.dot(Vector3(2.6,0,8.5).normalized())
+		var across := absf(gap.dot(Vector3(8.5,0,-2.6).normalized()))
+		var cover := (1. - smoothstep(.24,1.32,across)) * (1. - smoothstep(.94,2.68,along))
+		cover *= smoothstep(-.3,.32,along) * (1. - smoothstep(0.,18.,_finish_age))
+		_overlap = lerpf(_overlap,cover,.18)
+		_views[HERO].show_silhouette(_overlap)
+		center.y = lerpf(center.y,.76,smoothstep(1.,32.,_finish_age))
+		if game.duel.result == &"win":
+			var settle := smoothstep(12.,78.,_finish_age)
+			center = center.lerp(Match.flat(p)+Vector3.UP*1.54,settle)
+			camera.size = lerpf(camera.size,5.8,settle)
+	camera.position=center+Vector3(2.6,7.8+6.6*_overlap,8.5)
 	camera.look_at(center)

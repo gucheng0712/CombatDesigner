@@ -58,6 +58,7 @@ func _ready() -> void:
 	add_child(filterbar)
 	for pair: Array in [
 		["actor", "Actor", "角色"],
+		["phase", "Phase", "阶段"],
 		["world_step", "Step", "步"],
 		["execution", "Exec", "执行"],
 		["attack_instance","Instance","攻击实例"],
@@ -232,7 +233,8 @@ func _select(i: int) -> void:
 	var summary_line := "%s → %s   ·   %s %s   ·   %s %s" % [selected.get("source",""),selected.get("target",""),
 			UI.t("Evidence","命中依据"),selected.get("contributors",selected.get("target_actor",absent)),
 			UI.t("Action target","行动对象"),selected.get("motion_target",absent)]
-	detail.text=summary_line+"\n"+detail.text
+	detail.text = str(selected.get("summary", summary_line)) + "\n" + detail.text
+	detail.scroll_vertical = 0
 	if selected.has("variable_id"):
 		var summary := _variable_summary(selected)
 		var last: Dictionary = selected.get("last_change", {})

@@ -1369,7 +1369,7 @@ func _locate_record(record: Dictionary, jump_window: bool) -> void:
 		open_path(path)
 	var graph := doc.draft as Graph
 	var rev := str(record.get("revision", trace.report.get("revision", "")))
-	if graph == null or (moved and (rev.is_empty() or path != doc.path)) or (not rev.is_empty() and rev != graph.revision()):
+	if graph == null or path != doc.path or (moved and rev.is_empty()) or (not rev.is_empty() and rev != graph.revision()):
 		notice(UI.t("Trace revision differs from this graph · ", "记录与当前图修订不同 · ") + rev, _editor_color("warning_color", Color("#d9b45b")))
 		return
 	var source := StringName(record.get("source", ""))

@@ -21,6 +21,9 @@ void fragment() {
 	vec3 rim = mix(vec3(0.008,0.71,0.63),vec3(0.86,0.151,0.023),warm);
 	vec3 fire = mix(vec3(0.31,1.02,0.88),vec3(1.15,0.49,0.051),warm);
 	vec3 core = mix(vec3(0.92,1.15,1.06),vec3(1.30,0.91,0.43),warm);
+	rim = mix(rim, vec3(.57,.79,1.), COLOR.g);
+	fire = mix(fire, vec3(.9,.95,1.25), COLOR.g);
+	core = mix(core, vec3(1.5), COLOR.g);
 	vec3 light = rim;
 	float density = 0.0;
 	float aa = min(fwidth(p.y)*0.58,0.48);

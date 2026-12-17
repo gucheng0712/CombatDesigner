@@ -30,6 +30,8 @@ var _right := Vector3.RIGHT
 var _top := _eye.cross(_right)
 var _serial := 0
 var _vertices := false
+var duel := false
+var _tint := Color.BLACK
 
 func _ready() -> void:
 	_mat.shader = preload("storm_fx.gdshader")
@@ -76,7 +78,12 @@ func tick() -> void:
 	_vertices = false
 	for e: Effect in _active:
 		var t := float(e.age)/e.life
+		_tint = Color.BLACK
+		if duel:
+			if e.kind in [&"danger", &"wound", &"swipe"]:_tint.r = 1.
+			elif e.kind in [&"cut", &"rise", &"dash", &"climb", &"hit", &"wake", &"finish"]:_tint.g = 1.
 		match e.kind:
+			&"wound": _impact(e,t)
 			&"cut": _cut(e,t)
 			&"dash": _dash(e,t)
 			&"slip": _slip(e,t)
@@ -95,7 +102,7 @@ func _brush(kind: int, opacity: float) -> void:
 	if not _vertices:
 		_mesh.surface_begin(Mesh.PRIMITIVE_TRIANGLES,_mat)
 		_vertices = true
-	_mesh.surface_set_color(Color(0.0,0,0,clampf(opacity,0,1)))
+	_mesh.surface_set_color(Color(_tint,clampf(opacity,0,1)))
 	_mesh.surface_set_uv2(Vector2(kind,0))
 
 func _panel(a: Vector3,b: Vector3,c: Vector3,d: Vector3,u := 0.0,v := 1.0) -> void:

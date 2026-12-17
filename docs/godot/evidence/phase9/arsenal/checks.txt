@@ -1,0 +1,104 @@
+GD-SNG macOS arm64 / isolated import and regression
+PASS import
+PASS phase1/run_rules.gd
+PASS phase2/collision_suite.tscn
+PASS phase2/fight_check.tscn
+PASS phase2/input_motion_check.tscn
+PASS phase3/document_check.gd
+PASS phase4/run_graph_rules.gd
+PASS phase3/prepare_fixtures.gd
+PASS phase3/authoring_runtime_check.tscn
+PASS phase4/charge_check.gd
+PASS phase5/air/rule_edges.gd
+PASS phase5/motion/run.gd
+PASS phase5/poses/pose_suite.tscn
+PASS phase6/rules.gd
+PASS phase7/rules.gd
+PASS phase8/rules.gd
+PASS phase8/edges.gd
+PASS phase8/editor.gd
+PASS freestyle/flow_check.gd
+PASS freestyle/courtyard_check.gd
+PASS phase9/duel_check.gd
+PASS phase9/editor_check.gd
+PASS phase9/play_check.gd
+EDGES 15 passed=true
+EDITOR checks=18 failures=0
+RULES 46 passed=true
+FREESTYLE step=422 hits=14 alive=0 error=
+FREESTYLE step=422 hits=14 alive=1 error=
+COURTYARD checks=69 failures=0
+FLOW checks=709 failures=0
+PRESSURE rise step=892 enemy_hits=6 result=loss
+PRESSURE dash step=613 enemy_hits=9 result=loss
+PRESSURE air_loop step=1195 enemy_hits=6 result=loss
+DUEL period=0 result=loss step=485 hp=0/450 contacts=8
+DUEL period=0 result=loss step=485 hp=0/450 contacts=8
+DUEL period=-1 result= step=1600 hp=100/450 contacts=28
+DUEL period=-1 result= step=1600 hp=100/450 contacts=28
+DUEL period=5 result=loss step=1058 hp=0/45 contacts=36
+DUEL period=5 result=loss step=1058 hp=0/45 contacts=36
+DUEL period=12 result=loss step=1065 hp=0/45 contacts=36
+DUEL period=12 result=loss step=1065 hp=0/45 contacts=36
+DUEL checks=107 failures=0
+TIMING A step=25 parry guard/17 revision=c4662a6012
+TIMING B step=31 block guard_hold/0 revision=5cf209d5af
+TIMING A_restored step=25 parry guard/17 revision=c4662a6012
+TIMING B_later step=31 parry guard/17 revision=5cf209d5af
+EDITOR_DUEL checks=95 failures=0
+PLAY win step=1132 HP=88/0 contacts=30 inputs=41
+PLAY checks=49 failures=0
+FREESTYLE step=422 hits=14 alive=0 error=
+
+EditorPlugin: seven Test launches, Timeline and Trace
+P9_RESULT original parry c4662a601281 frame=24
+P9_RESULT delayed block 5cf209d5af9b frame=30
+P9_RESULT later parry 5cf209d5af9b frame=30
+P9_RESULT restored parry c4662a601281 frame=24
+P9_RESULT sweep parry c4662a601281 frame=34
+P9_RESULT leap parry c4662a601281 frame=52
+P9_RESULT flurry parry c4662a601281 frame=50
+P9_EDITOR checks=92 failures=0
+Original and restored JSON match. All seven traces match the separate headless EditorPlugin run.
+
+Movie capture / scripted inputs
+PLAY win step=1132 HP=88/0 contacts=30 inputs=41
+PLAY checks=12 failures=0
+1250 frames at 60 FPS (movie length: 00:00:20:50), recorded in 00:00:33 (60% of real-time speed).
+OPENER sweep defend=false hp=86 events=[[37, &"player", "hit", 14]]
+OPENER leap defend=false hp=80 events=[[53, &"player", "hit", 20]]
+OPENER flurry defend=false hp=78 events=[[20, &"player", "hit", 8], [53, &"player", "hit", 14]]
+290 frames at 60 FPS (movie length: 00:00:04:50), recorded in 00:00:09 (44% of real-time speed).
+OPENER sweep defend=true hp=100 events=[[37, &"player", "block", 0], [63, &"elite", "hit", 28]]
+OPENER leap defend=true hp=100 events=[[74, &"elite", "hit", 13]]
+OPENER flurry defend=true hp=100 events=[[20, &"player", "block", 0], [53, &"player", "block", 0], [80, &"elite", "hit", 28]]
+290 frames at 60 FPS (movie length: 00:00:04:50), recorded in 00:00:08 (50% of real-time speed).
+Movie victory report matches regression victory.json byte for byte.
+
+Windows x86_64 cross-export (native Windows pending)
+Verified ZIP and 3 files including PCK with 188 entries
+ZIP 91F44DDFB3C4936257E6951380D1D285B640341A6BFA080EE1AE1133008A740C
+PCK 1CFE7F03B8626F57F6204B6F22C4DCA06E8FD20F0E40571576F81CAD00C7C8FE
+
+Release PCK / Godot arm64: duel, replay with tips, replay without tips, original pier inputs, practice openers
+DUEL checks=107 failures=0
+PLAY win step=1132 HP=88/0 contacts=30 inputs=41
+PLAY checks=50 failures=0
+PLAY win step=1132 HP=88/0 contacts=30 inputs=41
+PLAY checks=50 failures=0
+PLAY  step=645 HP=88/107 contacts=19 inputs=24
+PLAY checks=40 failures=0
+OPENER sweep defend=false hp=86 events=[[37, &"player", "hit", 14]]
+OPENER leap defend=false hp=80 events=[[53, &"player", "hit", 20]]
+OPENER flurry defend=false hp=78 events=[[20, &"player", "hit", 8], [53, &"player", "hit", 14]]
+OPENER sweep defend=true hp=100 events=[[37, &"player", "block", 0], [63, &"elite", "hit", 28]]
+OPENER leap defend=true hp=100 events=[[74, &"elite", "hit", 13]]
+OPENER flurry defend=true hp=100 events=[[20, &"player", "block", 0], [53, &"player", "block", 0], [80, &"elite", "hit", 28]]
+Release PCK / inputs from the previous two-response controller
+PLAY loss step=1472 HP=0/23 contacts=31 inputs=30
+PLAY checks=40 failures=0
+
+Local macOS arm64 release / --reel and --duel --quit-after 620
+FREESTYLE step=422 hits=14 alive=0 error=
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)

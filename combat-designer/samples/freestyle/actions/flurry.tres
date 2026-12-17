@@ -1,0 +1,67 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+
+[sub_resource type="Resource" id="contact"]
+script = ExtResource("region")
+region_id = &"flurry_left_contact"
+offset = Vector3(0, 0.9, -1.23)
+radius = 1.0
+sweep = true
+damage = 8
+block_cost = 0
+attacker_freeze = 2
+target_freeze = 2
+
+[sub_resource type="Resource" id="attack"]
+script = ExtResource("track")
+track_id = &"flurry_left"
+kind = &"attack"
+start_frame = 19
+end_frame = 24
+regions = Array[Resource]([SubResource("contact")])
+
+[sub_resource type="Resource" id="response"]
+script = ExtResource("track")
+track_id = &"reversal"
+kind = &"window"
+follow_attack = &"flurry_left"
+start_frame = 19
+end_frame = 25
+
+[sub_resource type="Resource" id="contact_2"]
+script = ExtResource("region")
+region_id = &"flurry_right_contact"
+offset = Vector3(0, 0.9, -1.38)
+radius = 1.08
+sweep = true
+damage = 14
+block_cost = 0
+attacker_freeze = 2
+target_freeze = 2
+
+[sub_resource type="Resource" id="attack_2"]
+script = ExtResource("track")
+track_id = &"flurry_right"
+kind = &"attack"
+start_frame = 50
+end_frame = 56
+regions = Array[Resource]([SubResource("contact_2")])
+
+[sub_resource type="Resource" id="response_2"]
+script = ExtResource("track")
+track_id = &"reversal_2"
+kind = &"window"
+follow_attack = &"flurry_right"
+start_frame = 50
+end_frame = 57
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"flurry"
+frame_count = 80
+end_behavior = &"idle"
+turn_during_action = true
+tracks = Array[Resource]([SubResource("attack"), SubResource("response"), SubResource("attack_2"), SubResource("response_2")])

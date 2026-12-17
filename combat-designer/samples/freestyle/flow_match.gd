@@ -5,6 +5,15 @@ const World = preload("res://addons/combat_designer/world.gd")
 const Space = preload("res://addons/combat_designer/spatial/arena_space.gd")
 const Courtyard := preload("courtyard.gd")
 const CounterPush := preload("counter_push.gd")
+const Duel = preload("elite_duel.gd")
+const DUEL := 3
+const ELITE := preload("elite.tres")
+var elite_config: CDCharacterConfig = ELITE
+var duel: Duel
+# The editor owns trial_opening. The training shortcuts only change the
+# opener of the next live duel, without enabling the editor replay inputs.
+var trial_opening: StringName
+var practice_opening: StringName
 const FOE := preload("sentinel.tres")
 const HERO := &"player"
 const CHARGE := 5
@@ -37,6 +46,7 @@ var destination := Vector3.ZERO
 var report := {}
 var combo := 0
 var combo_moves := {}
+var _chase_spent := false
 var last_hit := -500
 var counter_end := -1
 var counter_target: StringName
@@ -85,7 +95,7 @@ class TrainingValues extends "res://addons/combat_designer/value_rules.gd":
 
 	func evaluate_contact(contact: Dictionary, available: int, effects: Dictionary) -> Dictionary:
 		var result := super(contact, available, effects)
-		if infinite_golem_health and contact.target != HERO and result.settles:
+		if infinite_golem_health and contact.target not in [HERO, Duel.ID] and result.settles:
 			result["health_loss"] = 0
 		return result
 
@@ -157,7 +167,12 @@ func _setup(mode: int, hp: int) -> void:
 	last_hit = -500
 	counter_end = -1
 	action = &"idle"
-	var spawn: Vector3 = [Vector3(1.04,0,-.52),Vector3(-3.65,0,1.26),Vector3(-1.5,0,0)][mode]
+	var spawn := Vector3(-2.3, 0, 0)
+	if duel:
+		if not duel.opening.is_empty():
+			spawn = Vector3(-2.75 if duel.opening == &"leap" else -.85, 0, 0)
+	else:
+		spawn = [Vector3(1.04,0,-.52),Vector3(-3.65,0,1.26),Vector3(-1.5,0,0)][mode]
 	if lineup:spawn=Vector3(-1.9,0,-1)
 	face = Vector3.RIGHT if lineup else -spawn.normalized()
 	aim = Vector3.ZERO
@@ -165,19 +180,22 @@ func _setup(mode: int, hp: int) -> void:
 	focus = Vector3.ZERO
 	_body(HERO,spawn,face)
 	if not world.add_graph_actor(HERO,config,0,100): push_error("swordsman graph")
-	for i: int in SETS[mode]:
-		var id := StringName("sentinel_%d"%i)
+	var count: int = 1 if duel else SETS[mode]
+	for i: int in count:
+		var id := Duel.ID if duel else StringName("sentinel_%d"%i)
 		targets.append(id)
-		var p: Vector3 = -spawn if mode==0 else SLOTS[i]
+		var p: Vector3 = -spawn if mode==0 or duel else SLOTS[i]
 		if mode==2 and i>0: p = Vector3(3.3,0,-2.9 if i==1 else 2.9)
 		if lineup:p=Vector3(-.2+i*1.48,0,-1)
 		_body(id,p,(pos(HERO)-p).normalized())
-		if not world.add_graph_actor(id,FOE,100,hp): push_error("training golem graph")
+		if not world.add_graph_actor(id,elite_config if duel else FOE,100,hp): push_error("golem graph")
 	report = world.snapshot()
 	target = targets[0]
 
 func _opposing(source: StringName, victim: StringName) -> bool:
 	if push.velocity.has(source):return false
+	if duel and not Duel.obstruction(space, pos(source), pos(victim)).is_empty():
+		return false
 	if source==HERO and action==&"counter":return victim==counter_target
 	return (source==HERO) != (victim==HERO)
 
@@ -249,7 +267,9 @@ func _step_world(move_direction: Vector3, aim_direction: Vector3) -> Dictionary:
 		var ttl := _lifetime(intent)
 		inputs.append({"actor":HERO,"intent":intent,"ttl":ttl,"aim_direction":heading})
 	_intents.clear()
-	if drill==2 and _step%157==48:
+	if duel:
+		duel.choose(report, space, push.velocity.has(Duel.ID), inputs)
+	elif drill==2 and _step%157==48:
 		for id in targets:
 			if push.velocity.has(id):continue
 			if world.node_for(id)==&"idle" and _live(id) and not _airborne(id) and flat(pos(HERO)-pos(id)).length()<2.35:
@@ -267,7 +287,7 @@ func _step_world(move_direction: Vector3, aim_direction: Vector3) -> Dictionary:
 		if e.actor==HERO:
 			if e.kind=="block":
 				was_blocked = true
-				if action==&"guard" and not golem_resists_parry and _live(e.source):
+				if action==&"guard" and (duel or not golem_resists_parry) and _live(e.source):
 					parried.append(e.source)
 					counter_target=e.source
 					counter_end=_step+COUNTER_STEPS
@@ -279,6 +299,8 @@ func _step_world(move_direction: Vector3, aim_direction: Vector3) -> Dictionary:
 		elif e.kind=="hit" and e.source==HERO:
 			_register_hit(e)
 	_resolve_bounces()
+	if duel:
+		duel.observe(report, elite_config, Duel.ID in parried, counter_end, world.trace_capacity > 0)
 	return report
 
 func _resolve_bounces() -> void:
@@ -291,16 +313,33 @@ func _resolve_bounces() -> void:
 		# One floor contact per confirmed plunge. A new hit is needed for another bounce.
 		var direction: Vector3 = _pending_bounces[id]
 		_pending_bounces.erase(id)
-		space.set_velocity(id,direction*.85+Vector3.UP*7.85)
+		# A bounce starts on the actual contact surface. Keep the same
+		# apex over a pier so the next ground strike can still reach it.
+		var lift := 7.85
+		if duel:
+			lift = sqrt(2.0 * Space.GRAVITY * maxf(.1, 1.58 - pos(id).y))
+		space.set_velocity(id,direction*.85+Vector3.UP*lift)
 		_lifted[id]=_step+REBOUND_HOLD_STEPS
 		bounced.append(id)
 		if id==target or not _live(lift_target):lift_target=id
 
+# In the duel, a landed opener is spent for this combo. It can always
+# be followed up. Training remains unrestricted.
+func spent(skill: StringName) -> bool:
+	return duel != null and skill in [&"rise", &"dash"] and combo_moves.has(skill)
+
+
 func _clear_combo() -> void:
+	_chase_spent=false
 	combo=0
 	combo_moves.clear()
 
 func _score_hit(e: Dictionary) -> void:
+	if duel:
+		if action == &"chase":
+			_chase_spent = true
+		elif action == &"counter" or action == &"rise" or (action == &"plunge" and not combo_moves.has(action)):
+			_chase_spent = false
 	combo+=1
 	combo_moves[action]=true
 	last_hit=_step
@@ -351,7 +390,9 @@ func _start_action(actor: World.Actor) -> void:
 			destination = start+face*clampf(start.distance_to(_crowd_center)+2.65,4.8,6.45)
 		&"final":
 			destination = origin
-			if start.distance_to(origin)>.001:face=start.direction_to(origin)
+			# A blocked burst leaves the victim in front of the sword.
+			if start.distance_to(origin) > (.4 if duel else .001):
+				face=start.direction_to(origin)
 		&"jump":
 			destination=start+move*2.8
 			space.set_velocity(HERO,Vector3.UP*7.4)
@@ -366,6 +407,16 @@ func _start_action(actor: World.Actor) -> void:
 	if action==&"burst" and start.distance_to(destination)>.001:
 		face=start.direction_to(destination)
 	if action not in [&"idle",&"guard",&"guard_hold"]:counter_end=-1
+
+
+func _clamp_travel() -> void:
+	# Clamp the entire path once. Repeatedly seeking an unreachable
+	# destination used to accumulate speed and slide around the far corner.
+	if duel and action in [&"burst", &"final", &"dash"]:
+		var body: CharacterBody3D = space.bodies[HERO]
+		var hit := body.move_and_collide(destination - start, true)
+		if hit and hit.get_normal().dot(Vector3.UP) < .5:
+			destination = start + flat(hit.get_travel())
 
 func _slip() -> Vector3:
 	# Spend the impulse immediately. Steering replaces momentum instead of stacking with it.
@@ -427,7 +478,10 @@ func _move_target(id: StringName, actor: World.Actor) -> void:
 		space.drive(id,Vector3.ZERO,delta.normalized())
 		space.set_velocity(id,push.motion_velocity(id,v.y,actor.behavior.gravity_scale))
 		return
-	if node==&"idle" and drill==2 and not lineup and delta.length()>1.88:
+	if duel:
+		if node == &"idle":
+			wish = duel.walk
+	elif node==&"idle" and drill==2 and not lineup and delta.length()>1.88:
 		wish = delta.normalized()*1.48
 	if _pull.has(id) and _pull[id].end>=_step:
 		wish = (Vector3(_pull[id].point)-flat(p))*8.5
@@ -438,14 +492,20 @@ func _move_target(id: StringName, actor: World.Actor) -> void:
 		var away := flat(p-pos(other))
 		if away.length()<0.94:wish+=away.normalized()*(0.94-away.length())*9.0
 	if _lifted.get(id,0)>=_step and v.y<.32 and p.y>1.38:
-		v.y=Space.GRAVITY/60
+		if duel:
+			v.y = maxf(-2.4, v.y - .10) + Space.GRAVITY/60
+		else:
+			v.y=Space.GRAVITY/60
 	var new_p := flat(p)+wish.limit_length(10.0)/60
 	# A counter can reach the actual rim beyond the normal walking area.
 	new_p.x=clampf(new_p.x,minf(-LIMIT,p.x),maxf(LIMIT,p.x))
 	new_p.z=clampf(new_p.z,minf(-LIMIT,p.z),maxf(LIMIT,p.z))
 	var speed := (new_p-flat(p))*60
 	speed.y=v.y
-	space.drive(id,Vector3.ZERO,delta.normalized())
+	var facing := duel.facing(node, actor.frame, actor.behavior, delta) if duel else delta.normalized()
+	if duel and node == &"leap":
+		speed = duel.leap_velocity(space.bodies[id],delta,actor.frame,actor.behavior)
+	space.drive(id,Vector3.ZERO,facing)
 	space.set_velocity(id,speed)
 
 func _motion(step: int, actors: Dictionary) -> Dictionary:
@@ -458,7 +518,10 @@ func _motion(step: int, actors: Dictionary) -> Dictionary:
 
 func reset(mode: int) -> void:
 	if mode!=2:lineup=false
-	target_health = 225 if mode==0 else 175
+	if mode != DUEL:practice_opening = &""
+	var opening := trial_opening if not trial_opening.is_empty() else practice_opening
+	duel = Duel.new(opening) if mode == DUEL else null
+	target_health = 450 if duel else (225 if mode==0 else 175)
 	_setup(mode,target_health)
 	hold_rise=false
 	can_step=false
@@ -511,6 +574,7 @@ func _intent(value: StringName) -> StringName:
 		# ground follow is sampled only while the original victim is airborne.
 		if current==&"rise":return &"follow"
 		if can_follow:return &"late_chase"
+	if spent(value):return &"ignore"
 	if current in AIR:
 		if value==&"jump":
 			if can_step:return &"step"
@@ -519,6 +583,8 @@ func _intent(value: StringName) -> StringName:
 	return _ground_intent(value)
 
 func advance(direction: Vector3, aim_direction: Vector3) -> Dictionary:
+	if duel and not duel.result.is_empty():
+		return report
 	if world.node_for(HERO)==&"rise" and hold_rise and not _auto_follow and _live(lift_target) and pos(lift_target).y>.12:
 		_auto_follow=true
 		if not _intents.has(&"storm") and not _intents.has(&"rise"):_intents.append(&"storm")
@@ -532,6 +598,10 @@ func advance(direction: Vector3, aim_direction: Vector3) -> Dictionary:
 
 func _update_follow(state: Dictionary) -> void:
 	can_follow=false
+	# Self-propelled flight is not a confirmed launcher or rebound.
+	if duel and world.node_for(Duel.ID) == &"leap":
+		lift_target = &""
+		return
 	# The last airborne input can commit on the landing step, one step before
 	# frame zero of the chase. Keep that already accepted target until entry.
 	if state.behavior==&"chase" and state.frame==0 and action!=&"chase":return
@@ -546,11 +616,12 @@ func _update_follow(state: Dictionary) -> void:
 		# Other attacks can also send the selected opponent airborne.
 		if launcher or not on_ground or not _airborne(target):return
 		lift_target=target
-	if not on_ground or not _chase_rule:return
+	if not on_ground or not _chase_rule or _chase_spent:return
 	var node := config.graph.node_for(world.node_for(HERO))
 	if not launcher and &"late_chase" in node.blocked_globals:return
 	var reach := _chase_rule.target_distance
 	if reach>0.0 and flat(pos(HERO)-pos(lift_target)).length()>reach:return
+	if duel and not _opposing(HERO, lift_target):return
 	var link := node.definition.find_window(_chase_rule.window_id if launcher else &"link")
 	can_follow=link!=null and state.frame>=link.start_frame and state.frame<link.end_frame
 
@@ -572,19 +643,21 @@ func _register_hit(event: Dictionary) -> void:
 			var push := 2.62
 			space.set_velocity(id,face*push)
 		&"cut3":
-			space.set_velocity(id,face*10.5+Vector3.UP*2.35)
+			# The heavier opponent plants its feet after the ground finisher.
+			# Dedicated launches and plunges still use their full air routes.
+			space.set_velocity(id, face * 4.5 if duel else face * 10.5 + Vector3.UP * 2.35)
 		&"break_cut":
 			_pull.erase(id)
 			space.set_velocity(id,face*1.9+Vector3.UP*5.55)
 		&"rise":
 			if id==target or not _live(lift_target):
 				lift_target=id
-			_lifted[id]=_step+LAUNCH_HOLD_STEPS
+			_lifted[id]=_step+(42 if duel else LAUNCH_HOLD_STEPS)
 			_pull.erase(id)
 		&"chase",&"air1",&"air2",&"air3":
 			if pos(id).y>.12:
 				if not _live(lift_target) or id==target:lift_target=id
-				_lifted[id]=_step+36
+				_lifted[id]=_step+(23 if duel else 36)
 				var response := 3.15 if action==&"air3" else 1.85
 				space.set_velocity(id,face*response+Vector3.UP*.95)
 		&"plunge":
@@ -625,6 +698,7 @@ func _begin(actor: World.Actor) -> void:
 		destination=on_deck(start+face*clampf(to.length()-stop,0,reach))
 		focus=on_deck(destination+face*1.16)
 		if action==&"dash" and to.length()<1.6:destination=on_deck(start+face*.33)
+	_clamp_travel()
 	if action==&"double_jump":
 		destination=on_deck(start+move*1.55)
 		space.set_velocity(HERO,Vector3.UP*clampf((2.85-_entry_height)*3.8,2.2,6.65))
@@ -680,7 +754,12 @@ func _enemy_motion(id: StringName, actor: World.Actor) -> void:
 		if action==&"chase" and frame==0 and v.y<=0.0 and p.y<1.38:
 			v.y=minf(9.0,(HEIGHT-p.y)*8.0)+Space.GRAVITY/60
 		elif p.y>1.08:
-			v.y=clampf((HEIGHT-p.y)*9,-3.0,3.5)+Space.GRAVITY/60
+			var anchor := HEIGHT
+			if duel and action in [&"air1", &"air2", &"air3"]:
+				# Lose height between impacts, lift briefly on contact.
+				var age := clampf((_step - last_hit) / 20., 0., 1.)
+				anchor += .15*sin(PI*age) - .23*age*age
+			v.y=clampf((anchor-p.y)*(12 if duel else 9),-3.0,3.5)+Space.GRAVITY/60
 		var gap:=flat(pos(HERO)-p)
 		if not push.velocity.has(id) and gap.length()>1.45 and gap.length()<2.9:
 			v+=gap.normalized()*minf((gap.length()-1.45)*6,2.7)

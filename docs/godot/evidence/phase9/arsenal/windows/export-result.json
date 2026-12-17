@@ -1,0 +1,22 @@
+{
+  "engine_version": "4.8.rc.custom_build.a98fd89c1",
+  "template_version": "4.8.rc.custom_build.a98fd89c1",
+  "mode": "release",
+  "architecture": "x86_64",
+  "editor": "godot.macos.editor.arm64",
+  "editor_sha256": "CE58F31E64DCF37718B824490846B30B5D27AA9EE249C0A22F082C6FC93DBAF0",
+  "template": "CombatDesigner.exe",
+  "template_sha256": "FD0E8AE544426B91E09EB66BC015C1CBF345F40E8123058F976C5D0AB20A69CE",
+  "template_origin": "phase8 Windows runtime from 04EF788DBE77BD5840F3A6E5F5018F7D2FE84555F5B84FD972ABBF155789F9AB",
+  "d3d12_core_sha256": "560F9574372A52AB66AD95EE1222F1EB4C9F6161D8F6B7B025D89F684B07246C",
+  "preset": "Flow Trial Windows x86_64",
+  "preset_sha256": "1C0D1D29C7395AE089C109737F04DD174CDB05A53D1A376D91FF26EF1F5D8AE6",
+  "project_git_head": "1c440896a36b3cb98eb31be1419df65950f6a658",
+  "project_dirty": true,
+  "gd_sng_git_head": "a98fd89c1d46bc47857fbf81b1c8a4a4ccd03e28",
+  "pck_sha256": "1CFE7F03B8626F57F6204B6F22C4DCA06E8FD20F0E40571576F81CAD00C7C8FE",
+  "archive_name": "CombatDesigner-phase9-r3-win64.zip",
+  "archive_sha256": "91F44DDFB3C4936257E6951380D1D285B640341A6BFA080EE1AE1133008A740C",
+  "project_files_sha256": "B9D842262A780CBD2C3D95C701260F0DC88FEC5795AC7EE320DB9761A4CB282B",
+  "project_file_count": 328
+}

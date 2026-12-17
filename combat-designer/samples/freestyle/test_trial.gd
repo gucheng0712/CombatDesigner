@@ -7,6 +7,11 @@ var _selection: CDCharacterConfig
 var _revision := ""
 var _paused := false
 var _step_once := false
+var _opening: StringName
+var _auto_guard := -1
+var _auto_evade := false
+var _second_guard := false
+var _pause_after := 37
 
 
 func _ready() -> void:
@@ -32,6 +37,11 @@ func _resolve_selection() -> String:
 		var data: Variant = JSON.parse_string(FileAccess.get_file_as_string(REQUEST))
 		if data is Dictionary and str(data.get("project_path", "")).simplify_path().trim_suffix("/") == _root_path():
 			request = data
+	return _select_request(request)
+
+
+func _select_request(request: Dictionary) -> String:
+	_opening = &""
 	var graph_path := str(request.get("graph_path", BLADE_CONFIG.graph.resource_path))
 	var role_path := str(request.get("character_path", BLADE_CONFIG.resource_path))
 	for path: String in [graph_path, role_path]:
@@ -41,6 +51,8 @@ func _resolve_selection() -> String:
 	var graph := load(graph_path) as CDBehaviorGraph
 	if not role or not graph:
 		return "所选资源缺少角色配置或连招图。"
+	if role.graph != graph:
+		return "所选连招图不属于该角色。"
 	_selection = role.duplicate() as CDCharacterConfig
 	_selection.graph = graph
 	var errors := _selection.validation_errors()
@@ -53,23 +65,42 @@ func _resolve_selection() -> String:
 	if not source.is_empty() and not graph.nodes.any(func(n: CDBehaviorNode) -> bool:
 		return n.definition.resource_path == source):
 		return "所选行为不在试招连招图中。\n" + source
+	if role == Match.ELITE:
+		var problem := Match.Duel.problem(_selection)
+		if not problem.is_empty():return problem
+		_opening = &"ram"
+		for id: StringName in Match.Duel.LOCK_LEAD:
+			if graph.node_for(id).definition.resource_path == source:
+				_opening = id
 	return ""
 
 
 func _components() -> void:
 	super()
-	game.loadout = _selection
+	if _opening.is_empty():
+		game.loadout = _selection
+	else:
+		game.elite_config = _selection
+		game.trial_opening = _opening
 
 
 func _reset(mode: int, demo := false) -> void:
 	super(mode, demo)
 	game.world.trace_capacity = 8192
+	_auto_guard = -1
 	_step_once = false
 
 
 func _input(event: InputEvent) -> void:
 	if event is InputEventKey and event.pressed and not event.echo:
 		match event.keycode:
+			KEY_G:
+				if game.duel and not _opening.is_empty():
+					_reset(Match.DUEL)
+					_prepare_inputs(event.shift_pressed)
+					_paused = false
+					_title()
+					return
 			KEY_F6:
 				_paused = not _paused
 				_step_once = false
@@ -86,11 +117,50 @@ func _input(event: InputEvent) -> void:
 		super(event)
 
 
+func _prepare_inputs(alternate: bool) -> void:
+	var opening := game.trial_opening
+	var definition := game.elite_config.graph.node_for(opening).definition
+	var first := Match.Duel.strike(definition)
+	_auto_evade = alternate and opening in [&"leap",&"sweep"]
+	_second_guard = alternate and opening == &"flurry"
+	_pause_after = maxi(37,first.start_frame+7)
+	if opening == &"ram":
+		# Fixed reference press for the original six-frame edit comparison.
+		_auto_guard = 13 if alternate else 7
+		return
+	_pause_after = first.end_frame + 8
+	_auto_guard = maxi(1,first.start_frame - 10)
+	if _second_guard:
+		_auto_guard = 1
+		_pause_after = Match.Duel.strike(definition,first.end_frame).end_frame + 10
+	elif _auto_evade:
+		_auto_guard = maxi(1,first.start_frame - 2)
+
+
 func _physics_process(delta: float) -> void:
 	if _paused and not _step_once:
 		return
+	# Replay a normal held press relative to the first attack. The world
+	# determines the contact and the transition. Pause after thawing.
+	if _auto_guard >= 0 and not game.duel.decision.is_empty():
+		var offset := game.world.world_step + 1 - int(game.duel.decision.world_step)
+		if offset == _auto_guard:
+			if _auto_evade:
+				_send(&"dodge")
+			else:
+				game.guard_held = true
+				_send(&"guard")
+		if _second_guard and game.was_blocked:
+			_release_guard()
+		if _second_guard and game.duel.segment_from > 0 and game.duel.frame == game.duel.segment.start_frame - 9:
+			_send(&"guard")
+			_second_guard = false
+		if offset == _pause_after:
+			_release_guard()
+			_auto_guard = -1
+			_paused = true
 	super(delta)
-	if _step_once:
+	if _step_once or _paused:
 		_step_once = false
 		_title()
 
@@ -108,15 +178,29 @@ func _root_path() -> String:
 func _save_trace() -> void:
 	if not is_instance_valid(game) or not game.world or game.world.world_step == 0:
 		return
-	var report := game.world.trace_report()
-	report.merge({"schema": 1, "project_path": _root_path(),
-		"graph_path": _selection.graph.resource_path, "revision": _revision}, true)
+	var report := _trace_report()
 	var path := str(ProjectSettings.get_setting("combat_designer/authoring/trace_file", "user://combat_designer_graph_trace.json"))
 	var file := FileAccess.open(path, FileAccess.WRITE)
 	if file == null:
 		push_error("试招追踪保存失败 " + path)
 		return
 	file.store_string(JSON.stringify(report))
+
+
+func _trace_report() -> Dictionary:
+	var report := game.world.trace_report()
+	for row: Dictionary in report.records:
+		if row.actor == HERO:
+			row["graph_path"] = game.config.graph.resource_path
+		else:
+			row["graph_path"] = game.elite_config.graph.resource_path if game.duel else Match.FOE.graph.resource_path
+		if row.get("phase") == "contact" and not row.has("track"):
+			row["track"] = row.get("segment", "")
+	if game.duel:
+		game.duel.append_trace(report, game.elite_config.graph.resource_path)
+	report.merge({"schema": 1, "project_path": _root_path(),
+		"graph_path": _selection.graph.resource_path, "revision": _revision}, true)
+	return report
 
 
 func _exit_tree() -> void:

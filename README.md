@@ -2,8 +2,12 @@
 
 本分支是 CombatDesigner 的 Godot 实现，使用 GD-SNG 开发。打开 [工程](combat-designer/project.godot)，按 F5 运行唯一的可玩示例 [演武庭 · 自由连段](combat-designer/samples/freestyle/README.md)。
 
+[第八阶段已完成](docs/godot/第八阶段开发计划.md#phase8-signoff)。[第九阶段开发计划](docs/godot/第九阶段开发计划.md)已加入横扫、跳砸和连拳，等待试玩验收。按 **B** 开始五招精英对决，训练场按 **4 / 5 / 6** 可指定新招开局。**R** 再战，**B** 或 **Tab** 返回单靶。
+
+[三招防御对照](docs/godot/evidence/phase9/arsenal/moves.mp4) · [完整对决](docs/godot/evidence/phase9/arsenal/duel.mp4) · [Timeline 试招与 Trace 定位](docs/godot/evidence/phase9/arsenal/timeline.mp4) · [复测说明](tools/phase9/README.md)
+
 - [战斗插件和编辑器](combat-designer/addons/combat_designer) 可独立复用。
-- [连招图](combat-designer/samples/freestyle/iris_graph.tres) 和 [动作](combat-designer/samples/freestyle/actions) 使用单手剑剑士的配置。
+- [连招图](combat-designer/samples/freestyle/iris_graph.tres) 默认使用单手剑剑士 Iris。[精英魔像](combat-designer/samples/freestyle/elite.tres)使用独立对手配置，直撞与蓄势重击可在 [Timeline](combat-designer/samples/freestyle/README.md#在-godot-editor-复现一次弹反) 修改。
 - [测试](combat-designer/tests) 保留规则、物理和编辑器用例。测试夹具和编辑器试招入口不随试玩包导出。
 - [设计与验收记录](docs/godot) 中旧阶段的目录、命令及归档包对应当时的工程版本。
 

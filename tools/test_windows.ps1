@@ -6,6 +6,7 @@ param(
 )
 $ErrorActionPreference = 'Stop'
 $editor = Join-Path $EngineBin 'godot.windows.editor.x86_64.console.exe'
+if ($IsMacOS) { $editor = Join-Path $EngineBin 'godot.macos.editor.arm64' }
 $project = (Resolve-Path (Join-Path $PSScriptRoot '../combat-designer')).Path
 $out = [IO.Path]::GetFullPath($OutputDirectory)
 $null = New-Item -ItemType Directory -Force -Path $out
@@ -45,4 +46,7 @@ Invoke-CombatChecks 'phase5/poses/pose_suite.tscn' @("--pose-output=$out/poses")
 foreach ($suite in @('phase6/rules.gd','phase7/rules.gd','phase8/rules.gd','phase8/edges.gd','phase8/editor.gd',
     'freestyle/flow_check.gd','freestyle/courtyard_check.gd')) {
     Invoke-CombatChecks $suite
+}
+foreach ($suite in @('phase9/duel_check.gd','phase9/editor_check.gd','phase9/play_check.gd')) {
+    Invoke-CombatChecks $suite @("--evidence-dir=$out/phase9")
 }

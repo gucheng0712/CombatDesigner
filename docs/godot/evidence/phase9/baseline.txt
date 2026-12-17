@@ -1,0 +1,72 @@
+CombatDesigner | 2026-12-17 | Phase 9 planning baseline
+Commit 1c440896a36b3cb98eb31be1419df65950f6a658
+macOS arm64 | GD-SNG | headless | isolated git archive of combat-designer/
+Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org
+
+Working directory: archive root. $engine points to the GD-SNG editor.
+$probe points to timing_probe.gd alongside this file in the planning checkout.
+Outputs below are from the clean run. Import progress omitted.
+All commands returned 0. No ERROR, SCRIPT ERROR or FAIL lines.
+
+"$engine" --headless --path combat-designer --import
+
+"$engine" --headless --path combat-designer --fixed-fps 60 --script res://tests/phase8/rules.gd
+RULES 46 passed=true
+
+"$engine" --headless --path combat-designer --fixed-fps 60 --script res://tests/phase8/edges.gd
+EDGES 15 passed=true
+
+"$engine" --headless --path combat-designer --fixed-fps 60 --script res://tests/phase8/editor.gd
+EDITOR checks=18 failures=0
+
+"$engine" --headless --path combat-designer --fixed-fps 60 --script res://tests/freestyle/flow_check.gd
+F held=false miss=false hits=[&"rise"] hero_peak=0.00069174938835
+F held=true miss=false hits=[&"rise", &"chase"] hero_peak=1.77999997138977
+F held=true miss=true hits=[] hero_peak=0.00068297912367
+FOLLOW key=rise delay=1 hits=3
+FOLLOW key=rise delay=30 hits=3
+FOLLOW key=rise delay=46 hits=3
+FOLLOW key=rise delay=47 hits=3
+FOLLOW key=rise delay=72 hits=3
+FOLLOW key=rise delay=120 hits=3
+FOLLOW key=rise delay=180 hits=3
+FOLLOW key=rise delay=181 hits=3
+FOLLOW key=rise delay=205 hits=3
+FOLLOW key=storm delay=1 hits=3
+FOLLOW key=storm delay=30 hits=3
+FOLLOW key=storm delay=46 hits=3
+FOLLOW key=storm delay=47 hits=3
+FOLLOW key=storm delay=72 hits=3
+FOLLOW key=storm delay=120 hits=3
+FOLLOW key=storm delay=180 hits=3
+FOLLOW key=storm delay=181 hits=3
+FOLLOW key=storm delay=205 hits=3
+GROUND input_frame=21 result=cut3
+GROUND input_frame=22 result=break_cut
+AIR after_third=fall hits=5 landed_and_rearmed=true
+AIR after_third=step hits=6 landed_and_rearmed=true
+AIR after_third=double_jump hits=3 landed_and_rearmed=true
+AIR after_third=plunge hits=6 landed_and_rearmed=true
+RETURN solo gap=1.4 height=1.27 flight=28
+RETURN line gap=1.4 height=1.27 flight=28
+RETURN spar gap=1.44 height=1.27 flight=28
+RETURN near gap=1.4 height=1.27 flight=28
+RETURN far gap=1.4 height=1.27 flight=28
+ROUTE mode=0 target=sentinel_0 hits=14 air_heights=[1.73854374885559, 1.72851181030273, 1.77470850944519, 1.77953767776489, 1.77998900413513, 1.77999889850616, 1.7799996137619] peak=2.00936985015869 stable=true
+ROUTE mode=1 target=sentinel_5 hits=23 air_heights=[1.7385436296463, 1.72851181030273, 1.77470850944519, 1.77953767776489, 1.77998900413513, 1.77999889850616, 1.7799996137619] peak=2.00936985015869 stable=true
+FLOW checks=709 failures=0
+
+"$engine" --headless --path combat-designer --fixed-fps 60 --script res://tests/freestyle/courtyard_check.gd
+FREESTYLE step=422 hits=14 alive=0 error=
+FREESTYLE step=422 hits=14 alive=1 error=
+COURTYARD checks=69 failures=0
+
+"$engine" --headless --path combat-designer --fixed-fps 60 --quit-after 950 -- --reel
+FREESTYLE step=422 hits=14 alive=0 error=
+
+Planning experiment only | modified Sentinel tracks in memory | same source and engine
+"$engine" --headless --path combat-designer --fixed-fps 60 --script "$probe"
+A graph=d61dca5b1b S=48 guard_start=55 contact=72 hero=guard/17 stagger=true counter=true passed=true
+B graph=b7bd7c95ba S=48 guard_start=55 contact=78 hero=guard_hold/0 stagger=false counter=false passed=true
+A_restored graph=d61dca5b1b S=48 guard_start=55 contact=72 hero=guard/17 stagger=true counter=true passed=true
+B_later_input graph=b7bd7c95ba S=48 guard_start=61 contact=78 hero=guard/17 stagger=true counter=true passed=true

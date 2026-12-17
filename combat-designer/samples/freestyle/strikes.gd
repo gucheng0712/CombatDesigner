@@ -7,12 +7,12 @@ const POLYPHONY := 12
 const MIN_HIT_GAP := 4
 const LENGTHS := {
 	&"cut":0.38, &"dash":0.54, &"pull":0.87, &"rise":0.72, &"slip":0.28,
-	&"final":1.34, &"land":0.54, &"hit":0.27, &"guard":0.78,
+	&"final":1.34, &"land":0.54, &"hit":0.27, &"guard":0.78, &"ram":.38, &"windup":.28, &"sweep":.49,
 }
 # Each direct signal has its own peak ceiling before the quiet room returns.
 const PEAKS := {
 	&"cut":0.27, &"dash":0.30, &"pull":0.31, &"rise":0.30, &"slip":0.17,
-	&"final":0.46, &"land":0.29, &"hit":0.26, &"guard":0.31,
+	&"final":0.46, &"land":0.29, &"hit":0.26, &"guard":0.31, &"ram":.31, &"windup":.16, &"sweep":.31,
 }
 
 static var _bank: Dictionary[StringName,AudioStreamWAV] = {}
@@ -104,6 +104,16 @@ func _synth(kind:StringName) -> AudioStreamWAV:
 	_signal.resize(roundi(float(LENGTHS[kind])*RATE))
 	_signal.fill(0.)
 	match kind:
+		&"sweep":
+			_air(0.,.34,.31,490.,2260.,1.)
+			_air(.09,.36,.22,1300.,180.,.8)
+			_tone(.04,.28,190.,63.,.52)
+		&"ram":
+			_air(.0,.16,.12,1300,270,.87)
+			_thump(.025,.9,.82)
+		&"windup":
+			_air(0.,.19,.63,270,1700,.6)
+			_tone(.02,.24,182.,345.,.57,.027)
 		&"cut":
 			_air(0,.215,.28,3370,310,.68)
 			_air(.018,.235,.24,1010,112,1.13)

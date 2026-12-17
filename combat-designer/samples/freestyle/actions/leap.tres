@@ -1,0 +1,40 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+
+[sub_resource type="Resource" id="contact"]
+script = ExtResource("region")
+region_id = &"leap_strike_contact"
+offset = Vector3(0, 0.9, -0.62)
+radius = 1.66
+sweep = true
+damage = 20
+block_cost = 0
+attacker_freeze = 2
+target_freeze = 2
+
+[sub_resource type="Resource" id="attack"]
+script = ExtResource("track")
+track_id = &"leap_strike"
+kind = &"attack"
+start_frame = 52
+end_frame = 60
+regions = Array[Resource]([SubResource("contact")])
+
+[sub_resource type="Resource" id="response"]
+script = ExtResource("track")
+track_id = &"reversal"
+kind = &"window"
+follow_attack = &"leap_strike"
+start_frame = 52
+end_frame = 61
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"leap"
+frame_count = 94
+end_behavior = &"idle"
+turn_during_action = true
+tracks = Array[Resource]([SubResource("attack"), SubResource("response")])

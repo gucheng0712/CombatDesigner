@@ -111,6 +111,12 @@ static func diagnostics(value: Resource, legacy_rules: bool = true) -> Array[Dic
 			issues.append(_issue(prefix + ".kind", "未知轨道类型 %s" % track.kind, track.track_id))
 		if track.start_frame < 0 or track.start_frame >= track.end_frame or track.end_frame > definition.frame_count:
 			issues.append(_issue(prefix + ".start_frame / end_frame", "区间越界或为空", track.track_id))
+		if not track.follow_attack.is_empty():
+			var segment := definition.attack_for(track.follow_attack)
+			if track.kind != &"window" or not track.is_built_in() or segment == null:
+				issues.append(_issue(prefix + ".follow_attack", "关联窗口须内嵌，并引用本行为的有效攻击段", track.track_id))
+			elif track.start_frame != segment.start_frame or track.end_frame != segment.end_frame + 1:
+				issues.append(_issue(prefix + ".follow_attack", "响应窗口须与攻击段同帧开始，晚一帧结束", track.track_id))
 		if track.on_enter and (track.kind != &"effect" or track.start_frame != 0):
 			issues.append(_issue(prefix + ".on_enter", "进入效果必须从第 0 帧开始", track.track_id))
 		if track.kind == &"spawn":

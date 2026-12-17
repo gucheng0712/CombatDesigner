@@ -172,7 +172,8 @@ func _run() -> void:
 	trial.set_physics_process(false)
 	await physics_frame
 	var game := trial.game
-	check(CDCharacterConfig.configured_characters().size()==1,"one editable swordsman")
+	check(CDCharacterConfig.configured_characters() == [game.BLADE, game.ELITE] and game.config == game.BLADE,
+			"Iris stays the player and the elite has its own editor slot")
 	check(game.config==game.BLADE and game.alive()==1,"entry")
 	check(trial._views[game.targets[0]].target is Stage.View.Golem,"training target")
 	var pos := game.pos(P)

@@ -22,6 +22,17 @@ var _jump: Animation
 var _legs_in_flight: Array[Vector2i] = []
 var _guard_contact := -100
 var _deflected := false
+var _silhouette: ShaderMaterial
+
+
+func show_silhouette(amount: float) -> void:
+	if not _silhouette:
+		_silhouette = ShaderMaterial.new()
+		_silhouette.shader = preload("silhouette.gdshader")
+		for part: MeshInstance3D in _rig.find_children("*","MeshInstance3D",true,false):
+			part.material_overlay = _silhouette
+	_silhouette.set_shader_parameter("amount", amount)
+
 
 func guard_impact(perfect: bool) -> void:
 	_guard_contact=_clock
@@ -44,6 +55,10 @@ func _pose_hero(action: StringName, frame: int, f: float, airborne: bool) -> voi
 	_body.position=Vector3.ZERO
 	# The player can release RMB before contact. Carry the successful beat
 	# across the guard/idle seam without delaying any follow-up input.
+	if action == &"victory":
+		var salute := sin(PI * f)
+		_sample_hero(action, &"roles/parry", .06 + .34*salute, -.11*salute, -.28*salute, 0.)
+		return
 	var age := _clock-_guard_contact
 	if _deflected and age<=22 and action in [&"guard",&"guard_hold",&"idle"]:
 		_deflect(action,age)

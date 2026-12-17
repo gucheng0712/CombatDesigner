@@ -1,5 +1,7 @@
+@tool
 extends Node3D
 ## Articulated sparring stone. The match supplies facing, vertical travel and contacts.
+const Duel = preload("elite_duel.gd")
 const CHALK := Color("a4b0b7")
 const STONE := Color("717f88")
 const IRON := Color("303947")
@@ -22,6 +24,114 @@ var _flash := 0.
 var _recoil := 0.
 var _lift := 0.
 var _landing := 0.
+var strike: CDBehaviorTrack
+var strike_from := 0
+var _elite := false
+
+func make_elite() -> void:
+	if _elite:return
+	_elite = true
+	_stone.albedo_color = Color("6684a4")
+	_stone.metallic = .32
+	_fists.albedo_color = Color("ffbf72")
+	_eye.emission = Color(2.0, .6, .08)
+	var gold := Color("ffba54")
+	for i in 2:
+		var side := -1.0 if i == 0 else 1.0
+		var horn := _part(_head, &"gilded_fin", _fists, [
+			[Vector3.ZERO, Vector3(.105,.31,.15),gold,.024],
+			[Vector3(0,-.12,0),Vector3(.15,.115,.24),IRON,.018]])
+		horn.position = Vector3(.29 * side, .19, .02)
+		horn.rotation.z = -.54 * side
+		var plate := _part(_chest, &"gilded_armour", _stone, [
+			[Vector3.ZERO,Vector3(.35,.24,.63),STONE,.07],
+			[Vector3(0,.135,0),Vector3(.41,.065,.71),CHALK,.045]])
+		plate.position = Vector3(.505 * side,.20,.085)
+		plate.rotation.z = side * .18
+		_hands[i].scale = Vector3.ONE * 1.18
+
+
+func prepare_strike(definition: CDBehaviorDef, frame: int) -> void:
+	strike = Duel.strike(definition, frame)
+	var first := Duel.strike(definition)
+	strike_from = first.end_frame if first and first != strike else 0
+
+
+func sample(definition: CDBehaviorDef, frame: int) -> Dictionary:
+	# Deterministic seek with the unsaved Timeline snapshot.
+	prepare_strike(definition,frame)
+	position.y = Duel.leap_height(Duel.leap_progress(strike.start_frame,frame)) if definition.behavior_id == &"leap" and strike else 0.
+	_wave = frame * .077
+	_stride = 0.
+	_last = Vector3.INF
+	pose(definition.behavior_id, frame, definition.frame_count, Vector3.FORWARD, false)
+	return {"clip":definition.behavior_id, "time":frame / 60.0}
+
+
+func _elite_attack(action: StringName, frame: int, duration: int) -> void:
+	var heavy := action in [&"crush", &"leap"]
+	var sweep := action == &"sweep"
+	var combo := action == &"flurry"
+	var left := combo and strike_from == 0
+	var first := strike.start_frame
+	var last := strike.end_frame
+	var load_up := smoothstep(strike_from-1, lerpf(strike_from,first,.58),frame)
+	var commit := smoothstep(first - (10 if heavy else 6), first, frame)
+	var release := smoothstep(last-1, (last+9 if left else duration-1),frame)
+	var region := strike.regions[0] as CDAttackRegion if not strike.regions.is_empty() else null
+	var arc := clampf(float(frame+1-first) / maxi(1,last-first),0.,1.)
+	var turn := -1. if left else 1.
+	var wind := load_up * (1.0 - commit)
+	var slam := commit * (1.0 - release)
+	var glow := Color(2.4,.68,.035) if heavy else Color(2.0,.12,.01)
+	_fists.emission += glow * (wind + .4 * slam)
+	_chest.position += Vector3(0, (.16 if heavy else -.08)*wind - .23*slam, .12*wind - .29*slam)
+	_chest.rotation.x += -.25*wind + .52*slam
+	_chest.rotation.y += 0. if heavy else turn*.75*(wind - slam)
+	if sweep:
+		_chest.rotation.y = lerpf(.94,-1.23,arc)*load_up*(1.-release)
+		_chest.rotation.x = -.20*load_up
+	elif action == &"leap":
+		var flight := Duel.leap_progress(first,frame)
+		var crouch := load_up*(1.-smoothstep(.0,.25,flight))
+		_chest.position.y -= .36*crouch
+		_chest.rotation.x += .59*crouch - .28*sin(PI*flight)
+		for i in 2:
+			var tuck := sin(PI*flight)
+			_feet[i].position += Vector3(0.,.17,.13 if i == 0 else -.075)*tuck
+			_feet[i].rotation.x += .42*tuck
+	elif combo:
+		_chest.position.z -= .12*slam
+		_fists.emission += Color(1.9,.35,.07)*wind
+	_head.rotation.x += .32*wind - .18*slam
+	for i in 2:
+		var side := -1.0 if i == 0 else 1.0
+		var hand := _hands[i]
+		var raised := Vector3(.43*side, 2.12, .10)
+		var impact := Vector3(.31*side, .32, -1.21)
+		if sweep and region:
+			var span := region.local_center(arc)
+			raised = span if i == 1 else Vector3(-.45,.88,-.3)
+			impact = raised
+		elif not heavy:
+			var punching := i == (0 if left else 1)
+			raised = Vector3(.76*turn,1.05,.59) if punching else Vector3(-.39*turn,1.02,-.64)
+			impact = Vector3(.1*turn,.97,-1.72) if punching else Vector3(-.70*turn,.65,.21)
+			if combo:
+				raised.y += .28
+				if punching:impact.z = -1.88
+			if strike_from > 0 and frame < strike_from + 9:
+				# Recover the first fist as the second winds up.
+				var prior := Vector3(-.1,.97,-1.88) if i == 0 else Vector3(.70,.65,.21)
+				hand.position = prior.lerp(hand.position,smoothstep(strike_from,strike_from+9,frame))
+		hand.position = hand.position.lerp(raised,load_up).lerp(impact,commit).lerp(hand.position,release)
+		hand.rotation.x += -1.3*wind + .73*slam
+		var arm := _arms[i]
+		arm.position = _chest.transform * Vector3(side*.31,.155,0)
+		var reach := hand.position - arm.position
+		var up := Vector3.FORWARD if absf(reach.normalized().y) > .98 else Vector3.UP
+		arm.basis = Basis.looking_at(reach, up) * Basis.from_scale(Vector3(1, 1, reach.length()))
+		_feet[i].position.z -= (.22 if i == 0 else -.10) * (wind + slam)
 
 # Each rigid part shares one mesh across the crowd. Octagonal blocks have
 # chamfered caps so even the backs of the heads read in the overhead view.
@@ -122,7 +232,8 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 	var walking := action==&"idle" and not airborne
 	if walking:_stride+=minf(.42,step*8.3)
 	var stride := sin(_stride)*clampf(step*40.,0.,1.) if walking else 0.
-	var air := airborne and not down
+	# A deliberate leap has its own pose, independent of the juggle recoil.
+	var air := airborne and not down and action != &"leap"
 	if not air and not down and _lift>=.9:_landing=1.
 	_lift=move_toward(_lift,float(air),.16)
 	_landing=move_toward(_landing,0.,.08)
@@ -131,22 +242,26 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 	# sentinel_graph opens at 42 and closes at 51. Telegraph with both fists.
 	var attacking := action==&"cut1"
 	var wind := smoothstep(0,31,frame)*(1.-smoothstep(36,42,frame)) if attacking else 0.
-	var strike := smoothstep(36,42,frame)*(1.-smoothstep(50,71,frame)) if attacking else 0.
+	var thrust := smoothstep(36,42,frame)*(1.-smoothstep(50,71,frame)) if attacking else 0.
 	var fall := smoothstep(0,31,frame) if down else 0.
 	var fade := smoothstep(.66,1.,float(frame)/maxi(1,duration-1)) if down else 0.
 	var sliding := action==&"tumble"
 	var stagger := _recoil+.3*_lift+(.77 if sliding else 0.)
+	var weight := _lift * (1. - fall) if _elite else 0.
 	# The fists spring apart, then the exposed golem buckles forward.
 	var broken := action==&"stagger"
 	var fling := (1.-smoothstep(4,16,frame)) if broken else 0.
 	var buckle := smoothstep(4,18,frame)*(1.-smoothstep(duration-16,duration,frame)) if broken else 0.
 	_stone.emission=Color(1.9,1.03,.48)*_flash*_flash
-	_fists.emission=_stone.emission+Color(1.6,.18,.012)*(wind+.36*strike)
-	_chest.position=Vector3(0,.79+.016*idle-.107*_landing-.08*wind-.075*strike-.48*fall,
-			.081*wind-.31*strike+.144*stagger)
-	_chest.rotation=Vector3(.28*stagger+.3*_lift-.33*strike+.18*wind+1.53*fall,.064*idle,-.21*_recoil)
+	_fists.emission=_stone.emission+Color(1.6,.18,.012)*(wind+.36*thrust)
+	_chest.position=Vector3(0,.79+.016*idle-.107*_landing-.08*wind-.075*thrust-.48*fall,
+			.081*wind-.31*thrust+.144*stagger)
+	_chest.rotation=Vector3(.28*stagger+.3*_lift-.33*thrust+.18*wind+1.53*fall,.064*idle,-.21*_recoil)
+	if _elite:
+		_chest.rotation += Vector3(.31*weight - .24*_landing, -.22*weight*_recoil, -.17*weight)
+		_chest.position.y -= .09*_landing
 	_head.position=Vector3(0,.524+.008*idle,-.024)
-	_head.rotation=Vector3(.27-.18*wind+.14*strike+.18*stagger,.06*idle,0)
+	_head.rotation=Vector3(.27-.18*wind+.14*thrust+.18*stagger,.06*idle,0)
 	_chest.position+=Vector3(0,.095*fling-.15*buckle,.22*fling-.17*buckle)
 	_chest.rotation+=Vector3(.46*fling-.56*buckle,.19*fling,.14*buckle)
 	_head.rotation.x+=.26*fling-.34*buckle
@@ -154,11 +269,12 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 		var side := -1. if i==0 else 1.
 		var gait := side*stride
 		var fist := _hands[i]
-		fist.position=_chest.position+Vector3(side*(.471+.15*wind-.215*strike+.064*stagger),
-				-.09+.45*wind+.25*strike+.087*stagger+.035*gait+.092*fall,.105*gait-.14+.46*wind-1.17*strike+.18*stagger)
-		fist.rotation=Vector3(-.51+.6*strike+.77*wind-.25*stagger,.11*side,side*(-.093-.27*wind))
+		fist.position=_chest.position+Vector3(side*(.471+.15*wind-.215*thrust+.064*stagger),
+				-.09+.45*wind+.25*thrust+.087*stagger+.035*gait+.092*fall,.105*gait-.14+.46*wind-1.17*thrust+.18*stagger)
+		fist.rotation=Vector3(-.51+.6*thrust+.77*wind-.25*stagger,.11*side,side*(-.093-.27*wind))
 		fist.position+=Vector3(side*(.37*fling+.09*buckle),.29*fling-.23*buckle,.25*fling-.23*buckle)
-		fist.rotation.z+=side*(.61*fling-.23*buckle)
+		fist.position += Vector3(.16*side,-.17,.13)*weight
+		fist.rotation.z+=side*(.61*fling-.23*buckle+.45*weight)
 		var arm := _arms[i]
 		arm.position=_chest.transform*Vector3(side*.31,.155,0)
 		var reach := fist.position-arm.position
@@ -166,7 +282,11 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 		var boot := _feet[i]
 		boot.position=Vector3(side*.18,.091*maxf(gait,0.)+.18*_lift+.183*fall,.148*gait-.165*_lift-.5*fall)
 		boot.rotation=Vector3(.37*_lift+.19*gait+1.43*fall,-side*.14,.16*side*_lift)
+		boot.position.z -= (.2-.13*side)*weight
+		boot.rotation.x += (.42-.24*side)*weight
 		if sliding:
 			boot.rotation.x+=.42
 			boot.position.z-=.2
+	if _elite and strike and Duel.LOCK_LEAD.has(action):
+		_elite_attack(action, frame, duration)
 	scale=Vector3.ONE*maxf(.001,1.-fade)

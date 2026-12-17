@@ -114,6 +114,14 @@ func motion_axis(forward: Vector3) -> Vector3:
 	return forward.cross(Vector3.UP) * axis.x - forward * axis.z
 
 
+func attack_for(id: StringName) -> Track:
+	for item: Resource in tracks:
+		var track := item as Track
+		if track != null and track.kind == &"attack" and track.track_id == id:
+			return track
+	return null
+
+
 func find_window(id: StringName) -> Track:
 	for item: Resource in tracks:
 		var track := item as Track

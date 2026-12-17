@@ -1,0 +1,150 @@
+CombatDesigner    2026-12-17    godot    macOS arm64    GD-SNG 4.8.rc.custom_build.a98fd89c1
+
+Baseline 1c440896
+PASS import
+PASS phase1/run_rules.gd
+PASS phase2/collision_suite.tscn
+PASS phase2/fight_check.tscn
+PASS phase2/input_motion_check.tscn
+PASS phase3/document_check.gd
+PASS phase4/run_graph_rules.gd
+PASS phase3/prepare_fixtures.gd
+PASS phase3/authoring_runtime_check.tscn
+PASS phase4/charge_check.gd
+PASS phase5/air/rule_edges.gd
+PASS phase5/motion/run.gd
+PASS phase5/poses/pose_suite.tscn
+PASS phase6/rules.gd
+PASS phase7/rules.gd
+PASS phase8/rules.gd
+PASS phase8/edges.gd
+PASS phase8/editor.gd
+PASS freestyle/flow_check.gd
+PASS freestyle/courtyard_check.gd
+
+phase8-rules.gd
+RULES 46 passed=true
+
+phase8-edges.gd
+EDGES 15 passed=true
+
+phase8-editor.gd
+EDITOR checks=18 failures=0
+
+freestyle-flow_check.gd
+ROUTE mode=0 target=sentinel_0 hits=14 air_heights=[1.73854374885559, 1.72851181030273, 1.77470850944519, 1.77953767776489, 1.77998900413513, 1.77999889850616, 1.7799996137619] peak=2.00936985015869 stable=true
+ROUTE mode=1 target=sentinel_5 hits=23 air_heights=[1.7385436296463, 1.72851181030273, 1.77470850944519, 1.77953767776489, 1.77998900413513, 1.77999889850616, 1.7799996137619] peak=2.00936985015869 stable=true
+FLOW checks=709 failures=0
+
+freestyle-courtyard_check.gd
+FREESTYLE step=422 hits=14 alive=0 error=
+FREESTYLE step=422 hits=14 alive=1 error=
+COURTYARD checks=69 failures=0
+
+reel
+FREESTYLE step=422 hits=14 alive=0 error=
+
+Candidate A32729F3 (project-files.json SHA-256 prefix)
+PASS import
+PASS phase1/run_rules.gd
+PASS phase2/collision_suite.tscn
+PASS phase2/fight_check.tscn
+PASS phase2/input_motion_check.tscn
+PASS phase3/document_check.gd
+PASS phase4/run_graph_rules.gd
+PASS phase3/prepare_fixtures.gd
+PASS phase3/authoring_runtime_check.tscn
+PASS phase4/charge_check.gd
+PASS phase5/air/rule_edges.gd
+PASS phase5/motion/run.gd
+PASS phase5/poses/pose_suite.tscn
+PASS phase6/rules.gd
+PASS phase7/rules.gd
+PASS phase8/rules.gd
+PASS phase8/edges.gd
+PASS phase8/editor.gd
+PASS freestyle/flow_check.gd
+PASS freestyle/courtyard_check.gd
+PASS phase9/duel_check.gd
+PASS phase9/editor_check.gd
+PASS phase9/play_check.gd
+
+phase8-rules.gd
+RULES 46 passed=true
+
+phase8-edges.gd
+EDGES 15 passed=true
+
+phase8-editor.gd
+EDITOR checks=18 failures=0
+
+freestyle-flow_check.gd
+ROUTE mode=0 target=sentinel_0 hits=14 air_heights=[1.73854374885559, 1.72851181030273, 1.77470850944519, 1.77953767776489, 1.77998900413513, 1.77999889850616, 1.7799996137619] peak=2.00936985015869 stable=true
+ROUTE mode=1 target=sentinel_5 hits=23 air_heights=[1.7385436296463, 1.72851181030273, 1.77470850944519, 1.77953767776489, 1.77998900413513, 1.77999889850616, 1.7799996137619] peak=2.00936985015869 stable=true
+FLOW checks=709 failures=0
+
+freestyle-courtyard_check.gd
+FREESTYLE step=422 hits=14 alive=0 error=
+FREESTYLE step=422 hits=14 alive=1 error=
+COURTYARD checks=69 failures=0
+
+reel
+FREESTYLE step=422 hits=14 alive=0 error=
+
+phase9/duel_check.gd
+PRESSURE rise step=1288 enemy_hits=9 result=loss
+PRESSURE dash step=613 enemy_hits=9 result=loss
+PRESSURE air_loop step=1416 enemy_hits=7 result=win
+DUEL period=0 result=loss step=485 hp=0/450 contacts=8
+DUEL period=0 result=loss step=485 hp=0/450 contacts=8
+DUEL period=-1 result= step=1600 hp=100/450 contacts=23
+DUEL period=-1 result= step=1600 hp=100/450 contacts=23
+DUEL period=5 result=loss step=1058 hp=0/45 contacts=36
+DUEL period=5 result=loss step=1058 hp=0/45 contacts=36
+DUEL period=12 result=loss step=1065 hp=0/45 contacts=36
+DUEL period=12 result=loss step=1065 hp=0/45 contacts=36
+DUEL checks=55 failures=0
+
+phase9/editor_check.gd
+TIMING A step=25 parry guard/17 revision=c23e163c55
+TIMING B step=31 block guard_hold/0 revision=f9f95e223f
+TIMING A_restored step=25 parry guard/17 revision=c23e163c55
+TIMING B_later step=31 parry guard/17 revision=f9f95e223f
+EDITOR_DUEL checks=67 failures=0
+
+phase9/play_check.gd
+PLAY win step=1850 HP=28/0 contacts=35 inputs=57
+PLAY checks=23 failures=0
+
+EditorPlugin in isolated window, four runs of saved trial scenes
+P9_RESULT original parry c23e163c55e1 frame=24
+P9_RESULT delayed block f9f95e223fd0 frame=30
+P9_RESULT restored parry c23e163c55e1 frame=24
+P9_RESULT later parry f9f95e223fd0 frame=30
+P9_EDITOR checks=44 failures=0
+
+Replay with --movie
+PLAY win step=1850 HP=28/0 contacts=35 inputs=57
+PLAY checks=7 failures=0
+1948 frames at 60 FPS (movie length: 00:00:32:28), recorded in 00:00:43 (74% of real-time speed).
+
+PCK and external duel_check.gd via GD-SNG editor
+DUEL checks=55 failures=0
+
+PCK and external play_check.gd with --replay
+PLAY win step=1850 HP=28/0 contacts=35 inputs=57
+PLAY checks=24 failures=0
+
+PCK and external play_check.gd with --replay --no-tips
+PLAY win step=1850 HP=28/0 contacts=35 inputs=57
+PLAY checks=24 failures=0
+
+Mac release template with packaged PCK and --reel
+FREESTYLE step=422 hits=14 alive=0 error=
+
+macOS arm64 window    B, F1, loss at 8.1 s, R, Tab, P, R verified
+Windows x86_64 native launch    pending
+Human playtest    pending
+Verified ZIP and 3 files including PCK with 180 entries
+ZIP 4359238D7DB8D9EAF050D1A151DFC7B1AFCB7213F848CC69E63DCAEF02EEFD4C
+PCK 49A722CDA47D75E2581AC6E4397BD73C994437DA17983DAE5ABDF97CEECCA974

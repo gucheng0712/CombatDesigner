@@ -7,6 +7,8 @@ extends Resource
 ## The event or effect consumed by the game can outlive the identifier of this row.
 @export var signal_id: StringName
 @export var kind: StringName = &"event"
+## Response window follows this attack, including the first frame after its last contact.
+@export var follow_attack: StringName
 @export var start_frame: int = 0
 @export var end_frame: int = 1
 @export var on_enter: bool = false
@@ -20,7 +22,7 @@ const Skill = preload("skill_def.gd")
 
 
 func revision_default_fields() -> Dictionary:
-	return {&"skill": null, &"spawn_offset": Vector3(0, 0.95, 0), &"socket": &"", &"direction_policy": 0}
+	return {&"follow_attack":&"", &"skill": null, &"spawn_offset": Vector3(0, 0.95, 0), &"socket": &"", &"direction_policy": 0}
 
 
 func signal_key() -> StringName:

@@ -113,7 +113,7 @@ func _graph_context(path: String) -> Dictionary:
 		return graph_workspace.test_context()
 	var role := Character.for_action(path)
 	if role != null:
-		return {"graph_path": role.graph.resource_path, "character_path": role.resource_path}
+		return {"graph_path": role.graph.resource_path, "character_path": role.resource_path, "revision": role.graph.revision()}
 	return {}
 
 
@@ -175,9 +175,10 @@ func _locate_graph_issue(issue: Dictionary) -> void:
 
 
 func _sync_graph(path: String) -> void:
+	# Refresh even if this action was opened directly without a graph tab.
+	ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_REPLACE)
 	for session: RefCounted in graph_workspace.documents.values():
 		if session.definition_revisions.has(path):
-			ResourceLoader.load(path, "", ResourceLoader.CACHE_MODE_REPLACE)
 			session.mark_saved()
 			if session == graph_workspace.doc:
 				graph_workspace.refresh()

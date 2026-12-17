@@ -1,6 +1,8 @@
 extends RefCounted
 ## Shared graybox construction. All static collision and visuals use the same transforms.
 
+const PIER_HEIGHT := .64
+
 static func material(hex: String, metallic: float = 0.0, roughness: float = 0.82) -> StandardMaterial3D:
 	var mat := StandardMaterial3D.new()
 	mat.albedo_color = Color(hex)
@@ -157,5 +159,5 @@ void fragment() {
 				cylinder(pillar,0.28,0.19,0.24,Vector3.UP*1.47,iron,8)
 	# Low stone piers give the player two accessible obstructions for lunge checks.
 	for x: float in [-5.2,5.2]:
-		var pier:=solid(root,Vector3(x,0.32,-1.0),Vector3(0.95,0.64,1.8),border)
-		box(pier,Vector3(1.02,0.10,1.87),Vector3.UP*0.36,cap)
+		var pier:=solid(root,Vector3(x,PIER_HEIGHT*.5,-1.0),Vector3(0.95,PIER_HEIGHT,1.8),border)
+		box(pier,Vector3(1.02,0.10,1.87),Vector3.UP*(PIER_HEIGHT*.5-.045),cap)
