@@ -28,6 +28,23 @@ const PRESETS := {
 
 enum Priority { PARRY, RECEIVED, BLOCK, DEALT, ENVIRONMENT }
 
+# Polearm travel in the attacker's basis. Straight thrusts and bolts use the
+# default forward axis. Keep these independent of the editable camera tracks.
+const MAGE_AXES := {
+	&"vault":Vector3(.17,1,-.46), &"sky_chase":Vector3(0,.51,-1),
+	&"sky_arc":Vector3(-1,.07,-.2), &"sky_spin":Vector3(1,.86,-.32),
+	&"sky_sting":Vector3.FORWARD, &"meteor":Vector3(0,-1,-.17),
+	&"bolt_earth": Vector3.DOWN, &"bolt_wind": Vector3(0, 1, -.25),
+	&"pursue": Vector3(0, -1, -.38),
+	&"arc": Vector3(-1, .12, -.36), &"tide": Vector3(-1, -.15, -.34),
+	&"gale": Vector3(-1, .21, -.25), &"reel": Vector3(1, .13, -.32),
+	&"flow": Vector3(1, -.15, -.34), &"whorl": Vector3(1, .57, -.4),
+	&"riposte": Vector3(-.43, 1, -.77), &"ascend": Vector3(0, 1, -.22),
+	&"flare": Vector3(0, .19, -1), &"weight": Vector3(-.3, -1, -.33),
+	&"stone": Vector3.DOWN, &"breaker": Vector3(0, -1, -.42),
+	&"finish": Vector3(0, -1, -.21),
+}
+
 var base: Camera3D
 var _display: Camera3D
 var final_zoom := false
@@ -107,6 +124,9 @@ func reset() -> void:
 # A hit's behavior belongs to the victim. Recover the source frame before
 # any interruption at the end of this step changes its current graph node.
 static func _strike(game: Match, event: Dictionary) -> Dictionary:
+	if game.mage and event.source==HERO and event.id in Match.Mage.BOLTS and game.mage.air.impact==game._step:
+		var bolt:=game.config.graph.node_for(event.id).definition.attack_for(event.id)
+		return {"action":event.id,"custom":bolt.regions[0].camera_impulse,"tangent":Vector3.ZERO}
 	for frame: Dictionary in game.report.events:
 		if frame.kind != "frame" or frame.actor != event.source or frame.execution != event.source_execution:
 			continue
@@ -124,15 +144,23 @@ static func _strike(game: Match, event: Dictionary) -> Dictionary:
 
 static func _outcome(game: Match, event: Dictionary) -> StringName:
 	if event.kind != "block":return &"hit"
-	return &"parry" if event.source in game.parried else &"block"
+	return &"parry" if game.is_parry(event.source) else &"block"
 
 
 # Shared by hit poses and camera. A designer's visual camera override must
 # never change the direction of the target's reaction.
 static func contact_direction(game: Match, event: Dictionary) -> Vector3:
 	var strike := _strike(game, event)
-	var preset := profile(strike.get("action", &""), event.id, _outcome(game, event))
-	return Impulse.axis(preset.direction, game.space.bodies[event.source].basis, strike.get("tangent", Vector3.ZERO))
+	var action: StringName = strike.get("action", &"")
+	var axes := game.space.bodies[event.source].basis
+	if game.mage and event.source == HERO and event.kind == "hit":
+		if MAGE_AXES.has(action):
+			var axis: Vector3 = MAGE_AXES[action]
+			return (axes * axis).normalized()
+		if action == &"weave" and game.mage.form.mask == 12 and game.space.bodies[event.actor].velocity.y > 0.:
+			return Vector3.UP
+	var preset := profile(action, event.id, _outcome(game, event))
+	return Impulse.axis(preset.direction, axes, strike.get("tangent", Vector3.ZERO))
 
 
 func _contact(game: Match, event: Dictionary, candidates: Array[Pulse]) -> void:

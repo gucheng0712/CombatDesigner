@@ -1,4 +1,5 @@
 extends Control
+const MageHud = preload("mage_hud.gd")
 const Match = preload("flow_match.gd")
 const INK := Color("10262b")
 const MILK := Color("fff8e8")
@@ -12,6 +13,7 @@ var watch := false
 var editor_test := false
 var auto_aim := true
 var last_key: StringName
+var last_axes := Vector3.ZERO
 var pressed_at := -100
 var _damage: Array[Dictionary] = []
 var _recent_hits := {}
@@ -159,7 +161,7 @@ func _draw() -> void:
 	var zoom := minf(size.x / 1280., size.y / 720.)
 	if zoom <= 0.:
 		return
-	if game.is_assassin() and not tips and (not game.duel or game.duel.result.is_empty()):
+	if (game.is_assassin() or game.mage) and not tips and (not game.duel or game.duel.result.is_empty()):
 		return
 	var extent := size / zoom
 	draw_set_transform(Vector2.ZERO, 0., Vector2.ONE * zoom)
@@ -169,7 +171,9 @@ func _draw() -> void:
 		elif finish_age < 27 and get_viewport().get_camera_3d():
 			_contacts(get_viewport().get_camera_3d(), zoom)
 		return
-	if tips:
+	if game.mage:
+		MageHud.paint(self,extent)
+	elif tips:
 		var hp := game.world.values.health(Match.HERO)
 		var gauge := game.world.values.stamina(Match.HERO)
 		var remaining := game.alive()
@@ -264,7 +268,7 @@ func _status(extent: Vector2, hp: int, gauge: int, remaining: int) -> void:
 		status = ("实战演示中" if full else "连招演示中") + "    ·    移动或攻击接管"
 	_txt(status, center + Vector2(0, 29), 17, _accent if watch else MILK, true, true, 1)
 	if not watch and not game.duel:
-		var switch_hint := "" if editor_test else "J  切换职业       "
+		var switch_hint := "" if editor_test else "J  切换职业    K  战斗法师    "
 		_txt(switch_hint + "T  反击列阵       B  精英对决",center+Vector2(0,70),16,MILK,true)
 		if game.trial_opening.is_empty():
 			_txt("指定起手    4 横扫    5 跳砸    6 连拳",center+Vector2(0,94),15,MILK,true)
@@ -638,10 +642,10 @@ func _prompt(p: Vector2, hp: int, remaining: int, gauge: int) -> void:
 	if hp <= 0 or remaining == 0:
 		hint = ("倒地" if hp <= 0 else "清场完成") + "     R  重练"
 	elif game.counter_end > _time:
-		hint = "弹反成功    ·    左键反击"
+		hint = "完美招架    ·    敌人硬直    /    左键逆刃"
 		urgent = true
-	elif game.action in [&"counter",&"idle"] and game.push.in_rebound(game.counter_target):
-		hint = "回弹    ·    左键接斩    /    F 或 E 追击" if game.can_follow else "撞墙回弹    ·    左键接斩"
+	elif game.action==&"counter":
+		hint = "逆刃    ·    左键接斩    /    F 挑空"
 		urgent = true
 	elif game.can_follow:
 		hint = "目标浮空    ·    按 F 或 E 追击"
@@ -672,7 +676,6 @@ func _prompt(p: Vector2, hp: int, remaining: int, gauge: int) -> void:
 				if not game._pending_bounces.is_empty() and not game._chase_spent: hint = "落潮    ·    反弹后可追击"
 			&"dodge": hint = "滑步中按方向转弯    ·    左键接斩"
 			&"dash", &"pull": hint = "左键起手    ·    " + launcher if not game.spent(&"rise") else launcher
-			&"counter": hint = "逆刃    ·    击退沿途目标，撞墙回弹"
 			&"cut3", &"break_cut", &"storm":
 				hint = "3  终结技就绪" if gauge >= Match.CHARGE else launcher
 			&"idle":

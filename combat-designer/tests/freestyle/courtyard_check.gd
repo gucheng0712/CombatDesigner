@@ -40,7 +40,7 @@ func defense() -> void:
 	click(MOUSE_BUTTON_LEFT)
 	tick(23)
 	check(game._hits>0 and game.action==&"counter" and game.world.values.health(foe)<game.target_health,"riposte hits the deflected attacker")
-	check(game._hits==1 and game.push.velocity.has(foe) and game.world.values.health(game.targets[1])==game.target_health,"ordinary counter selects the original attacker")
+	check(game._hits==1 and game.push.velocity.is_empty() and game.world.node_for(foe)==&"stagger" and game.world.values.health(game.targets[1])==game.target_health,"ordinary counter selects the original attacker")
 	check(game.counter_end<0,"counter consumes opportunity")
 	tick(42)
 	check(game.action==&"guard_hold","keeping RMB down resumes cover without another parry")
@@ -120,25 +120,17 @@ func counter_line() -> void:
 	check(game._hits==1 and game.world.values.health(a)==game.target_health-28,"counter deals one direct hit")
 	var origin := game.pos(a)
 	tick(4)
-	check(game.pos(a).is_equal_approx(origin) and not game.push.velocity.has(b),"hit stop does not advance knockback")
-	var order: Array[StringName]=[]
-	var furthest := 0.
-	var returned := false
-	var carried := false
-	var wall_hits := 0
-	for i in 76:
+	check(game.pos(a).is_equal_approx(origin) and not game.push.velocity.has(b),"hit stop holds the target in place")
+	var line := [game.pos(b), game.pos(c)]
+	var planted := true
+	for i in 63:
 		tick()
-		furthest=maxf(furthest,game.pos(c).x)
-		if game.push.velocity.size()==3 and game.push.velocity[c].x>0:carried=true
-		for event in game.push.impacts:
-			if event.kind==&"wall":
-				wall_hits+=1
-				check(event.target==c and event.direction.x<-.98,"only front golem contacts solid pier")
-			elif wall_hits==0:order.append(event.target)
-		if wall_hits>0 and game.push.velocity.has(a) and game.push.velocity[a].x<0:returned=true
-	check(carried and order==[b,c],"body contact transfers outward in order")
-	check(wall_hits==1 and returned and furthest>4.35 and furthest<4.46 and game.pos(c).x<furthest-.8,"solid contact reverses motion and propagates back")
-	check(game.push.velocity.is_empty() and game._hits==1 and game.world.values.health(b)==game.target_health and game.world.values.health(c)==game.target_health,"chain comes to rest without phantom damage")
+		planted=planted and game.pos(a).distance_to(origin)<.01 and game.push.velocity.is_empty() and game.push.impacts.is_empty()
+	check(planted,"the riposte stays planted throughout recovery")
+	check(game.pos(b).distance_to(line[0])<.01 and game.pos(c).distance_to(line[1])<.01,
+			"the riposte does not launch the line")
+	check(game._hits==1 and game.world.values.health(b)==game.target_health and game.world.values.health(c)==game.target_health,
+			"no phantom impact on bystanders")
 	key(KEY_R)
 	await physics_frame
 	check(game.lineup and game.push.impacts.is_empty() and game.push.velocity.is_empty(),"R restores formation and clears collision state")
@@ -155,7 +147,7 @@ func counter_line() -> void:
 	for i in 90:
 		tick()
 		for event in game.push.impacts:contacts.append(event.kind)
-	check(contacts==[&"wall"] and game.pos(a).x<4. and game._hits==1,"unaccompanied target rebounds once")
+	check(contacts.is_empty() and absf(game.pos(a).x+.2)<.02 and game._hits==1,"the counter never reaches the pier")
 	check(absf(game.pos(b).x-.65)<.02 and absf(game.pos(c).x-5.98)<.02,"no push on an off-axis bystander or through a pier")
 	key(KEY_T)
 	await physics_frame
@@ -164,18 +156,18 @@ func counter_line() -> void:
 	tick(20)
 	click(MOUSE_BUTTON_LEFT)
 	tick(25)
-	check(not game.push.velocity.is_empty(),"knockback active before restart")
+	check(game.world.node_for(a)==&"stagger" and game.push.velocity.is_empty(),"stagger survives the riposte")
 	key(KEY_R)
 	tick(2)
-	check(game.push.velocity.is_empty() and game.push.impacts.is_empty() and game._hits==0,"reset interrupts an in-flight chain")
+	check(game.push.velocity.is_empty() and game.push.impacts.is_empty() and game._hits==0 and game.world.node_for(a)==&"idle","reset clears the opening")
 
 func _run() -> void:
 	root.add_child(trial)
 	trial.set_physics_process(false)
 	await physics_frame
 	var game := trial.game
-	check(CDCharacterConfig.configured_characters() == [game.BLADE, game.ELITE, game.SHADOW] and game.config == game.BLADE,
-			"Iris stays the default with independent elite and assassin editor slots")
+	check(CDCharacterConfig.configured_characters() == [game.BLADE, game.ELITE, game.SHADOW, game.MAGE] and game.config == game.BLADE,
+			"Iris stays the default with independent elite, assassin and mage editor slots")
 	check(game.config==game.BLADE and game.alive()==1,"entry")
 	check(trial._views[game.targets[0]].target is Stage.View.Golem,"training target")
 	var pos := game.pos(P)

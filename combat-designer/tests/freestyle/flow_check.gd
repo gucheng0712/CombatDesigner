@@ -296,7 +296,7 @@ func counter_follow(layout: String, delay: int, follow: StringName = &"attack") 
 	await physics_frame
 	var victim := game.targets[0]
 	if layout not in ["line","spar"]:
-		# Park the other two outside the path of a lone returning golem.
+		# Isolate the counter target in the near-pier and open-field fixtures.
 		game.space.teleport(game.targets[1],Vector3(-3,.01,4))
 		game.space.teleport(game.targets[2],Vector3(-3,.01,-4))
 	if layout=="near":
@@ -306,57 +306,44 @@ func counter_follow(layout: String, delay: int, follow: StringName = &"attack") 
 		game.space.teleport(P,Vector3(0,.01,1.7),Vector3.FORWARD)
 		game.space.teleport(victim,Vector3(0,.01,0),Vector3.BACK)
 	var name := "%s/%s/%d"%[layout,follow,delay]
-	var wall := -1
 	var hits: Array[StringName] = []
 	var origin := Vector3.ZERO
-	var axis := Vector3.ZERO
-	var nearest := INF
-	var peak := 0.
-	var arc: Array[Vector3] = []
-	var launch := -1
+	var counter_at := -1
+	var planted := true
+	var grounded := true
 	for t in range(1,265):
 		var key := &""
 		if t==79:key=&"guard"
 		if t==121:key=&"attack"
-		if wall>0 and delay>=0 and t==wall+delay+1:
-			if follow!=&"attack":check(game.can_follow,"air route open "+name)
+		if delay>=0 and counter_at>0 and t==counter_at+delay+1:
+			check(not game.can_follow,"no free air pursuit "+name)
 			key=follow
 		elif game.action in [&"cut1",&"cut2"] and game.frame==11:
 			key=&"attack"
+		elif game.action==&"rise" and game.frame==15:key=&"storm"
 		var report := tick(key)
-		for impact in game.push.impacts:
-			if impact.kind==&"wall" and wall<0:wall=t
-			if wall>0 and impact.target==victim and launch<0:launch=t
-		if delay<0 and launch>=0 and t-launch<=28:
-			arc.append(game.pos(victim))
-			check(report.spatial.movement[victim].landed==(t-launch==28),"lands on flight step 28 "+name)
 		for e in report.events:
 			if e.kind!="hit" or e.actor!=victim:continue
 			hits.append(game.action)
 			if game.action==&"counter":
-				origin=game.pos(P)
-				axis=game.face
-		if wall>0 and hits.size()==1:
-			var gap := Match.flat(game.pos(victim)-origin)
-			nearest=minf(nearest,gap.dot(axis))
-			peak=maxf(peak,game.pos(victim).y)
-		if delay<0 and wall>0 and t==wall+56:break
-		if hits.size()==4 or hits.has(&"chase"):break
-	check(wall>0 and nearest>.85,"rebound stays in front "+name)
+				counter_at=t
+				origin=game.pos(victim)
+		if counter_at>0 and hits.size()==1:
+			grounded=grounded and game.push.velocity.is_empty() and game.push.impacts.is_empty() and not game._airborne(victim)
+			if game.action==&"counter":
+				planted=planted and game.pos(victim).distance_to(origin)<.02
+		if delay<0 and t>=183:break
+		if hits.size()==4 or hits.has(&"chase") or game.action==&"storm":break
+	check(counter_at>0 and planted and grounded,"the riposte stays grounded on the original attacker "+name)
 	if delay<0:
-		var distance := Match.flat(game.pos(victim)-origin).length()
-		check(hits==[&"counter"] and absf(distance-1.4)<.12 and peak>1.15 and peak<1.35,"high rebound settles in sword reach "+name)
-		check(arc.size()==29,"full arc "+name)
-		if arc.size()==29:
-			for i in range(1,28):
-				var u := i/28.
-				var expected := arc[0].lerp(arc[28],u)+Vector3.UP*(4.*1.27*u*(1.-u))
-				check(arc[i].distance_to(expected)<.025,"constant horizontal speed and gravity "+name+" step "+str(i))
-		print("RETURN ",layout," gap=",snappedf(distance,.01)," height=",snappedf(peak,.01)," flight=",arc.size()-1)
+		check(hits==[&"counter"] and game.pos(victim).distance_to(origin)<.02,"no rebound or extra score "+name)
 	elif follow==&"attack":
-		check(hits==[&"counter",&"cut1",&"cut2",&"cut3"] and game.combo>=4,"neutral three-hit follow on original victim "+name)
+		check(hits==[&"counter",&"cut1",&"cut2",&"cut3"] and game.combo>=4,"three-hit follow on original victim "+name)
+	elif follow==&"rise":
+		check(hits==[&"counter",&"rise",&"chase"],"manual launch into chase "+name)
 	else:
-		check(hits==[&"counter",&"chase"],"chase meets returning victim "+name)
+		check(game.action==&"storm" and not game.can_follow,"ground storm without automatic pursuit "+name)
+
 
 func showcase(mode: int) -> void:
 	await fresh(mode)
@@ -428,10 +415,7 @@ func _run() -> void:
 	for layout: String in ["solo","line","spar","near","far"]:
 		for delay in [-1,0,8,17,30]:await counter_follow(layout,delay)
 		await counter_follow(layout,20,&"rise")
-		# Last airborne press. In the line, the impulse reaches the first golem two steps later.
-		await counter_follow(layout,29 if layout=="line" else 27,&"storm")
-		var first := {"solo":1,"spar":1,"line":3,"far":8,"near":11}
-		await counter_follow(layout,first[layout],&"storm")
+		await counter_follow(layout,20,&"storm")
 	for mode in [0,1]: await showcase(mode)
 	print("FLOW checks=",checks," failures=",failures)
 	game.queue_free()

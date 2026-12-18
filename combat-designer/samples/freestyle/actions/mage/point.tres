@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="tr"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="r"]
+[ext_resource type="Script" path="res://addons/combat_designer/camera_impulse.gd" id="imp"]
+
+[sub_resource type="Resource" id="impulse"]
+script = ExtResource("imp")
+direction = 0
+strength = 0.25
+steps = 4
+
+[sub_resource type="Resource" id="volume"]
+script = ExtResource("r")
+region_id = &"point_area_1"
+offset = Vector3(0, 0.96, -1.15)
+radius = 0.58
+motion = Vector3(0, 0, -0.42)
+sweep = true
+damage = 6
+block_cost = 0
+interrupt = false
+attacker_freeze = 1
+target_freeze = 2
+camera_impulse = SubResource("impulse")
+
+[sub_resource type="Resource" id="point"]
+script = ExtResource("tr")
+track_id = &"point"
+kind = &"attack"
+start_frame = 6
+end_frame = 9
+regions = Array[Resource]([SubResource("volume")])
+
+[sub_resource type="Resource" id="link"]
+script = ExtResource("tr")
+track_id = &"link"
+kind = &"window"
+start_frame = 9
+end_frame = 22
+
+[sub_resource type="Resource" id="escape"]
+script = ExtResource("tr")
+track_id = &"escape"
+kind = &"window"
+start_frame = 10
+end_frame = 22
+
+[sub_resource type="Resource" id="cast"]
+script = ExtResource("tr")
+track_id = &"cast"
+kind = &"window"
+start_frame = 0
+end_frame = 22
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"point"
+pose_profile = &"mage/point"
+frame_count = 22
+end_behavior = &""
+tracks = Array[Resource]([SubResource("point"), SubResource("link"), SubResource("escape"), SubResource("cast")])

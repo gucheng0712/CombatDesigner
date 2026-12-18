@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="tr"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="r"]
+[ext_resource type="Script" path="res://addons/combat_designer/camera_impulse.gd" id="imp"]
+
+[sub_resource type="Resource" id="impulse"]
+script = ExtResource("imp")
+direction = 2
+strength = 0.31
+steps = 6
+
+[sub_resource type="Resource" id="volume"]
+script = ExtResource("r")
+region_id = &"sky_arc_area_1"
+offset = Vector3(0, 0.66, -1.22)
+radius = 0.91
+motion = Vector3(0, 0, -0.42)
+sweep = true
+damage = 7
+block_cost = 0
+interrupt = false
+attacker_freeze = 2
+target_freeze = 3
+camera_impulse = SubResource("impulse")
+
+[sub_resource type="Resource" id="sky_arc"]
+script = ExtResource("tr")
+track_id = &"sky_arc"
+kind = &"attack"
+start_frame = 6
+end_frame = 10
+regions = Array[Resource]([SubResource("volume")])
+
+[sub_resource type="Resource" id="link"]
+script = ExtResource("tr")
+track_id = &"link"
+kind = &"window"
+start_frame = 10
+end_frame = 26
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"sky_arc"
+pose_profile = &"mage/sky_arc"
+frame_count = 26
+end_behavior = &""
+landing_behavior = &"idle"
+tracks = Array[Resource]([SubResource("sky_arc"), SubResource("link")])

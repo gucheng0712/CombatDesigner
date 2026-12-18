@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="tr"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="r"]
+[ext_resource type="Script" path="res://addons/combat_designer/camera_impulse.gd" id="imp"]
+
+[sub_resource type="Resource" id="impulse"]
+script = ExtResource("imp")
+direction = 0
+strength = 0.37
+steps = 5
+
+[sub_resource type="Resource" id="volume"]
+script = ExtResource("r")
+region_id = &"bolt_fire_area_1"
+offset = Vector3(0, 0.96, -0.42)
+radius = 0.54
+motion = Vector3(0, 0, -6.2)
+sweep = true
+damage = 20
+block_cost = 0
+interrupt = false
+attacker_freeze = 0
+target_freeze = 1
+camera_impulse = SubResource("impulse")
+
+[sub_resource type="Resource" id="bolt_fire"]
+script = ExtResource("tr")
+track_id = &"bolt_fire"
+kind = &"attack"
+start_frame = 3
+end_frame = 15
+regions = Array[Resource]([SubResource("volume")])
+
+[sub_resource type="Resource" id="link"]
+script = ExtResource("tr")
+track_id = &"link"
+kind = &"window"
+start_frame = 15
+end_frame = 27
+
+[sub_resource type="Resource" id="escape"]
+script = ExtResource("tr")
+track_id = &"escape"
+kind = &"window"
+start_frame = 15
+end_frame = 27
+
+[sub_resource type="Resource" id="reprise"]
+script = ExtResource("tr")
+track_id = &"reprise"
+kind = &"window"
+start_frame = 7
+end_frame = 27
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"bolt_fire"
+pose_profile = &"mage/bolt_fire"
+frame_count = 27
+end_behavior = &""
+tracks = Array[Resource]([SubResource("bolt_fire"), SubResource("link"), SubResource("escape"), SubResource("reprise")])

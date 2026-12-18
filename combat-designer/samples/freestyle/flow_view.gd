@@ -26,13 +26,14 @@ var _guard_contact := -100
 var _deflected := false
 var _silhouette: ShaderMaterial
 var _force := Vector3.ZERO
+var _mage_struck_at := -100
 
 
 func show_silhouette(amount: float) -> void:
 	if not _silhouette:
 		_silhouette = ShaderMaterial.new()
 		_silhouette.shader = preload("silhouette.gdshader")
-		var model: Node3D = assassin if assassin else _rig
+		var model: Node3D = mage if mage else (assassin if assassin else _rig)
 		for part: MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
 			part.material_overlay = _silhouette
 	_silhouette.set_shader_parameter("amount", amount)
@@ -55,13 +56,14 @@ func impact(action: StringName, force: Vector3) -> void:
 	var heavy := action in [&"leap", &"crush"]
 	_guard_contact = -100
 	_force = force.normalized() * (1. if heavy else .67)
+	if mage:_mage_struck_at = _clock
 	_flash = 3
 	_surface.set_shader_parameter("flash",.35 if heavy else .23)
 
 
-func build(is_hero: bool, index: int = 0, is_assassin := false) -> void:
-	super(is_hero,index,is_assassin)
-	if not is_hero or assassin: return
+func build(is_hero: bool, index: int = 0, is_assassin := false, is_mage := false) -> void:
+	super(is_hero,index,is_assassin,is_mage)
+	if not is_hero or assassin or mage: return
 	_jump = _player.get_animation(&"Jump_Idle")
 	for leg in ["upperleg.l","lowerleg.l","foot.l","upperleg.r","lowerleg.r","foot.r"]:
 		var track := _jump.find_track(NodePath("Rig/Skeleton3D:"+leg),Animation.TYPE_ROTATION_3D)
@@ -70,6 +72,16 @@ func build(is_hero: bool, index: int = 0, is_assassin := false) -> void:
 
 func pose(action: StringName, frame: int, duration: int, direction: Vector3, airborne: bool) -> void:
 	_last_frame = maxi(1,duration-1)
+	if mage:
+		# The clock advances on sampled frames only. Hit Stop holds the pose that
+		# made contact, then the first unfrozen frame starts the reaction.
+		if action != &"ward" or frame == 0:_guard_contact = -100
+		mage.guard_age = _clock + 1 - _guard_contact
+		mage.deflected = _deflected
+		mage.hit_age = _clock + 1 - _mage_struck_at
+		mage.hit_push = basis.orthonormalized().inverse() * _force
+		if _old_action!=action:
+			mage.cast_transition(_old_action,action)
 	super(action,frame,duration,direction,airborne)
 
 func _pose_hero(action: StringName, frame: int, f: float, airborne: bool) -> void:

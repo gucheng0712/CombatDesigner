@@ -1,0 +1,54 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="tr"]
+
+[sub_resource type="Resource" id="link"]
+script = ExtResource("tr")
+track_id = &"link"
+kind = &"window"
+start_frame = 14
+end_frame = 26
+
+[sub_resource type="Resource" id="escape"]
+script = ExtResource("tr")
+track_id = &"escape"
+kind = &"window"
+start_frame = 14
+end_frame = 26
+
+[sub_resource type="Resource" id="guard"]
+script = ExtResource("tr")
+track_id = &"guard"
+kind = &"effect"
+start_frame = 2
+end_frame = 14
+
+[sub_resource type="Resource" id="perfect"]
+script = ExtResource("tr")
+track_id = &"perfect"
+kind = &"window"
+start_frame = 2
+end_frame = 6
+
+[sub_resource type="Resource" id="answer"]
+script = ExtResource("tr")
+track_id = &"answer"
+kind = &"window"
+start_frame = 2
+end_frame = 26
+
+[sub_resource type="Resource" id="cast"]
+script = ExtResource("tr")
+track_id = &"cast"
+kind = &"window"
+start_frame = 14
+end_frame = 26
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"ward"
+pose_profile = &"mage/ward"
+frame_count = 26
+end_behavior = &""
+tracks = Array[Resource]([SubResource("link"), SubResource("escape"), SubResource("guard"), SubResource("perfect"), SubResource("answer"), SubResource("cast")])

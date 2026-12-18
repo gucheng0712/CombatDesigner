@@ -1,0 +1,50 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="tr"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="r"]
+[ext_resource type="Script" path="res://addons/combat_designer/camera_impulse.gd" id="imp"]
+
+[sub_resource type="Resource" id="impulse"]
+script = ExtResource("imp")
+direction = 1
+strength = 0.61
+steps = 6
+
+[sub_resource type="Resource" id="volume"]
+script = ExtResource("r")
+region_id = &"sky_sting_area_1"
+offset = Vector3(0, 0.89, -1.58)
+radius = 0.9
+motion = Vector3(0, 0, -0.42)
+sweep = true
+damage = 14
+block_cost = 0
+interrupt = false
+attacker_freeze = 3
+target_freeze = 5
+camera_impulse = SubResource("impulse")
+
+[sub_resource type="Resource" id="sky_sting"]
+script = ExtResource("tr")
+track_id = &"sky_sting"
+kind = &"attack"
+start_frame = 8
+end_frame = 12
+regions = Array[Resource]([SubResource("volume")])
+
+[sub_resource type="Resource" id="link"]
+script = ExtResource("tr")
+track_id = &"link"
+kind = &"window"
+start_frame = 12
+end_frame = 32
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"sky_sting"
+pose_profile = &"mage/sky_sting"
+frame_count = 32
+end_behavior = &""
+landing_behavior = &"idle"
+tracks = Array[Resource]([SubResource("sky_sting"), SubResource("link")])

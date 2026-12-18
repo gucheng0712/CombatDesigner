@@ -1,0 +1,70 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="tr"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="r"]
+[ext_resource type="Script" path="res://addons/combat_designer/camera_impulse.gd" id="imp"]
+
+[sub_resource type="Resource" id="impulse"]
+script = ExtResource("imp")
+direction = 5
+strength = 0.73
+steps = 8
+
+[sub_resource type="Resource" id="volume"]
+script = ExtResource("r")
+region_id = &"stone_area_1"
+offset = Vector3(0, 0.96, -0.75)
+radius = 1.28
+motion = Vector3(0, 0, -0.42)
+sweep = true
+damage = 17
+block_cost = 0
+interrupt = false
+attacker_freeze = 3
+target_freeze = 4
+camera_impulse = SubResource("impulse")
+
+[sub_resource type="Resource" id="stone"]
+script = ExtResource("tr")
+track_id = &"stone"
+kind = &"attack"
+start_frame = 14
+end_frame = 18
+regions = Array[Resource]([SubResource("volume")])
+
+[sub_resource type="Resource" id="seal_earth"]
+script = ExtResource("tr")
+track_id = &"seal_earth"
+kind = &"event"
+start_frame = 14
+end_frame = 15
+
+[sub_resource type="Resource" id="link"]
+script = ExtResource("tr")
+track_id = &"link"
+kind = &"window"
+start_frame = 20
+end_frame = 37
+
+[sub_resource type="Resource" id="escape"]
+script = ExtResource("tr")
+track_id = &"escape"
+kind = &"window"
+start_frame = 23
+end_frame = 37
+
+[sub_resource type="Resource" id="cast"]
+script = ExtResource("tr")
+track_id = &"cast"
+kind = &"window"
+start_frame = 0
+end_frame = 37
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"stone"
+pose_profile = &"mage/stone"
+frame_count = 37
+end_behavior = &""
+tracks = Array[Resource]([SubResource("stone"), SubResource("seal_earth"), SubResource("link"), SubResource("escape"), SubResource("cast")])

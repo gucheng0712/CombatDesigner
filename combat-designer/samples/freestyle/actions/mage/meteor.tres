@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="tr"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="r"]
+[ext_resource type="Script" path="res://addons/combat_designer/camera_impulse.gd" id="imp"]
+
+[sub_resource type="Resource" id="impulse"]
+script = ExtResource("imp")
+direction = 5
+strength = 0.89
+steps = 8
+
+[sub_resource type="Resource" id="volume"]
+script = ExtResource("r")
+region_id = &"meteor_area_1"
+offset = Vector3(0, 0.49, -1.02)
+radius = 1.06
+motion = Vector3(0, 0, -0.42)
+sweep = true
+damage = 23
+block_cost = 0
+interrupt = false
+attacker_freeze = 4
+target_freeze = 5
+camera_impulse = SubResource("impulse")
+
+[sub_resource type="Resource" id="meteor"]
+script = ExtResource("tr")
+track_id = &"meteor"
+kind = &"attack"
+start_frame = 10
+end_frame = 20
+regions = Array[Resource]([SubResource("volume")])
+
+[sub_resource type="Resource" id="link"]
+script = ExtResource("tr")
+track_id = &"link"
+kind = &"window"
+start_frame = 24
+end_frame = 39
+
+[sub_resource type="Resource" id="landing"]
+script = ExtResource("tr")
+track_id = &"landing"
+kind = &"window"
+start_frame = 21
+end_frame = 34
+
+[sub_resource type="Resource" id="cast"]
+script = ExtResource("tr")
+track_id = &"cast"
+kind = &"window"
+start_frame = 0
+end_frame = 39
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"meteor"
+pose_profile = &"mage/meteor"
+frame_count = 39
+end_behavior = &""
+tracks = Array[Resource]([SubResource("meteor"), SubResource("link"), SubResource("landing"), SubResource("cast")])

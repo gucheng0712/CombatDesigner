@@ -1,0 +1,20 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="tr"]
+
+[sub_resource type="Resource" id="air"]
+script = ExtResource("tr")
+track_id = &"air"
+kind = &"window"
+start_frame = 0
+end_frame = 50
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"fall"
+pose_profile = &"mage/fall"
+frame_count = 50
+end_behavior = &""
+landing_behavior = &"idle"
+tracks = Array[Resource]([SubResource("air")])

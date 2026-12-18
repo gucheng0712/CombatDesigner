@@ -1,8 +1,9 @@
 extends RefCounted
-## One counter produces a single outward wave. A real wall contact can
+## One fire chaser produces a single outward wave. A real wall contact can
 ## send it back through the same bodies, but never starts a new attack.
 const Space = preload("res://addons/combat_designer/spatial/arena_space.gd")
 const SPEED := 17.0
+const ELITE_SPEED := 16.0
 const DRAG := 20.0
 const BODY_SPACING := .94
 const MIN_TRANSFER := 2.0
@@ -18,47 +19,72 @@ var velocity: Dictionary[StringName, Vector3] = {}
 var impacts: Array[Dictionary] = []
 var _outward := {}
 var _returned: Dictionary[StringName, int] = {}
+var _aloft := {}
 var _origin := Vector3.ZERO
 var _axis := Vector3.ZERO
 var _from: Dictionary[StringName, Vector3] = {}
+var _limit := INF
+var _can_transfer: Callable
 
-func launch(id: StringName, direction: Vector3, origin: Vector3) -> void:
+func _clear() -> void:
 	velocity.clear()
 	_outward.clear()
 	_returned.clear()
+	_aloft.clear()
+	_can_transfer=Callable()
+
+func stop(id: StringName) -> void:
+	if not velocity.erase(id):return
+	_returned.erase(id)
+	_aloft.erase(id)
+	# An intercepted body cannot be swept up again by the same wave.
+	_outward[id]=false
+	if velocity.is_empty():_clear()
+
+func launch(id: StringName, direction: Vector3, origin: Vector3, limit: float, elite: bool, can_transfer: Callable) -> int:
+	_clear()
+	_can_transfer=can_transfer
+	_limit=limit
 	_origin=_flat(origin)
-	_axis=direction.normalized()
+	_axis=_flat(direction).normalized()
 	_outward[id]=true
-	velocity[id]=_axis*SPEED
+	var speed:=ELITE_SPEED if elite else SPEED
+	velocity[id]=_axis*speed
+	return ceili(speed/(DRAG*Space.DT))
 
 func in_rebound(id: StringName) -> bool:
-	# Allow a buffered follow as soon as the front of the line hits a wall.
-	return velocity.has(id) and not _returned.is_empty()
+	return velocity.has(id) and _returned.has(id)
 
 func motion_velocity(id: StringName, vertical: float, gravity_scale: float) -> Vector3:
-	if _returned.has(id):
+	if _returned.has(id) and not _aloft.has(id):
 		# The shared arena will still integrate its normal gravity this step.
 		vertical-=(RETURN_GRAVITY-Space.GRAVITY*gravity_scale)*Space.DT
-	return velocity[id]+Vector3.UP*vertical
+	# The waist-high scenery is lower than an airborne victim. Keep the
+	# playable arena edge solid even above it and resolve that impact below.
+	var from:=_from[id]
+	var v:=velocity[id]
+	v.x=clampf(v.x,minf(0.,-_limit-from.x)/Space.DT,maxf(0.,_limit-from.x)/Space.DT)
+	v.z=clampf(v.z,minf(0.,-_limit-from.z)/Space.DT,maxf(0.,_limit-from.z)/Space.DT)
+	return v+Vector3.UP*vertical
 
-func intercept_gap(id: StringName, offset: Vector3, steps: int) -> float:
-	# A front golem can hit the wall before the return reaches this one.
-	if not _returned.has(id):
-		return lerpf(offset.length(),COMBO_GAP,clampf(float(steps)/RETURN_STEPS,0.,1.))
-	var time := mini(steps,_returned[id])*Space.DT
-	return (offset+velocity[id]*time).length()
-
-func _rebound(id: StringName, reflected: Vector3, motion: Dictionary, actors: Dictionary) -> Vector3:
-	# The counter's point of impact is fixed. A sidestep never steers a flying golem.
+func _rebound(id: StringName, reflected: Vector3, motion: Dictionary, actors: Dictionary, space: Space) -> Vector3:
+	# The origin is fixed at impact. A sidestep never steers a flying golem.
 	var pos := _flat(motion[id].position)
 	var toward := pos.direction_to(_origin)
 	var alignment := reflected.normalized().dot(toward)
 	var direction := reflected.normalized().lerp(toward,.92*smoothstep(.2,.65,alignment)).normalized()
 	var depth := (pos-_origin).dot(_axis)
 	var gap := COMBO_GAP
+	var lift:=RETURN_LIFT
+	if not motion[id].grounded:
+		# Already aloft, keep the lighter aerial pop instead of adding the
+		# entire ground rebound arc to the current height.
+		_aloft[id]=true
+		lift=4.6
+		gap=clampf(pos.distance_to(_origin)-.9,.75,COMBO_GAP)
 	# Reserve room for nearer members of the same line, never for bystanders.
 	for other: StringName in _outward:
-		if other==id or actors[other].defeated:continue
+		if other==id or not _outward[other] or actors[other].defeated:continue
 		var separation := pos-_flat(motion[other].position)
 		var ahead := separation.dot(_axis)
 		if ahead>0 and ahead<depth and separation.slide(_axis).length()<BODY_SPACING:
@@ -68,7 +94,9 @@ func _rebound(id: StringName, reflected: Vector3, motion: Dictionary, actors: Di
 	# along the face without acquiring extra speed from a distant origin.
 	var speed := travel/FLIGHT_TIME
 	if alignment<.2:speed=minf(speed,reflected.length()*.69)
-	return direction*speed
+	var v:=direction*speed
+	space.set_velocity(id,v+Vector3.UP*lift)
+	return v
 
 func begin_step(space: Space, targets: Array[StringName]) -> void:
 	impacts.clear()
@@ -101,28 +129,30 @@ func resolve(space: Space, targets: Array[StringName], actors: Dictionary, motio
 		if actors[id].frozen_this_step:continue
 		var v := velocity[id]
 		var step: Dictionary = motion[id]
-		if step.has("wall_normal"):
-			var normal := _flat(step.wall_normal).normalized()
+		var normal := _flat(step.get("wall_normal",Vector3.ZERO))
+		if absf(step.position.x)>=_limit-.001 and step.position.x*v.x>0.:normal.x=-signf(step.position.x)
+		if absf(step.position.z)>=_limit-.001 and step.position.z*v.z>0.:normal.z=-signf(step.position.z)
+		if not normal.is_zero_approx():
+			normal=normal.normalized()
 			if not _returned.has(id) and v.dot(normal)<-.5:
-				v=_rebound(id,v.bounce(normal),motion,actors)
+				v=_rebound(id,v.bounce(normal),motion,actors,space)
 				reflected[id]=RETURN_STEPS
-				space.set_velocity(id,v+Vector3.UP*RETURN_LIFT)
-				impacts.append({"kind":&"wall","target":id,"point":step.wall_point,"direction":normal})
+				impacts.append({"kind":&"wall","target":id,"point":step.get("wall_point",step.position+Vector3.UP*.78),"direction":normal})
 			else:
 				v=v.slide(normal)
 		elif v.length()>=MIN_TRANSFER:
 			for other in targets:
 				if id==other or actors[other].defeated or transfers.has(other):continue
 				var returning := _returned.has(id)
-				if _returned.has(other) or (_outward.has(other) and not returning):continue
+				if _returned.has(other) or (_outward.has(other) and (not _outward[other] or not returning)):continue
 				if motion[other].has("wall_normal"):continue
 				if not _touching(id,other,motion,v):continue
+				if not _can_transfer.call(other):continue
 				# An already moving line yields when its front member rebounds.
 				if returning:
-					var back := _rebound(other,v,motion,actors)
+					var back := _rebound(other,v,motion,actors,space)
 					reflected[other]=RETURN_STEPS
 					transfers[other]=back
-					space.set_velocity(other,back+Vector3.UP*RETURN_LIFT)
 				else:
 					transfers[other]=v*.96
 					v*=.88
@@ -144,3 +174,4 @@ func resolve(space: Space, targets: Array[StringName], actors: Dictionary, motio
 	for id in transfers:_outward[id]=true
 	_returned.merge(reflected)
 	velocity.merge(transfers,true)
+	if velocity.is_empty():_clear()

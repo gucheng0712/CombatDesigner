@@ -1,0 +1,74 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3 uid="uid://iv8avboyf1ud"]
+
+[ext_resource type="Script" uid="uid://d0sicqgd3fyb1" path="res://addons/combat_designer/behavior_def.gd" id="1_yemo2"]
+[ext_resource type="Script" uid="uid://deh6yp2nhwa7j" path="res://addons/combat_designer/camera_impulse.gd" id="2_xn3ly"]
+[ext_resource type="Script" uid="uid://yp21b1tqja30" path="res://addons/combat_designer/spatial/attack_region.gd" id="3_vd4im"]
+[ext_resource type="Script" uid="uid://bsjt2n43yw1po" path="res://addons/combat_designer/behavior_track.gd" id="4_irsud"]
+
+[sub_resource type="Resource" id="Resource_37uff"]
+script = ExtResource("2_xn3ly")
+strength = 0.72
+steps = 7
+
+[sub_resource type="Resource" id="Resource_yekyf"]
+script = ExtResource("3_vd4im")
+region_id = &"flare_area_1"
+offset = Vector3(0, 0.96, -1.35)
+radius = 0.6699999999982538
+motion = Vector3(0, 0, -0.42)
+sweep = true
+damage = 24
+block_cost = 0
+interrupt = false
+attacker_freeze = 4
+target_freeze = 5
+camera_impulse = SubResource("Resource_37uff")
+
+[sub_resource type="Resource" id="Resource_v6p1r"]
+script = ExtResource("4_irsud")
+track_id = &"flare"
+kind = &"attack"
+start_frame = 15
+end_frame = 19
+regions = Array[Resource]([SubResource("Resource_yekyf")])
+
+[sub_resource type="Resource" id="Resource_x5pyb"]
+script = ExtResource("4_irsud")
+track_id = &"seal_fire"
+start_frame = 15
+end_frame = 16
+
+[sub_resource type="Resource" id="Resource_q00hd"]
+script = ExtResource("4_irsud")
+track_id = &"link"
+kind = &"window"
+start_frame = 20
+end_frame = 38
+
+[sub_resource type="Resource" id="Resource_l8y7j"]
+script = ExtResource("4_irsud")
+track_id = &"escape"
+kind = &"window"
+start_frame = 23
+end_frame = 38
+
+[sub_resource type="Resource" id="charge"]
+script = ExtResource("4_irsud")
+track_id = &"charge"
+kind = &"window"
+start_frame = 9
+end_frame = 13
+
+[sub_resource type="Resource" id="cast"]
+script = ExtResource("4_irsud")
+track_id = &"cast"
+kind = &"window"
+start_frame = 0
+end_frame = 38
+
+[resource]
+script = ExtResource("1_yemo2")
+behavior_id = &"flare"
+pose_profile = &"mage/flare"
+frame_count = 38
+tracks = Array[Resource]([SubResource("Resource_v6p1r"), SubResource("Resource_x5pyb"), SubResource("Resource_q00hd"), SubResource("Resource_l8y7j"), SubResource("charge"), SubResource("cast")])

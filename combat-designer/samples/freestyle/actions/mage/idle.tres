@@ -1,0 +1,36 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="tr"]
+
+[sub_resource type="Resource" id="link"]
+script = ExtResource("tr")
+track_id = &"link"
+kind = &"window"
+start_frame = 0
+end_frame = 1
+
+[sub_resource type="Resource" id="escape"]
+script = ExtResource("tr")
+track_id = &"escape"
+kind = &"window"
+start_frame = 0
+end_frame = 1
+
+[sub_resource type="Resource" id="cast"]
+script = ExtResource("tr")
+track_id = &"cast"
+kind = &"window"
+start_frame = 0
+end_frame = 1
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"idle"
+pose_profile = &"mage/idle"
+frame_count = 1
+end_behavior = &""
+free_action = true
+turn_during_action = true
+loop = true
+tracks = Array[Resource]([SubResource("link"), SubResource("escape"), SubResource("cast")])

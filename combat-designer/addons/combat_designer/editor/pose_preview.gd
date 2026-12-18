@@ -592,6 +592,8 @@ func _show_pair() -> bool:
 		_pair_choice.add_item(I18n.t("pair_off"))
 		for option in options:_pair_choice.add_item(option)
 	_pair_row.show()
+	var help: String=model.call("pair_help",_definition) if model.has_method("pair_help") else ""
+	_pair_choice.tooltip_text=help if not help.is_empty() else I18n.t("pair_tip")
 	var active := _pair_choice.selected>0
 	_pair_step.visible = active
 	_pair_time.visible = active
@@ -599,8 +601,14 @@ func _show_pair() -> bool:
 	if _samples.is_empty():
 		_samples = model.call("pair_samples",_definition,_pair_choice.selected-1)
 	if _samples.is_empty():
-		_pair_time.text = I18n.t("pair_missing")
-		return false
+		_pair_time.text = I18n.t("pair_missing") if help.is_empty() else "F8"
+		if help.is_empty():return false
+		_pair_step.hide()
+		status.text=help
+		status.tooltip_text=help
+		model.hide()
+		_request_render(2)
+		return true
 	var last := _samples.size()-1
 	_pair_step.set_value_no_signal(minf(_pair_step.value,last))
 	_pair_step.max_value = last
@@ -609,8 +617,13 @@ func _show_pair() -> bool:
 	model.show()
 	model.position = Vector3.ZERO
 	_pose_state = model.call("preview_pair",_samples[at])
+	if _pose_state.is_empty():
+		status.text=help if not help.is_empty() else I18n.t("pair_missing")
+		model.hide()
+		_request_render(2)
+		return true
 	status.text = _pose_state.label
-	status.tooltip_text = status.text + "\n" + I18n.t("pair_tip")
+	status.tooltip_text = status.text + "\n" + _pair_choice.tooltip_text
 	var bounds: AABB = _pose_state.bounds
 	_focus = bounds.get_center()
 	_extent = maxf(1.05, bounds.size.length()*.48)

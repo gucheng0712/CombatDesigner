@@ -1,0 +1,207 @@
+{
+  "engine": "Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org",
+  "graph_revision": "baab717fef21ad6ceafbadee0d5e89242b72caa35eaf67866f6544f189e520b9",
+  "editor": {
+    "timeline_saved_and_reloaded": true,
+    "graph_saved_and_reloaded": true,
+    "diagnostics": 0
+  },
+  "tests": {
+    "phase10/finale": {
+      "exit": 0,
+      "checks": 57,
+      "failures": 0
+    },
+    "phase10/finale_editor": {
+      "exit": 0,
+      "checks": 92,
+      "failures": 0
+    },
+    "phase10/sky": {
+      "exit": 0,
+      "checks": 1522,
+      "failures": 0
+    },
+    "phase10/test_trial": {
+      "exit": 0,
+      "checks": 65,
+      "failures": 0
+    },
+    "phase10/duel": {
+      "exit": 0,
+      "checks": 46,
+      "failures": 0
+    },
+    "phase10/air_combo": {
+      "exit": 0,
+      "checks": 819,
+      "failures": 0
+    },
+    "phase10/pose": {
+      "exit": 0,
+      "checks": 316,
+      "failures": 0
+    },
+    "phase10/assassin_presentation": {
+      "exit": 0,
+      "checks": 200,
+      "failures": 0
+    },
+    "phase10/assassin_graph": {
+      "exit": 0,
+      "checks": 96,
+      "failures": 0
+    },
+    "phase10/stealth": {
+      "exit": 0,
+      "checks": 81,
+      "failures": 0
+    },
+    "phase10/ground": {
+      "exit": 0,
+      "checks": 48,
+      "failures": 0
+    },
+    "phase10/ground_editor": {
+      "exit": 0,
+      "checks": 29,
+      "failures": 0
+    },
+    "phase10/decoy": {
+      "exit": 0,
+      "checks": 101,
+      "failures": 0
+    },
+    "phase9/duel": {
+      "exit": 0,
+      "checks": 107,
+      "failures": 0
+    },
+    "phase9/impact_editor": {
+      "exit": 0,
+      "checks": 53,
+      "failures": 0
+    },
+    "phase9/impact_reaction": {
+      "exit": 0,
+      "checks": 29,
+      "failures": 0
+    },
+    "phase9/editor": {
+      "exit": 0,
+      "checks": 95,
+      "failures": 0
+    },
+    "phase9/impact": {
+      "exit": 0,
+      "checks": 36,
+      "failures": 0
+    },
+    "phase9/play": {
+      "exit": 0,
+      "checks": 51,
+      "failures": 0
+    },
+    "phase9/impact_camera": {
+      "exit": 0,
+      "checks": 51,
+      "failures": 0
+    },
+    "freestyle/flow": {
+      "exit": 0,
+      "checks": 709,
+      "failures": 0
+    },
+    "freestyle/courtyard": {
+      "exit": 0,
+      "checks": 99,
+      "failures": 0
+    },
+    "mage_check": {
+      "exit": 0,
+      "checks": 221,
+      "failures": 0
+    },
+    "mage_editor": {
+      "exit": 0,
+      "checks": 15,
+      "failures": 0
+    },
+    "mage_duel": {
+      "exit": 0,
+      "checks": 15,
+      "failures": 0
+    },
+    "mage_manual": {
+      "exit": 0,
+      "checks": 15,
+      "failures": 0
+    }
+  },
+  "total_checks": 4968,
+  "clips": {
+    "behavior-graph.mp4": {
+      "sha256": "0f2fec74f8848254faca1d4a0a749278aff6af66b707cb60eed76f39e2e931fe",
+      "bytes": 2587894,
+      "frames": 1610,
+      "duration": "00:00:53.67"
+    },
+    "combat-timeline.mp4": {
+      "sha256": "562b3693ab22a4a75a869a085af33daabf7ec2357899f3983e38e3e1f4da1a8a",
+      "bytes": 2905580,
+      "frames": 1536,
+      "duration": "00:00:51.20"
+    },
+    "mage-duel.mp4": {
+      "sha256": "a66b5798c249a2f7b2740d49947c7d06d4110043c8c0f001acc58dce52974ded",
+      "bytes": 37840318,
+      "frames": 2538,
+      "duration": "00:00:42.33"
+    }
+  },
+  "duel": {
+    "manual_matches_pilot": true,
+    "commands": 38,
+    "actions": [
+      "step=73 ward runes=[] hp=100/450",
+      "step=85 riposte runes=[] hp=100/450",
+      "step=99 point runes=[] hp=100/440",
+      "step=110 arc runes=[] hp=100/434",
+      "step=123 flare runes=[] hp=100/427",
+      "step=159 dodge runes=[&\"fire\"] hp=100/403",
+      "step=170 whorl runes=[&\"fire\"] hp=100/403",
+      "step=187 bolt_fire runes=[] hp=100/393",
+      "step=217 weight runes=[] hp=100/373",
+      "step=238 stone runes=[] hp=100/360",
+      "step=281 infuse runes=[&\"earth\"] hp=100/343",
+      "step=319 weight runes=[] hp=100/343",
+      "step=339 tide runes=[] hp=100/330",
+      "step=354 flow runes=[] hp=100/323",
+      "step=389 point runes=[&\"water\"] hp=100/311",
+      "step=402 arc runes=[&\"water\"] hp=100/305",
+      "step=416 reel runes=[&\"water\"] hp=94/298",
+      "step=429 gale runes=[&\"water\"] hp=94/292",
+      "step=451 dodge runes=[&\"water\", &\"wind\"] hp=94/281",
+      "step=464 whorl runes=[&\"water\", &\"wind\"] hp=94/281",
+      "step=516 ward runes=[&\"water\", &\"wind\"] hp=94/271",
+      "step=532 riposte runes=[&\"water\", &\"wind\"] hp=94/271",
+      "step=549 weight runes=[&\"water\", &\"wind\"] hp=94/261",
+      "step=569 stone runes=[&\"water\", &\"wind\"] hp=94/248",
+      "step=626 point runes=[&\"water\", &\"wind\", &\"earth\"] hp=94/231",
+      "step=640 arc runes=[&\"water\", &\"wind\", &\"earth\"] hp=94/225",
+      "step=653 flare runes=[&\"water\", &\"wind\", &\"earth\"] hp=94/218",
+      "step=702 weight runes=[&\"water\", &\"wind\", &\"earth\", &\"fire\"] hp=94/194",
+      "step=724 tide runes=[&\"water\", &\"wind\", &\"earth\", &\"fire\"] hp=94/181",
+      "step=738 flow runes=[&\"water\", &\"wind\", &\"earth\", &\"fire\"] hp=94/174",
+      "step=770 weave runes=[&\"water\", &\"wind\", &\"earth\", &\"fire\", &\"water\"] hp=85/162",
+      "step=867 ward runes=[] hp=82/124",
+      "step=883 riposte runes=[] hp=82/124",
+      "step=915 breaker runes=[] hp=82/114",
+      "step=968 weight runes=[] hp=82/89",
+      "step=989 tide runes=[] hp=82/76",
+      "step=1007 flow runes=[] hp=82/69",
+      "step=1035 finish runes=[&\"water\"] hp=82/57",
+      "END 1060 hp=82 checks=15 failures=0"
+    ]
+  }
+}

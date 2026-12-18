@@ -4,6 +4,8 @@ extends Node3D
 ## from the previous frame selected in the editor.
 
 const Air := preload("air_preview.gd")
+const MageReplay := preload("mage_replay.gd")
+var _pair: MageReplay
 const FlowCamera = preload("flow_camera.gd")
 const Assassin = preload("assassin_view.gd")
 const Ram = preload("actions/ram.tres")
@@ -28,12 +30,15 @@ class ScrubView extends "flow_view.gd":
 		_old_action = action
 		var air := action in [&"chase", &"air1", &"air2", &"air3", &"step", &"fall", &"double_jump", &"plunge",
 			&"kick1", &"kick2", &"kick3", &"grab"] or (action==&"slam" and frame<Assassin.Lotus.IMPACT) or (assassin and action==&"jump")
+		if mage:
+			air=action in [&"jump",&"fall",&"sky_chase",&"sky_arc",&"sky_spin",&"sky_sting"] or (action==&"meteor" and frame<18)
 		pose(action, frame, duration, Vector3.FORWARD, air)
-		if assassin: return {"clip":action, "time":frame/60.}
+		if assassin or mage: return {"clip":action, "time":frame/60.}
 		return _state
 
 var _actor := ScrubView.new()
 var _assassin: ScrubView
+var _mage: ScrubView
 var _elite := preload("training_golem.gd").new()
 var _clash: Clash
 
@@ -48,7 +53,9 @@ func build(_is_player: bool) -> void:
 
 
 func reset_pose(_at: Vector3) -> void:
+	if _pair:_pair.hide()
 	_clear_clash()
+	if _mage: _mage.visible = false
 	if _assassin: _assassin.visible = false
 	_elite.visible = false
 	_actor.visible = true
@@ -56,6 +63,7 @@ func reset_pose(_at: Vector3) -> void:
 
 
 func _prepare_assassin() -> void:
+	if _mage:_mage.hide()
 	if not _assassin:
 		_assassin = ScrubView.new()
 		add_child(_assassin)
@@ -91,6 +99,7 @@ func _preview_clash(definition: CDBehaviorDef, track: CDBehaviorTrack, age: int)
 		_clash = Clash.new()
 		add_child(_clash)
 	_clash.reset()
+	if _mage:_mage.visible = false
 	if _assassin:_assassin.visible = false
 	_actor.visible = true
 	_elite.visible = true
@@ -114,6 +123,7 @@ func _preview_clash(definition: CDBehaviorDef, track: CDBehaviorTrack, age: int)
 
 
 func preview_anchor(definition: CDBehaviorDef, track: CDBehaviorTrack, age: int) -> Dictionary:
+	if _pair:_pair.hide()
 	if track.kind == &"effect":return _preview_clash(definition,track,age)
 	_clear_clash()
 	# Match Test's unobstructed ram. Age zero is the actual block, followed
@@ -136,11 +146,19 @@ func preview_anchor(definition: CDBehaviorDef, track: CDBehaviorTrack, age: int)
 
 
 func pair_options(definition: CDBehaviorDef) -> PackedStringArray:
+	if String(definition.pose_profile).begins_with("mage/") and definition.attack_for(definition.behavior_id):
+		return ["F8 实战 · 首次命中","F8 实战 · 末次命中"]
 	if not Air.NAMES.has(definition.behavior_id):return []
 	return ["直接抱摔","一段收尾","二段收尾","三段收尾"]
 
+func pair_help(definition: CDBehaviorDef) -> String:
+	if not String(definition.pose_profile).begins_with("mage/"):return ""
+	return "先在试招中按 Y 或手动打出本招，按 F8 保存同版本实战。选择首项返回草稿。"
+
 
 func pair_samples(definition: CDBehaviorDef, choice: int) -> Array[Dictionary]:
+	if String(definition.pose_profile).begins_with("mage/"):
+		return MageReplay.read(definition.behavior_id,choice)
 	return Air.build(definition,choice)
 
 
@@ -154,6 +172,18 @@ func _sample_air(action: StringName, frame: int, duration: int) -> Dictionary:
 
 func preview_pair(sample: Dictionary) -> Dictionary:
 	_clear_clash()
+	if sample.has("pose"):
+		if not _pair:
+			_pair=MageReplay.new()
+			add_child(_pair)
+			_pair.build()
+		_actor.hide()
+		_elite.hide()
+		if _mage:_mage.hide()
+		if _assassin:_assassin.hide()
+		_pair.show()
+		return _pair.seek(sample)
+	if _pair:_pair.hide()
 	_prepare_assassin()
 	_elite.visible = true
 	# Rotate the entire plane once, keeping the elite fixed at the centre
@@ -171,9 +201,11 @@ func preview_pair(sample: Dictionary) -> Dictionary:
 
 
 func preview_pose(definition: CDBehaviorDef, frame: int) -> Dictionary:
+	if _pair:_pair.hide()
 	_clear_clash()
 	frame = clampi(frame, 0, definition.frame_count - 1)
 	var action := definition.pose_profile if not definition.pose_profile.is_empty() else definition.behavior_id
+	if _mage: _mage.visible = false
 	if _assassin: _assassin.visible = false
 	_elite.transform = Transform3D.IDENTITY
 	_elite.visible = preload("elite_duel.gd").LOCK_LEAD.has(definition.behavior_id)
@@ -182,6 +214,14 @@ func preview_pose(definition: CDBehaviorDef, frame: int) -> Dictionary:
 		return _elite.sample(definition, frame)
 	# A Timeline draft is a deep copy. Shared action names retain their
 	# character through pose_profile even if resource_path is empty.
+	if String(action).begins_with("mage/"):
+		if not _mage:
+			_mage = ScrubView.new()
+			add_child(_mage)
+			_mage.build(true,0,false,true)
+		_actor.hide()
+		_mage.show()
+		return _mage.sample(StringName(String(action).trim_prefix("mage/")),frame,definition.frame_count)
 	if action in Assassin.ACTIONS or String(action).begins_with("assassin/"):
 		action = StringName(String(action).trim_prefix("assassin/"))
 		_prepare_assassin()

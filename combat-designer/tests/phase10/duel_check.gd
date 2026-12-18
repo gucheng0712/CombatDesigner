@@ -1,6 +1,6 @@
 extends "res://tests/phase9/play_check.gd"
 ## Both pilots send ordinary keyboard and mouse events through flow_trial.
-## Reuse the phase 9 Iris player without copying or adjusting its inputs.
+## Replay Iris with the current planted-riposte route via physical input events.
 ## Capture one route with -- --movie --case=iris|assassin|greedy --evidence-dir=...
 const SHADOW_INPUTS := {
 	# Substitute against the ram. Commit to three passes, then land at zero.
@@ -53,6 +53,9 @@ func _snapshot() -> void:
 		if e.kind not in ["hit","block"]:continue
 		contacts.append([clock,e.actor,e.kind,e.id,e.damage,hp,enemy])
 		if e.actor == E:
+			if e.id==&"counter_14" and g.duel.opening.is_empty():
+				var gap := (g.pos(E)-g.pos(P)).dot(trial._screen_move(Vector3.RIGHT))
+				check(absf(gap)>1.6,"riposte keeps space between both silhouettes on screen")
 			hits.append(e.id)
 			if e.id == &"slam":slams.append([clock,enemy,gauge])
 	if g.is_assassin() and g.duel.opening.is_empty():
@@ -86,8 +89,22 @@ func _validate(route_name: String) -> void:
 		check(contacts.any(func(e):return e[3]==&"flurry_left" and e[2]=="block"),"substituted first punch")
 		check(not contacts.any(func(e):return e[3]==&"flurry_right"),"second punch interrupted")
 	else:
-		check(clock==1132 and hp==88 and contacts.size()==30,"phase 9 Iris baseline")
+		check(clock==1132 and hp==88 and contacts.size()==30,"planted Iris riposte")
 		check(hits.has(&"counter_14") and g.action==&"air2","Iris riposte and air finisher")
+
+func _iris_input(step: int) -> void:
+	var route := Stage.DuelRoute
+	var intent: StringName=route.IRIS.get(step,&"")
+	var axis: Vector3=route.IRIS_MOVE.get(step,Vector3.ZERO)
+	if step in route.IRIS_MOVE:
+		if Input.is_key_pressed(KEY_A):command("release_left")
+		if Input.is_key_pressed(KEY_D):command("release_right")
+		if intent==&"dodge":
+			command("roll_left" if axis==Vector3.LEFT else "roll_right")
+			return
+		if axis==Vector3.LEFT:command("left")
+		if axis==Vector3.RIGHT:command("right")
+	if not intent.is_empty():command("follow" if intent==&"storm" else String(intent))
 
 func _play(route_name: String) -> void:
 	var g := trial.game
@@ -116,11 +133,6 @@ func _play(route_name: String) -> void:
 	check(g.duel.opening.is_empty() and g.world.values.health(P)==100 and g.world.values.health(E)==450,
 			"ordinary B duel with full HP")
 	var greedy := route_name=="greedy"
-	if not g.is_assassin():
-		var path := ProjectSettings.globalize_path("res://").path_join("../docs/godot/evidence/phase9/impact/fixed.json")
-		var fixed: Dictionary = JSON.parse_string(FileAccess.get_file_as_string(path))
-		for item: Array in fixed.inputs:
-			replay.get_or_add(int(item[0]),[]).append(item[1])
 	for i in range(1,301 if greedy else 1501):
 		clock = i
 		if movie:await physics_frame
@@ -130,11 +142,11 @@ func _play(route_name: String) -> void:
 			else:
 				for input: String in SHADOW_INPUTS.get(i,[]):_command(input)
 		else:
-			for input: String in replay.get(i,[]):command(input)
+			_iris_input(i)
 		tick()
 		_snapshot()
 		if not g.duel.result.is_empty():break
-	if route_name=="iris":check(inputs.size()==41,"all Iris keyboard and mouse events")
+	if route_name=="iris":check(inputs.size()==49,"all Iris keyboard and mouse events")
 	_validate(route_name)
 	print("DUEL ",route_name," step=",clock," contacts=",contacts.size()," HP=",history.back()," actions=",attacks)
 	if not output.is_empty():

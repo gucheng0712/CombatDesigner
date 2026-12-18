@@ -1,0 +1,26 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="tr"]
+
+[sub_resource type="Resource" id="escape"]
+script = ExtResource("tr")
+track_id = &"escape"
+kind = &"window"
+start_frame = 0
+end_frame = 18
+
+[sub_resource type="Resource" id="form"]
+script = ExtResource("tr")
+track_id = &"form"
+kind = &"event"
+start_frame = 18
+end_frame = 19
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"infuse"
+pose_profile = &"mage/infuse"
+frame_count = 31
+end_behavior = &""
+tracks = Array[Resource]([SubResource("escape"), SubResource("form")])

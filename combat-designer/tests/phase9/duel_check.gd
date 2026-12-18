@@ -18,7 +18,7 @@ func check(ok: bool, label: String) -> void:
 	if not ok:
 		failures += 1
 		printerr("FAIL ", label, " step=", game.world.world_step, " player=", game.action,
-				" enemy=", game.world.node_for(E), " previous=", game.duel.previous)
+				" enemy=", game.world.node_for(game.targets[0]), " previous=", game.duel.previous if game.duel else &"training")
 
 
 func fresh(opening := &"ram", record := false) -> void:
@@ -34,7 +34,7 @@ func tick(key := &"", move := Vector3.ZERO) -> void:
 
 
 func until(step: int) -> void:
-	while game.world.world_step < step and game.duel.result.is_empty():
+	while game.world.world_step < step and (not game.duel or game.duel.result.is_empty()):
 		tick()
 
 
@@ -74,6 +74,41 @@ func timing() -> void:
 	check(game.duel.previous == &"interrupted" and game.duel.cue.is_empty(), "cancel active warning")
 	until(32)
 	check(game.world.values.health(P) == 100, "cancelled attack cannot settle")
+
+
+func planted_stagger() -> void:
+	for role: CDCharacterConfig in [Match.BLADE, Match.MAGE]:
+		var blade := role==Match.BLADE
+		var guard := &"guard" if blade else &"ward"
+		var label := String(role.graph.graph_id)
+		game.loadout=role
+		await fresh(&"flurry",true)
+		until(15)
+		tick(guard)
+		until(20)
+		check(game.is_parry(E) and game.world.values.health(E)==450, "deflection without damage "+label)
+		var here := game.pos(E)
+		var steps := 0
+		var stationary := true
+		for i in 100:
+			tick()
+			if game.world.node_for(E)==&"stagger":
+				steps+=1
+				stationary=stationary and game.pos(E).distance_to(here)<.01 and not game._airborne(E)
+			elif steps>0:break
+		check(steps==78 and stationary and game.world.node_for(E)==&"idle","78 grounded stagger frames "+label)
+		check(exchanges()==[[&"flurry_left",&"parry",20]] and game.world.values.health(P)==100,
+				"second flurry fist never settles "+label)
+		game.golem_resists_parry=true
+		game.reset(2)
+		await physics_frame
+		until(85)
+		tick(guard)
+		until(96)
+		check(game.world.node_for(game.targets[0])==&"cut1" and game.world.values.health(P)==100 and
+				game.counter_end<0 and (blade or game.mage.qte.is_empty()),"resistant training target keeps attacking "+label)
+		game.golem_resists_parry=false
+	game.loadout=Match.BLADE
 
 
 # Regression poses from the first capture. The windup is already committed
@@ -168,30 +203,33 @@ func movement() -> void:
 		tick(&"guard")
 		until(32)
 		tick(&"attack")
-		var wall := -1
+		var origin := game.pos(E)
 		var hits := []
-		for i in 135:
+		var grounded := true
+		var planted := true
+		for i in 115:
 			var command := &""
-			if wall > 0 and game.world.world_step == wall and follow == &"attack":
-				command = follow
-			if wall > 0 and follow == &"rise" and game.world.world_step == wall + 20:
-				check(game.can_follow, "follow only after the rebound has lifted the target")
-				command = follow
-			if follow == &"attack" and game.action in [&"cut1",&"cut2"] and game.frame == 11:
-				command = &"attack"
+			if game.action==&"counter" and game.frame==26:command=follow
+			elif game.action==&"rise" and game.frame==15:command=&"storm"
+			elif game.action in [&"cut1",&"cut2"] and game.frame==11:
+				command=&"attack"
 			tick(command)
-			for impact in game.push.impacts:
-				if impact.kind == &"wall":wall = game.world.world_step
+			if game.action==&"counter" or (follow.is_empty() and game.world.world_step<=90):
+				grounded=grounded and not game.can_follow and not game._airborne(E)
+				planted=planted and game.pos(E).distance_to(origin)<.01 and game.world.node_for(E)==&"stagger"
 			for event in game.report.events:
-				if event.kind == "hit" and event.actor == E:hits.append(game.action)
-			if hits.size() >= 4 or &"chase" in hits or (wall > 0 and game.world.world_step >= wall + 85):break
-		check(wall > 0, "wall rebound")
+				if event.kind=="hit" and event.actor==E:
+					hits.append(game.action)
+					if game.action==&"counter":
+						check(game.pos(P).distance_to(game.pos(E))>=1.6,"a planted counter leaves blade room")
+			if hits.size()>=4 or &"chase" in hits or (follow.is_empty() and game.world.world_step>=90):break
+		check(planted and grounded and game.push.velocity.is_empty(),"planted counter preserves stagger without a free chase")
 		if follow.is_empty():
-			check(hits == [&"counter"] and game.world.values.health(E) == 422 and game.world.values.stamina(P) == 1, "no phantom score")
-		elif follow == &"attack":
-			check(hits == [&"counter",&"cut1",&"cut2",&"cut3"], "ground follow %s" % [hits])
+			check(hits==[&"counter"] and game.world.values.health(E)==422 and game.world.values.stamina(P)==1, "no phantom score")
+		elif follow==&"attack":
+			check(hits==[&"counter",&"cut1",&"cut2",&"cut3"], "ground follow %s" % [hits])
 		else:
-			check(hits == [&"counter",&"chase"], "air follow %s" % [hits])
+			check(hits==[&"counter",&"rise",&"chase"], "explicit launch required %s" % [hits])
 
 
 func exchanges() -> Array:
@@ -376,6 +414,7 @@ func _run() -> void:
 			DirAccess.make_dir_recursive_absolute(output)
 	root.add_child(game)
 	await timing()
+	await planted_stagger()
 	await pier_contacts()
 	await movement()
 	await arsenal()

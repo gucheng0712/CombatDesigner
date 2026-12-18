@@ -7,11 +7,15 @@ const IRIS := {
 	389:&"dodge", 413:&"rise", 434:&"storm", 449:&"attack", 450:&"attack",
 	465:&"attack", 482:&"attack", 505:&"jump", 511:&"attack", 526:&"attack",
 	543:&"attack", 566:&"storm", 592:&"burst", 633:&"burst",
-	700:&"hold", 730:&"lower", 769:&"hold", 788:&"lower", 812:&"guard", 832:&"attack",
-	984:&"dodge", 1008:&"rise", 1029:&"storm", 1044:&"attack", 1045:&"attack",
+	695:&"hold", 730:&"lower", 749:&"hold", 786:&"lower", 800:&"guard", 818:&"attack",
+	854:&"dodge", 938:&"dodge", 1008:&"rise", 1029:&"storm", 1044:&"attack", 1045:&"attack",
 	1060:&"attack", 1077:&"attack", 1100:&"jump", 1106:&"attack", 1121:&"attack",
 }
-const IRIS_MOVE := {389:Vector3.BACK, 394:Vector3.ZERO, 984:Vector3.BACK, 989:Vector3.ZERO}
+# Riposte keeps the enemy in reach. Make space with a retreating roll,
+# draw the committed leap, then dodge through and turn to punish.
+const IRIS_MOVE := {381:Vector3.RIGHT, 389:Vector3.LEFT, 394:Vector3.ZERO,
+	687:Vector3.LEFT, 695:Vector3.ZERO, 854:Vector3.LEFT, 888:Vector3.ZERO,
+	938:Vector3.RIGHT, 984:Vector3.LEFT, 1008:Vector3.ZERO}
 const SHADOW := {
 	69:&"substitute", 91:&"attack", 108:&"launch", 136:&"launch", 186:&"attack",
 	239:&"attack", 251:&"attack", 262:&"dodge", 281:&"attack", 294:&"attack", 308:&"attack",

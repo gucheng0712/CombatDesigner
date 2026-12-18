@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="tr"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="r"]
+[ext_resource type="Script" path="res://addons/combat_designer/camera_impulse.gd" id="imp"]
+
+[sub_resource type="Resource" id="impulse"]
+script = ExtResource("imp")
+direction = 3
+strength = 0.72
+steps = 6
+
+[sub_resource type="Resource" id="volume"]
+script = ExtResource("r")
+region_id = &"whorl_area_1"
+offset = Vector3(0, 0.96, -1.3)
+radius = 0.91
+motion = Vector3(0, 0, -0.42)
+sweep = true
+damage = 10
+block_cost = 0
+interrupt = false
+attacker_freeze = 2
+target_freeze = 3
+camera_impulse = SubResource("impulse")
+
+[sub_resource type="Resource" id="whorl"]
+script = ExtResource("tr")
+track_id = &"whorl"
+kind = &"attack"
+start_frame = 9
+end_frame = 12
+regions = Array[Resource]([SubResource("volume")])
+
+[sub_resource type="Resource" id="link"]
+script = ExtResource("tr")
+track_id = &"link"
+kind = &"window"
+start_frame = 13
+end_frame = 27
+
+[sub_resource type="Resource" id="escape"]
+script = ExtResource("tr")
+track_id = &"escape"
+kind = &"window"
+start_frame = 14
+end_frame = 27
+
+[sub_resource type="Resource" id="cast"]
+script = ExtResource("tr")
+track_id = &"cast"
+kind = &"window"
+start_frame = 0
+end_frame = 27
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"whorl"
+pose_profile = &"mage/whorl"
+frame_count = 27
+end_behavior = &""
+tracks = Array[Resource]([SubResource("whorl"), SubResource("link"), SubResource("escape"), SubResource("cast")])

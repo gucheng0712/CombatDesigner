@@ -165,3 +165,23 @@ func decoy(at: Vector3, away: Vector3, hold: int, age := 0) -> void:
 func _animate_decoy() -> void:
 	if _log and _log.visible:
 		_log.seek(_log.age + 1)
+
+
+func _frame(axis: Vector3) -> Basis:
+	var up := axis.normalized()
+	var cross := Vector3.BACK if absf(up.z)<.95 else Vector3.UP
+	var right := up.cross(cross).normalized()
+	return Basis(right,up,right.cross(up))
+
+
+func _span(part: Node3D, start: Vector3, end: Vector3) -> void:
+	var delta := end-start
+	var axes := _frame(delta)
+	axes.y *= delta.length()
+	part.transform = Transform3D(axes,start)
+
+
+func _joint(start: Vector3, end: Vector3, pole: Vector3, length: float) -> Vector3:
+	var axis := end-start
+	var bend := sqrt(maxf(0.,length*length-axis.length_squared()*.25))
+	return (start+end)*.5 + pole.slide(axis.normalized()).normalized()*bend

@@ -2,9 +2,21 @@
 
 本分支是 CombatDesigner 的 Godot 实现，使用 GD-SNG 开发。打开 [工程](combat-designer/project.godot)，按 F5 运行唯一的可玩示例 [演武庭 · 自由连段](combat-designer/samples/freestyle/README.md)。
 
-**[第十阶段已验收 · 双职业实战](docs/godot/第十阶段开发计划.md#phase10-signoff)**　[剑士与刺客实战对比 · 41 秒](docs/godot/evidence/phase10/duel.mp4) · [七招与连招](docs/godot/刺客战斗与连招设计.md) · [实测记录](docs/godot/evidence/phase10/README.md)
+**[第十一阶段待验收 · 战斗法师](docs/godot/第十一阶段开发计划.md)**　[实战评审](docs/godot/战斗法师实战评审与改版.md) · [Combat Timeline 与 Behavior Graph 回放](docs/godot/evidence/phase11/README.md) · [战斗机制和连招](docs/godot/战斗法师战斗与连招设计.md)
 
-F5 默认进入 Iris 单靶。在训练场按 **J** 切职业，按 **B → P** 从满血看到精英对决结算，按 **6 → P** 对照两种左右连拳应对。移动或按战斗键即可接管，**B** 返回训练。
+剑士和法师都能完美招架打出长硬直。剑士逆刃后原地接斩。法师按 **E** 可取消地面枪术的前后摇，火弹还能把沿途魔像一起撞退。按 **F5 → K → T** 后打 **轻轻重 → E** 试三人列阵。
+
+**2026-12-18 · 三职业完整实战**　对阵同一名 450 HP 精英　[战斗法师](docs/godot/evidence/phase11/duel-mage.mp4) · [剑士](docs/godot/evidence/phase11/duel-iris.mp4) · [刺客](docs/godot/evidence/phase11/duel-assassin.mp4)。按 **F5 → K → Y** 接管法师对局，试试前压折镜转追月、土炫纹反弹后落地穿步接赤贯。[三职业操作与 Editor 回放](docs/godot/evidence/phase11/README.md)
+
+按 **F5 → K → U** 观看空中枪术和炫纹实战。手动时长按右键挑空，看到追月提示按 **X**。逐次按左键出三枪，挥枪时按 **E** 发射炫纹，右键可提前接流星坠。
+
+**I** 看地面枪术穿插炫纹，**O** 看四种炫纹实战，**P** 看五槽编织。移动或攻击可以接管。按 **B** 从对决返回训练，按 **J** 回到 Iris。
+
+左键轻击，右键重击。前三段轻击命中后可接 **F** 招架。完美招架后，朝敌人按 **X** 挑起，背离敌人按 **X** 抽身，命中后按 **1** 穿步追枪。轻轻重后按 **E → 1** 火弹击退接穿步，重轻轻后按 **E → 2** 冰封接断环。敌人失衡时可按 **Z** 处决。
+
+**[第十阶段已验收 · 双职业实战](docs/godot/第十阶段开发计划.md#phase10-signoff)**　[双职业实战存档 · 41 秒](https://github.com/gucheng0712/CombatDesigner/blob/d761f8dc4a6882995ad37ddd5ae8a0d7b95d4e4b/docs/godot/evidence/phase10/duel.mp4) · [七招与连招](docs/godot/刺客战斗与连招设计.md) · [实测记录](docs/godot/evidence/phase10/README.md)
+
+F5 默认进入 Iris 单靶。在训练场按 **J** 切换 Iris 和刺客，按 **B → P** 从满血看到精英对决结算，按 **6 → P** 对照两种左右连拳应对。移动或按战斗键即可接管，**B** 返回训练。
 
 切到刺客后，训练场按 **P** 看完整连招，或按 **6** 手动迎战左右连拳。第一拳将至时按 **2**，换位入隐后左键背刺，**F** 挑空。松开 **F**，看到目标浮空后再按一次，燕飞腿就会自动连出三段穿梭。挑空后可直接按左键接里莲华，也可等任一脚命中后按左键收尾。
 

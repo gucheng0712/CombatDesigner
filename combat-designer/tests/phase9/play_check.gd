@@ -108,12 +108,12 @@ func modes() -> void:
 	tick(14)
 	button(true,true)
 	button(true,false)
-	for i in 80:
-		tick()
-		if game.push.in_rebound(E):break
-	check(game.push.in_rebound(E) and game.world.values.health(E) == 422, "rebound with finite HP")
+	var target := game.pos(E)
+	tick(46)
+	check(game.push.velocity.is_empty() and game.world.values.health(E)==422 and game.pos(E).distance_to(target)<.01
+			and game.world.node_for(E)==&"stagger","finite-health counter preserves stagger in place")
 	key(KEY_R)
-	check(game.push.velocity.is_empty() and game.world.values.health(E) == 450 and game.combo == 0, "reset rebound")
+	check(game.push.velocity.is_empty() and game.world.values.health(E) == 450 and game.combo == 0, "reset counter and damage")
 	key(KEY_TAB)
 	check(not game.duel and game.drill == 0 and game.training.infinite_golem_health, "Tab restores practice")
 	key(KEY_B)
@@ -175,6 +175,14 @@ func command(action: String) -> void:
 			key(KEY_SHIFT)
 			key(KEY_SHIFT,false)
 		"release":key(KEY_S,false)
+		"roll_left","roll_right":
+			key(KEY_A if action=="roll_left" else KEY_D)
+			key(KEY_SHIFT)
+			key(KEY_SHIFT,false)
+		"left":key(KEY_A)
+		"right":key(KEY_D)
+		"release_left":key(KEY_A,false)
+		"release_right":key(KEY_D,false)
 		_:
 			var code: Key = {"rise":KEY_F, "follow":KEY_E,"jump":KEY_SPACE,"burst":KEY_3}[action]
 			key(code)
@@ -188,7 +196,7 @@ func choose() -> void:
 		command("lower")
 		return
 	if not duel.cue.is_empty() and game.action == &"idle":
-		if (duel.cue == &"sweep" and duel.frame == 6) or (duel.cue == &"flurry" and duel.frame == 0):
+		if (duel.cue == &"sweep" and duel.frame in range(6,14)) or (duel.cue == &"flurry" and duel.frame == 0):
 			command("hold")
 			return
 		if duel.cue == &"flurry" and duel.segment_from > 0 and duel.frame == duel.segment.start_frame - 9:
@@ -198,24 +206,27 @@ func choose() -> void:
 			command("guard")
 			return
 		if duel.cue in [&"crush",&"leap"] and duel.dodge_ready(game.config):
-			command("side")
+			command("roll_left" if duel.cue==&"crush" else "roll_right")
 			return
 		if duel.cue in [&"crush",&"leap"] and duel.frame >= duel.segment.end_frame + 1 and duel.frame < duel.segment.end_frame + 14:
 			command("rise")
 			return
-	if game.action == &"dodge" and game.frame == 4 and Input.is_key_pressed(KEY_S):command("release")
+	if game.action==&"dodge" and game.frame==4:
+		if Input.is_key_pressed(KEY_D):command("release_right")
+		if Input.is_key_pressed(KEY_A) and duel.last_move==&"crush":command("release_left")
+	if Input.is_key_pressed(KEY_A) and duel.last_move==&"flurry" and game.action==&"idle":
+		command("release_left")
 	if game.counter_end == game.world.world_step + 49:
 		command("attack")
 		return
-	if game.push.in_rebound(E) and game.action in [&"counter",&"idle"]:
-		if game.can_follow and not grounded_follow:
-			command("follow")
-		elif not grounded_follow:
-			grounded_follow = true
-			command("attack")
-		return
 	if game.report.actors[P].freeze > 0:return
 	match game.action:
+		&"counter":
+			if game.frame==34 and not grounded_follow:
+				grounded_follow=true
+				command("attack")
+			elif game.frame==30 and duel.last_move==&"flurry":
+				command("roll_left")
 		&"cut1", &"cut2":
 			if game.frame == 11:command("attack")
 		&"rise":

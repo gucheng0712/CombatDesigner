@@ -90,6 +90,24 @@ func warning(elite: bool) -> void:
 	b.free()
 
 
+func deflect() -> void:
+	var a := actor()
+	var foe := a.target
+	foe.make_elite()
+	foe.prepare_strike(CRUSH,48)
+	a.pose(&"crush",48,92,Vector3.FORWARD,false)
+	var contact := foe._hands[1].position
+	foe.deflect(Vector3.BACK)
+	check(foe._hands[1].position.y>contact.y+.24 and foe._hands[1].position.z>contact.z+.24,
+			"fist already deflects on the contact frame")
+	for frame in 78:
+		a.pose(&"stagger",frame,78,Vector3.FORWARD,false)
+		if frame==3:check(foe._chest.rotation.x>.60,"chest snaps back with the fists")
+		if frame in [18,55]:check(foe._chest.position.y<.64 and foe._chest.rotation.x<-.6,"held stagger "+str(frame))
+	check(a.position==Vector3.ZERO and absf(foe._chest.rotation.x)<.02,"upright recovery without root displacement")
+	a.free()
+
+
 func hero() -> void:
 	var view := actor(true)
 	view.impact(&"leap",Vector3.DOWN)
@@ -128,6 +146,7 @@ func _run() -> void:
 	targets()
 	warning(false)
 	warning(true)
+	deflect()
 	hero()
 	sounds()
 	print("REACTION checks=",checks," failures=",failures)

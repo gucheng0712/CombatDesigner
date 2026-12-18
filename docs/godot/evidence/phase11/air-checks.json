@@ -1,0 +1,239 @@
+{
+  "engine": "Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org",
+  "display": "Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)",
+  "graph": {
+    "revision": "79b40ec63f4853d8350ab4927e8431e3e7d8a45ca63aa59ac235771fc531209c",
+    "nodes": 36,
+    "rules": 113
+  },
+  "checks": {
+    "total": 5643,
+    "failures": 0,
+    "suites": {
+      "phase10/finale": 57,
+      "phase10/finale_editor": 92,
+      "phase10/sky": 1522,
+      "phase10/test_trial": 65,
+      "phase10/duel": 46,
+      "phase10/air_combo": 819,
+      "phase10/pose": 316,
+      "phase10/assassin_presentation": 200,
+      "phase10/assassin_graph": 96,
+      "phase10/stealth": 81,
+      "phase10/ground": 48,
+      "phase10/ground_editor": 29,
+      "phase10/decoy": 101,
+      "phase9/duel": 107,
+      "phase9/impact_editor": 53,
+      "phase9/impact_reaction": 29,
+      "phase9/editor": 95,
+      "phase9/impact": 36,
+      "phase9/play": 51,
+      "phase9/impact_camera": 51,
+      "freestyle/flow": 709,
+      "freestyle/courtyard": 99,
+      "phase11/mage_air": 123,
+      "phase11/mage_air_duel": 25,
+      "phase11/mage_air_duel_fire": 22,
+      "phase11/mage_air_duel_manual": 25,
+      "phase11/mage_chaser": 155,
+      "phase11/mage_chaser_duel": 23,
+      "phase11/mage_chaser_duel_manual": 23,
+      "phase11/mage_check": 257,
+      "phase11/mage_duel": 15,
+      "phase11/mage_duel_manual": 15,
+      "phase11/mage_editor": 15,
+      "phase11/mage_ground": 79,
+      "phase11/mage_ground_duel": 69,
+      "phase11/mage_ground_duel_manual": 69,
+      "phase11/mage_response": 26
+    }
+  },
+  "trace_format": "UTF-8, LF joined lines starting with step=, CAST, HIT, AIR, END without final newline",
+  "duel": {
+    "same_trace": [
+      "U",
+      "keyboard and mouse replay",
+      "MovieWriter U",
+      "MovieWriter U without HUD"
+    ],
+    "sha256": "16cd78372a2f0fdb6cacae2ac090834cb7f57f0b760e317985981b8c870b8acc",
+    "initial_elite_hp": 450,
+    "paired_hits_at_60_hz": [
+      {
+        "rune": "wind",
+        "action": "sky_spin",
+        "cast": 382,
+        "spear_hit": 384,
+        "bolt_hit": 390
+      },
+      {
+        "rune": "water",
+        "action": "sky_arc",
+        "cast": 661,
+        "spear_hit": 662,
+        "bolt_hit": 669
+      },
+      {
+        "rune": "earth",
+        "action": "sky_arc",
+        "cast": 851,
+        "spear_hit": 853,
+        "bolt_hit": 859
+      },
+      {
+        "rune": "fire",
+        "action": "sky_arc",
+        "cast": 1009,
+        "spear_hit": 1011,
+        "bolt_hit": 1018
+      }
+    ],
+    "outcome": [
+      "REBOUND 866 world=(4.753777, 0.64107, -0.376912) normal=(0.0, 0.0, 0.0)",
+      "AIR peak=4.23 longest=150 ice=1.94 hold=25 shatter=35 rebound=true",
+      "END 1018 hp=86 checks=25 failures=0"
+    ],
+    "hits": [
+      "HIT 66 vault action=vault y=-0.00/0.00 damage=12 hp=438",
+      "HIT 91 sky_chase action=sky_chase y=1.87/1.91 damage=8 hp=430",
+      "HIT 108 sky_arc action=sky_arc y=1.92/1.89 damage=7 hp=423",
+      "HIT 126 sky_spin action=sky_spin y=1.84/1.79 damage=9 hp=414",
+      "HIT 141 sky_sting action=sky_sting y=2.19/2.20 damage=14 hp=400",
+      "HIT 159 meteor action=meteor y=2.61/2.04 damage=23 hp=377",
+      "HIT 200 point action=point y=0.00/0.00 damage=6 hp=371",
+      "HIT 228 riposte action=riposte y=0.00/0.00 damage=10 hp=361",
+      "HIT 243 point action=point y=0.00/-0.00 damage=6 hp=355",
+      "HIT 255 arc action=arc y=-0.00/0.00 damage=7 hp=348",
+      "HIT 267 reel action=reel y=-0.00/0.00 damage=6 hp=342",
+      "HIT 279 gale action=gale y=-0.00/0.00 damage=11 hp=331",
+      "HIT 324 vault action=vault y=-0.00/0.00 damage=12 hp=319",
+      "HIT 351 sky_chase action=sky_chase y=1.94/1.97 damage=8 hp=311",
+      "HIT 367 sky_arc action=sky_arc y=2.02/1.98 damage=7 hp=304",
+      "HIT 384 sky_spin action=sky_spin y=1.97/1.93 damage=9 hp=295",
+      "HIT 390 bolt_wind action=sky_spin y=2.02/2.10 damage=7 hp=288",
+      "HIT 412 sky_chase action=sky_chase y=3.63/3.65 damage=8 hp=280",
+      "HIT 426 sky_arc action=sky_arc y=3.68/3.66 damage=7 hp=273",
+      "HIT 445 sky_spin action=sky_spin y=3.49/3.44 damage=9 hp=264",
+      "HIT 462 sky_sting action=sky_sting y=3.70/3.69 damage=14 hp=250",
+      "HIT 480 meteor action=meteor y=4.07/3.53 damage=23 hp=227",
+      "HIT 526 weight action=weight y=0.00/0.00 damage=13 hp=214",
+      "HIT 542 tide action=tide y=0.00/0.00 damage=7 hp=207",
+      "HIT 556 flow action=flow y=0.00/0.00 damage=12 hp=195",
+      "HIT 621 vault action=vault y=-0.00/-0.00 damage=12 hp=183",
+      "HIT 645 sky_chase action=sky_chase y=1.83/1.87 damage=8 hp=175",
+      "HIT 662 sky_arc action=sky_arc y=1.89/1.85 damage=7 hp=168",
+      "HIT 669 bolt_water action=sky_arc y=1.94/1.94 damage=9 hp=159",
+      "HIT 694 meteor action=meteor y=1.79/1.94 damage=35 hp=124",
+      "HIT 739 weight action=weight y=0.00/0.00 damage=13 hp=111",
+      "HIT 761 stone action=stone y=0.00/0.00 damage=17 hp=94",
+      "HIT 813 vault action=vault y=-0.00/0.00 damage=12 hp=82",
+      "HIT 836 sky_chase action=sky_chase y=1.78/1.83 damage=8 hp=74",
+      "HIT 853 sky_arc action=sky_arc y=1.84/1.81 damage=7 hp=67",
+      "HIT 859 bolt_earth action=sky_arc y=1.90/1.88 damage=11 hp=56",
+      "HIT 908 point action=point y=-0.00/0.45 damage=6 hp=50",
+      "HIT 923 arc action=arc y=-0.00/-0.00 damage=7 hp=43",
+      "HIT 944 flare action=flare y=-0.00/0.00 damage=24 hp=19",
+      "HIT 1011 sky_arc action=sky_arc y=0.55/0.00 damage=7 hp=12",
+      "HIT 1018 bolt_fire action=sky_arc y=0.60/0.09 damage=20 hp=0"
+    ]
+  },
+  "fire_return": {
+    "same_trace": [
+      "keyboard and mouse replay --fire",
+      "MovieWriter --manual --fire without HUD"
+    ],
+    "sha256": "fabb36b5707da5471aaa0a5afc95a33cdba8f5cafb27e42abc24bf599d2664b9",
+    "initial_elite_hp": 450,
+    "paired_hits_at_60_hz": [
+      {
+        "rune": "wind",
+        "action": "sky_spin",
+        "cast": 382,
+        "spear_hit": 384,
+        "bolt_hit": 390
+      },
+      {
+        "rune": "water",
+        "action": "sky_arc",
+        "cast": 661,
+        "spear_hit": 662,
+        "bolt_hit": 669
+      },
+      {
+        "rune": "fire",
+        "action": "sky_arc",
+        "cast": 851,
+        "spear_hit": 854,
+        "bolt_hit": 859
+      }
+    ],
+    "outcome": [
+      "REBOUND 872 world=(6.12, 2.062831, -0.78847) normal=(-1.0, 0.0, 0.0)",
+      "AIR peak=4.23 longest=150 ice=1.94 hold=25 shatter=35 rebound=true",
+      "END 960 hp=100 checks=22 failures=0"
+    ],
+    "hits": [
+      "HIT 66 vault action=vault y=-0.00/0.00 damage=12 hp=438",
+      "HIT 91 sky_chase action=sky_chase y=1.87/1.91 damage=8 hp=430",
+      "HIT 108 sky_arc action=sky_arc y=1.92/1.89 damage=7 hp=423",
+      "HIT 126 sky_spin action=sky_spin y=1.84/1.79 damage=9 hp=414",
+      "HIT 141 sky_sting action=sky_sting y=2.19/2.20 damage=14 hp=400",
+      "HIT 159 meteor action=meteor y=2.61/2.04 damage=23 hp=377",
+      "HIT 200 point action=point y=0.00/0.00 damage=6 hp=371",
+      "HIT 228 riposte action=riposte y=0.00/0.00 damage=10 hp=361",
+      "HIT 243 point action=point y=0.00/-0.00 damage=6 hp=355",
+      "HIT 255 arc action=arc y=-0.00/0.00 damage=7 hp=348",
+      "HIT 267 reel action=reel y=-0.00/0.00 damage=6 hp=342",
+      "HIT 279 gale action=gale y=-0.00/0.00 damage=11 hp=331",
+      "HIT 324 vault action=vault y=-0.00/0.00 damage=12 hp=319",
+      "HIT 351 sky_chase action=sky_chase y=1.94/1.97 damage=8 hp=311",
+      "HIT 367 sky_arc action=sky_arc y=2.02/1.98 damage=7 hp=304",
+      "HIT 384 sky_spin action=sky_spin y=1.97/1.93 damage=9 hp=295",
+      "HIT 390 bolt_wind action=sky_spin y=2.02/2.10 damage=7 hp=288",
+      "HIT 412 sky_chase action=sky_chase y=3.63/3.65 damage=8 hp=280",
+      "HIT 426 sky_arc action=sky_arc y=3.68/3.66 damage=7 hp=273",
+      "HIT 445 sky_spin action=sky_spin y=3.49/3.44 damage=9 hp=264",
+      "HIT 462 sky_sting action=sky_sting y=3.70/3.69 damage=14 hp=250",
+      "HIT 480 meteor action=meteor y=4.07/3.53 damage=23 hp=227",
+      "HIT 526 weight action=weight y=0.00/0.00 damage=13 hp=214",
+      "HIT 542 tide action=tide y=0.00/0.00 damage=7 hp=207",
+      "HIT 556 flow action=flow y=0.00/0.00 damage=12 hp=195",
+      "HIT 621 vault action=vault y=-0.00/-0.00 damage=12 hp=183",
+      "HIT 645 sky_chase action=sky_chase y=1.83/1.87 damage=8 hp=175",
+      "HIT 662 sky_arc action=sky_arc y=1.89/1.85 damage=7 hp=168",
+      "HIT 669 bolt_water action=sky_arc y=1.94/1.94 damage=9 hp=159",
+      "HIT 694 meteor action=meteor y=1.79/1.94 damage=35 hp=124",
+      "HIT 733 point action=point y=0.00/0.00 damage=6 hp=118",
+      "HIT 747 arc action=arc y=-0.00/0.00 damage=7 hp=111",
+      "HIT 768 flare action=flare y=-0.00/0.00 damage=24 hp=87",
+      "HIT 815 vault action=vault y=-0.00/0.00 damage=12 hp=75",
+      "HIT 838 sky_chase action=sky_chase y=1.78/1.83 damage=8 hp=67",
+      "HIT 854 sky_arc action=sky_arc y=1.87/1.84 damage=7 hp=60",
+      "HIT 859 bolt_fire action=sky_arc y=1.92/1.90 damage=20 hp=40",
+      "HIT 907 sky_arc action=sky_arc y=1.35/1.31 damage=7 hp=33",
+      "HIT 925 sky_spin action=sky_spin y=0.86/0.64 damage=9 hp=24",
+      "HIT 942 sky_sting action=sky_sting y=0.55/0.27 damage=14 hp=10",
+      "HIT 960 meteor action=meteor y=1.03/0.11 damage=23 hp=0"
+    ]
+  },
+  "video": {
+    "file": "mage-air.mp4",
+    "bytes": 47882340,
+    "sha256": "58f2ae0e558f83fb5a207f30f52ca50e4864549014b3069f7581283bafbfe43b",
+    "seconds": 37,
+    "decoded_frames": 2220,
+    "fps": 60,
+    "video": "1920x1080 H.264",
+    "audio": "AAC stereo 48000 Hz",
+    "integrated_lufs": -18.7,
+    "true_peak_dbtp": -5.1,
+    "start_seconds": {
+      "duel_1x": 0,
+      "empty_slots_0.5x": 18.5,
+      "wind_0.5x": 23,
+      "ice_0.5x": 28.5,
+      "earth_and_fire_0.5x_left_audio": 32
+    }
+  }
+}

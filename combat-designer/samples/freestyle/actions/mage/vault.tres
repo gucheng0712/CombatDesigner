@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="tr"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="r"]
+[ext_resource type="Script" path="res://addons/combat_designer/camera_impulse.gd" id="imp"]
+
+[sub_resource type="Resource" id="impulse"]
+script = ExtResource("imp")
+direction = 4
+strength = 0.67
+steps = 6
+
+[sub_resource type="Resource" id="volume"]
+script = ExtResource("r")
+region_id = &"vault_area_1"
+offset = Vector3(0, 0.8, -1.36)
+radius = 0.93
+motion = Vector3(0, 0, -0.42)
+sweep = true
+damage = 12
+block_cost = 0
+interrupt = false
+attacker_freeze = 3
+target_freeze = 4
+camera_impulse = SubResource("impulse")
+
+[sub_resource type="Resource" id="vault"]
+script = ExtResource("tr")
+track_id = &"vault"
+kind = &"attack"
+start_frame = 7
+end_frame = 11
+regions = Array[Resource]([SubResource("volume")])
+
+[sub_resource type="Resource" id="link"]
+script = ExtResource("tr")
+track_id = &"link"
+kind = &"window"
+start_frame = 10
+end_frame = 35
+
+[sub_resource type="Resource" id="escape"]
+script = ExtResource("tr")
+track_id = &"escape"
+kind = &"window"
+start_frame = 16
+end_frame = 35
+
+[sub_resource type="Resource" id="cast"]
+script = ExtResource("tr")
+track_id = &"cast"
+kind = &"window"
+start_frame = 0
+end_frame = 35
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"vault"
+pose_profile = &"mage/vault"
+frame_count = 35
+end_behavior = &""
+tracks = Array[Resource]([SubResource("vault"), SubResource("link"), SubResource("escape"), SubResource("cast")])

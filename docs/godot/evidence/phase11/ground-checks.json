@@ -1,0 +1,342 @@
+{
+  "engine": "Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org",
+  "display": "Metal 4.0 - Forward+ - Using Device #0: Apple - Apple M4 (Apple9)",
+  "graph": {
+    "revision": "2debde7eb8e464d7f2825faa055a87f8bc157a5ac430a6c7ee5a78b9a06cda80",
+    "nodes": 30,
+    "rules": 90
+  },
+  "checks": {
+    "total": 5448,
+    "failures": 0,
+    "suites": {
+      "phase10/finale": 57,
+      "phase10/finale_editor": 92,
+      "phase10/sky": 1522,
+      "phase10/test_trial": 65,
+      "phase10/duel": 46,
+      "phase10/air_combo": 819,
+      "phase10/pose": 316,
+      "phase10/assassin_presentation": 200,
+      "phase10/assassin_graph": 96,
+      "phase10/stealth": 81,
+      "phase10/ground": 48,
+      "phase10/ground_editor": 29,
+      "phase10/decoy": 101,
+      "phase9/duel": 107,
+      "phase9/impact_editor": 53,
+      "phase9/impact_reaction": 29,
+      "phase9/editor": 95,
+      "phase9/impact": 36,
+      "phase9/play": 51,
+      "phase9/impact_camera": 51,
+      "freestyle/flow": 709,
+      "freestyle/courtyard": 99,
+      "phase11/mage_chaser": 155,
+      "phase11/mage_chaser_duel": 23,
+      "phase11/mage_chaser_duel_manual": 23,
+      "phase11/mage_check": 257,
+      "phase11/mage_duel": 15,
+      "phase11/mage_duel_manual": 15,
+      "phase11/mage_editor": 15,
+      "phase11/mage_ground": 79,
+      "phase11/mage_ground_duel": 69,
+      "phase11/mage_ground_duel_manual": 69,
+      "phase11/mage_response": 26
+    }
+  },
+  "duel": {
+    "scene": "res://samples/freestyle/flow_trial.tscn",
+    "input": "res://samples/freestyle/mage_ground_route.gd",
+    "hz": 60,
+    "button_presses": 39,
+    "directional_presses": 13,
+    "paths_compared": [
+      "I",
+      "keyboard_mouse_replay",
+      "MovieWriter"
+    ],
+    "action_hit_summary_sha256": "ab6528f58fbba03154ba9995736602d8a360dd4cbbf4b5bde5c07cb35c3679e9",
+    "win_step": 966,
+    "player_hp": 88,
+    "enemy_hp_start": 450,
+    "enemy_hp_end": 0,
+    "ground_metrics": {
+      "guards": 2.0,
+      "parries": 3.0,
+      "evades": 2.0,
+      "returns": 2.0,
+      "lift": 0.68,
+      "draw": 3.52,
+      "orbit": 1.63,
+      "tide": 2.2,
+      "flow": 1.4
+    },
+    "hits": [
+      {
+        "step": 69,
+        "action": "point",
+        "gap_m": 1.57,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 444
+      },
+      {
+        "step": 90,
+        "action": "riposte",
+        "gap_m": 1.48,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 434
+      },
+      {
+        "step": 113,
+        "action": "pierce",
+        "gap_m": 1.82,
+        "enemy_y_m": 0.68,
+        "enemy_hp": 423
+      },
+      {
+        "step": 127,
+        "action": "point",
+        "gap_m": 2.15,
+        "enemy_y_m": 0.31,
+        "enemy_hp": 417
+      },
+      {
+        "step": 140,
+        "action": "arc",
+        "gap_m": 2.04,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 410
+      },
+      {
+        "step": 161,
+        "action": "flare",
+        "gap_m": 1.26,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 386
+      },
+      {
+        "step": 210,
+        "action": "whorl",
+        "gap_m": 2.02,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 376
+      },
+      {
+        "step": 223,
+        "action": "bolt_fire",
+        "gap_m": 2.8,
+        "enemy_y_m": -0.0,
+        "enemy_hp": 356
+      },
+      {
+        "step": 242,
+        "action": "pierce",
+        "gap_m": 1.78,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 345
+      },
+      {
+        "step": 268,
+        "action": "weight",
+        "gap_m": 1.57,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 332
+      },
+      {
+        "step": 284,
+        "action": "tide",
+        "gap_m": 2.2,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 325
+      },
+      {
+        "step": 299,
+        "action": "flow",
+        "gap_m": 1.4,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 313
+      },
+      {
+        "step": 336,
+        "action": "point",
+        "gap_m": 2.12,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 307
+      },
+      {
+        "step": 351,
+        "action": "arc",
+        "gap_m": 2.3,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 300
+      },
+      {
+        "step": 372,
+        "action": "flare",
+        "gap_m": 1.26,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 276
+      },
+      {
+        "step": 421,
+        "action": "bolt_water",
+        "gap_m": 2.16,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 267
+      },
+      {
+        "step": 453,
+        "action": "breaker",
+        "gap_m": 1.68,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 230
+      },
+      {
+        "step": 542,
+        "action": "riposte",
+        "gap_m": 1.68,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 220
+      },
+      {
+        "step": 564,
+        "action": "pierce",
+        "gap_m": 1.68,
+        "enemy_y_m": -0.0,
+        "enemy_hp": 209
+      },
+      {
+        "step": 577,
+        "action": "point",
+        "gap_m": 1.75,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 203
+      },
+      {
+        "step": 590,
+        "action": "arc",
+        "gap_m": 2.18,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 196
+      },
+      {
+        "step": 603,
+        "action": "reel",
+        "gap_m": 2.3,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 190
+      },
+      {
+        "step": 616,
+        "action": "gale",
+        "gap_m": 1.84,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 179
+      },
+      {
+        "step": 631,
+        "action": "bolt_fire",
+        "gap_m": 2.06,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 159
+      },
+      {
+        "step": 754,
+        "action": "whorl",
+        "gap_m": 2.02,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 149
+      },
+      {
+        "step": 774,
+        "action": "weight",
+        "gap_m": 1.57,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 136
+      },
+      {
+        "step": 797,
+        "action": "stone",
+        "gap_m": 1.63,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 119
+      },
+      {
+        "step": 814,
+        "action": "bolt_wind",
+        "gap_m": 1.63,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 112
+      },
+      {
+        "step": 837,
+        "action": "pursue",
+        "gap_m": 1.92,
+        "enemy_y_m": 1.43,
+        "enemy_hp": 99
+      },
+      {
+        "step": 860,
+        "action": "point",
+        "gap_m": 1.57,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 93
+      },
+      {
+        "step": 873,
+        "action": "arc",
+        "gap_m": 2.04,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 86
+      },
+      {
+        "step": 901,
+        "action": "riposte",
+        "gap_m": 1.92,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 76
+      },
+      {
+        "step": 917,
+        "action": "bolt_earth",
+        "gap_m": 2.36,
+        "enemy_y_m": -0.0,
+        "enemy_hp": 65
+      },
+      {
+        "step": 966,
+        "action": "finish",
+        "gap_m": 1.57,
+        "enemy_y_m": 0.0,
+        "enemy_hp": 0
+      }
+    ]
+  },
+  "video": {
+    "file": "mage-ground.mp4",
+    "sha256": "c14171fcd9bbb5f94024880e6535f627285847fe4eef3c3de1776ac1b673bba0",
+    "bytes": 38160801,
+    "codec": "H.264",
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 60,
+    "decoded_frames": 1740,
+    "duration_seconds": 29,
+    "audio": "AAC 48000 Hz stereo",
+    "integrated_lufs": -18.1,
+    "true_peak_dbtp": -2.5,
+    "time_seconds": {
+      "original": 0,
+      "flare_whorl_half_speed": 18,
+      "tide_flow_half_speed": 22,
+      "ripostes_half_speed_left_audio": 25
+    },
+    "split_source_parry_steps": [
+      79,
+      527
+    ]
+  }
+}

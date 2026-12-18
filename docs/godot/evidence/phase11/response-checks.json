@@ -1,0 +1,95 @@
+{
+  "engine": "Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org",
+  "graph_revision": "4396453ec5049cee273be3c9e11d391014a57087ffc8434d4780138f1733574a",
+  "nodes": 30,
+  "rules": 82,
+  "passed": {
+    "phase10/finale": 57,
+    "phase10/finale_editor": 92,
+    "phase10/sky": 1522,
+    "phase10/test_trial": 65,
+    "phase10/duel": 46,
+    "phase10/air_combo": 819,
+    "phase10/pose": 316,
+    "phase10/assassin_presentation": 200,
+    "phase10/assassin_graph": 96,
+    "phase10/stealth": 81,
+    "phase10/ground": 48,
+    "phase10/ground_editor": 29,
+    "phase10/decoy": 101,
+    "phase9/duel": 107,
+    "phase9/impact_editor": 53,
+    "phase9/impact_reaction": 29,
+    "phase9/editor": 95,
+    "phase9/impact": 36,
+    "phase9/play": 51,
+    "phase9/impact_camera": 51,
+    "freestyle/flow": 709,
+    "freestyle/courtyard": 99,
+    "phase11/mage_check": 257,
+    "phase11/mage_editor": 15,
+    "phase11/mage_duel": 15,
+    "phase11/mage_duel_manual": 15,
+    "phase11/mage_response": 26
+  },
+  "total_passed": 5030,
+  "failures": 0,
+  "duel": {
+    "inputs": 38,
+    "perfect_ward_steps": [
+      77,
+      520,
+      871
+    ],
+    "world_step": 1060,
+    "health": 82,
+    "enemy_health": 0,
+    "manual_replay": true
+  },
+  "comparisons": {
+    "guard_steps": [
+      68,
+      73
+    ],
+    "incoming_step": 77,
+    "player_posture_cost": [
+      24,
+      0
+    ],
+    "enemy_posture_cost": [
+      0,
+      30
+    ],
+    "fire_step": 191,
+    "heavy_inputs": [
+      [
+        217,
+        237
+      ],
+      [
+        193,
+        214
+      ]
+    ],
+    "break_step": [
+      252,
+      229
+    ]
+  },
+  "video": {
+    "seconds": 39.5,
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 60,
+    "sample_rate": 48000,
+    "stereo": true,
+    "true_peak_db": -3.6,
+    "full_decode": true
+  },
+  "sha256": {
+    "mage-duel.mp4": "a66b5798c249a2f7b2740d49947c7d06d4110043c8c0f001acc58dce52974ded",
+    "mage-response.mp4": "df6373bdb1928031486925563eded49daa6627b8e6b85d5bada03918a01860ea"
+  }
+}

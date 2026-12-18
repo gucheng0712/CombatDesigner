@@ -1,6 +1,8 @@
 # 第十阶段 · 剑士与刺客实战对比
 
-[观看 41 秒原速实战](duel.mp4) · [操作说明](../../../../combat-designer/samples/freestyle/README.md) · [正式签收](../../第十阶段开发计划.md#phase10-signoff) · [检查结果](checks.txt) · [技能帧表](../../刺客战斗与连招设计.md#timing)
+[第十阶段签收录像 · 41 秒](https://github.com/gucheng0712/CombatDesigner/blob/d761f8dc4a6882995ad37ddd5ae8a0d7b95d4e4b/docs/godot/evidence/phase10/duel.mp4) · [操作说明](../../../../combat-designer/samples/freestyle/README.md) · [正式签收](../../第十阶段开发计划.md#phase10-signoff) · [检查结果](checks.txt) · [技能帧表](../../刺客战斗与连招设计.md#timing)
+
+当前实战请看[剑士](../phase11/duel-iris.mp4)和[刺客](../phase11/duel-assassin.mp4)。下表的时间点和逆刃击退效果对应提交 `d761f8dc` 的签收录像。
 
 2026 年 12 月 18 日，负责人确认第十阶段验收通过。演示和回归来自 P10-05d-4 工作区，基于 `godot@f46d2a5e`，使用 macOS arm64、Apple M4 和 GD-SNG 4.8.rc.custom_build.a98fd89c1。未单独组织新一轮真人对照或双平台发行包实机验收。
 
@@ -105,4 +107,4 @@ printf '[display]\nwindow/size/viewport_width=2560\nwindow/size/viewport_height=
 python3 tools/phase10/finale.py "$take"
 ```
 
-输出为 `build/phase10/finale.mp4`。同一目录的 `duel.mp4` 可以用 `python3 tools/phase10/duel.py` 生成 P10-05c 旧版对照。两条命令都保留仓库中的签收视频。
+输出为 `build/phase10/finale.mp4`。同一目录的 `duel.mp4` 可以用 `python3 tools/phase10/duel.py` 生成 P10-05c 旧版对照。要复现当时的动作和输入，请使用提交 `d761f8dc` 的工程与录制脚本。

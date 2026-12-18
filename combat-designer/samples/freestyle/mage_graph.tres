@@ -1,0 +1,1783 @@
+[gd_resource type="Resource" script_class="CDBehaviorGraph" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_graph.gd" id="g"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_node.gd" id="n"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_transition.gd" id="r"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/idle.tres" id="idle"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/point.tres" id="point"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/arc.tres" id="arc"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/flare.tres" id="flare"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/reel.tres" id="reel"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/gale.tres" id="gale"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/weight.tres" id="weight"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/tide.tres" id="tide"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/flow.tres" id="flow"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/stone.tres" id="stone"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/breaker.tres" id="breaker"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/pierce.tres" id="pierce"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/ward.tres" id="ward"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/dodge.tres" id="dodge"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/riposte.tres" id="riposte"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/whorl.tres" id="whorl"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/ascend.tres" id="ascend"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/finish.tres" id="finish"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/bolt_fire.tres" id="bolt_fire"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/bolt_water.tres" id="bolt_water"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/bolt_earth.tres" id="bolt_earth"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/bolt_wind.tres" id="bolt_wind"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/pursue.tres" id="pursue"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/infuse.tres" id="infuse"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/weave.tres" id="weave"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/jump.tres" id="jump"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/fall.tres" id="fall"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/hurt.tres" id="hurt"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/broken.tres" id="broken"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/dead.tres" id="dead"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/vault.tres" id="vault"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/sky_chase.tres" id="sky_chase"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/sky_arc.tres" id="sky_arc"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/sky_spin.tres" id="sky_spin"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/sky_sting.tres" id="sky_sting"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/mage/meteor.tres" id="meteor"]
+
+[sub_resource type="Resource" id="meteor_pierce"]
+script = ExtResource("r")
+rule_id = &"meteor_pierce"
+intent = &"pierce"
+target = &"pierce"
+priority = 103
+window_id = &"landing"
+required_hit = &"meteor"
+footing = 1
+cooldown_steps = 96
+
+[sub_resource type="Resource" id="meteor_point"]
+script = ExtResource("r")
+rule_id = &"meteor_point"
+intent = &"light"
+target = &"point"
+priority = 102
+window_id = &"landing"
+required_hit = &"meteor"
+footing = 1
+
+[sub_resource type="Resource" id="pierce_flare"]
+script = ExtResource("r")
+rule_id = &"pierce_flare"
+intent = &"rebound_flare"
+target = &"flare"
+priority = 102
+window_id = &"rebound"
+required_hit = &"pierce"
+footing = 1
+
+[sub_resource type="Resource" id="riposte_sky_chase"]
+script = ExtResource("r")
+rule_id = &"riposte_sky_chase"
+intent = &"sky_chase"
+target = &"sky_chase"
+priority = 102
+window_id = &"pursuit"
+required_hit = &"riposte"
+footing = 1
+
+[sub_resource type="Resource" id="weight_vault"]
+script = ExtResource("r")
+rule_id = &"weight_vault"
+intent = &"vault"
+target = &"vault"
+priority = 103
+window_id = &"charge"
+footing = 1
+
+[sub_resource type="Resource" id="flare_vault"]
+script = ExtResource("r")
+rule_id = &"flare_vault"
+intent = &"vault"
+target = &"vault"
+priority = 103
+window_id = &"charge"
+footing = 1
+
+[sub_resource type="Resource" id="vault_sky_chase"]
+script = ExtResource("r")
+rule_id = &"vault_sky_chase"
+intent = &"sky_chase"
+target = &"sky_chase"
+priority = 104
+window_id = &"link"
+required_hit = &"vault"
+footing = 1
+
+[sub_resource type="Resource" id="idle_sky_chase"]
+script = ExtResource("r")
+rule_id = &"idle_sky_chase"
+window_id = &"link"
+intent = &"sky_chase"
+target = &"sky_chase"
+priority = 104
+footing = 1
+
+[sub_resource type="Resource" id="jump_sky_arc"]
+script = ExtResource("r")
+rule_id = &"jump_sky_arc"
+intent = &"light"
+target = &"sky_arc"
+priority = 50
+window_id = &"air"
+footing = 2
+
+[sub_resource type="Resource" id="jump_meteor"]
+script = ExtResource("r")
+rule_id = &"jump_meteor"
+intent = &"heavy"
+target = &"meteor"
+priority = 72
+window_id = &"air"
+footing = 2
+
+[sub_resource type="Resource" id="jump_sky_chase"]
+script = ExtResource("r")
+rule_id = &"jump_sky_chase"
+intent = &"sky_chase"
+target = &"sky_chase"
+priority = 104
+window_id = &"air"
+footing = 2
+
+[sub_resource type="Resource" id="fall_sky_arc"]
+script = ExtResource("r")
+rule_id = &"fall_sky_arc"
+intent = &"light"
+target = &"sky_arc"
+priority = 50
+window_id = &"air"
+footing = 2
+
+[sub_resource type="Resource" id="fall_meteor"]
+script = ExtResource("r")
+rule_id = &"fall_meteor"
+intent = &"heavy"
+target = &"meteor"
+priority = 72
+window_id = &"air"
+footing = 2
+
+[sub_resource type="Resource" id="fall_sky_chase"]
+script = ExtResource("r")
+rule_id = &"fall_sky_chase"
+intent = &"sky_chase"
+target = &"sky_chase"
+priority = 104
+window_id = &"air"
+footing = 2
+
+[sub_resource type="Resource" id="ascend_sky_arc"]
+script = ExtResource("r")
+rule_id = &"ascend_sky_arc"
+intent = &"light"
+target = &"sky_arc"
+priority = 50
+window_id = &"air"
+required_hit = &"ascend"
+footing = 2
+
+[sub_resource type="Resource" id="ascend_meteor"]
+script = ExtResource("r")
+rule_id = &"ascend_meteor"
+intent = &"heavy"
+target = &"meteor"
+priority = 72
+window_id = &"air"
+required_hit = &"ascend"
+footing = 2
+
+[sub_resource type="Resource" id="sky_chase_sky_arc"]
+script = ExtResource("r")
+rule_id = &"sky_chase_sky_arc"
+intent = &"light"
+target = &"sky_arc"
+priority = 50
+window_id = &"link"
+required_hit = &"sky_chase"
+footing = 2
+
+[sub_resource type="Resource" id="sky_chase_meteor"]
+script = ExtResource("r")
+rule_id = &"sky_chase_meteor"
+intent = &"heavy"
+target = &"meteor"
+priority = 72
+window_id = &"link"
+required_hit = &"sky_chase"
+footing = 2
+
+[sub_resource type="Resource" id="sky_chase_sky_chase"]
+script = ExtResource("r")
+rule_id = &"sky_chase_sky_chase"
+intent = &"sky_chase"
+target = &"sky_chase"
+priority = 104
+window_id = &"link"
+footing = 2
+
+[sub_resource type="Resource" id="sky_arc_sky_spin"]
+script = ExtResource("r")
+rule_id = &"sky_arc_sky_spin"
+intent = &"light"
+target = &"sky_spin"
+priority = 50
+window_id = &"link"
+required_hit = &"sky_arc"
+footing = 2
+
+[sub_resource type="Resource" id="sky_arc_meteor"]
+script = ExtResource("r")
+rule_id = &"sky_arc_meteor"
+intent = &"heavy"
+target = &"meteor"
+priority = 72
+window_id = &"link"
+required_hit = &"sky_arc"
+footing = 2
+
+[sub_resource type="Resource" id="sky_arc_sky_chase"]
+script = ExtResource("r")
+rule_id = &"sky_arc_sky_chase"
+intent = &"sky_chase"
+target = &"sky_chase"
+priority = 104
+window_id = &"link"
+footing = 2
+
+[sub_resource type="Resource" id="sky_spin_sky_sting"]
+script = ExtResource("r")
+rule_id = &"sky_spin_sky_sting"
+intent = &"light"
+target = &"sky_sting"
+priority = 50
+window_id = &"link"
+required_hit = &"sky_spin"
+footing = 2
+
+[sub_resource type="Resource" id="sky_spin_meteor"]
+script = ExtResource("r")
+rule_id = &"sky_spin_meteor"
+intent = &"heavy"
+target = &"meteor"
+priority = 72
+window_id = &"link"
+required_hit = &"sky_spin"
+footing = 2
+
+[sub_resource type="Resource" id="sky_spin_sky_chase"]
+script = ExtResource("r")
+rule_id = &"sky_spin_sky_chase"
+intent = &"sky_chase"
+target = &"sky_chase"
+priority = 104
+window_id = &"link"
+footing = 2
+
+[sub_resource type="Resource" id="sky_sting_meteor"]
+script = ExtResource("r")
+rule_id = &"sky_sting_meteor"
+intent = &"heavy"
+target = &"meteor"
+priority = 72
+window_id = &"link"
+required_hit = &"sky_sting"
+footing = 2
+
+[sub_resource type="Resource" id="sky_sting_sky_chase"]
+script = ExtResource("r")
+rule_id = &"sky_sting_sky_chase"
+intent = &"sky_chase"
+target = &"sky_chase"
+priority = 104
+window_id = &"link"
+footing = 2
+
+[sub_resource type="Resource" id="idle_point"]
+script = ExtResource("r")
+rule_id = &"idle_point"
+intent = &"light"
+target = &"point"
+priority = 32
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="idle_weight"]
+script = ExtResource("r")
+rule_id = &"idle_weight"
+intent = &"heavy"
+target = &"weight"
+priority = 33
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="pierce_point"]
+script = ExtResource("r")
+rule_id = &"pierce_point"
+intent = &"light"
+target = &"point"
+priority = 32
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="pierce_weight"]
+script = ExtResource("r")
+rule_id = &"pierce_weight"
+intent = &"heavy"
+target = &"weight"
+priority = 33
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="riposte_point"]
+script = ExtResource("r")
+rule_id = &"riposte_point"
+intent = &"light"
+target = &"point"
+priority = 32
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="riposte_weight"]
+script = ExtResource("r")
+rule_id = &"riposte_weight"
+intent = &"heavy"
+target = &"weight"
+priority = 33
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="whorl_point"]
+script = ExtResource("r")
+rule_id = &"whorl_point"
+intent = &"light"
+target = &"point"
+priority = 32
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="whorl_weight"]
+script = ExtResource("r")
+rule_id = &"whorl_weight"
+intent = &"heavy"
+target = &"weight"
+priority = 33
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="ascend_point"]
+script = ExtResource("r")
+rule_id = &"ascend_point"
+intent = &"light"
+target = &"point"
+priority = 32
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="ascend_weight"]
+script = ExtResource("r")
+rule_id = &"ascend_weight"
+intent = &"heavy"
+target = &"weight"
+priority = 33
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="dodge_point"]
+script = ExtResource("r")
+rule_id = &"dodge_point"
+intent = &"light"
+target = &"point"
+priority = 32
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="dodge_weight"]
+script = ExtResource("r")
+rule_id = &"dodge_weight"
+intent = &"heavy"
+target = &"weight"
+priority = 33
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="pursue_point"]
+script = ExtResource("r")
+rule_id = &"pursue_point"
+intent = &"light"
+target = &"point"
+priority = 32
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="pursue_weight"]
+script = ExtResource("r")
+rule_id = &"pursue_weight"
+intent = &"heavy"
+target = &"weight"
+priority = 33
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_fire_arc"]
+script = ExtResource("r")
+rule_id = &"bolt_fire_arc"
+intent = &"resume_arc"
+order = 1
+target = &"arc"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_fire"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_fire_reel"]
+script = ExtResource("r")
+rule_id = &"bolt_fire_reel"
+intent = &"resume_reel"
+order = 2
+target = &"reel"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_fire"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_fire_flare"]
+script = ExtResource("r")
+rule_id = &"bolt_fire_flare"
+intent = &"resume_flare"
+order = 3
+target = &"flare"
+priority = 33
+window_id = &"reprise"
+required_hit = &"bolt_fire"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_fire_gale"]
+script = ExtResource("r")
+rule_id = &"bolt_fire_gale"
+intent = &"resume_gale"
+order = 4
+target = &"gale"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_fire"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_fire_tide"]
+script = ExtResource("r")
+rule_id = &"bolt_fire_tide"
+intent = &"resume_tide"
+order = 5
+target = &"tide"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_fire"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_fire_stone"]
+script = ExtResource("r")
+rule_id = &"bolt_fire_stone"
+intent = &"resume_stone"
+order = 6
+target = &"stone"
+priority = 33
+window_id = &"reprise"
+required_hit = &"bolt_fire"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_fire_flow"]
+script = ExtResource("r")
+rule_id = &"bolt_fire_flow"
+intent = &"resume_flow"
+order = 7
+target = &"flow"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_fire"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_water_arc"]
+script = ExtResource("r")
+rule_id = &"bolt_water_arc"
+intent = &"resume_arc"
+order = 1
+target = &"arc"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_water"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_water_reel"]
+script = ExtResource("r")
+rule_id = &"bolt_water_reel"
+intent = &"resume_reel"
+order = 2
+target = &"reel"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_water"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_water_flare"]
+script = ExtResource("r")
+rule_id = &"bolt_water_flare"
+intent = &"resume_flare"
+order = 3
+target = &"flare"
+priority = 33
+window_id = &"reprise"
+required_hit = &"bolt_water"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_water_gale"]
+script = ExtResource("r")
+rule_id = &"bolt_water_gale"
+intent = &"resume_gale"
+order = 4
+target = &"gale"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_water"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_water_tide"]
+script = ExtResource("r")
+rule_id = &"bolt_water_tide"
+intent = &"resume_tide"
+order = 5
+target = &"tide"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_water"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_water_stone"]
+script = ExtResource("r")
+rule_id = &"bolt_water_stone"
+intent = &"resume_stone"
+order = 6
+target = &"stone"
+priority = 33
+window_id = &"reprise"
+required_hit = &"bolt_water"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_water_flow"]
+script = ExtResource("r")
+rule_id = &"bolt_water_flow"
+intent = &"resume_flow"
+order = 7
+target = &"flow"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_water"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_earth_arc"]
+script = ExtResource("r")
+rule_id = &"bolt_earth_arc"
+intent = &"resume_arc"
+order = 1
+target = &"arc"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_earth"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_earth_reel"]
+script = ExtResource("r")
+rule_id = &"bolt_earth_reel"
+intent = &"resume_reel"
+order = 2
+target = &"reel"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_earth"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_earth_flare"]
+script = ExtResource("r")
+rule_id = &"bolt_earth_flare"
+intent = &"resume_flare"
+order = 3
+target = &"flare"
+priority = 33
+window_id = &"reprise"
+required_hit = &"bolt_earth"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_earth_gale"]
+script = ExtResource("r")
+rule_id = &"bolt_earth_gale"
+intent = &"resume_gale"
+order = 4
+target = &"gale"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_earth"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_earth_tide"]
+script = ExtResource("r")
+rule_id = &"bolt_earth_tide"
+intent = &"resume_tide"
+order = 5
+target = &"tide"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_earth"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_earth_stone"]
+script = ExtResource("r")
+rule_id = &"bolt_earth_stone"
+intent = &"resume_stone"
+order = 6
+target = &"stone"
+priority = 33
+window_id = &"reprise"
+required_hit = &"bolt_earth"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_earth_flow"]
+script = ExtResource("r")
+rule_id = &"bolt_earth_flow"
+intent = &"resume_flow"
+order = 7
+target = &"flow"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_earth"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_wind_arc"]
+script = ExtResource("r")
+rule_id = &"bolt_wind_arc"
+intent = &"resume_arc"
+order = 1
+target = &"arc"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_wind"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_wind_reel"]
+script = ExtResource("r")
+rule_id = &"bolt_wind_reel"
+intent = &"resume_reel"
+order = 2
+target = &"reel"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_wind"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_wind_flare"]
+script = ExtResource("r")
+rule_id = &"bolt_wind_flare"
+intent = &"resume_flare"
+order = 3
+target = &"flare"
+priority = 33
+window_id = &"reprise"
+required_hit = &"bolt_wind"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_wind_gale"]
+script = ExtResource("r")
+rule_id = &"bolt_wind_gale"
+intent = &"resume_gale"
+order = 4
+target = &"gale"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_wind"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_wind_tide"]
+script = ExtResource("r")
+rule_id = &"bolt_wind_tide"
+intent = &"resume_tide"
+order = 5
+target = &"tide"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_wind"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_wind_stone"]
+script = ExtResource("r")
+rule_id = &"bolt_wind_stone"
+intent = &"resume_stone"
+order = 6
+target = &"stone"
+priority = 33
+window_id = &"reprise"
+required_hit = &"bolt_wind"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_wind_flow"]
+script = ExtResource("r")
+rule_id = &"bolt_wind_flow"
+intent = &"resume_flow"
+order = 7
+target = &"flow"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_wind"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_fire_point"]
+script = ExtResource("r")
+rule_id = &"bolt_fire_point"
+intent = &"light"
+target = &"point"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_fire"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_fire_weight"]
+script = ExtResource("r")
+rule_id = &"bolt_fire_weight"
+intent = &"heavy"
+target = &"weight"
+priority = 33
+window_id = &"reprise"
+required_hit = &"bolt_fire"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_water_point"]
+script = ExtResource("r")
+rule_id = &"bolt_water_point"
+intent = &"light"
+target = &"point"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_water"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_water_weight"]
+script = ExtResource("r")
+rule_id = &"bolt_water_weight"
+intent = &"heavy"
+target = &"weight"
+priority = 33
+window_id = &"reprise"
+required_hit = &"bolt_water"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_earth_point"]
+script = ExtResource("r")
+rule_id = &"bolt_earth_point"
+intent = &"light"
+target = &"point"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_earth"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_earth_weight"]
+script = ExtResource("r")
+rule_id = &"bolt_earth_weight"
+intent = &"heavy"
+target = &"weight"
+priority = 33
+window_id = &"reprise"
+required_hit = &"bolt_earth"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_wind_point"]
+script = ExtResource("r")
+rule_id = &"bolt_wind_point"
+intent = &"light"
+target = &"point"
+priority = 32
+window_id = &"reprise"
+required_hit = &"bolt_wind"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_wind_weight"]
+script = ExtResource("r")
+rule_id = &"bolt_wind_weight"
+intent = &"heavy"
+target = &"weight"
+priority = 33
+window_id = &"reprise"
+required_hit = &"bolt_wind"
+footing = 1
+
+[sub_resource type="Resource" id="point_arc"]
+script = ExtResource("r")
+rule_id = &"point_arc"
+intent = &"light"
+target = &"arc"
+priority = 32
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="arc_reel"]
+script = ExtResource("r")
+rule_id = &"arc_reel"
+intent = &"light"
+target = &"reel"
+priority = 32
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="arc_flare"]
+script = ExtResource("r")
+rule_id = &"arc_flare"
+intent = &"heavy"
+target = &"flare"
+priority = 33
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="reel_gale"]
+script = ExtResource("r")
+rule_id = &"reel_gale"
+intent = &"light"
+target = &"gale"
+priority = 32
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="weight_tide"]
+script = ExtResource("r")
+rule_id = &"weight_tide"
+intent = &"light"
+target = &"tide"
+priority = 32
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="weight_stone"]
+script = ExtResource("r")
+rule_id = &"weight_stone"
+intent = &"heavy"
+target = &"stone"
+priority = 33
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="tide_flow"]
+script = ExtResource("r")
+rule_id = &"tide_flow"
+intent = &"light"
+target = &"flow"
+priority = 32
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="stone_follow_breaker"]
+script = ExtResource("r")
+rule_id = &"stone_follow_breaker"
+intent = &"heavy"
+target = &"breaker"
+priority = 33
+window_id = &"link"
+footing = 1
+cooldown_steps = 135
+
+[sub_resource type="Resource" id="idle_jump"]
+script = ExtResource("r")
+rule_id = &"idle_jump"
+intent = &"jump"
+target = &"jump"
+priority = 20
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="idle_infuse"]
+script = ExtResource("r")
+rule_id = &"idle_infuse"
+intent = &"infuse"
+target = &"infuse"
+priority = 49
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="idle_ward"]
+script = ExtResource("r")
+rule_id = &"idle_ward"
+intent = &"ward"
+target = &"ward"
+priority = 80
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="ward_ward"]
+script = ExtResource("r")
+rule_id = &"ward_ward"
+intent = &"ward"
+target = &"ward"
+priority = 80
+window_id = &"answer"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_fire_pierce"]
+script = ExtResource("r")
+rule_id = &"bolt_fire_pierce"
+intent = &"pierce"
+target = &"pierce"
+priority = 43
+window_id = &"reprise"
+required_hit = &"bolt_fire"
+footing = 1
+cooldown_steps = 96
+
+[sub_resource type="Resource" id="bolt_water_breaker"]
+script = ExtResource("r")
+rule_id = &"bolt_water_breaker"
+intent = &"breaker"
+target = &"breaker"
+priority = 44
+window_id = &"reprise"
+required_hit = &"bolt_water"
+footing = 1
+cooldown_steps = 135
+
+[sub_resource type="Resource" id="bolt_wind_ascend"]
+script = ExtResource("r")
+rule_id = &"bolt_wind_ascend"
+intent = &"ascend"
+target = &"ascend"
+priority = 95
+window_id = &"reprise"
+required_hit = &"bolt_wind"
+footing = 1
+
+[sub_resource type="Resource" id="bolt_wind_pursue"]
+script = ExtResource("r")
+rule_id = &"bolt_wind_pursue"
+intent = &"pursue"
+target = &"pursue"
+priority = 43
+window_id = &"link"
+footing = 1
+required_hit = &"bolt_wind"
+
+[sub_resource type="Resource" id="all_dodge"]
+script = ExtResource("r")
+rule_id = &"all_dodge"
+intent = &"dodge"
+target = &"dodge"
+priority = 150
+window_id = &"escape"
+footing = 1
+
+[sub_resource type="Resource" id="all_bolt_fire"]
+script = ExtResource("r")
+rule_id = &"all_bolt_fire"
+intent = &"bolt_fire"
+target = &"bolt_fire"
+priority = 120
+window_id = &"cast"
+footing = 1
+
+[sub_resource type="Resource" id="all_bolt_water"]
+script = ExtResource("r")
+rule_id = &"all_bolt_water"
+intent = &"bolt_water"
+target = &"bolt_water"
+priority = 121
+window_id = &"cast"
+footing = 1
+
+[sub_resource type="Resource" id="all_bolt_earth"]
+script = ExtResource("r")
+rule_id = &"all_bolt_earth"
+intent = &"bolt_earth"
+target = &"bolt_earth"
+priority = 122
+window_id = &"cast"
+footing = 1
+
+[sub_resource type="Resource" id="all_bolt_wind"]
+script = ExtResource("r")
+rule_id = &"all_bolt_wind"
+intent = &"bolt_wind"
+target = &"bolt_wind"
+priority = 123
+window_id = &"cast"
+footing = 1
+
+[sub_resource type="Resource" id="all_finish"]
+script = ExtResource("r")
+rule_id = &"all_finish"
+intent = &"finish"
+target = &"finish"
+priority = 96
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="idle_weave"]
+script = ExtResource("r")
+rule_id = &"idle_weave"
+intent = &"weave"
+target = &"weave"
+priority = 72
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="idle_pierce"]
+script = ExtResource("r")
+rule_id = &"idle_pierce"
+intent = &"pierce"
+target = &"pierce"
+priority = 47
+window_id = &"link"
+footing = 1
+cooldown_steps = 96
+
+[sub_resource type="Resource" id="idle_breaker"]
+script = ExtResource("r")
+rule_id = &"idle_breaker"
+intent = &"breaker"
+target = &"breaker"
+priority = 48
+window_id = &"link"
+footing = 1
+cooldown_steps = 135
+
+[sub_resource type="Resource" id="idle_riposte"]
+script = ExtResource("r")
+rule_id = &"idle_riposte"
+intent = &"riposte"
+target = &"riposte"
+priority = 93
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="idle_whorl"]
+script = ExtResource("r")
+rule_id = &"idle_whorl"
+intent = &"whorl"
+target = &"whorl"
+priority = 94
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="idle_ascend"]
+script = ExtResource("r")
+rule_id = &"idle_ascend"
+intent = &"ascend"
+target = &"ascend"
+priority = 95
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="point_weave"]
+script = ExtResource("r")
+rule_id = &"point_weave"
+intent = &"weave"
+target = &"weave"
+priority = 72
+window_id = &"link"
+footing = 1
+required_hit = &"point"
+
+[sub_resource type="Resource" id="point_ward"]
+script = ExtResource("r")
+rule_id = &"point_ward"
+intent = &"ward"
+target = &"ward"
+priority = 80
+window_id = &"link"
+required_hit = &"point"
+footing = 1
+
+[sub_resource type="Resource" id="arc_ward"]
+script = ExtResource("r")
+rule_id = &"arc_ward"
+intent = &"ward"
+target = &"ward"
+priority = 80
+window_id = &"link"
+required_hit = &"arc"
+footing = 1
+
+[sub_resource type="Resource" id="reel_ward"]
+script = ExtResource("r")
+rule_id = &"reel_ward"
+intent = &"ward"
+target = &"ward"
+priority = 80
+window_id = &"link"
+required_hit = &"reel"
+footing = 1
+
+[sub_resource type="Resource" id="riposte_pierce"]
+script = ExtResource("r")
+rule_id = &"riposte_pierce"
+intent = &"pierce"
+target = &"pierce"
+priority = 47
+window_id = &"link"
+required_hit = &"riposte"
+footing = 1
+cooldown_steps = 96
+
+[sub_resource type="Resource" id="whorl_pierce"]
+script = ExtResource("r")
+rule_id = &"whorl_pierce"
+intent = &"pierce"
+target = &"pierce"
+priority = 47
+window_id = &"link"
+required_hit = &"whorl"
+footing = 1
+cooldown_steps = 96
+
+[sub_resource type="Resource" id="point_pierce"]
+script = ExtResource("r")
+rule_id = &"point_pierce"
+intent = &"pierce"
+target = &"pierce"
+priority = 47
+window_id = &"link"
+footing = 1
+cooldown_steps = 96
+
+[sub_resource type="Resource" id="arc_weave"]
+script = ExtResource("r")
+rule_id = &"arc_weave"
+intent = &"weave"
+target = &"weave"
+priority = 72
+window_id = &"link"
+footing = 1
+required_hit = &"arc"
+
+[sub_resource type="Resource" id="arc_pierce"]
+script = ExtResource("r")
+rule_id = &"arc_pierce"
+intent = &"pierce"
+target = &"pierce"
+priority = 47
+window_id = &"link"
+footing = 1
+cooldown_steps = 96
+
+[sub_resource type="Resource" id="flare_weave"]
+script = ExtResource("r")
+rule_id = &"flare_weave"
+intent = &"weave"
+target = &"weave"
+priority = 72
+window_id = &"link"
+footing = 1
+required_hit = &"flare"
+
+[sub_resource type="Resource" id="reel_weave"]
+script = ExtResource("r")
+rule_id = &"reel_weave"
+intent = &"weave"
+target = &"weave"
+priority = 72
+window_id = &"link"
+footing = 1
+required_hit = &"reel"
+
+[sub_resource type="Resource" id="reel_pierce"]
+script = ExtResource("r")
+rule_id = &"reel_pierce"
+intent = &"pierce"
+target = &"pierce"
+priority = 47
+window_id = &"link"
+footing = 1
+cooldown_steps = 96
+
+[sub_resource type="Resource" id="gale_weave"]
+script = ExtResource("r")
+rule_id = &"gale_weave"
+intent = &"weave"
+target = &"weave"
+priority = 72
+window_id = &"link"
+footing = 1
+required_hit = &"gale"
+
+[sub_resource type="Resource" id="weight_weave"]
+script = ExtResource("r")
+rule_id = &"weight_weave"
+intent = &"weave"
+target = &"weave"
+priority = 72
+window_id = &"link"
+footing = 1
+required_hit = &"weight"
+
+[sub_resource type="Resource" id="weight_pierce"]
+script = ExtResource("r")
+rule_id = &"weight_pierce"
+intent = &"pierce"
+target = &"pierce"
+priority = 47
+window_id = &"link"
+footing = 1
+cooldown_steps = 96
+
+[sub_resource type="Resource" id="weight_breaker"]
+script = ExtResource("r")
+rule_id = &"weight_breaker"
+intent = &"breaker"
+target = &"breaker"
+priority = 48
+window_id = &"link"
+footing = 1
+cooldown_steps = 135
+
+[sub_resource type="Resource" id="tide_weave"]
+script = ExtResource("r")
+rule_id = &"tide_weave"
+intent = &"weave"
+target = &"weave"
+priority = 72
+window_id = &"link"
+footing = 1
+required_hit = &"tide"
+
+[sub_resource type="Resource" id="tide_pierce"]
+script = ExtResource("r")
+rule_id = &"tide_pierce"
+intent = &"pierce"
+target = &"pierce"
+priority = 47
+window_id = &"link"
+footing = 1
+cooldown_steps = 96
+
+[sub_resource type="Resource" id="flow_weave"]
+script = ExtResource("r")
+rule_id = &"flow_weave"
+intent = &"weave"
+target = &"weave"
+priority = 72
+window_id = &"link"
+footing = 1
+required_hit = &"flow"
+
+[sub_resource type="Resource" id="stone_weave"]
+script = ExtResource("r")
+rule_id = &"stone_weave"
+intent = &"weave"
+target = &"weave"
+priority = 72
+window_id = &"link"
+footing = 1
+required_hit = &"stone"
+
+[sub_resource type="Resource" id="stone_breaker"]
+script = ExtResource("r")
+rule_id = &"stone_breaker"
+intent = &"breaker"
+target = &"breaker"
+priority = 48
+window_id = &"link"
+footing = 1
+cooldown_steps = 135
+
+[sub_resource type="Resource" id="breaker_weave"]
+script = ExtResource("r")
+rule_id = &"breaker_weave"
+intent = &"weave"
+target = &"weave"
+priority = 72
+window_id = &"link"
+footing = 1
+required_hit = &"breaker"
+
+[sub_resource type="Resource" id="pierce_weave"]
+script = ExtResource("r")
+rule_id = &"pierce_weave"
+intent = &"weave"
+target = &"weave"
+priority = 72
+window_id = &"link"
+footing = 1
+required_hit = &"pierce"
+
+[sub_resource type="Resource" id="ward_riposte"]
+script = ExtResource("r")
+rule_id = &"ward_riposte"
+intent = &"riposte"
+target = &"riposte"
+priority = 93
+window_id = &"answer"
+footing = 1
+
+[sub_resource type="Resource" id="ward_whorl"]
+script = ExtResource("r")
+rule_id = &"ward_whorl"
+intent = &"whorl"
+target = &"whorl"
+priority = 94
+window_id = &"answer"
+footing = 1
+
+[sub_resource type="Resource" id="ward_ascend"]
+script = ExtResource("r")
+rule_id = &"ward_ascend"
+intent = &"ascend"
+target = &"ascend"
+priority = 95
+window_id = &"answer"
+footing = 1
+
+[sub_resource type="Resource" id="ward_finish"]
+script = ExtResource("r")
+rule_id = &"ward_finish"
+intent = &"finish"
+target = &"finish"
+priority = 96
+window_id = &"answer"
+footing = 1
+
+[sub_resource type="Resource" id="dodge_weave"]
+script = ExtResource("r")
+rule_id = &"dodge_weave"
+intent = &"weave"
+target = &"weave"
+priority = 72
+window_id = &"link"
+footing = 1
+
+[sub_resource type="Resource" id="dodge_riposte"]
+script = ExtResource("r")
+rule_id = &"dodge_riposte"
+intent = &"riposte"
+target = &"riposte"
+priority = 93
+window_id = &"answer"
+footing = 1
+
+[sub_resource type="Resource" id="dodge_whorl"]
+script = ExtResource("r")
+rule_id = &"dodge_whorl"
+intent = &"whorl"
+target = &"whorl"
+priority = 94
+window_id = &"answer"
+footing = 1
+
+[sub_resource type="Resource" id="dodge_ascend"]
+script = ExtResource("r")
+rule_id = &"dodge_ascend"
+intent = &"ascend"
+target = &"ascend"
+priority = 95
+window_id = &"answer"
+footing = 1
+
+[sub_resource type="Resource" id="dodge_finish"]
+script = ExtResource("r")
+rule_id = &"dodge_finish"
+intent = &"finish"
+target = &"finish"
+priority = 96
+window_id = &"answer"
+footing = 1
+
+[sub_resource type="Resource" id="riposte_weave"]
+script = ExtResource("r")
+rule_id = &"riposte_weave"
+intent = &"weave"
+target = &"weave"
+priority = 72
+window_id = &"link"
+footing = 1
+required_hit = &"riposte"
+
+[sub_resource type="Resource" id="whorl_weave"]
+script = ExtResource("r")
+rule_id = &"whorl_weave"
+intent = &"weave"
+target = &"weave"
+priority = 72
+window_id = &"link"
+footing = 1
+required_hit = &"whorl"
+
+[sub_resource type="Resource" id="ascend_weave"]
+script = ExtResource("r")
+rule_id = &"ascend_weave"
+intent = &"weave"
+target = &"weave"
+priority = 72
+window_id = &"link"
+footing = 1
+required_hit = &"ascend"
+
+[sub_resource type="Resource" id="pursue_weave"]
+script = ExtResource("r")
+rule_id = &"pursue_weave"
+intent = &"weave"
+target = &"weave"
+priority = 72
+window_id = &"link"
+footing = 1
+required_hit = &"pursue"
+
+[sub_resource type="Resource" id="weave_riposte"]
+script = ExtResource("r")
+rule_id = &"weave_riposte"
+intent = &"riposte"
+target = &"riposte"
+priority = 93
+window_id = &"answer"
+footing = 1
+
+[sub_resource type="Resource" id="weave_whorl"]
+script = ExtResource("r")
+rule_id = &"weave_whorl"
+intent = &"whorl"
+target = &"whorl"
+priority = 94
+window_id = &"answer"
+footing = 1
+
+[sub_resource type="Resource" id="weave_ascend"]
+script = ExtResource("r")
+rule_id = &"weave_ascend"
+intent = &"ascend"
+target = &"ascend"
+priority = 95
+window_id = &"answer"
+footing = 1
+
+[sub_resource type="Resource" id="weave_finish"]
+script = ExtResource("r")
+rule_id = &"weave_finish"
+intent = &"finish"
+target = &"finish"
+priority = 96
+window_id = &"answer"
+footing = 1
+
+[sub_resource type="Resource" id="n_idle"]
+script = ExtResource("n")
+node_id = &"idle"
+display_name = "游身"
+definition = ExtResource("idle")
+end_target = &"idle"
+rules = Array[Resource]([SubResource("idle_sky_chase"), SubResource("idle_point"), SubResource("idle_weight"), SubResource("idle_jump"), SubResource("idle_infuse"), SubResource("idle_ward"), SubResource("idle_weave"), SubResource("idle_pierce"), SubResource("idle_breaker"), SubResource("idle_riposte"), SubResource("idle_whorl"), SubResource("idle_ascend")])
+
+[sub_resource type="Resource" id="n_point"]
+script = ExtResource("n")
+node_id = &"point"
+display_name = "点星 · 轻一"
+definition = ExtResource("point")
+end_target = &"idle"
+rules = Array[Resource]([SubResource("point_weave"), SubResource("point_pierce"), SubResource("point_arc"), SubResource("point_ward")])
+
+[sub_resource type="Resource" id="n_arc"]
+script = ExtResource("n")
+node_id = &"arc"
+display_name = "弦月 · 轻二"
+definition = ExtResource("arc")
+end_target = &"idle"
+rules = Array[Resource]([SubResource("arc_weave"), SubResource("arc_pierce"), SubResource("arc_reel"), SubResource("arc_flare"), SubResource("arc_ward")])
+
+[sub_resource type="Resource" id="n_flare"]
+script = ExtResource("n")
+node_id = &"flare"
+display_name = "赤贯 · 火"
+definition = ExtResource("flare")
+end_target = &"idle"
+rules = Array[Resource]([SubResource("flare_vault"), SubResource("flare_weave")])
+
+[sub_resource type="Resource" id="n_reel"]
+script = ExtResource("n")
+node_id = &"reel"
+display_name = "挽花 · 轻三"
+definition = ExtResource("reel")
+end_target = &"idle"
+rules = Array[Resource]([SubResource("reel_gale"), SubResource("reel_weave"), SubResource("reel_pierce"), SubResource("reel_ward")])
+
+[sub_resource type="Resource" id="n_gale"]
+script = ExtResource("n")
+node_id = &"gale"
+display_name = "逐式 · 风"
+definition = ExtResource("gale")
+end_target = &"idle"
+rules = Array[Resource]([SubResource("gale_weave")])
+
+[sub_resource type="Resource" id="n_weight"]
+script = ExtResource("n")
+node_id = &"weight"
+display_name = "坠杖 · 重一"
+definition = ExtResource("weight")
+end_target = &"idle"
+rules = Array[Resource]([SubResource("weight_vault"), SubResource("weight_tide"), SubResource("weight_stone"), SubResource("weight_weave"), SubResource("weight_pierce"), SubResource("weight_breaker")])
+
+[sub_resource type="Resource" id="n_tide"]
+script = ExtResource("n")
+node_id = &"tide"
+display_name = "回澜 · 转身"
+definition = ExtResource("tide")
+end_target = &"idle"
+rules = Array[Resource]([SubResource("tide_flow"), SubResource("tide_weave"), SubResource("tide_pierce")])
+
+[sub_resource type="Resource" id="n_flow"]
+script = ExtResource("n")
+node_id = &"flow"
+display_name = "归潮 · 水"
+definition = ExtResource("flow")
+end_target = &"idle"
+rules = Array[Resource]([SubResource("flow_weave")])
+
+[sub_resource type="Resource" id="n_stone"]
+script = ExtResource("n")
+node_id = &"stone"
+display_name = "镇式 · 土"
+definition = ExtResource("stone")
+end_target = &"idle"
+rules = Array[Resource]([SubResource("stone_follow_breaker"), SubResource("stone_weave"), SubResource("stone_breaker")])
+
+[sub_resource type="Resource" id="n_breaker"]
+script = ExtResource("n")
+node_id = &"breaker"
+display_name = "断环 · 破势"
+definition = ExtResource("breaker")
+end_target = &"idle"
+rules = Array[Resource]([SubResource("breaker_weave")])
+
+[sub_resource type="Resource" id="n_pierce"]
+script = ExtResource("n")
+node_id = &"pierce"
+display_name = "穿步 · 追身"
+definition = ExtResource("pierce")
+end_target = &"idle"
+rules = Array[Resource]([SubResource("pierce_point"), SubResource("pierce_weight"), SubResource("pierce_weave"), SubResource("pierce_flare")])
+
+[sub_resource type="Resource" id="n_ward"]
+script = ExtResource("n")
+node_id = &"ward"
+display_name = "战纹架势"
+definition = ExtResource("ward")
+end_target = &"idle"
+blocked_globals = Array[StringName]([&"all_finish"])
+rules = Array[Resource]([SubResource("ward_ward"), SubResource("ward_riposte"), SubResource("ward_whorl"), SubResource("ward_ascend"), SubResource("ward_finish")])
+
+[sub_resource type="Resource" id="n_dodge"]
+script = ExtResource("n")
+node_id = &"dodge"
+display_name = "流隙 · 闪避"
+definition = ExtResource("dodge")
+end_target = &"idle"
+blocked_globals = Array[StringName]([&"all_finish"])
+rules = Array[Resource]([SubResource("dodge_point"), SubResource("dodge_weight"), SubResource("dodge_weave"), SubResource("dodge_riposte"), SubResource("dodge_whorl"), SubResource("dodge_ascend"), SubResource("dodge_finish")])
+
+[sub_resource type="Resource" id="n_riposte"]
+script = ExtResource("n")
+node_id = &"riposte"
+display_name = "折镜 · 弹反追击"
+definition = ExtResource("riposte")
+end_target = &"idle"
+rules = Array[Resource]([SubResource("riposte_point"), SubResource("riposte_weight"), SubResource("riposte_weave"), SubResource("riposte_pierce"), SubResource("riposte_sky_chase")])
+
+[sub_resource type="Resource" id="n_whorl"]
+script = ExtResource("n")
+node_id = &"whorl"
+display_name = "侧星 · 闪避追击"
+definition = ExtResource("whorl")
+end_target = &"idle"
+rules = Array[Resource]([SubResource("whorl_point"), SubResource("whorl_weight"), SubResource("whorl_weave"), SubResource("whorl_pierce")])
+
+[sub_resource type="Resource" id="n_ascend"]
+script = ExtResource("n")
+node_id = &"ascend"
+display_name = "追月 · 浮空追击"
+definition = ExtResource("ascend")
+end_target = &"idle"
+rules = Array[Resource]([SubResource("ascend_meteor"), SubResource("ascend_sky_arc"), SubResource("ascend_point"), SubResource("ascend_weight"), SubResource("ascend_weave")])
+
+[sub_resource type="Resource" id="n_finish"]
+script = ExtResource("n")
+node_id = &"finish"
+display_name = "星坠 · 处决"
+definition = ExtResource("finish")
+end_target = &"idle"
+blocked_globals = Array[StringName]([&"all_dodge", &"all_bolt_fire", &"all_bolt_water", &"all_bolt_earth", &"all_bolt_wind", &"all_finish"])
+
+[sub_resource type="Resource" id="n_bolt_fire"]
+script = ExtResource("n")
+node_id = &"bolt_fire"
+display_name = "火 · 灼箭"
+definition = ExtResource("bolt_fire")
+end_target = &"idle"
+blocked_globals = Array[StringName]([&"all_bolt_fire", &"all_bolt_water", &"all_bolt_earth", &"all_bolt_wind"])
+rules = Array[Resource]([SubResource("bolt_fire_point"), SubResource("bolt_fire_weight"), SubResource("bolt_fire_pierce"), SubResource("bolt_fire_arc"), SubResource("bolt_fire_reel"), SubResource("bolt_fire_flare"), SubResource("bolt_fire_gale"), SubResource("bolt_fire_tide"), SubResource("bolt_fire_stone"), SubResource("bolt_fire_flow")])
+
+[sub_resource type="Resource" id="n_bolt_water"]
+script = ExtResource("n")
+node_id = &"bolt_water"
+display_name = "水 · 冰封"
+definition = ExtResource("bolt_water")
+end_target = &"idle"
+blocked_globals = Array[StringName]([&"all_bolt_fire", &"all_bolt_water", &"all_bolt_earth", &"all_bolt_wind"])
+rules = Array[Resource]([SubResource("bolt_water_point"), SubResource("bolt_water_weight"), SubResource("bolt_water_breaker"), SubResource("bolt_water_arc"), SubResource("bolt_water_reel"), SubResource("bolt_water_flare"), SubResource("bolt_water_gale"), SubResource("bolt_water_tide"), SubResource("bolt_water_stone"), SubResource("bolt_water_flow")])
+
+[sub_resource type="Resource" id="n_bolt_earth"]
+script = ExtResource("n")
+node_id = &"bolt_earth"
+display_name = "土 · 逆震"
+definition = ExtResource("bolt_earth")
+end_target = &"idle"
+blocked_globals = Array[StringName]([&"all_bolt_fire", &"all_bolt_water", &"all_bolt_earth", &"all_bolt_wind"])
+rules = Array[Resource]([SubResource("bolt_earth_point"), SubResource("bolt_earth_weight"), SubResource("bolt_earth_arc"), SubResource("bolt_earth_reel"), SubResource("bolt_earth_flare"), SubResource("bolt_earth_gale"), SubResource("bolt_earth_tide"), SubResource("bolt_earth_stone"), SubResource("bolt_earth_flow")])
+
+[sub_resource type="Resource" id="n_bolt_wind"]
+script = ExtResource("n")
+node_id = &"bolt_wind"
+display_name = "风 · 飞羽"
+definition = ExtResource("bolt_wind")
+end_target = &"idle"
+blocked_globals = Array[StringName]([&"all_bolt_fire", &"all_bolt_water", &"all_bolt_earth", &"all_bolt_wind"])
+rules = Array[Resource]([SubResource("bolt_wind_point"), SubResource("bolt_wind_weight"), SubResource("bolt_wind_pursue"), SubResource("bolt_wind_ascend"), SubResource("bolt_wind_arc"), SubResource("bolt_wind_reel"), SubResource("bolt_wind_flare"), SubResource("bolt_wind_gale"), SubResource("bolt_wind_tide"), SubResource("bolt_wind_stone"), SubResource("bolt_wind_flow")])
+
+[sub_resource type="Resource" id="n_pursue"]
+script = ExtResource("n")
+node_id = &"pursue"
+display_name = "御风 · 追身"
+definition = ExtResource("pursue")
+end_target = &"idle"
+rules = Array[Resource]([SubResource("pursue_point"), SubResource("pursue_weight"), SubResource("pursue_weave")])
+
+[sub_resource type="Resource" id="n_infuse"]
+script = ExtResource("n")
+node_id = &"infuse"
+display_name = "内化 · 刻印"
+definition = ExtResource("infuse")
+end_target = &"idle"
+blocked_globals = Array[StringName]([&"all_bolt_fire", &"all_bolt_water", &"all_bolt_earth", &"all_bolt_wind", &"all_finish"])
+
+[sub_resource type="Resource" id="n_weave"]
+script = ExtResource("n")
+node_id = &"weave"
+display_name = "编织 · 星轨"
+definition = ExtResource("weave")
+end_target = &"idle"
+blocked_globals = Array[StringName]([&"all_bolt_fire", &"all_bolt_water", &"all_bolt_earth", &"all_bolt_wind", &"all_finish"])
+rules = Array[Resource]([SubResource("weave_riposte"), SubResource("weave_whorl"), SubResource("weave_ascend"), SubResource("weave_finish")])
+
+[sub_resource type="Resource" id="n_jump"]
+script = ExtResource("n")
+node_id = &"jump"
+display_name = "跃起"
+definition = ExtResource("jump")
+end_target = &"fall"
+landing_target = &"idle"
+grounded_end_target = &"idle"
+blocked_globals = Array[StringName]([&"all_dodge", &"all_bolt_fire", &"all_bolt_water", &"all_bolt_earth", &"all_bolt_wind", &"all_finish"])
+rules = Array[Resource]([SubResource("jump_sky_chase"), SubResource("jump_meteor"), SubResource("jump_sky_arc")])
+
+[sub_resource type="Resource" id="n_fall"]
+script = ExtResource("n")
+node_id = &"fall"
+display_name = "下落"
+definition = ExtResource("fall")
+end_target = &"idle"
+landing_target = &"idle"
+grounded_end_target = &"idle"
+blocked_globals = Array[StringName]([&"all_dodge", &"all_bolt_fire", &"all_bolt_water", &"all_bolt_earth", &"all_bolt_wind", &"all_finish"])
+rules = Array[Resource]([SubResource("fall_sky_chase"), SubResource("fall_meteor"), SubResource("fall_sky_arc")])
+
+[sub_resource type="Resource" id="n_hurt"]
+script = ExtResource("n")
+node_id = &"hurt"
+display_name = "受创"
+definition = ExtResource("hurt")
+end_target = &"idle"
+blocked_globals = Array[StringName]([&"all_dodge", &"all_bolt_fire", &"all_bolt_water", &"all_bolt_earth", &"all_bolt_wind", &"all_finish"])
+
+[sub_resource type="Resource" id="n_broken"]
+script = ExtResource("n")
+node_id = &"broken"
+display_name = "架势崩溃"
+definition = ExtResource("broken")
+end_target = &"idle"
+blocked_globals = Array[StringName]([&"all_dodge", &"all_bolt_fire", &"all_bolt_water", &"all_bolt_earth", &"all_bolt_wind", &"all_finish"])
+
+[sub_resource type="Resource" id="n_dead"]
+script = ExtResource("n")
+node_id = &"dead"
+display_name = "战败"
+definition = ExtResource("dead")
+end_target = &"dead"
+blocked_globals = Array[StringName]([&"all_dodge", &"all_bolt_fire", &"all_bolt_water", &"all_bolt_earth", &"all_bolt_wind", &"all_finish"])
+
+[sub_resource type="Resource" id="n_vault"]
+script = ExtResource("n")
+node_id = &"vault"
+display_name = "天穹挑击"
+definition = ExtResource("vault")
+end_target = &"idle"
+rules = Array[Resource]([SubResource("vault_sky_chase")])
+
+[sub_resource type="Resource" id="n_sky_chase"]
+script = ExtResource("n")
+node_id = &"sky_chase"
+display_name = "追月 · 腾身"
+definition = ExtResource("sky_chase")
+end_target = &"fall"
+landing_target = &"idle"
+grounded_end_target = &"idle"
+blocked_globals = Array[StringName]([&"all_dodge", &"all_bolt_fire", &"all_bolt_water", &"all_bolt_earth", &"all_bolt_wind", &"all_finish"])
+rules = Array[Resource]([SubResource("sky_chase_sky_chase"), SubResource("sky_chase_meteor"), SubResource("sky_chase_sky_arc")])
+
+[sub_resource type="Resource" id="n_sky_arc"]
+script = ExtResource("n")
+node_id = &"sky_arc"
+display_name = "空一 · 掠星"
+definition = ExtResource("sky_arc")
+end_target = &"fall"
+landing_target = &"idle"
+grounded_end_target = &"idle"
+blocked_globals = Array[StringName]([&"all_dodge", &"all_bolt_fire", &"all_bolt_water", &"all_bolt_earth", &"all_bolt_wind", &"all_finish"])
+rules = Array[Resource]([SubResource("sky_arc_sky_chase"), SubResource("sky_arc_meteor"), SubResource("sky_arc_sky_spin")])
+
+[sub_resource type="Resource" id="n_sky_spin"]
+script = ExtResource("n")
+node_id = &"sky_spin"
+display_name = "空二 · 旋月"
+definition = ExtResource("sky_spin")
+end_target = &"fall"
+landing_target = &"idle"
+grounded_end_target = &"idle"
+blocked_globals = Array[StringName]([&"all_dodge", &"all_bolt_fire", &"all_bolt_water", &"all_bolt_earth", &"all_bolt_wind", &"all_finish"])
+rules = Array[Resource]([SubResource("sky_spin_sky_chase"), SubResource("sky_spin_meteor"), SubResource("sky_spin_sky_sting")])
+
+[sub_resource type="Resource" id="n_sky_sting"]
+script = ExtResource("n")
+node_id = &"sky_sting"
+display_name = "空三 · 贯日"
+definition = ExtResource("sky_sting")
+end_target = &"fall"
+landing_target = &"idle"
+grounded_end_target = &"idle"
+blocked_globals = Array[StringName]([&"all_dodge", &"all_bolt_fire", &"all_bolt_water", &"all_bolt_earth", &"all_bolt_wind", &"all_finish"])
+rules = Array[Resource]([SubResource("sky_sting_sky_chase"), SubResource("sky_sting_meteor")])
+
+[sub_resource type="Resource" id="n_meteor"]
+script = ExtResource("n")
+node_id = &"meteor"
+display_name = "流星坠"
+definition = ExtResource("meteor")
+end_target = &"idle"
+blocked_globals = Array[StringName]([&"all_dodge", &"all_finish"])
+rules = Array[Resource]([SubResource("meteor_point"), SubResource("meteor_pierce")])
+
+[resource]
+script = ExtResource("g")
+graph_id = &"mage"
+global_rules = Array[Resource]([SubResource("all_dodge"), SubResource("all_bolt_fire"), SubResource("all_bolt_water"), SubResource("all_bolt_earth"), SubResource("all_bolt_wind"), SubResource("all_finish")])
+nodes = Array[Resource]([SubResource("n_idle"), SubResource("n_point"), SubResource("n_arc"), SubResource("n_flare"), SubResource("n_reel"), SubResource("n_gale"), SubResource("n_weight"), SubResource("n_tide"), SubResource("n_flow"), SubResource("n_stone"), SubResource("n_breaker"), SubResource("n_pierce"), SubResource("n_ward"), SubResource("n_dodge"), SubResource("n_riposte"), SubResource("n_whorl"), SubResource("n_ascend"), SubResource("n_finish"), SubResource("n_bolt_fire"), SubResource("n_bolt_water"), SubResource("n_bolt_earth"), SubResource("n_bolt_wind"), SubResource("n_pursue"), SubResource("n_infuse"), SubResource("n_weave"), SubResource("n_jump"), SubResource("n_fall"), SubResource("n_hurt"), SubResource("n_broken"), SubResource("n_dead"), SubResource("n_vault"), SubResource("n_sky_chase"), SubResource("n_sky_arc"), SubResource("n_sky_spin"), SubResource("n_sky_sting"), SubResource("n_meteor")])

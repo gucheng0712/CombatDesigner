@@ -76,10 +76,16 @@ var was_blocked := false
 const Assassin := preload("assassin_combat.gd")
 const SHADOW := preload("assassin.tres")
 var assassin: Assassin
+const Mage := preload("mage_combat.gd")
+const MAGE := preload("mage.tres")
+var mage: Mage
 var fixed_facing := false
 
 func is_assassin() -> bool:
 	return assassin != null
+
+func is_parry(source: StringName) -> bool:
+	return source in parried
 
 const BLADE := preload("iris.tres")
 var loadout: CDCharacterConfig = BLADE
@@ -144,6 +150,7 @@ func _setup(mode: int, hp: int) -> void:
 	space.can_contact = _opposing
 	drill = mode
 	config = loadout
+	mage = Mage.new(self) if config.graph.graph_id == &"mage" else null
 	assassin = Assassin.new(self) if config.graph.graph_id == &"assassin" else null
 	if assassin:
 		space.sample_bearing = true
@@ -210,7 +217,7 @@ func _setup(mode: int, hp: int) -> void:
 func _opposing(source: StringName, victim: StringName) -> bool:
 	if push.velocity.has(source):return false
 	if assassin and source == HERO and not assassin.accepts(victim):return false
-	if (duel or assassin) and not Duel.obstruction(space, pos(source), pos(victim)).is_empty():
+	if (duel or assassin or mage) and not Duel.obstruction(space, pos(source), pos(victim)).is_empty():
 		return false
 	if source==HERO and action==&"counter":return victim==counter_target
 	return (source==HERO) != (victim==HERO)
@@ -240,6 +247,7 @@ func release_demo_inputs() -> void:
 	_intents.clear()
 	world.clear_buffered_inputs(HERO)
 	if assassin:assassin.clear_buffered_inputs()
+	if mage:mage.clear_buffered_inputs()
 
 func _nearest_target() -> void:
 	target = &""
@@ -272,22 +280,30 @@ func _step_world(move_direction: Vector3, aim_direction: Vector3) -> Dictionary:
 	_step = world.world_step+1
 	_select()
 	var inputs := []
+	# Both perfect guards interrupt the actual attacker, including a pending
+	# second punch. The graph consumes this once on its first unfrozen frame.
+	for id in parried:
+		inputs.append({"actor":id,"intent":&"parried","ttl":1})
+	parried.clear()
 	if assassin:
 		assassin.sample(inputs, _intents)
+	elif mage:
+		mage.sample(inputs,_intents)
 	else:
 		_sword_inputs(inputs)
 	_intents.clear()
 	if duel:
 		var busy := push.velocity.has(Duel.ID) or (is_assassin() and assassin.held(Duel.ID))
-		duel.choose(report, space, busy, inputs, _seen())
+		duel.choose(report, space, busy or (mage and mage.held(Duel.ID)), inputs, _seen())
 	elif drill==2 and _step%157==48:
 		for id in targets:
-			if push.velocity.has(id) or (assassin and assassin.held(id)):continue
+			if push.velocity.has(id) or (assassin and assassin.held(id)) or (mage and mage.held(id)):continue
 			if world.node_for(id)==&"idle" and _live(id) and not _airborne(id) and flat(_seen()-pos(id)).length()<2.35:
 				inputs.append({"actor":id,"intent":&"attack","ttl":1})
 				break
 	report = world.step(inputs)
 	if assassin:assassin.resolve()
+	if mage:mage.resolve()
 	for bump in push.impacts:
 		var pushed: StringName = bump.target
 		_pull.erase(pushed)
@@ -300,6 +316,10 @@ func _step_world(move_direction: Vector3, aim_direction: Vector3) -> Dictionary:
 			if e.kind=="block":
 				was_blocked = true
 				if assassin:continue
+				if mage:
+					if mage.deflections.get(e.source,-1)==_step and _live(e.source):
+						parried.append(e.source)
+					continue
 				if action==&"guard" and (duel or not golem_resists_parry) and _live(e.source):
 					parried.append(e.source)
 					counter_target=e.source
@@ -313,7 +333,11 @@ func _step_world(move_direction: Vector3, aim_direction: Vector3) -> Dictionary:
 			_register_hit(e)
 	_resolve_bounces()
 	if duel:
-		duel.observe(report, elite_config, Duel.ID in parried, counter_end, world.trace_capacity > 0)
+		var deadline := counter_end
+		if mage:
+			# The trace shows the last valid input step. QTE expiry is exclusive.
+			deadline = mage.qte_end - 1 if mage.qte == &"riposte" and mage.qte_target == Duel.ID else -1
+		duel.observe(report, elite_config, is_parry(Duel.ID), deadline, world.trace_capacity > 0)
 	return report
 
 func _resolve_bounces() -> void:
@@ -354,11 +378,11 @@ func _score_hit(e: Dictionary) -> void:
 		elif action == &"counter" or action == &"rise" or (action == &"plunge" and not combo_moves.has(action)):
 			_chase_spent = false
 	combo+=1
-	combo_moves[action]=true
+	combo_moves[e.id if mage else action]=true
 	last_hit=_step
 	_hits+=1
 	var id: StringName = e.actor
-	if assassin:return
+	if assassin or mage:return
 	if not _scored.has(e.id) and action not in [&"burst",&"final"]:
 		_scored[e.id]=true
 		if world.values.stamina(HERO)<CHARGE:
@@ -411,7 +435,9 @@ func _start_action(actor: World.Actor) -> void:
 			destination=start+move*2.8
 			space.set_velocity(HERO,Vector3.UP*7.4)
 		&"counter":
-			destination=start+face*clampf(distance-.91,0,2.3)
+			# The victim stays planted. Leave room for the blade to pass
+			# in front of the torso and for the next cut to step back in.
+			destination=start+face*clampf(distance-1.74,-.4,2.3)
 		&"cut1",&"cut2",&"cut3":
 			destination = start+face*clampf(distance-1.38,0,1.85)
 		&"rise",&"pull",&"storm",&"chase":
@@ -450,9 +476,13 @@ func _move_character(actor: World.Actor) -> void:
 		if assassin:
 			_start_action(actor)
 			assassin.begin(actor)
+		elif mage:
+			_start_action(actor)
+			mage.begin(actor)
 		else:
 			_begin(actor)
 	if assassin and assassin.motion(actor):return
+	if mage and mage.motion(actor):return
 	var p := pos(HERO)
 	var goal := destination
 	var vertical := space.bodies[HERO].velocity.y
@@ -511,7 +541,9 @@ func _move_target(id: StringName, actor: World.Actor) -> void:
 		wish = delta.normalized()*1.48
 	if _pull.has(id) and _pull[id].end>=_step:
 		wish = (Vector3(_pull[id].point)-flat(p))*8.5
-	elif node==&"hurt":
+	elif node==&"hurt" and not mage:
+		# The mage integrates hit reactions in enemy_motion() below.
+		# Feeding this velocity back into that push would compound it.
 		wish = flat(v)*0.88
 	for other in targets:
 		if id==other or world.values.health(other)<=0: continue
@@ -522,12 +554,14 @@ func _move_target(id: StringName, actor: World.Actor) -> void:
 			v.y = maxf(-2.4, v.y - .10) + Space.GRAVITY/60
 		else:
 			v.y=Space.GRAVITY/60
-	var new_p := flat(p)+wish.limit_length(10.0)/60
-	# A counter can reach the actual rim beyond the normal walking area.
+	if mage:wish=mage.enemy_motion(id,wish)
+	var new_p := flat(p)+wish.limit_length(10.)/60
+	# Fire can reach the actual rim beyond the normal walking area.
 	new_p.x=clampf(new_p.x,minf(-LIMIT,p.x),maxf(LIMIT,p.x))
 	new_p.z=clampf(new_p.z,minf(-LIMIT,p.z),maxf(LIMIT,p.z))
 	var speed := (new_p-flat(p))*60
 	speed.y=v.y
+	if mage:speed=mage.air.adjust_enemy(id,speed)
 	var facing := duel.facing(node, actor.frame, actor.behavior, delta) if duel else delta.normalized()
 	if drill in [0,1] and fixed_facing:
 		facing = -space.bodies[id].basis.z
@@ -543,6 +577,13 @@ func _motion(step: int, actors: Dictionary) -> Dictionary:
 	var result := space.advance(step,actors)
 	push.resolve(space,targets,actors,result.movement)
 	if assassin:assassin.contacts(actors, result)
+	if mage:mage.contacts(actors, result)
+	elif action==&"counter":
+		# A planted riposte still deals its hit and hit-stop, but the short
+		# generic hurt reaction must not replace the longer parry opening.
+		for contact: Dictionary in result.contacts:
+			if contact.source==HERO and actors[contact.target].behavior.behavior_id==&"stagger":
+				contact.interrupt=false
 	return result
 
 func reset(mode: int) -> void:
@@ -584,8 +625,7 @@ func _select() -> void:
 		target=_pinned
 	if _live(lift_target) and (world.node_for(HERO) in AIR or world.node_for(HERO)==&"rise"):
 		target=lift_target
-	if _live(counter_target) and (counter_end>=_step or world.node_for(HERO)==&"counter" or
-			(aim.is_zero_approx() and push.in_rebound(counter_target))):
+	if _live(counter_target) and (counter_end>=_step or world.node_for(HERO)==&"counter"):
 		target=counter_target
 
 func _lifetime(intent: StringName) -> int:
@@ -621,7 +661,7 @@ func advance(direction: Vector3, aim_direction: Vector3) -> Dictionary:
 		_auto_follow=true
 		if not _intents.has(&"storm") and not _intents.has(&"rise"):_intents.append(&"storm")
 	var result := _step_world(direction,aim_direction)
-	if assassin:return result
+	if assassin or mage:return result
 	var state: Dictionary=result.actors[HERO]
 	var vars: Dictionary=state.variables
 	air_chain_spent=not bool(vars.get(&"can_air_attack",true))
@@ -660,7 +700,7 @@ func _update_follow(state: Dictionary) -> void:
 
 func _register_hit(event: Dictionary) -> void:
 	_score_hit(event)
-	if assassin:return
+	if assassin or mage:return
 	var id: StringName = event.actor
 	push.velocity.erase(id)
 	if not _live(id):return
@@ -671,7 +711,7 @@ func _register_hit(event: Dictionary) -> void:
 		&"counter":
 			_lifted.erase(id)
 			_pull.erase(id)
-			push.launch(id,face,pos(HERO))
+			space.set_velocity(id,Vector3.ZERO)
 		&"cut1",&"cut2",&"dash":
 			# Short glancing recoil gives the next step somewhere to travel.
 			var push := 2.62
@@ -724,10 +764,6 @@ func _begin(actor: World.Actor) -> void:
 		if action==&"dash":reach=5.85
 		if action==&"chase":reach=4.6
 		if action==&"step":reach=.22
-		# Aim for where the returning golem will be during the active swing.
-		if action in [&"cut1",&"rise",&"chase"] and push.in_rebound(target):
-			var projected := push.intercept_gap(target,to,14)
-			reach=clampf(projected-2.,0.,reach)
 		var stop := .73 if action==&"plunge" else 1.28
 		destination=on_deck(start+face*clampf(to.length()-stop,0,reach))
 		focus=on_deck(destination+face*1.16)
@@ -745,7 +781,7 @@ func _begin(actor: World.Actor) -> void:
 
 func _hero_motion(actor: World.Actor) -> void:
 	_move_character(actor)
-	if assassin or _frozen or actor.defeated:return
+	if assassin or mage or _frozen or actor.defeated:return
 	var p := pos(HERO)
 	var v := space.bodies[HERO].velocity
 	var goal := start
@@ -807,10 +843,6 @@ func _sword_inputs(inputs: Array) -> void:
 		inputs.append({"actor":HERO,"intent":&"lower_guard","ttl":1})
 	elif current==&"idle" and guard_held and not _intents.has(&"guard"):
 		inputs.append({"actor":HERO,"intent":&"resume_guard","ttl":1})
-	for id in parried:
-		# The graph consumes this once on the first unfrozen attack frame.
-		inputs.append({"actor":id,"intent":&"parried","ttl":1})
-	parried.clear()
 	for key in _intents:
 		if key==&"guard" and current in [&"guard",&"guard_hold"]:continue
 		var intent := _intent(key)

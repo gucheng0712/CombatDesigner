@@ -1,0 +1,55 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="tr"]
+
+[sub_resource type="Resource" id="link"]
+script = ExtResource("tr")
+track_id = &"link"
+kind = &"window"
+start_frame = 14
+end_frame = 23
+
+[sub_resource type="Resource" id="escape"]
+script = ExtResource("tr")
+track_id = &"escape"
+kind = &"window"
+start_frame = 16
+end_frame = 23
+
+[sub_resource type="Resource" id="invulnerable"]
+script = ExtResource("tr")
+track_id = &"invulnerable"
+kind = &"effect"
+start_frame = 0
+end_frame = 11
+on_enter = true
+
+[sub_resource type="Resource" id="precise"]
+script = ExtResource("tr")
+track_id = &"precise"
+kind = &"window"
+start_frame = 0
+end_frame = 5
+
+[sub_resource type="Resource" id="answer"]
+script = ExtResource("tr")
+track_id = &"answer"
+kind = &"window"
+start_frame = 6
+end_frame = 23
+
+[sub_resource type="Resource" id="cast"]
+script = ExtResource("tr")
+track_id = &"cast"
+kind = &"window"
+start_frame = 14
+end_frame = 23
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"dodge"
+pose_profile = &"mage/dodge"
+frame_count = 23
+end_behavior = &""
+tracks = Array[Resource]([SubResource("link"), SubResource("escape"), SubResource("invulnerable"), SubResource("precise"), SubResource("answer"), SubResource("cast")])

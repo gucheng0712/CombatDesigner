@@ -46,6 +46,7 @@ const TAKES := {
 static var _bank: Dictionary[StringName, Array] = {}
 var _voices: Array[AudioStreamPlayer] = []
 var _next := 0
+var trim_db := 0.0
 var _last_hit := -MIN_HIT_GAP
 var _last_bump := -MIN_BUMP_GAP
 var _last_take := {}
@@ -107,7 +108,7 @@ func play(kind: StringName) -> void:
 	channel.stream = takes[idx]
 	var spread := 0.040 if kind in [&"cut", &"cut_heavy", &"hit", &"hit_heavy", &"knife", &"knife2", &"flick", &"bump"] else 0.018
 	channel.pitch_scale = _pitch.randf_range(1.0 - spread, 1.0 + spread)
-	channel.volume_db = _pitch.randf_range(-0.8, 0.0)
+	channel.volume_db = trim_db + _pitch.randf_range(-0.8, 0.0)
 	channel.play()
 
 

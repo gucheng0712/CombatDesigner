@@ -1,0 +1,63 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="tr"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="r"]
+[ext_resource type="Script" path="res://addons/combat_designer/camera_impulse.gd" id="imp"]
+
+[sub_resource type="Resource" id="impulse"]
+script = ExtResource("imp")
+direction = 4
+strength = 0.68
+steps = 8
+
+[sub_resource type="Resource" id="volume"]
+script = ExtResource("r")
+region_id = &"weave_area_1"
+offset = Vector3(0, 0.96, -0.15)
+radius = 4.6
+motion = Vector3(0, 0, -0)
+sweep = true
+damage = 36
+block_cost = 0
+interrupt = false
+attacker_freeze = 5
+target_freeze = 6
+camera_impulse = SubResource("impulse")
+
+[sub_resource type="Resource" id="weave"]
+script = ExtResource("tr")
+track_id = &"weave"
+kind = &"attack"
+start_frame = 30
+end_frame = 35
+regions = Array[Resource]([SubResource("volume")])
+
+[sub_resource type="Resource" id="escape"]
+script = ExtResource("tr")
+track_id = &"escape"
+kind = &"window"
+start_frame = 0
+end_frame = 23
+
+[sub_resource type="Resource" id="form"]
+script = ExtResource("tr")
+track_id = &"form"
+kind = &"event"
+start_frame = 23
+end_frame = 24
+
+[sub_resource type="Resource" id="answer"]
+script = ExtResource("tr")
+track_id = &"answer"
+kind = &"window"
+start_frame = 36
+end_frame = 60
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"weave"
+pose_profile = &"mage/weave"
+frame_count = 60
+end_behavior = &""
+tracks = Array[Resource]([SubResource("weave"), SubResource("escape"), SubResource("form"), SubResource("answer")])

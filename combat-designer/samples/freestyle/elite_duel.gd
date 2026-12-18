@@ -32,6 +32,7 @@ var segment_from := 0
 var landing := Vector3.ZERO
 var _takeoff := Vector3.ZERO
 var _connected := false
+var _ward_parry := false
 var _detour := Vector3.ZERO
 var _history := Ring.new()
 var opening: StringName
@@ -183,6 +184,8 @@ func choose(report: Dictionary, space: Space, carried: bool, inputs: Array, seen
 			return
 		_flank_steps = 0
 	var choice := &"ram"
+	# Once the stagger ends, the elite can still answer a ward with a flurry.
+	var guarded := previous == &"block" or _ward_parry
 	if last_move.is_empty() and not opening.is_empty():
 		choice = opening
 	elif long_jump:
@@ -191,7 +194,7 @@ func choose(report: Dictionary, space: Space, carried: bool, inputs: Array, seen
 		choice = &"crush"
 	elif last_move in [&"crush",&"leap"] and previous == &"miss":
 		choice = &"sweep"
-	elif last_move == &"sweep" or (last_move in [&"crush",&"leap"] and previous == &"block"):
+	elif last_move == &"sweep" or (last_move in [&"crush",&"leap"] and guarded):
 		choice = &"flurry"
 	elif last_move == &"ram" and (previous in [&"parry", &"block", &"miss"] or straight_hits >= 2):
 		choice = &"crush"
@@ -213,6 +216,7 @@ func observe(report: Dictionary, config: CDCharacterConfig, parried: bool, count
 	var enemy: Dictionary = report.actors[ID]
 	var player: Dictionary = report.actors[PLAYER]
 	var outcome := &""
+	var ward_parry := false
 	for event: Dictionary in report.events:
 		if event.actor == ID and event.kind == "frame":
 			cue = event.id if LOCK_LEAD.has(event.id) else &""
@@ -238,7 +242,8 @@ func observe(report: Dictionary, config: CDCharacterConfig, parried: bool, count
 				_launches = 0
 				_punish_landing = false
 		elif event.actor == PLAYER and event.kind in ["hit", "block"]:
-			outcome = &"parry" if parried else StringName(event.kind)
+			outcome = &"parry" if parried and event.kind == "block" else StringName(event.kind)
+			ward_parry = outcome == &"parry" and event.behavior == &"ward"
 			_connected = true
 			if record:
 				# Record the defensive choice without changing the AI's last outcome.
@@ -246,7 +251,7 @@ func observe(report: Dictionary, config: CDCharacterConfig, parried: bool, count
 				_log(report.step, &"exchange", reaction, {"target_actor":PLAYER,
 						"defender_action":event.behavior, "defender_frame":event.frame,
 						"defender_execution":event.execution, "damage":event.damage,
-						"counter_end":counter_end if parried else -1})
+						"counter_end":counter_end if outcome == &"parry" else -1})
 	if not cue.is_empty() and not _connected:
 		if frame >= segment.end_frame - 1:
 			outcome = &"miss"
@@ -258,6 +263,7 @@ func observe(report: Dictionary, config: CDCharacterConfig, parried: bool, count
 				_log(report.step, &"exchange", outcome, {})
 	if not outcome.is_empty():
 		previous = outcome
+		_ward_parry = ward_parry
 		_misses = _misses + 1 if outcome == &"miss" else 0
 		_flank_steps = mini(18, 9 * _misses)
 		_flank = Vector3.ZERO
@@ -284,8 +290,11 @@ func _log(step: int, phase: StringName, reason: StringName, details: Dictionary)
 		if details.has("defender_action"):
 			detail += "\n%s / %d" % [details.defender_action, details.defender_frame]
 			match reason:
-				&"parry":detail += "    弹反成功，反击至第 %d 步" % details.counter_end
-				&"block":detail += "    持续格挡，无反击机会"
+				&"parry":
+					detail += "    完美弹反" if details.defender_action == &"ward" else "    弹反成功"
+					if details.counter_end >= step:detail += "，反击至第 %d 步" % details.counter_end
+				&"block":
+					detail += "    战纹格挡" if details.defender_action == &"ward" else "    持续格挡，无反击机会"
 				&"substitute":detail += "    替身术接住攻击，尝试绕背"
 				&"hit":detail += "    受击，扣血 %d" % details.damage
 		elif reason == &"interrupted":

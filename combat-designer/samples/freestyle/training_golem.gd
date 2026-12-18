@@ -8,6 +8,15 @@ const STONE := Color("717f88")
 const IRON := Color("303947")
 const SLIT := Color("141d2c")
 const MARK := Color("ff641d")
+const MAGE_WEIGHT := {
+	&"vault":1.31, &"sky_chase":.86, &"sky_arc":.9, &"sky_spin":1.12, &"sky_sting":1.32, &"meteor":1.48,
+	&"point": .55, &"arc": .96, &"reel": .84, &"gale": 1.14,
+	&"tide": .95, &"flow": 1.08, &"pierce": 1.14, &"pursue": .92,
+	&"flare": 1.38, &"weight": 1.01, &"stone": 1.12, &"breaker": 1.23,
+	&"riposte": 1.38, &"whorl": 1.18, &"ascend": 1.04,
+	&"bolt_water": .47, &"bolt_wind": .53, &"bolt_fire": .82, &"bolt_earth": .96,
+	&"weave": 1.18, &"finish": 1.35,
+}
 
 static var _parts := {}
 var _stone := StandardMaterial3D.new()
@@ -27,8 +36,15 @@ var _glint: StandardMaterial3D
 var _impact_steps := 0
 var _force := Vector3.ZERO
 var _twist := 0.
+var _mage_impact := false
+var _deflected_strike: CDBehaviorTrack
+var _deflect_age := -1
+var _deflect_away := Vector3.BACK
+var _deflect_start: Array[Vector3] = []
 var _lift := 0.
 var _landing := 0.
+var _ice := 0.
+var _caught: Array[Transform3D] = []
 var strike: CDBehaviorTrack
 var strike_from := 0
 var _guard_distance := INF
@@ -106,6 +122,10 @@ func _elite_attack(action: StringName, frame: int, duration: int) -> void:
 	var load_up := smoothstep(strike_from-1, lerpf(strike_from,first,.58),frame)
 	var commit := smoothstep(first - (10 if heavy else 6), first, frame)
 	var release := smoothstep(last-1, (last+9 if left else duration-1),frame)
+	if strike == _deflected_strike:
+		# Let this fist spring back early. The next windup owns its original
+		# track, timing and telegraph even when both punches share an action.
+		release = maxf(release, smoothstep(0, 4 if left else 8, _deflect_age))
 	var region := strike.regions[0] as CDAttackRegion if not strike.regions.is_empty() else null
 	var arc := clampf(float(frame+1-first) / maxi(1,last-first),0.,1.)
 	var turn := -1. if left else 1.
@@ -248,9 +268,43 @@ func hit() -> void:
 	_stone.emission=Color(1.9,1.03,.48)
 	_fists.emission=_stone.emission
 
+
+# The parry kicks the fist outward on contact. Pose samples resume the
+# recoil after hit stop and blend into the graph's planted stagger.
+func deflect(force: Vector3) -> void:
+	_deflected_strike = strike
+	_deflect_age = 0
+	_deflect_start = [_hands[0].position, _hands[1].position]
+	var axes := global_basis if is_inside_tree() else basis
+	_deflect_away = axes.orthonormalized().inverse() * force.normalized()
+	_deflect_pose()
+	_join_arms()
+
+
+func _deflect_pose() -> void:
+	var snap := lerpf(.40, 1., smoothstep(0, 3, _deflect_age))
+	var recover := smoothstep(4, 14, _deflect_age)
+	var beat := snap * (1. - recover)
+	var both := not _deflected_strike or _deflected_strike.track_id == &"crush_strike"
+	var lead := 0 if _deflected_strike and _deflected_strike.track_id == &"flurry_left" else 1
+	_chest.position += (_deflect_away * .21 + Vector3(-.08, .10, 0.)) * beat
+	_chest.rotation += Vector3(.46, .63, .20) * beat
+	_head.rotation += Vector3(.18, .16, .09) * beat
+	for i in 2:
+		if not both and i != lead:continue
+		var lateral := (.5 if i else -.5) if both else -.58
+		# Recover from the contact point even when the guard is released
+		# or the other fist starts winding up mid-recoil.
+		var goal := _deflect_start[i] + (_deflect_away * .77 + Vector3(lateral, .72, 0.)) * snap
+		_hands[i].position = goal.lerp(_hands[i].position, recover)
+		_hands[i].rotation += Vector3(.77, -.48 * lateral, .53) * beat
+	_deflect_age += 1
+
+
 # Keep the fists' authored warning colour. Only the armour catches the light.
 func impact(action: StringName, force: Vector3) -> void:
-	var weight := .62
+	_mage_impact = MAGE_WEIGHT.has(action)
+	var weight: float = MAGE_WEIGHT.get(action, .62)
 	match action:
 		&"pull", &"storm": weight=.40
 		&"cut3", &"air3", &"rise", &"burst", &"break_cut", &"knife3", &"launch", &"kick3": weight=.88
@@ -261,7 +315,7 @@ func impact(action: StringName, force: Vector3) -> void:
 	# translational impulse in world space even if the target turns around.
 	_force = axes.z if force.is_zero_approx() else force.normalized()
 	var lateral := axes.x.dot(_force)
-	_twist = .32*lateral
+	_twist = (.49 if _mage_impact else .32) * lateral
 	match action:
 		&"kick2": _twist = -.91
 		&"knife1", &"knife2", &"knife3": _twist = -.41 if action==&"knife2" else .41
@@ -289,7 +343,10 @@ func _react(braced: bool) -> void:
 		_chest.material_override=_stone
 		_head.material_override=_stone
 	# The glint arrives on contact. Recoil follows as the actor thaws.
-	var ease := smoothstep(0,9,_impact_steps) * (.26 if braced else 1.)
+	# Even a resisted spear strike turns the shoulder. Keep the live fists
+	# on their authored attack arcs until a successful deflection.
+	var resistance := .53 if _mage_impact else .26
+	var ease := smoothstep(0,9,_impact_steps) * (resistance if braced else 1.)
 	var facing := global_basis if is_inside_tree() else basis
 	var push := facing.orthonormalized().inverse() * _force * ease
 	var turn := _twist * ease
@@ -304,9 +361,20 @@ func _react(braced: bool) -> void:
 
 
 func pose(action: StringName, frame: int, duration: int, direction: Vector3, airborne: bool) -> void:
-	var down := action in [&"dead",&"slam_defeat"]
-	if not down and not direction.is_zero_approx():
-		rotation.y=atan2(-direction.x,-direction.z)
+	var down := action in [&"dead",&"slam_defeat",&"starfall_defeat"]
+	if action == &"mage_ice":
+		# Capture the actual swing from the contact frame. The attack has
+		# already been interrupted in the world and must not keep advancing.
+		if _ice<1.:
+			_caught.clear()
+			for part: Node3D in [_chest,_head]+_hands+_feet:
+				_caught.append(part.transform)
+		_ice=1.
+	elif _ice > 0.:
+		_ice = move_toward(_ice, 0., .2) if action in [&"idle", &"hurt", &"stagger", &"mage_stagger"] else 0.
+	if not down and action != &"mage_ice" and not direction.is_zero_approx():
+		var facing := atan2(-direction.x, -direction.z)
+		rotation.y = lerp_angle(rotation.y, facing, 1. - _ice) if _ice > 0. else facing
 	var at := global_position if is_inside_tree() else Vector3.ZERO
 	var step := 0. if not _last.is_finite() else at.distance_to(_last)
 	_last=at
@@ -333,8 +401,11 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 	var weight := _lift * (1. - fall) if _elite else 0.
 	# The fists spring apart, then the exposed golem buckles forward.
 	var broken := action==&"stagger"
-	var fling := (1.-smoothstep(4,16,frame)) if broken else 0.
-	var buckle := smoothstep(4,18,frame)*(1.-smoothstep(duration-16,duration,frame)) if broken else 0.
+	# The deflection supplies the first snap. Open the other shoulder,
+	# then sink into a planted stagger before the enemy can turn again.
+	var fling := (1.-smoothstep(4,14,frame)) if broken else 0.
+	var buckle := smoothstep(5,16,frame)*(1.-smoothstep(duration-18,duration,frame)) if broken else 0.
+	var rock := sin(PI*smoothstep(10,27,frame)) if broken else 0.
 	_stone.emission=Color(1.9,1.03,.48)*_flash*_flash
 	_fists.emission=_stone.emission+Color(1.6,.18,.012)*(wind+.36*thrust)
 	_chest.position=Vector3(0,.79+.016*idle-.107*_landing-.08*wind-.075*thrust-.48*fall,
@@ -345,9 +416,9 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 		_chest.position.y -= .09*_landing
 	_head.position=Vector3(0,.524+.008*idle,-.024)
 	_head.rotation=Vector3(.27-.18*wind+.14*thrust+.18*stagger,.06*idle,0)
-	_chest.position+=Vector3(0,.095*fling-.15*buckle,.22*fling-.17*buckle)
-	_chest.rotation+=Vector3(.46*fling-.56*buckle,.19*fling,.14*buckle)
-	_head.rotation.x+=.26*fling-.34*buckle
+	_chest.position+=Vector3(-.06*buckle,.07*fling-.19*buckle-.06*rock,.17*fling-.17*buckle)
+	_chest.rotation+=Vector3(.31*fling-.67*buckle-.14*rock,.14*fling-.20*buckle,.16*buckle)
+	_head.rotation.x+=.24*fling-.42*buckle
 	for i in 2:
 		var side := -1. if i==0 else 1.
 		var gait := side*stride
@@ -355,28 +426,61 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 		fist.position=_chest.position+Vector3(side*(.471+.15*wind-.215*thrust+.064*stagger),
 				-.09+.45*wind+.25*thrust+.087*stagger+.035*gait+.092*fall,.105*gait-.14+.46*wind-1.17*thrust+.18*stagger)
 		fist.rotation=Vector3(-.51+.6*thrust+.77*wind-.25*stagger,.11*side,side*(-.093-.27*wind))
-		fist.position+=Vector3(side*(.37*fling+.09*buckle),.29*fling-.23*buckle,.25*fling-.23*buckle)
+		fist.position+=Vector3(side*(.47*fling+.08*buckle),.41*fling-.18*buckle,.32*fling-.29*buckle)
 		fist.position += Vector3(.16*side,-.17,.13)*weight
 		fist.rotation.z+=side*(.61*fling-.23*buckle+.45*weight)
 		var boot := _feet[i]
 		boot.position=Vector3(side*.18,.091*maxf(gait,0.)+.18*_lift+.183*fall,.148*gait-.165*_lift-.5*fall)
 		boot.rotation=Vector3(.37*_lift+.19*gait+1.43*fall,-side*.14,.16*side*_lift)
 		boot.position.z -= (.2-.13*side)*weight
+		boot.position.z += side*(.14*fling+.10*buckle)
 		boot.rotation.x += (.42-.24*side)*weight
 		if sliding:
 			boot.rotation.x+=.42
 			boot.position.z-=.2
 	var committed := _elite and Duel.LOCK_LEAD.has(action)
+	# A ward can break posture on the same contact. Carry the fist into
+	# the kneel even though the opponent has already left its attack node.
+	if down or (_deflect_age >= 14 and (not committed or strike != _deflected_strike)):
+		_deflected_strike = null
+		_deflect_age = -1
 	if committed and strike:
 		_elite_attack(action, frame, duration)
+	if _deflect_age >= 0 and _deflect_age < 14 and not down:
+		_deflect_pose()
 	if _impact_steps>0:
-		_react(attacking or committed or broken or down)
+		_react(attacking or committed or broken or down or action == &"mage_stagger")
 	match action:
+		&"mage_ground": _earth_slam(frame, duration)
+		&"mage_dive":
+			_earth_slam(frame,duration)
+			# Catch the overhead blow on one shoulder, then roll out of
+			# the landing, unlike the two-handed brace against earth.
+			var roll:=sin(PI*smoothstep(0.,duration,frame))
+			_chest.rotation.z+=.71*roll
+			_chest.position.y+=.23*sin(PI*smoothstep(8.,17.,frame))
+			_hands[1].position+=Vector3(.1,.27,.34)*roll
+		&"mage_wind", &"mage_blast": _blown_back(action == &"mage_wind", frame, duration)
+		&"mage_stagger":
+			var sink := smoothstep(-2, 9, frame) * (1. - smoothstep(duration - 16, duration, frame))
+			_kneel(sink, sin(PI * clampf(frame / 13., 0., 1.)))
+		&"starfall_defeat": _starfall(frame)
 		&"stun", &"paralyzed": _controlled(action,frame,duration)
 		&"launched", &"kick1_hit", &"kick2_hit", &"kick3_hit": _juggle(action,frame)
 		&"grabbed", &"down": _throw(action,frame)
 		&"slam_defeat": _throw(&"down",mini(frame,Lotus.RELEASE))
-	# Join the final shoulder and fist positions once, after all pose layers.
+	if _ice > 0.: _frozen_pose(_ice)
+	if _ice > 0. or broken or action in [&"mage_ground", &"mage_dive", &"mage_wind", &"mage_blast"]:
+		# Account for the elite's larger fists during landing and the toes
+		# rotating towards the floor as the shins fold under the body.
+		for part: MeshInstance3D in _hands + _feet:
+			var bounds := part.transform * part.get_aabb()
+			part.position.y -= minf(0., bounds.position.y)
+	_join_arms()
+	scale=Vector3.ONE*maxf(.001,1.-fade)
+
+
+func _join_arms() -> void:
 	for i in 2:
 		var side := -1. if i==0 else 1.
 		var arm := _arms[i]
@@ -384,7 +488,96 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 		var reach := _hands[i].position - arm.position
 		var up := Vector3.FORWARD if absf(reach.normalized().y) > .98 else Vector3.UP
 		arm.basis = Basis.looking_at(reach, up) * Basis.from_scale(Vector3(1, 1, reach.length()))
-	scale=Vector3.ONE*maxf(.001,1.-fade)
+
+
+func _place(part: Node3D, at: Vector3, angles: Vector3, weight: float) -> void:
+	# Absolute targets stop idle motion at full weight. Preserve the elite's fist scale.
+	part.position = at.lerp(part.position, 1. - weight)
+	part.rotation = angles.lerp(part.rotation, 1. - weight)
+
+
+func _frozen_pose(weight: float) -> void:
+	var parts:= [_chest,_head]+_hands+_feet
+	for i in _caught.size():
+		var part: Node3D=parts[i]
+		part.transform=part.transform.interpolate_with(_caught[i],weight)
+
+
+func _earth_slam(frame: int, duration: int) -> void:
+	# Catch the fall on both fists. Draw the knees under the chest and push
+	# up before lifting the supporting hand. The match owns the vertical drop.
+	var steps := maxi(1, duration)
+	var t := clampf(float(frame + 1) / steps, 0., 1.)
+	var sink := smoothstep(0., minf(5., steps * .2), frame) * (1. - smoothstep(.59, 1., t))
+	var plant := smoothstep(0., minf(4., steps * .15), frame)
+	var rebound := sin(PI * clampf((t - .16) / .23, 0., 1.))
+	_place(_chest, Vector3(0, .35 + .07 * rebound, -.14), Vector3(-1.3 + .14 * rebound, .08, .04), sink)
+	_place(_head, Vector3(0, .53, .04), Vector3(-.14, -.12, 0), sink)
+	for i in 2:
+		var side := 1. if i else -1.
+		var brace := plant * (1. - smoothstep(.79 if i else .68, 1., t))
+		var palm := _hands[i]
+		_place(palm, Vector3(.56 * side, .235 * palm.scale.y, -.56 - .12 * side), Vector3(0, .16 * side, 0), brace)
+		_place(_feet[i], Vector3(.23 * side, 0, .38 + .07 * side), Vector3(-1.12, -.11 * side, 0), sink)
+
+
+func _blown_back(wind: bool, frame: int, duration: int) -> void:
+	# Wind alternates the trailing limbs through the arc. The fireball
+	# drives both heels forward together, then lets them skid to a stop.
+	var steps := maxi(1, duration)
+	var t := clampf(float(frame + 1) / steps, 0., 1.)
+	var weight := smoothstep(0., minf(5. if wind else 4., steps * .29), frame) * (1. - smoothstep(.71, 1., t))
+	var sway := sin(frame * .31)
+	var kick := cos(frame * .31)
+	var snap := 1. - smoothstep(.18, .76, t)
+	if wind:
+		_place(_chest, Vector3(.06 * sway, .84, .12), Vector3(.84 + .14 * kick, .31 * sway, -.25 * kick), weight)
+		_place(_head, Vector3(0, .52, -.02), Vector3(.3, -.24 * sway, .16 * kick), weight)
+	else:
+		_place(_chest, Vector3(0, .62 + .14 * snap, .2), Vector3(.58 + .46 * snap, -.18, -.1), weight)
+		_place(_head, Vector3(0, .52, -.02), Vector3(.38 * snap, .16, 0), weight)
+	for i in 2:
+		var side := 1. if i else -1.
+		if wind:
+			_place(_hands[i], Vector3(.79 * side, .9 + .34 * sway * side, .32 * kick * side),
+					Vector3(-.63 + .58 * kick * side, .18 * side, -.46 * side), weight)
+			_place(_feet[i], Vector3(.26 * side, .26 - .12 * kick * side, -.12 + .3 * sway * side),
+					Vector3(.35 - .61 * sway * side, -.22 * side, .15 * side), weight)
+		else:
+			_place(_hands[i], Vector3((.67 + .18 * snap) * side, .56 + .32 * snap, -.34 + .12 * side),
+					Vector3(-.54, .35 * side, -.64 * side), weight)
+			_place(_feet[i], Vector3(.23 * side, .13 + .16 * snap, -.38 - .18 * snap + .09 * side),
+					Vector3(.75 + .31 * snap - .12 * side, -.18 * side, 0), weight)
+
+
+func _kneel(sink: float, shock := 0.) -> void:
+	# Posture, rather than the underlying AI animation, owns this pose.
+	# Buckle on impact, then hold one fist on the floor until recovery.
+	_chest.position += Vector3(-.095 * sink, -.31 * sink - .065 * shock, -.13 * sink)
+	_chest.rotation += Vector3(-.59, .23, .14) * sink
+	_head.rotation.x -= .36 * sink
+	for i in 2:
+		var fist := Vector3(.49, .31, -.51) if i else Vector3(-.64, .57, -.18)
+		_hands[i].position = _hands[i].position.lerp(fist, sink)
+		_hands[i].rotation.x += .64 * sink
+	_feet[0].position.z += .26 * sink
+	_feet[0].rotation.x += .75 * sink
+
+
+func _starfall(frame: int) -> void:
+	# Start in the exposed kneel. Brace against the deck before the low
+	# skip, then compress again as the back lands at the end of the arc.
+	_kneel(1. - smoothstep(4, 16, frame))
+	var plant := smoothstep(0, 4, frame) * (1. - smoothstep(4, 9, frame))
+	var land := smoothstep(24, 26, frame) * (1. - smoothstep(26, 31, frame))
+	_chest.position.y -= .11 * plant + .054 * land
+	_chest.rotation.x += .15 * land - .27 * plant
+	_head.rotation.x -= .22 * land
+	for i in 2:
+		var side := -1. if i == 0 else 1.
+		_hands[i].position = _hands[i].position.lerp(Vector3(.57 * side, .31, -.51), plant)
+		_hands[i].position.x += side * (.23 * plant + .12 * land)
+		_feet[i].position.y += .14 * plant + .08 * land
 
 
 func _controlled(action: StringName, frame: int, duration: int) -> void:

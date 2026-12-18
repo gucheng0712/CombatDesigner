@@ -3,6 +3,13 @@ extends Node3D
 const Match = preload("flow_match.gd")
 const DuelRoute = preload("duel_route.gd")
 const ShadowRoute = preload("assassin_route.gd")
+const MageRoute = preload("mage_route.gd")
+const ChaserRoute = preload("mage_chaser_route.gd")
+const GroundRoute = preload("mage_ground_route.gd")
+const AirRoute = preload("mage_air_route.gd")
+const FinalRoute = preload("mage_final_route.gd")
+const MAGE_KEYS := {KEY_1:&"pierce",KEY_2:&"breaker",KEY_F:&"ward",KEY_SHIFT:&"dodge",KEY_SPACE:&"jump",
+	KEY_E:&"release",KEY_C:&"infuse",KEY_3:&"weave",KEY_X:&"qte",KEY_Z:&"finish"}
 const SHADOW_KEYS := {KEY_1:&"stealth",KEY_2:&"substitute",KEY_F:&"launch",
 	KEY_SHIFT:&"dodge",KEY_SPACE:&"jump"}
 const Route = preload("flow_route.gd")
@@ -23,6 +30,8 @@ var camera := Camera3D.new()
 const Court := preload("courtyard.gd")
 var _markers := {}
 var fx: FX
+const RuneFX = preload("mage_fx.gd")
+var rune_fx: RuneFX
 var sounds := preload("strikes.gd").new()
 var hud: HUD
 var route: Route
@@ -37,6 +46,8 @@ var _finish_hold := 0
 var _finish_age := 0
 var _overlap := 0.
 var _air_focus := 0.
+var _leap_room := 0.
+var _high_arc := 0.
 var _danger: Node3D
 var _warning := StandardMaterial3D.new()
 var _closing: MeshInstance3D
@@ -64,6 +75,7 @@ func build_trace(graph: CDBehaviorGraph, revision: String) -> Dictionary:
 		game.duel.append_trace(report, game.elite_config.graph.resource_path)
 	impact_camera.append_trace(report)
 	if game.is_assassin():game.assassin.append_trace(report)
+	if game.mage:game.mage.append_trace(report)
 	report.merge({"schema": 1, "project_path": _root_path(),
 		"graph_path": graph.resource_path, "revision": revision}, true)
 	return report
@@ -110,6 +122,8 @@ func _ready() -> void:
 	reel = flags.has("--reel")
 	if not hud.editor_test and not reel and flags.has("--role=assassin"):
 		game.loadout = Match.SHADOW
+	if not hud.editor_test and not reel and flags.has("--role=mage"):
+		game.loadout = Match.MAGE
 	# The automated route checks that the final blow clears the arena.
 	game.training.infinite_golem_health = start_with_infinite_golem_health and not reel
 	game.golem_resists_parry = golem_resists_parry
@@ -131,12 +145,18 @@ func _reset(mode: int, demo := false) -> void:
 		mode = Match.DUEL
 		game.practice_opening = &"flurry"
 		route = ShadowRoute.new()
+	if demo and game.loadout.graph.graph_id == &"mage":
+		mode = Match.DUEL
+		game.practice_opening = &""
+		route = MageRoute.new()
 	if game.drill == Match.DUEL or mode == Match.DUEL:
 		_locked = true
 		hud.auto_aim = true
 	_finish_age = 0
 	_overlap = 0.
 	_air_focus = 0.
+	_leap_room = 0.
+	_high_arc = 0.
 	_danger.visible = false
 	_fan.visible = false
 	fx.duel = mode == Match.DUEL
@@ -145,16 +165,24 @@ func _reset(mode: int, demo := false) -> void:
 	_finish_hold = 0
 	_last_accent.clear()
 	game.reset(mode)
+	if rune_fx:
+		rune_fx.hide()
+		rune_fx.queue_free()
+		rune_fx=null
+	if game.mage:
+		rune_fx=RuneFX.new()
+		add_child(rune_fx)
 	game.space.sample_impacts = true
 	_markers.clear()
 	fx.reset()
 	sounds.reset()
+	sounds.trim_db = -3.8 if game.mage else 0.0
 	hud.watch = demo
 	hud.reset()
 	for id: StringName in game.space.bodies:
 		var view := View.new()
 		add_child(view)
-		view.build(id==HERO,game.targets.find(id)+1,game.is_assassin())
+		view.build(id==HERO,game.targets.find(id)+1,game.is_assassin(), game.mage != null)
 		if id == Match.Duel.ID:
 			view.target.make_elite()
 		view.position = game.pos(id)
@@ -189,11 +217,14 @@ func _send(intent: StringName) -> void:
 
 func _duel_demo() -> void:
 	_reset(Match.DUEL)
-	route = DuelRoute.new()
+	route = MageRoute.new() if game.mage else DuelRoute.new()
 	hud.watch = true
 
 
 func _demo() -> void:
+	if game.mage:
+		_reset(Match.DUEL,true)
+		return
 	if game.duel and game.trial_opening.is_empty():
 		if game.duel.opening.is_empty() or (game.duel.opening == &"flurry" and not game.is_assassin()):
 			_duel_demo()
@@ -211,11 +242,11 @@ func _release_guard() -> void:
 	if not route:game.guard_held=false
 	_pressed.clear()
 
-func _switch_role() -> void:
+func _switch_role(to_mage := false) -> void:
 	if game.duel or route or hud.editor_test:
-		hud.notice("返回手动训练后按 J 切换职业")
+		hud.notice("返回手动训练后用 J / K 换职")
 		return
-	game.loadout = Match.BLADE if game.is_assassin() else Match.SHADOW
+	game.loadout = Match.MAGE if to_mage else (Match.BLADE if game.is_assassin() or game.mage else Match.SHADOW)
 	_reset(game.drill)
 
 func _held(code: Key) -> bool:
@@ -228,19 +259,19 @@ func _input(event: InputEvent) -> void:
 			_ignore_held.erase(event.keycode)
 		elif _ignore_held.has(event.keycode):
 			return
-		if event.keycode==KEY_J and event.pressed:
-			_switch_role()
+		if event.keycode in [KEY_J,KEY_K] and event.pressed:
+			_switch_role(event.keycode==KEY_K)
 			return
 	var button := -1
 	if event is InputEventMouseButton:button = -int(event.button_index)-1
 	elif event is InputEventKey and event.keycode in [KEY_F,KEY_1,KEY_2]:button = event.keycode
 	if button != -1:
 		if event.is_pressed():
-			if game.is_assassin() and _pressed.has(button):return
+			if (game.is_assassin() or game.mage) and _pressed.has(button):return
 			_pressed[button] = true
 		else:_pressed.erase(button)
 	if game.duel and not game.duel.result.is_empty():
-		if not event is InputEventKey or event.keycode not in [KEY_B, KEY_R, KEY_T, KEY_TAB, KEY_P, KEY_F1]:
+		if not event is InputEventKey or event.keycode not in [KEY_B, KEY_R, KEY_T, KEY_TAB, KEY_P, KEY_O, KEY_I, KEY_U, KEY_Y, KEY_F1]:
 			return
 	if event is InputEventMouseButton:
 		if event.button_index not in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT]:return
@@ -250,6 +281,9 @@ func _input(event: InputEvent) -> void:
 			if guard and not route:game.guard_held = false
 			return
 		_take_over()
+		if game.mage:
+			_send(&"heavy" if guard else &"light")
+			return
 		if guard:game.guard_held = true
 		_send(&"guard" if guard else &"attack")
 	elif event is InputEventKey and event.pressed:
@@ -278,6 +312,15 @@ func _input(event: InputEvent) -> void:
 				_reset(2)
 			KEY_TAB:_reset(0 if game.duel else (game.drill+1)%Match.SETS.size())
 			KEY_P:_demo()
+			KEY_Y:
+				if game.mage:
+					_reset(Match.DUEL,true)
+					route=FinalRoute.new()
+			KEY_O, KEY_I, KEY_U:
+				if game.mage and not hud.editor_test:
+					_reset(Match.DUEL,true)
+					if code==KEY_U:route=AirRoute.new()
+					else:route=ChaserRoute.new() if code==KEY_O else GroundRoute.new()
 			KEY_H:
 				if game.duel:
 					hud.practice_notice = game.world.world_step + 100
@@ -299,7 +342,7 @@ func _input(event: InputEvent) -> void:
 				hud.camera_setting(impact_camera.level, impact_camera.final_zoom)
 			KEY_W,KEY_A,KEY_S,KEY_D:_take_over()
 			_:
-				var keys := SHADOW_KEYS if game.is_assassin() else KEYS
+				var keys := MAGE_KEYS if game.mage else (SHADOW_KEYS if game.is_assassin() else KEYS)
 				if keys.has(code):
 					_take_over()
 					_send(keys[code])
@@ -320,14 +363,17 @@ func _physics_process(_delta: float) -> void:
 			hud.queue_redraw()
 			_present()
 			fx.tick(_finish_age <= _finish_hold)
+			if rune_fx:rune_fx.render(game,_views[HERO],camera,sounds,_finish_age)
 			_camera()
 		return
 	var move := Vector3.ZERO
+	var axes := Vector3.ZERO
 	var aim := Vector3.ZERO
-	game.hold_rise=not game.is_assassin() and not route and _held(KEY_F)
+	game.hold_rise=not game.mage and not game.is_assassin() and not route and _held(KEY_F)
+	if game.mage:game.mage.air.heavy_held=_pressed.has(-int(MOUSE_BUTTON_RIGHT)-1)
 	if route:
 		var key := route.tick(game)
-		if route is DuelRoute:move = _screen_move(route.direction.limit_length(1))
+		if route is DuelRoute or route is GroundRoute or route is FinalRoute:axes = route.direction.limit_length(1)
 		if not key.is_empty():_send(key)
 		if route.complete:
 			print("FREESTYLE step=",game.world.world_step," hits=",game._hits,
@@ -338,11 +384,14 @@ func _physics_process(_delta: float) -> void:
 				return
 			_take_over()
 	else:
-		move = Vector3(float(_held(KEY_D))-float(_held(KEY_A)),0,
+		axes = Vector3(float(_held(KEY_D))-float(_held(KEY_A)),0,
 			float(_held(KEY_S))-float(_held(KEY_W))).limit_length(1)
-		move = _screen_move(move)
 		aim = _aim()
+	move = _screen_move(axes)
+	if game.mage and hud.pressed_at==game.world.world_step:hud.last_axes=axes
 	var report := game.advance(move,aim)
+	if game.mage and game.mage.air.fired==game._step:
+		_views[HERO].mage.begin_release()
 	if game.is_assassin():
 		_views[HERO].set_hidden_stance(game.assassin.hidden or (game.action == &"swap" and game.assassin.swap_ok))
 	var actions := {}
@@ -356,6 +405,10 @@ func _physics_process(_delta: float) -> void:
 			var action: StringName = event.id
 			actions[id] = action
 			if id==HERO:
+				if game.mage:
+					view.mage.contact_distance = Match.flat(game.pos(game.target)-game.pos(HERO)).length() if game._live(game.target) else INF
+					view.mage.contact_height = game.pos(game.target).y-game.pos(HERO).y if game._live(game.target) else 0.
+					view.mage.step_direction=game.mage.step_direction()
 				_effects(action,event.frame,event.execution)
 				if not move.is_zero_approx() and (action==&"idle" or (action==&"dodge" and event.frame>=14)):
 					action=&"run"
@@ -363,13 +416,24 @@ func _physics_process(_delta: float) -> void:
 				action=&"tumble"
 			elif game.duel and Match.Duel.LOCK_LEAD.has(action):
 				var segment := Match.Duel.strike(def, event.frame)
-				var braced := game.action in [&"guard",&"guard_hold"] or game.world.world_step-game.block_step <= 12
+				var braced := game.action in [&"guard",&"guard_hold",&"ward"] or game.world.world_step-game.block_step <= 12
 				view.target.prepare_strike(def,event.frame,game.pos(HERO).distance_to(game.pos(id)) if braced else INF)
 				if event.frame == segment.start_frame - Match.Duel.LOCK_LEAD[action]:
 					sounds.play(&"windup")
 				_enemy_effects(action,event.frame,segment)
 			var tick: int = event.frame
 			var duration := def.frame_count
+			var chaser: Array=game.mage.chaser_pose(id) if game.mage and id!=HERO else []
+			if not chaser.is_empty():
+				action=chaser[0]
+				tick=chaser[1]
+				duration=chaser[2]
+			elif game.mage and id!=HERO and game.mage.stunned(id) and game.mage.victim(id).broken!=game._step+Match.Mage.BREAK_STEPS:
+				# Broken posture has its own clock. AI idle and recovery
+				# clips can loop several times during the same opening.
+				action=&"mage_stagger"
+				duration=Match.Mage.BREAK_STEPS
+				tick=clampi(duration+game._step-game.mage.victim(id).broken,0,duration-17 if id==game.mage._executing else duration-1)
 			if game.is_assassin():
 				if id==HERO and action==&"swap" and not game.assassin.swap_ok:
 					action = &"idle"
@@ -385,6 +449,7 @@ func _physics_process(_delta: float) -> void:
 				_trace_sword(view,event)
 		elif event.kind=="hit":
 			var action: StringName = actions.get(event.source, &"")
+			if game.mage and event.source==HERO:action=event.id
 			var direction := ImpactCamera.contact_direction(game,event)
 			view.impact(action,direction)
 			var contact: Vector3 = event.get("surface_point",game.pos(id)+Vector3.UP*.88)
@@ -392,24 +457,29 @@ func _physics_process(_delta: float) -> void:
 			_impact(event,action,contact,direction,first)
 			if game.world.values.health(id)<=0 and id!=HERO and not _deaths.has(id):
 				var away := Match.flat(game.pos(id)-game.focus).normalized()
-				if game.action in [&"burst",&"final"]:
+				if game.mage:
+					away=Match.flat(game.pos(id)-game.pos(HERO)).normalized()
+				elif game.action in [&"burst",&"final"]:
 					away=(game.face+.35*away).normalized()
 				_deaths[id] = {"step":game.world.world_step, "origin":game.pos(id),
-						"away":away, "slam":action==&"slam", "hold":report.actors[HERO].freeze}
+						"away":away, "slam":action==&"slam", "starfall":game.mage!=null and action==&"finish",
+						"hold":report.actors[HERO].freeze}
 		elif event.kind=="block":
 			if game.is_assassin() and id == HERO:
 				var counter := game.config.graph.node_for(&"substitute").definition.find_window(&"counter")
 				var at := game.pos(id)
 				view.decoy(at,at-game.pos(event.source),counter.anchor_hold_frames)
 				continue
-			var perfect: bool = event.source in game.parried
+			var perfect := game.is_parry(event.source)
+			if perfect:
+				_views[event.source].target.deflect(ImpactCamera.contact_direction(game,event))
 			var contact: Vector3 = event.get("surface_point",game.pos(id).lerp(game.pos(event.source),.42)+Vector3.UP*1.03)
 			view.guard_impact(perfect)
 			blocked=true
 			var defense := game.config.graph.node_for(event.behavior).definition
 			fx.clash(contact,game.face,perfect,FX.clash_track(defense))
 	if blocked:
-		if game.parried.is_empty():
+		if game.parried.is_empty() and not (game.mage and game.mage.perfect_step==game._step):
 			sounds.play(&"guard")
 		else:
 			sounds.play(&"parry")
@@ -424,6 +494,7 @@ func _physics_process(_delta: float) -> void:
 	_present()
 	_camera()
 	fx.tick(game._frozen)
+	if rune_fx:rune_fx.render(game,_views[HERO],camera,sounds,0)
 	hud.tick()
 
 # A segment sweeping successive opponents has one audio accent. Keep the
@@ -441,6 +512,18 @@ func _impact(event: Dictionary, action: StringName, point: Vector3, direction: V
 	if event.actor == HERO and first:
 		sounds.play(&"hurt")
 	if event.source == HERO:
+		if rune_fx:
+			if first and action in RuneFX.THRUST:
+				# The broad hit volume can report the raised gauntlet.
+				# Place this accent on the visible edge of the polearm.
+				var tip: Vector3=_views[HERO].mage.blade_tip()
+				var axis: Vector3=_views[HERO].mage.blade_axis()
+				var edge:=tip-axis*clampf((tip-point).dot(axis),0.,.32)
+				point=point.move_toward(edge,.85)
+			rune_fx.strike(point,forward,action,first,sounds,game.mage,event.actor)
+			if not rune_fx.ground_strike(action):
+				fx.cast(&"hit",point,forward,0 if first else 1).force=direction
+			return
 		if game.is_assassin():
 			if action in Match.Assassin.KICKS:
 				# The upward sweep enters the collision capsule below the visible
@@ -511,6 +594,7 @@ func _telegraph() -> void:
 	_danger.visible = false
 	_fan.visible = false
 	if not game.duel or game.duel.cue.is_empty():return
+	if game.mage and game.mage.held(Match.Duel.ID):return
 	var segment := game.duel.segment
 	if game.duel.frame >= segment.end_frame or segment.regions.is_empty():return
 	var region := segment.regions[0] as CDAttackRegion
@@ -540,6 +624,9 @@ func _telegraph() -> void:
 	_closing.scale = Vector3.ONE * clampf(progress, .04, 1.)
 	_closing.visible = progress < 1.
 	_warning.albedo_color = Color("ff481b") if locked else Color("ffab46b0")
+	if game.mage:
+		if game.duel.cue==&"crush":_warning.albedo_color=Color("ffb627") if locked else Color("ffd166b0")
+		if game.duel.cue==&"leap":_warning.albedo_color=Color("ff286e") if locked else Color("fb70b0bb")
 	_danger.visible = true
 
 
@@ -573,7 +660,16 @@ func _present() -> void:
 		elif _deaths.has(id):
 			var fall: Dictionary = _deaths[id]
 			var age: int = game.world.world_step-fall.step+_finish_age
-			if fall.slam:
+			if fall.starfall:
+				# Plant the finishing blow through hit stop. The body then
+				# skips low across the floor, away from the spear.
+				age=maxi(0,age-fall.hold)
+				var flight:=clampf((age-4.)/22.,0.,1.)
+				var slide:=smoothstep(23.,38.,age)
+				p=Match.on_deck(Match.flat(fall.origin)+fall.away*(1.32*flight*(2.-flight)+.32*slide))
+				p.y=fall.origin.y*(1.-smoothstep(0.,4.,age))+.94*flight*(1.-flight)
+				if age>0:view.pose(&"starfall_defeat",age,56,fall.away,false)
+			elif fall.slam:
 				# Preserve the inverted contact through hit stop, even when
 				# the last hit ends the duel and no more world steps run.
 				age = maxi(0,age-fall.hold)
@@ -608,6 +704,7 @@ func _screen_move(axes: Vector3) -> Vector3:
 # Feed actual posed sword tips only during the moving part of each stroke.
 # A frozen attacker has no frame event, so no speculative point is appended.
 func _trace_sword(view: View, event: Dictionary) -> void:
+	if game.mage:return
 	var f: int = event.frame
 	if game.is_assassin():
 		var track := game.config.graph.node_for(event.id).definition.attack_for(event.id)
@@ -632,6 +729,7 @@ func _trace_sword(view: View, event: Dictionary) -> void:
 
 
 func _effects(action: StringName, f: int, execution: int) -> void:
+	if game.mage:return
 	var p:=game.pos(HERO)
 	var forward:=game.face
 	if game.is_assassin():
@@ -706,7 +804,7 @@ func _camera() -> void:
 		elif game.alive()>0:
 			midpoint+=(Match.flat(game.pos(game.targets[0]))-midpoint).limit_length(4.6)*.5
 	var base:=midpoint+Vector3.UP*(.76+minf(1.55,p.y*.81))
-	var close := game.is_assassin() and (game.drill==0 or game.duel)
+	var close := (game.is_assassin() or game.mage != null) and (game.drill==0 or game.duel)
 	if close:
 		# Frame the airborne victim as the fixed reference during the three
 		# passes. Chasing each side change makes the courtyard swing instead.
@@ -716,6 +814,27 @@ func _camera() -> void:
 			base = Match.flat(victim)
 			lift = victim.y
 		base.y = 1.03 + minf(1.8,lift*.78)
+		if game.mage:
+			# During a launch, the grounded half of the pair must stay
+			# above the resource strip, especially on the return strike.
+			var low:=minf(p.y,game.pos(game.targets[0]).y)
+			base.y=.92 + .50*lift+.44*low
+			# Preserve the courtyard and a piece of the floor as a height
+			# reference on the second ascent. Ease back on the way down.
+			_high_arc=move_toward(_high_arc,smoothstep(1.05,3.56,lift),.071)
+			camera.size+=1.88*_high_arc
+			base.y-=.96*_high_arc*smoothstep(.5,2.9,low)
+			if game.action==&"meteor" and game.frame>=9:
+				base.y-=minf(.34,low*.16)
+			if game.duel:
+				# Ease out during the telegraph. Waiting for takeoff puts
+				# the raised gauntlets behind the HUD for the first few frames.
+				var room:=0.
+				if game.duel.cue==&"leap":
+					var until: int=game.duel.segment.start_frame-game.duel.frame
+					room=2.25*(1.-smoothstep(21.,44.,until))*smoothstep(-8.,10.,until)
+				_leap_room=move_toward(_leap_room,room,.145)
+				camera.size+=_leap_room
 		camera.size = maxf(5.8,camera.size-2.65)
 	if game.world.world_step==0:_look=base
 	# Keep both bodies in the open area above the hotbar as they
@@ -723,6 +842,7 @@ func _camera() -> void:
 	var tracking := .114
 	if close:
 		tracking = .18
+		if game.mage and _look.y>base.y+.12:tracking=.52 if game.action==&"meteor" else .38
 		if game.action == &"slam":
 			tracking = lerpf(.18,.61,smoothstep(Lotus.INVERT,Lotus.IMPACT-1,game.frame))
 			if game.frame<=Lotus.IMPACT and game._live(game.target):
@@ -752,10 +872,13 @@ func _camera() -> void:
 	# Keep the horizon still from the last pass through the inversion.
 	# The pitch eases back only after both bodies have touched down.
 	var pursuit := close and (game.action in Match.Assassin.KICKS or game.action==&"grab")
+	if game.mage and close:
+		pursuit=game.action in [&"ascend",&"pursue",&"sky_chase",&"sky_arc",&"sky_spin",&"sky_sting",&"meteor"] or game.mage.victim(game.targets[0]).wind_until>game._step
 	var turning := game.action==&"slam" and game.frame<=Lotus.IMPACT
 	if not turning:
 		_air_focus = move_toward(_air_focus,1. if pursuit else 0.,.075 if pursuit else .052)
 	var pitch := lerpf(4.,2.64,smoothstep(0.,1.,_air_focus)) if close else 7.8
+	if game.mage and close:pitch=lerpf(pitch,4.5,_high_arc)
 	camera.position=center+Vector3(2.6,pitch+6.6*_overlap,8.5)
 	camera.look_at(center)
 	impact_camera.apply(game,_finish_age)

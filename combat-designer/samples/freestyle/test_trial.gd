@@ -3,6 +3,9 @@ extends "flow_trial.gd"
 ## the editor's pending selection or overwrites the last combat trace.
 const REQUEST := "user://combat_designer_timeline_request.json"
 const BLADE_CONFIG := preload("iris.tres")
+const MageReplay = preload("mage_replay.gd")
+var _poses:=preload("res://addons/combat_designer/rule_trace.gd").new()
+var _bones: Array[Node3D]=[]
 var _selection: CDCharacterConfig
 var _revision := ""
 var _paused := false
@@ -65,7 +68,7 @@ func _select_request(request: Dictionary) -> String:
 	if not source.is_empty() and not graph.nodes.any(func(n: CDBehaviorNode) -> bool:
 		return n.definition.resource_path == source):
 		return "所选行为不在试招连招图中。\n" + source
-	if graph.graph_id == &"assassin":
+	if graph.graph_id in [&"assassin",&"mage"]:
 		_opening = &"ram"
 	elif role == Match.ELITE:
 		var problem := Match.Duel.problem(_selection)
@@ -80,7 +83,7 @@ func _select_request(request: Dictionary) -> String:
 func _components() -> void:
 	super()
 	hud.editor_test = true
-	if _selection.graph.graph_id == &"assassin":
+	if _selection.graph.graph_id in [&"assassin",&"mage"]:
 		game.loadout = _selection
 		game.trial_opening = _opening
 	elif _opening.is_empty():
@@ -96,9 +99,15 @@ func _reset(mode: int, demo := false) -> void:
 	var opening := game.trial_opening
 	if demo and game.loadout.graph.graph_id == &"assassin":
 		game.trial_opening = &"flurry"
+	if demo and game.loadout.graph.graph_id == &"mage":game.trial_opening = &""
 	super(mode, demo)
 	game.trial_opening = opening
 	game.world.trace_capacity = 32768 if game.duel else 8192
+	_poses.clear()
+	_bones.clear()
+	if game.mage and game.duel:
+		_poses.capacity=1500
+		_bones=MageReplay.parts(_views[HERO].mage,_views[Match.Duel.ID].target)
 	_auto_guard = -1
 	_step_once = false
 
@@ -115,6 +124,12 @@ func _input(event: InputEvent) -> void:
 			_title()
 			return
 		match event.keycode:
+			KEY_Y:
+				if game.mage:
+					_paused=false
+					super(event)
+					_title()
+					return
 			KEY_G:
 				if game.duel and not _opening.is_empty():
 					_reset(Match.DUEL)
@@ -147,6 +162,9 @@ func _prepare_inputs(alternate: bool) -> void:
 	_auto_evade = alternate and opening in [&"leap",&"sweep"]
 	_second_guard = alternate and opening == &"flurry"
 	_pause_after = maxi(37,first.start_frame+7)
+	if game.mage:
+		_auto_guard = first.start_frame - (9 if alternate else 4)
+		return
 	if game.is_assassin():
 		_auto_guard = 18 if alternate else 14
 		return
@@ -171,7 +189,9 @@ func _physics_process(delta: float) -> void:
 	if _auto_guard >= 0 and not game.duel.decision.is_empty():
 		var offset := game.world.world_step + 1 - int(game.duel.decision.world_step)
 		if offset == _auto_guard:
-			if game.is_assassin():
+			if game.mage:
+				_send(&"ward")
+			elif game.is_assassin():
 				_send(&"substitute")
 			elif _auto_evade:
 				_send(&"dodge")
@@ -187,7 +207,10 @@ func _physics_process(delta: float) -> void:
 			_release_guard()
 			_auto_guard = -1
 			_paused = true
+	var before:=game.world.world_step
 	super(delta)
+	if game.world.world_step!=before and not _bones.is_empty() and game.world.trace_capacity>0:
+		_poses.append(MageReplay.capture(game,_bones,_views[HERO].mage,_views[Match.Duel.ID].target))
 	if _step_once or _paused:
 		_step_once = false
 		_title()
@@ -212,7 +235,9 @@ func _save_trace() -> void:
 
 
 func _trace_report() -> Dictionary:
-	return build_trace(_selection.graph, _revision)
+	var data:=build_trace(_selection.graph, _revision)
+	if not _bones.is_empty():data.mage_poses=_poses.records()
+	return data
 
 
 func _exit_tree() -> void:

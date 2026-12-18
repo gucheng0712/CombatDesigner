@@ -1,0 +1,13 @@
+[gd_resource type="Resource" script_class="CDCharacterConfig" format=3]
+
+[ext_resource type="Resource" path="res://samples/freestyle/mage_graph.tres" id="graph"]
+[ext_resource type="Script" path="res://addons/combat_designer/character_config.gd" id="character"]
+
+[resource]
+script = ExtResource("character")
+graph = ExtResource("graph")
+initial_node = &"idle"
+hurt_node = &"hurt"
+normal_reaction = &"hurt"
+heavy_reaction = &"broken"
+death_node = &"dead"
