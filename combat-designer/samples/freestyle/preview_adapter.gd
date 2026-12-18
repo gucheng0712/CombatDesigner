@@ -12,6 +12,9 @@ const Ram = preload("actions/ram.tres")
 const Flurry = preload("actions/flurry.tres")
 const Clash = preload("flow_fx.gd")
 const Swap = preload("actions/assassin/swap.tres")
+const Golem = preload("training_golem.gd")
+const CourtReplay = preload("court_replay.gd")
+var _court: CourtReplay
 
 class ScrubView extends "flow_view.gd":
 	var _state: Dictionary
@@ -39,7 +42,9 @@ class ScrubView extends "flow_view.gd":
 var _actor := ScrubView.new()
 var _assassin: ScrubView
 var _mage: ScrubView
-var _elite := preload("training_golem.gd").new()
+var _elite := Golem.new()
+var _guards: Dictionary[StringName, Golem] = {}
+var _bell_ring: MeshInstance3D
 var _clash: Clash
 
 
@@ -53,6 +58,7 @@ func build(_is_player: bool) -> void:
 
 
 func reset_pose(_at: Vector3) -> void:
+	_hide_guards()
 	if _pair:_pair.hide()
 	_clear_clash()
 	if _mage: _mage.visible = false
@@ -123,6 +129,7 @@ func _preview_clash(definition: CDBehaviorDef, track: CDBehaviorTrack, age: int)
 
 
 func preview_anchor(definition: CDBehaviorDef, track: CDBehaviorTrack, age: int) -> Dictionary:
+	_hide_guards()
 	if _pair:_pair.hide()
 	if track.kind == &"effect":return _preview_clash(definition,track,age)
 	_clear_clash()
@@ -151,6 +158,19 @@ func pair_options(definition: CDBehaviorDef) -> PackedStringArray:
 	if not Air.NAMES.has(definition.behavior_id):return []
 	return ["直接抱摔","一段收尾","二段收尾","三段收尾"]
 
+
+func replay_options(report: Dictionary) -> PackedStringArray:
+	if _court:_court.free()
+	_court = CourtReplay.new()
+	add_child(_court)
+	_court.hide()
+	return _court.load_trace(report,ScrubView)
+
+
+func replay_samples(choice: int) -> Array[Dictionary]:
+	return _court.samples(choice)
+
+
 func pair_help(definition: CDBehaviorDef) -> String:
 	if not String(definition.pose_profile).begins_with("mage/"):return ""
 	return "先在试招中按 Y 或手动打出本招，按 F8 保存同版本实战。选择首项返回草稿。"
@@ -171,7 +191,16 @@ func _sample_air(action: StringName, frame: int, duration: int) -> Dictionary:
 
 
 func preview_pair(sample: Dictionary) -> Dictionary:
+	_hide_guards()
 	_clear_clash()
+	if sample.has("court"):
+		_actor.hide()
+		_elite.hide()
+		if _pair:_pair.hide()
+		if _mage:_mage.hide()
+		if _assassin:_assassin.hide()
+		_court.show()
+		return _court.seek(sample)
 	if sample.has("pose"):
 		if not _pair:
 			_pair=MageReplay.new()
@@ -200,7 +229,61 @@ func preview_pair(sample: Dictionary) -> Dictionary:
 	return pose
 
 
+func _hide_guards() -> void:
+	if _court:_court.hide()
+	for rig: Golem in _guards.values():rig.hide()
+	if _bell_ring:_bell_ring.hide()
+
+
+# The ground target in this single-action preview is a fixed reference.
+# Read the draft on every seek. The independent entity acts after birth.
+func _bell_warning(definition: CDBehaviorDef, frame: int, sample: Dictionary) -> void:
+	var lock := 0
+	var cast: CDBehaviorTrack
+	for track: CDBehaviorTrack in definition.tracks:
+		if track.track_id == &"lock":lock = track.start_frame
+		if track.track_id == &"emit_bell":cast = track
+	if not cast or not cast.skill or cast.skill.regions.is_empty():return
+	var region := cast.skill.regions[0] as CDAttackRegion
+	if not region or region.radius <= 0:return
+	if not _bell_ring:
+		var material := ShaderMaterial.new()
+		material.shader = preload("bell_warning.gdshader")
+		material.set_shader_parameter("bell", true)
+		var plane := PlaneMesh.new()
+		plane.size = Vector2.ONE * 2.4
+		_bell_ring = preload("courtyard.gd").mesh(self,plane,material,Vector3(0.,.057,-2.3))
+		_bell_ring.cast_shadow = GeometryInstance3D.SHADOW_CASTING_SETTING_OFF
+	var warning := _bell_ring.material_override as ShaderMaterial
+	var active := cast.start_frame + 1 + cast.skill.active_from
+	_bell_ring.visible = frame < active + 12
+	_bell_ring.scale = Vector3.ONE * region.radius
+	warning.set_shader_parameter("locked",frame >= lock)
+	warning.set_shader_parameter("charge",clampf(float(frame)/maxi(1,active),0.,1.))
+	warning.set_shader_parameter("impact",(frame-active)/12.)
+	sample.bounds = sample.bounds.merge(_bell_ring.transform * _bell_ring.get_aabb())
+
+
+func _preview_guard(definition: CDBehaviorDef, frame: int) -> Dictionary:
+	_actor.hide()
+	var id := &"warden" if String(definition.pose_profile).begins_with("warden/") else definition.behavior_id
+	if not _guards.has(id):
+		var rig := Golem.new()
+		add_child(rig)
+		rig.build(0)
+		if id == &"warden":rig.make_warden()
+		else:rig.make_guard(definition)
+		_guards[id] = rig
+	var guard := _guards[id]
+	guard.show()
+	var sample := guard.sample(definition, frame, 2.08)
+	sample.bounds = AABB(Vector3(-1, 0, -1.85), Vector3(2, 3.25, 2.65))
+	if definition.behavior_id == &"bell":_bell_warning(definition, frame, sample)
+	return sample
+
+
 func preview_pose(definition: CDBehaviorDef, frame: int) -> Dictionary:
+	_hide_guards()
 	if _pair:_pair.hide()
 	_clear_clash()
 	frame = clampi(frame, 0, definition.frame_count - 1)
@@ -208,10 +291,15 @@ func preview_pose(definition: CDBehaviorDef, frame: int) -> Dictionary:
 	if _mage: _mage.visible = false
 	if _assassin: _assassin.visible = false
 	_elite.transform = Transform3D.IDENTITY
+	if String(action).begins_with("warden/"):
+		_elite.hide()
+		return _preview_guard(definition, frame)
 	_elite.visible = preload("elite_duel.gd").LOCK_LEAD.has(definition.behavior_id)
 	_actor.visible = not _elite.visible
 	if _elite.visible:
 		return _elite.sample(definition, frame)
+	if definition.behavior_id in [&"punch", &"bell"]:
+		return _preview_guard(definition, frame)
 	# A Timeline draft is a deep copy. Shared action names retain their
 	# character through pose_profile even if resource_path is empty.
 	if String(action).begins_with("mage/"):

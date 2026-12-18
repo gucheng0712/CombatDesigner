@@ -3,6 +3,8 @@ extends Node3D
 ## Articulated sparring stone. The match supplies facing, vertical travel and contacts.
 const Duel = preload("elite_duel.gd")
 const Lotus = preload("lotus_pose.gd")
+const GuardGear = preload("bell_gear.gd")
+const WardenGear = preload("warden_gear.gd")
 const CHALK := Color("a4b0b7")
 const STONE := Color("717f88")
 const IRON := Color("303947")
@@ -30,6 +32,13 @@ var _feet: Array[MeshInstance3D] = []
 var _wave := 0.
 var _stride := 0.
 var _last := Vector3.INF
+# Only the live court guards use a travelling stance. Each anchor is the
+# transform of a boot on the deck, independent of the torso's heading.
+var _soles: Array[Transform3D] = []
+var _swing := 0
+var _step_progress := 0.
+var _step_target := Vector3.ZERO
+var _first_step := true
 var _flash := 0.
 var _recoil := 0.
 var _glint: StandardMaterial3D
@@ -48,7 +57,40 @@ var _caught: Array[Transform3D] = []
 var strike: CDBehaviorTrack
 var strike_from := 0
 var _guard_distance := INF
+var _tracking := &""
 var _elite := false
+var _gear: GuardGear
+var _warden: WardenGear
+var _mantle: MeshInstance3D
+
+
+func make_warden() -> void:
+	if _warden:return
+	_warden = WardenGear.new()
+	_warden.equip(self)
+	pose(&"idle",0,1,Vector3.FORWARD,false)
+
+
+func make_captain() -> void:
+	if _mantle:return
+	make_elite()
+	_stone.albedo_color = Color("9e96d2")
+	_fists.albedo_color = Color("ffdd96")
+	_mantle = _part(_chest,&"captain_sun",_fists,[
+		[Vector3(0,0,.02),Vector3(.596,.386,.851),Color("9f481d"),.12],
+		[Vector3(0,.102,0),Vector3(.632,.064,.889),Color("ffd973"),.093],
+		[Vector3(.02,.201,0),Vector3(.47,.118,.65),Color("ef9a36"),.08],
+		[Vector3(0,.301,0),Vector3(.19,.173,.335),Color("32263d"),.033]])
+	_mantle.position = Vector3(.567,.303,0)
+	_part(_chest,&"captain_collar",_stone,[
+		[Vector3(0,.277,0),Vector3(.832,.144,.658),Color("ad1036"),.13],
+		[Vector3(.06,.068,.327),Vector3(.614,.496,.118),Color("781632"),.05]])
+
+
+func make_guard(definition: CDBehaviorDef) -> void:
+	if _gear:return
+	_gear = GuardGear.new()
+	_gear.equip(self, definition)
 
 func make_elite() -> void:
 	if _elite:return
@@ -73,8 +115,16 @@ func make_elite() -> void:
 		_hands[i].scale = Vector3.ONE * 1.18
 
 
-func prepare_strike(definition: CDBehaviorDef, frame: int, guard_distance := INF) -> void:
+func prepare_strike(definition: CDBehaviorDef, frame: int, guard_distance := INF, tracking := false) -> void:
 	_guard_distance = guard_distance
+	_tracking = definition.behavior_id if tracking else &""
+	if _warden:
+		_warden.bind(definition)
+		strike = _warden.beat
+		return
+	if _gear:
+		_gear.bind(self,definition)
+		return
 	strike = Duel.strike(definition, frame)
 	var first := Duel.strike(definition)
 	strike_from = first.end_frame if first and first != strike else 0
@@ -286,7 +336,7 @@ func _deflect_pose() -> void:
 	var recover := smoothstep(4, 14, _deflect_age)
 	var beat := snap * (1. - recover)
 	var both := not _deflected_strike or _deflected_strike.track_id == &"crush_strike"
-	var lead := 0 if _deflected_strike and _deflected_strike.track_id == &"flurry_left" else 1
+	var lead := 0 if _gear or (_deflected_strike and _deflected_strike.track_id == &"flurry_left") else 1
 	_chest.position += (_deflect_away * .21 + Vector3(-.08, .10, 0.)) * beat
 	_chest.rotation += Vector3(.46, .63, .20) * beat
 	_head.rotation += Vector3(.18, .16, .09) * beat
@@ -360,6 +410,71 @@ func _react(braced: bool) -> void:
 		_hands[i].position += .13*push - Vector3(0,.08*push.x,.36*turn)*side
 
 
+func _walk_guard(at: Vector3, travel: Vector3, old_yaw: float) -> void:
+	var turn := angle_difference(old_yaw,rotation.y)
+	var moving := travel.length() > .002 or absf(turn) > .03
+	var root := Transform3D(Basis(Vector3.UP,rotation.y),at)
+	var local := root.basis.inverse() * travel
+	if _soles.is_empty():
+		if not moving:return
+		# Start on the leading foot. Keep the other heel at its previous
+		# world location even during the first frame of a sidestep.
+		var start := Transform3D(Basis(Vector3.UP,old_yaw),at-travel)
+		for foot in _feet:_soles.append(start * foot.transform)
+		_swing = 1 if local.x > 0. else 0
+		_step_progress = 0.
+		_first_step = true
+	var direction := local.normalized()
+	var lateral := absf(direction.x)
+	var length := lerpf(.44,.23,lateral)
+	var side := -1. if _swing == 0 else 1.
+	# Short, wide side steps keep either foot on its own side. A retreat
+	# reaches back along local +Z while the head keeps watching the player.
+	var rest := Vector3(.18*side,0,0)
+	var goal := rest + Vector3(.125*side*lateral,0,0) + direction*(.5*length)
+	# Once a foot has left the ground it cannot change course instantly.
+	if not moving:goal = rest
+	_step_target = goal if _step_progress == 0. else _step_target.move_toward(goal,.055)
+	# The first half-stride starts with both feet together; subsequent
+	# strides cover the entire distance between the front and back stance.
+	var pace := travel.length()/length * (1.65 if _first_step else 1.) + absf(turn)*.42
+	_step_progress += clampf(pace,.072,.28) if moving else .22
+	if _step_progress > .95:_step_progress = 1.
+	var reach := smoothstep(0.,1.,_step_progress)
+	var lift := sin(PI*_step_progress)
+	var deck := root.inverse()
+	# Adjust the travelling boot first when the feet would cross. Only a
+	# tight pivot or abrupt reversal should push the support leg out of reach.
+	for k in 2:
+		var i := 1-_swing if k == 0 else _swing
+		var boot := _feet[i]
+		var plant := deck * _soles[i]
+		if i == _swing:
+			var landing := Transform3D(Basis(Vector3.UP,-side*.14),_step_target)
+			boot.transform = plant.interpolate_with(landing,reach)
+			boot.position.x = side * maxf(side*boot.position.x,.35+side*_feet[1-i].position.x)
+			boot.position.y += .115 * lift
+			boot.rotation.x += .19 * lift * direction.z
+			boot.rotation.z -= .16 * lift * direction.x
+		else:
+			boot.transform = plant
+		var sign_x := -1. if i == 0 else 1.
+		boot.position.x = sign_x*clampf(sign_x*boot.position.x,-.04,.49)
+		boot.position.z = clampf(boot.position.z,-.36,.36)
+		_hands[i].position.z -= .52 * boot.position.z
+		_hands[i].position.y += .25 * boot.position.y
+	_chest.position += Vector3(-side*.035,.026,0)*lift
+	_chest.rotation += Vector3(.10*direction.z,0,-.13*direction.x)*lift
+	if _step_progress >= 1.:
+		_soles[_swing] = root * _feet[_swing].transform
+		_swing = 1-_swing
+		_step_progress = 0.
+		_first_step = false
+		# Bring the trailing foot in after stopping, then release the anchors.
+		if not moving and _feet[_swing].position.distance_to(-rest)<.005 and _step_target == rest:
+			_soles.clear()
+
+
 func pose(action: StringName, frame: int, duration: int, direction: Vector3, airborne: bool) -> void:
 	var down := action in [&"dead",&"slam_defeat",&"starfall_defeat"]
 	if action == &"mage_ice":
@@ -372,17 +487,29 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 		_ice=1.
 	elif _ice > 0.:
 		_ice = move_toward(_ice, 0., .2) if action in [&"idle", &"hurt", &"stagger", &"mage_stagger"] else 0.
-	if not down and action != &"mage_ice" and not direction.is_zero_approx():
-		var facing := atan2(-direction.x, -direction.z)
-		rotation.y = lerp_angle(rotation.y, facing, 1. - _ice) if _ice > 0. else facing
+	var walking := action==&"idle" and not airborne
+	var guard := _gear != null or _mantle != null
+	var guard_walk := walking and guard
 	var at := global_position if is_inside_tree() else Vector3.ZERO
 	var step := 0. if not _last.is_finite() else at.distance_to(_last)
+	var ground_step := guard_walk and _last.is_finite() and step <= .12 and _ice <= 0. and _lift <= .16
+	var travel := (at-_last)*Vector3(1,0,1) if ground_step else Vector3.ZERO
+	if not ground_step and not _soles.is_empty():_soles.clear()
+	var pivot := guard and _last.is_finite() and _ice <= 0. and action in [&"idle",&"hurt",_tracking]
 	_last=at
+	var old_yaw := rotation.y
+	if not down and action != &"mage_ice" and not direction.is_zero_approx():
+		var facing := atan2(-direction.x, -direction.z)
+		# Keep a guard from snapping through a half-turn on recovery.
+		# The committed direction takes effect on the exact Timeline lock.
+		if pivot:
+			rotation.y = rotate_toward(old_yaw,facing,.42 if action == _tracking else .24)
+		else:
+			rotation.y = lerp_angle(rotation.y, facing, 1. - _ice) if _ice > 0. else facing
 	_wave+=.077
 	var idle := sin(_wave)
-	var walking := action==&"idle" and not airborne
-	if walking:_stride+=minf(.42,step*8.3)
-	var stride := sin(_stride)*clampf(step*40.,0.,1.) if walking else 0.
+	if walking and not guard_walk:_stride+=minf(.42,step*8.3)
+	var stride := sin(_stride)*clampf(step*40.,0.,1.) if walking and not guard_walk else 0.
 	# A deliberate leap has its own pose, independent of the juggle recoil.
 	var air := airborne and not down and action != &"leap"
 	if not air and not down and _lift>=.9:_landing=1.
@@ -438,6 +565,8 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 		if sliding:
 			boot.rotation.x+=.42
 			boot.position.z-=.2
+	if ground_step:
+		_walk_guard(at*Vector3(1,0,1),travel,old_yaw)
 	var committed := _elite and Duel.LOCK_LEAD.has(action)
 	# A ward can break posture on the same contact. Carry the fist into
 	# the kneel even though the opponent has already left its attack node.
@@ -446,6 +575,12 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 		_deflect_age = -1
 	if committed and strike:
 		_elite_attack(action, frame, duration)
+	if _mantle:
+		_mantle.rotation.z = -.17+.58*float(action==&"sweep")*sin(PI*frame/maxi(1,duration))
+	if _warden:
+		_warden.pose(self,action,frame,duration)
+	if _gear:
+		_gear.pose(self, action, frame, duration)
 	if _deflect_age >= 0 and _deflect_age < 14 and not down:
 		_deflect_pose()
 	if _impact_steps>0:
@@ -481,6 +616,9 @@ func pose(action: StringName, frame: int, duration: int, direction: Vector3, air
 
 
 func _join_arms() -> void:
+	if _warden:
+		_warden.join(self)
+		return
 	for i in 2:
 		var side := -1. if i==0 else 1.
 		var arm := _arms[i]

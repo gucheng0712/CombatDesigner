@@ -203,6 +203,9 @@ var paused: bool = false
 var record_steps: bool = true
 ## Invoked after every actor has produced its active frame, before any numerical trial.
 var spatial_step: Callable
+## Optional host policy after all spatial and independent attacks have been
+## collected. Returns the contacts to arbitrate and any new reaction inputs.
+var contact_step: Callable
 ## World-space reaction velocity selected by the same arbitration as the hurt action.
 var impact_step: Callable
 
@@ -426,6 +429,13 @@ func _advance(inputs: Array, contacts: Array, movement: Dictionary) -> Dictionar
 		contacts = contacts.duplicate()
 		skills.collect(world_step,_actors,contacts)
 		batch.entities = skills.live
+	if contact_step.is_valid():
+		var reviewed: Dictionary = contact_step.call(_actors, contacts, spatial.get("movement", {}))
+		contacts = reviewed.contacts
+		spatial = spatial.duplicate()
+		spatial["contacts"] = contacts
+		if reviewed.has("inputs"):
+			_sample_inputs(reviewed.inputs)
 	batch.implicit_zero_impact = spatial.get("implicit_zero_impact", false)
 	var explain := trace_capacity > 0 and (detailed_targets or _ids.size() > 2)
 	batch.record_duplicates = explain

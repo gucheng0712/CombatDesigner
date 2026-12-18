@@ -2,6 +2,9 @@ extends Node3D
 ## The live trial and the recorded route share the same physics and presentation.
 const Match = preload("flow_match.gd")
 const DuelRoute = preload("duel_route.gd")
+const CourtRoute = preload("court_route.gd")
+const BellRoute = preload("bell_route.gd")
+var bell_view := preload("bell_view.gd").new()
 const ShadowRoute = preload("assassin_route.gd")
 const MageRoute = preload("mage_route.gd")
 const ChaserRoute = preload("mage_chaser_route.gd")
@@ -67,12 +70,17 @@ func build_trace(graph: CDBehaviorGraph, revision: String) -> Dictionary:
 	for row: Dictionary in report.records:
 		if row.actor == HERO:
 			row["graph_path"] = game.config.graph.resource_path
+		elif game.encounter and game.encounter.configs.has(row.actor):
+			var enemy: CDCharacterConfig = game.encounter.configs[row.actor]
+			row["graph_path"] = enemy.graph.resource_path
 		else:
 			row["graph_path"] = game.elite_config.graph.resource_path if game.duel else Match.FOE.graph.resource_path
 		if row.get("phase") == "contact" and not row.has("track"):
 			row["track"] = row.get("segment", "")
 	if game.duel:
 		game.duel.append_trace(report, game.elite_config.graph.resource_path)
+	if game.encounter:
+		game.encounter.append_trace(report)
 	impact_camera.append_trace(report)
 	if game.is_assassin():game.assassin.append_trace(report)
 	if game.mage:game.mage.append_trace(report)
@@ -97,6 +105,7 @@ func _ready() -> void:
 	add_child(game)
 	add_child(fx)
 	add_child(sounds)
+	add_child(bell_view)
 	_danger = Node3D.new()
 	add_child(_danger)
 	_warning.shading_mode = BaseMaterial3D.SHADING_MODE_UNSHADED
@@ -129,7 +138,11 @@ func _ready() -> void:
 	game.golem_resists_parry = golem_resists_parry
 	get_window().focus_exited.connect(_release_guard)
 	var duel_start := (flags.has("--duel") or not game.trial_opening.is_empty()) and not reel
-	_reset(Match.DUEL if duel_start else 0, reel or (flags.has("--demo") and not duel_start))
+	if (flags.has("--bell") or flags.has("--squad") or flags.has("--boss")) and not hud.editor_test and not reel:
+		var mode := Match.BOSS if flags.has("--boss") else (Match.SQUAD if flags.has("--squad") else Match.MIXED)
+		_reset(mode,flags.has("--demo"))
+	else:
+		_reset(Match.DUEL if duel_start else 0, reel or (flags.has("--demo") and not duel_start))
 
 func _reset(mode: int, demo := false) -> void:
 	_pressed.clear()
@@ -141,15 +154,19 @@ func _reset(mode: int, demo := false) -> void:
 	_shadows.clear()
 	_deaths.clear()
 	route = Route.new() if demo else null
-	if demo and game.loadout.graph.graph_id == &"assassin":
+	if demo and mode in [Match.SQUAD,Match.BOSS]:
+		route = CourtRoute.new()
+	elif demo and mode == Match.MIXED:
+		route = BellRoute.new()
+	elif demo and game.loadout.graph.graph_id == &"assassin":
 		mode = Match.DUEL
 		game.practice_opening = &"flurry"
 		route = ShadowRoute.new()
-	if demo and game.loadout.graph.graph_id == &"mage":
+	elif demo and game.loadout.graph.graph_id == &"mage":
 		mode = Match.DUEL
 		game.practice_opening = &""
 		route = MageRoute.new()
-	if game.drill == Match.DUEL or mode == Match.DUEL:
+	if game.drill >= Match.DUEL or mode >= Match.DUEL:
 		_locked = true
 		hud.auto_aim = true
 	_finish_age = 0
@@ -159,12 +176,14 @@ func _reset(mode: int, demo := false) -> void:
 	_high_arc = 0.
 	_danger.visible = false
 	_fan.visible = false
-	fx.duel = mode == Match.DUEL
+	fx.duel = mode >= Match.DUEL
 	_look = Vector3.UP*.65
 	impact_camera.reset()
 	_finish_hold = 0
 	_last_accent.clear()
 	game.reset(mode)
+	if game.encounter:
+		game.encounter.visible = _enemy_on_screen
 	if rune_fx:
 		rune_fx.hide()
 		rune_fx.queue_free()
@@ -207,9 +226,19 @@ func _reset(mode: int, demo := false) -> void:
 		var paint := Court.material("60e5d7" if id==HERO else "efb46c")
 		paint.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
 		Court.ring(marker,.53 if id==HERO else .49,.028,paint,.01)
+		if game.encounter and id!=HERO:
+			var selected := Court.material("ffcd67")
+			selected.shading_mode=BaseMaterial3D.SHADING_MODE_UNSHADED
+			Court.ring(marker,.38,.38,selected,.016).visible=false
 		if id==HERO or (mode in [0,1] and game.fixed_facing):Court.facing_indicator(marker,paint)
 		_markers[id]=marker
+	bell_view.reset(game,_views)
 	_camera()
+
+func _enemy_on_screen(id: StringName) -> bool:
+	var point := game.pos(id) + Vector3.UP
+	var base := impact_camera.base
+	return not base.is_position_behind(point) and get_viewport().get_visible_rect().has_point(base.unproject_position(point))
 
 func _send(intent: StringName) -> void:
 	game.queue(intent)
@@ -222,6 +251,9 @@ func _duel_demo() -> void:
 
 
 func _demo() -> void:
+	if game.encounter:
+		_reset(game.drill,true)
+		return
 	if game.mage:
 		_reset(Match.DUEL,true)
 		return
@@ -243,7 +275,7 @@ func _release_guard() -> void:
 	_pressed.clear()
 
 func _switch_role(to_mage := false) -> void:
-	if game.duel or route or hud.editor_test:
+	if game.duel or game.encounter or route or hud.editor_test:
 		hud.notice("返回手动训练后用 J / K 换职")
 		return
 	game.loadout = Match.MAGE if to_mage else (Match.BLADE if game.is_assassin() or game.mage else Match.SHADOW)
@@ -262,6 +294,12 @@ func _input(event: InputEvent) -> void:
 		if event.keycode in [KEY_J,KEY_K] and event.pressed:
 			_switch_role(event.keycode==KEY_K)
 			return
+	if event is InputEventMouseButton and game.encounter and game.targets.size()>1 and event.pressed:
+		var cycle := {MOUSE_BUTTON_WHEEL_UP:-1,MOUSE_BUTTON_WHEEL_DOWN:1,MOUSE_BUTTON_MIDDLE:0}
+		if cycle.has(event.button_index):
+			_take_over()
+			game.switch_target(cycle[event.button_index])
+			return
 	var button := -1
 	if event is InputEventMouseButton:button = -int(event.button_index)-1
 	elif event is InputEventKey and event.keycode in [KEY_F,KEY_1,KEY_2]:button = event.keycode
@@ -270,8 +308,8 @@ func _input(event: InputEvent) -> void:
 			if (game.is_assassin() or game.mage) and _pressed.has(button):return
 			_pressed[button] = true
 		else:_pressed.erase(button)
-	if game.duel and not game.duel.result.is_empty():
-		if not event is InputEventKey or event.keycode not in [KEY_B, KEY_R, KEY_T, KEY_TAB, KEY_P, KEY_O, KEY_I, KEY_U, KEY_Y, KEY_F1]:
+	if not game.outcome().is_empty():
+		if not event is InputEventKey or event.keycode not in [KEY_B, KEY_R, KEY_T, KEY_TAB, KEY_7, KEY_8, KEY_9, KEY_P, KEY_O, KEY_I, KEY_U, KEY_Y, KEY_F1]:
 			return
 	if event is InputEventMouseButton:
 		if event.button_index not in [MOUSE_BUTTON_LEFT,MOUSE_BUTTON_RIGHT]:return
@@ -290,7 +328,7 @@ func _input(event: InputEvent) -> void:
 		var code: Key = event.keycode
 		match code:
 			KEY_4, KEY_5, KEY_6:
-				if not game.duel and not route and game.trial_opening.is_empty():
+				if game.training.practice and not route and game.trial_opening.is_empty():
 					game.practice_opening = {KEY_4:&"sweep", KEY_5:&"leap", KEY_6:&"flurry"}[event.keycode]
 					_reset(Match.DUEL)
 			KEY_V:
@@ -305,12 +343,14 @@ func _input(event: InputEvent) -> void:
 						else:
 							for i in range(1,marker.get_child_count()):marker.get_child(i).queue_free()
 					hud.notice("固定朝向" if game.fixed_facing else "恢复跟随")
+			KEY_7,KEY_8,KEY_9:
+				if not hud.editor_test:_reset({KEY_7:Match.MIXED,KEY_8:Match.SQUAD,KEY_9:Match.BOSS}[code])
 			KEY_B:_reset(0 if game.duel else Match.DUEL)
 			KEY_R:_reset(game.drill)
 			KEY_T:
 				game.lineup=true
 				_reset(2)
-			KEY_TAB:_reset(0 if game.duel else (game.drill+1)%Match.SETS.size())
+			KEY_TAB:_reset(0 if game.duel or game.encounter else (game.drill+1)%Match.SETS.size())
 			KEY_P:_demo()
 			KEY_Y:
 				if game.mage:
@@ -322,7 +362,7 @@ func _input(event: InputEvent) -> void:
 					if code==KEY_U:route=AirRoute.new()
 					else:route=ChaserRoute.new() if code==KEY_O else GroundRoute.new()
 			KEY_H:
-				if game.duel:
+				if game.duel or game.encounter:
 					hud.practice_notice = game.world.world_step + 100
 					hud.queue_redraw()
 					return
@@ -355,7 +395,7 @@ func _aim(mouse := get_viewport().get_mouse_position()) -> Vector3:
 	return Match.flat(point-game.pos(HERO)).normalized()
 
 func _physics_process(_delta: float) -> void:
-	if game.duel and not game.duel.result.is_empty():
+	if not game.outcome().is_empty():
 		# Let the impact and fall finish without advancing the settled world.
 		if _finish_age < 90:
 			_finish_age += 1
@@ -373,7 +413,8 @@ func _physics_process(_delta: float) -> void:
 	if game.mage:game.mage.air.heavy_held=_pressed.has(-int(MOUSE_BUTTON_RIGHT)-1)
 	if route:
 		var key := route.tick(game)
-		if route is DuelRoute or route is GroundRoute or route is FinalRoute:axes = route.direction.limit_length(1)
+		if route is DuelRoute or route is GroundRoute or route is FinalRoute or route is BellRoute or route is CourtRoute:
+			axes = route.direction.limit_length(1)
 		if not key.is_empty():_send(key)
 		if route.complete:
 			print("FREESTYLE step=",game.world.world_step," hits=",game._hits,
@@ -414,6 +455,9 @@ func _physics_process(_delta: float) -> void:
 					action=&"run"
 			elif game.push.velocity.has(id):
 				action=&"tumble"
+			elif game.encounter and (action in [&"punch",&"bell"] or (id in [&"captain",&"warden"] and action in [&"ram",&"sweep",&"flurry",&"crush",&"leap"])):
+				var cue: Dictionary = game.encounter.cues.get(id,{})
+				view.target.prepare_strike(def,event.frame,game.pos(HERO).distance_to(game.pos(id)),not cue.get("locked",true))
 			elif game.duel and Match.Duel.LOCK_LEAD.has(action):
 				var segment := Match.Duel.strike(def, event.frame)
 				var braced := game.action in [&"guard",&"guard_hold",&"ward"] or game.world.world_step-game.block_step <= 12
@@ -484,7 +528,7 @@ func _physics_process(_delta: float) -> void:
 		else:
 			sounds.play(&"parry")
 			fx.cast(&"deflect",game.pos(HERO),game.face)
-	if game.duel and not game.duel.result.is_empty():
+	if not game.outcome().is_empty():
 		route = null
 		hud.watch = false
 		_finish_hold = mini(5,report.actors[HERO].freeze)
@@ -652,7 +696,7 @@ func _present() -> void:
 	for id: StringName in _views:
 		var view: View = _views[id]
 		var p := game.pos(id)
-		if id == HERO and game.duel and game.world.values.health(HERO) <= 0:
+		if id == HERO and (game.duel or game.encounter) and game.world.values.health(HERO) <= 0:
 			p.y = maxf(0., p.y - 10. * pow(_finish_age / 60., 2.))
 			view.pose(&"dead", _finish_age, 55, game.face, false)
 		elif id == HERO and _finish_age > 0:
@@ -687,7 +731,11 @@ func _present() -> void:
 		shadow.scale = Vector3.ONE*maxf(.4,1-p.y*.17)
 		shadow.visible = view.visible
 		var marker: Node3D = _markers[id]
-		marker.visible = hud.tips and (id==HERO or id==game.target) and not _deaths.has(id) and (not game.duel or game.duel.result.is_empty())
+		marker.visible = ((hud.tips and (id==HERO or id==game.target)) or id==game.manual_target) and not _deaths.has(id) and game.outcome().is_empty()
+		if game.encounter and id!=HERO:
+			var chosen := id==game.manual_target
+			marker.get_child(0).visible=not chosen
+			marker.get_child(1).visible=chosen
 		if id==HERO:marker.rotation.y=atan2(-game.face.x,-game.face.z)
 		elif game.drill in [0,1] and game.fixed_facing:marker.rotation.y=game.space.bodies[id].rotation.y
 
@@ -791,6 +839,10 @@ func _wake(execution: int) -> void:
 		fx.wake(game.start,game.face,execution)
 
 func _camera() -> void:
+	if game.encounter:
+		bell_view.render(game,_views,camera,sounds,fx,_finish_age)
+		impact_camera.apply(game,_finish_age)
+		return
 	# Stable scale within each drill, with a small vertical follow for aerial play.
 	camera.size=8.45 if game.drill==0 or game.duel else 12.7
 	var p:=game.pos(HERO)

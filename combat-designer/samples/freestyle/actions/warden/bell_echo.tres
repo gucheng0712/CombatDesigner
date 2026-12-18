@@ -1,0 +1,30 @@
+[gd_resource type="Resource" script_class="CDSkillDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/skill_def.gd" id="skill"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+
+[sub_resource type="Resource" id="contact"]
+script = ExtResource("region")
+region_id = &"echo_ring"
+offset = Vector3(0, 0, 0)
+radius = 1.3
+damage = 18
+block_cost = 0
+priority = 6
+attacker_freeze = 0
+target_freeze = 4
+
+[resource]
+script = ExtResource("skill")
+skill_id = &"bell_echo"
+segment = &"bell_echo"
+mode = 1
+lifetime = 97
+active_from = 96
+active_until = 97
+interval = 97
+reach = 7.0
+speed = 0.0
+height = 0.65
+tint = Color(1, 0.56, 0.14, 1)
+regions = Array[Resource]([SubResource("contact")])

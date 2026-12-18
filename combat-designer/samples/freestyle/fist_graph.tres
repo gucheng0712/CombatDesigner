@@ -1,0 +1,107 @@
+[gd_resource type="Resource" script_class="CDBehaviorGraph" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="1_4g35y"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="2_fd247"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_transition.gd" id="3_j73tb"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_node.gd" id="4_o4r52"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/punch.tres" id="move"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_graph.gd" id="6_2shpp"]
+
+[sub_resource type="Resource" id="Resource_rtd8l"]
+script = ExtResource("2_fd247")
+track_id = &"link"
+kind = &"window"
+
+[sub_resource type="Resource" id="Resource_63f6v"]
+script = ExtResource("1_4g35y")
+behavior_id = &"idle"
+free_action = true
+loop = true
+end_behavior = &"idle"
+tracks = Array[Resource]([SubResource("Resource_rtd8l")])
+turn_during_action = true
+
+[sub_resource type="Resource" id="Resource_nj0w7"]
+script = ExtResource("3_j73tb")
+rule_id = &"punch"
+intent = &"punch"
+target = &"punch"
+window_id = &"link"
+priority = 1
+
+[sub_resource type="Resource" id="Resource_iw2k3"]
+script = ExtResource("4_o4r52")
+node_id = &"idle"
+display_name = "待命"
+definition = SubResource("Resource_63f6v")
+rules = Array[Resource]([SubResource("Resource_nj0w7")])
+end_target = &"idle"
+
+[sub_resource type="Resource" id="Resource_lcw55"]
+script = ExtResource("1_4g35y")
+behavior_id = &"hurt"
+frame_count = 17
+end_behavior = &"idle"
+
+[sub_resource type="Resource" id="Resource_772u2"]
+script = ExtResource("4_o4r52")
+node_id = &"hurt"
+display_name = "失衡"
+definition = SubResource("Resource_lcw55")
+end_target = &"idle"
+
+[sub_resource type="Resource" id="Resource_mjm53"]
+script = ExtResource("1_4g35y")
+behavior_id = &"dead"
+frame_count = 55
+loop = true
+end_behavior = &"dead"
+
+[sub_resource type="Resource" id="Resource_si31q"]
+script = ExtResource("4_o4r52")
+node_id = &"dead"
+display_name = "倒地"
+definition = SubResource("Resource_mjm53")
+end_target = &"dead"
+
+[sub_resource type="Resource" id="cancel"]
+script = ExtResource("3_j73tb")
+rule_id = &"yield_turn"
+intent = &"yield_turn"
+target = &"idle"
+window_id = &"windup"
+priority = 10
+
+[sub_resource type="Resource" id="parry_response"]
+script = ExtResource("3_j73tb")
+rule_id = &"parried"
+intent = &"parried"
+target = &"stagger"
+window_id = &"reversal"
+priority = 100
+
+[sub_resource type="Resource" id="Resource_i4n65"]
+script = ExtResource("4_o4r52")
+node_id = &"punch"
+display_name = "直拳"
+definition = ExtResource("move")
+rules = Array[Resource]([SubResource("cancel"), SubResource("parry_response")])
+end_target = &"idle"
+
+[sub_resource type="Resource" id="stagger"]
+script = ExtResource("1_4g35y")
+behavior_id = &"stagger"
+frame_count = 78
+end_behavior = &"idle"
+
+[sub_resource type="Resource" id="stagger_node"]
+script = ExtResource("4_o4r52")
+node_id = &"stagger"
+display_name = "被弹反 · 破绽"
+definition = SubResource("stagger")
+end_target = &"idle"
+
+[resource]
+script = ExtResource("6_2shpp")
+graph_id = &"fist"
+nodes = Array[Resource]([SubResource("Resource_iw2k3"), SubResource("Resource_772u2"), SubResource("Resource_si31q"), SubResource("Resource_i4n65"), SubResource("stagger_node")])

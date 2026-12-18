@@ -1,0 +1,43 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+
+[sub_resource type="Resource" id="contact"]
+script = ExtResource("region")
+region_id = &"sweep_strike_contact"
+offset = Vector3(0, 0.9, -1.46)
+radius = 1.07
+yaw_start_degrees = -104.0
+yaw_travel_degrees = 208.0
+sweep = true
+damage = 16
+block_cost = 0
+attacker_freeze = 2
+target_freeze = 2
+
+[sub_resource type="Resource" id="attack"]
+script = ExtResource("track")
+track_id = &"sweep_strike"
+kind = &"attack"
+start_frame = 38
+end_frame = 47
+regions = Array[Resource]([SubResource("contact")])
+
+[sub_resource type="Resource" id="response"]
+script = ExtResource("track")
+track_id = &"reversal"
+kind = &"window"
+follow_attack = &"sweep_strike"
+start_frame = 38
+end_frame = 48
+
+[resource]
+script = ExtResource("def")
+pose_profile = &"warden/sweep"
+behavior_id = &"sweep"
+frame_count = 82
+end_behavior = &"idle"
+turn_during_action = true
+tracks = Array[Resource]([SubResource("attack"), SubResource("response")])

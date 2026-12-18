@@ -8,7 +8,7 @@ const Duel = preload("elite_duel.gd")
 const HERO := &"player"
 const KICKS := [&"kick1", &"kick2", &"kick3"]
 const KNIVES := [&"knife1", &"knife2", &"knife3"]
-const REVERSIBLE := [&"ram_strike", &"flurry_left", &"flurry_right", &"cut1_42"]
+const REVERSIBLE := [&"punch_strike", &"ram_strike", &"flurry_left", &"flurry_right", &"cut1_42"]
 const Lotus = preload("lotus_pose.gd")
 const FALL_STEPS := Lotus.IMPACT + 1
 const BUFFER := 6
@@ -96,7 +96,8 @@ func _control(id: StringName, kind: StringName, duration := 0) -> void:
 	if kind in [&"stun",&"paralyzed"] or (kind == &"launched" and g.action == &"launch"):
 		info.merge({"execution":g._last_action,"segment":g.action,"track":g.action})
 		if kind == &"stun":
-			info.summary = "背刺命中 %s，眩晕 %d 步。可对该目标接影舞叶。" % [id,duration]
+			info.summary = "背刺命中 %s，眩晕 %d 步。" % [id,duration]
+			info.summary += "钟甲仍在，暂不能挑空。" if g.boss and not g.boss.allow_launch() else "可对该目标接影舞叶。"
 		elif kind == &"paralyzed":
 			info.summary = "木叶旋风命中 %s，瘫痪 %d 步。受伤会醒，无法接影舞叶。" % [id,duration]
 		else:
@@ -164,7 +165,7 @@ func select() -> void:
 	var node: StringName = g.world.node_for(HERO)
 	# A manual turn may drop a chain, but can never move it to a new victim.
 	if g._live(_anchor) and (g.aim.is_zero_approx() or node == &"swap"):
-		if hidden or node != &"idle" or status(_anchor) == &"stun":
+		if hidden or node != &"idle" or (g.manual_target.is_empty() and status(_anchor) == &"stun"):
 			g.target = _anchor
 	if not _anchor.is_empty() and g.target != _anchor:
 		_reveal()
@@ -172,6 +173,7 @@ func select() -> void:
 		_unlink()
 
 func can_launch() -> bool:
+	if g.boss and not g.boss.allow_launch():return false
 	return status(g.target) == &"stun" and g.target == _anchor and g._live(g.target) \
 		and g.world.node_for(HERO) in [&"backstab",&"knife1",&"knife2",&"idle"]
 
@@ -509,6 +511,9 @@ func contacts(actors: Dictionary, result: Dictionary) -> void:
 		var id: StringName = c.target
 		# Control owns recovery and suppresses decisions while the graph rests.
 		if action not in KNIVES:c.reaction = &"idle"
+		elif g.encounter:
+			# An unarmoured guard can be interrupted during either windup.
+			c.interrupt = true
 		if action == &"backstab":
 			_rear_hit = hidden and not incoming and c.bearing <= -.5 and protection(id)==0
 			if not _rear_hit:
@@ -517,7 +522,7 @@ func contacts(actors: Dictionary, result: Dictionary) -> void:
 		elif action == &"whirl" and (not hidden or incoming):
 			c.interrupt = false
 		elif action == &"launch":
-			_launch_hit = status(id)==&"stun" and id==_anchor
+			_launch_hit = status(id)==&"stun" and id==_anchor and (not g.boss or g.boss.allow_launch())
 			if not _launch_hit:
 				c.damage = 6
 				c.interrupt = false
@@ -548,12 +553,20 @@ func _hit(event: Dictionary) -> void:
 		return
 	match action:
 		&"backstab":
-			if _rear_hit:_control(id,&"stun",32)
+			# Resolve the shell before choosing the duration. The strike
+			# that empties posture must earn the complete launcher window.
+			if g.boss:g.boss.damage(23 if _rear_hit else 5,action)
+			if _rear_hit:
+				if not g.boss or g.boss.broken():_control(id,&"stun",32)
+				elif not g.boss.armored() and g._step >= g.boss.recovery_end:_control(id,&"stun",16)
 			else:_notice("偏离背面")
 			_reveal()
 		&"whirl":
+			if g.boss:g.boss.damage(16,action)
 			if hidden and g.world.node_for(HERO) not in [&"hurt",&"dead"]:
-				_control(id,&"paralyzed",60 if g.duel else 120)
+				if not g.boss:_control(id,&"paralyzed",60 if g.is_elite(id) else 120)
+				elif g.boss.broken():_control(id,&"paralyzed",60)
+				elif not g.boss.armored() and g._step>=g.boss.recovery_end:_control(id,&"paralyzed",16)
 			_reveal()
 		&"launch":
 			if not _launch_hit:return

@@ -40,6 +40,15 @@
 [ext_resource type="Resource" path="res://samples/freestyle/actions/mage/sky_sting.tres" id="sky_sting"]
 [ext_resource type="Resource" path="res://samples/freestyle/actions/mage/meteor.tres" id="meteor"]
 
+[sub_resource type="Resource" id="meteor_dodge"]
+script = ExtResource("r")
+rule_id = &"meteor_dodge"
+intent = &"dodge"
+target = &"dodge"
+priority = 150
+window_id = &"escape"
+required_hit = &"meteor"
+
 [sub_resource type="Resource" id="meteor_pierce"]
 script = ExtResource("r")
 rule_id = &"meteor_pierce"
@@ -1774,7 +1783,7 @@ display_name = "流星坠"
 definition = ExtResource("meteor")
 end_target = &"idle"
 blocked_globals = Array[StringName]([&"all_dodge", &"all_finish"])
-rules = Array[Resource]([SubResource("meteor_point"), SubResource("meteor_pierce")])
+rules = Array[Resource]([SubResource("meteor_dodge"), SubResource("meteor_point"), SubResource("meteor_pierce")])
 
 [resource]
 script = ExtResource("g")

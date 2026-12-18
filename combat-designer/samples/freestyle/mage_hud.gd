@@ -63,17 +63,20 @@ static func paint(h, extent: Vector2) -> void:
 	var right:=Vector2(extent.x-366,19)
 	var target: StringName=g.target if g._live(g.target) else g.targets[0]
 	_plate(h,left,"战斗法师",g.world.values.health(g.HERO),100,m.posture,ICE,m.gray)
-	_plate(h,right,"精英魔像" if g.duel else "训练魔像  %d"%g.alive(),g.world.values.health(target),
-		g.target_health,m.victim(target).posture,ROSE)
+	var name: String = g.enemy_label(target) if g.encounter or g.duel else "训练魔像  %d"%g.alive()
+	if g.boss:h._boss_status(extent)
+	else:_plate(h,right,name,g.world.values.health(target),
+		g.encounter.hp[target] if g.encounter else g.target_health,m.victim(target).posture,ROSE)
 	for i in 2:
 		_bar(h,left+Vector2(27+66*i,98),60,1. if i<m.charges else (1.-m.recharge/float(m.CHARGE) if i==m.charges else 0.),ICE)
 	h._txt("闪避",left+Vector2(164,107),14,PAPER)
 	if not m.infused.is_empty():
 		h._txt("内化 · %s   %.1f s"%[Spell.label(m.infused),(m.buff_end-now)/60.],left+Vector2(212,107),15,Spell.color(m.infused),false,true)
-	var cue: String="移动或攻击接管" if h.watch else ("B  返回训练" if g.duel else "K  战斗法师     J  换职     B  对决")
-	if h.editor_test and not h.watch:cue="G  架招     Ctrl + P  实战     F6  暂停"
-	h._txt("演武庭    /    "+("精英对决" if g.duel else "连招训练"),Vector2(mid,42),19,PAPER,true,true)
-	h._txt(cue,Vector2(mid,72),15,MUTED,true)
+	var cue: String="移动或攻击接管" if h.watch else ("B  返回训练" if g.duel else "J 换职   B 对决   7 钟庭   8 领阵   9 守卫")
+	if g.encounter and not h.watch:cue=h.switch_hint()
+	elif h.editor_test and not h.watch:cue="G  架招     Ctrl + P  实战     F6  暂停"
+	if not g.boss:h._txt("演武庭    /    "+(h.encounter_title() if g.encounter else ("精英对决" if g.duel else "连招训练")),Vector2(mid,42),19,PAPER,true,true)
+	if not g.boss:h._txt(cue,Vector2(mid,72),15,MUTED,true)
 	var accent:=ROSE
 	var tell: String=""
 	var control:=String()
@@ -95,21 +98,22 @@ static func paint(h, extent: Vector2) -> void:
 	elif g.world.node_for(target)==&"stagger":
 		tell="完美招架   ·   硬直"
 		accent=GOLD
+	elif g.encounter:tell=h.threat_hint()
 	elif g.duel and not g.duel.cue.is_empty() and g.duel.frame<g.duel.segment.end_frame:
 		var attack: StringName=g.duel.cue
 		tell=Duel.NAMES[attack]+"   ·   "+("不可挡" if attack==&"leap" else ("破势" if attack==&"crush" else "可格挡"))
 		accent=Color("ff668d") if attack==&"leap" else (GOLD if attack==&"crush" else PAPER)
-	if not tell.is_empty():h._txt(tell,right+Vector2(172,111),18,accent,true,true)
+	if not g.boss and not tell.is_empty():h._txt(tell,right+Vector2(172,111),18,accent,true,true)
 	var bottom:=extent.y-24.
-	if g.duel:
+	if g.duel or g.encounter:
 		# The live duel leaves the floor open. Keep both reference cards
 		# available in practice and show the two contextual prompts below.
 		h._tile(Vector2(24,bottom-54),222,55,DARK)
 		h._txt("F  战纹      Shift  闪避",Vector2(38,bottom-32),16,PAPER,false,true)
 		_skills(h,m,38,bottom-10)
 		h._tile(Vector2(extent.x-229,bottom-54),205,55,DARK)
-		h._txt("Y 实战  U 空战  I 枪术  O 炫纹" if not h.editor_test else "Y 实战     Ctrl + P 编织",Vector2(extent.x-216,bottom-32),13,PAPER,false,true)
-		h._txt("B  训练    R  重置    F1  隐藏",Vector2(extent.x-213,bottom-10),13,MUTED,false,true)
+		h._txt("P  实战    Q  切换瞄准" if g.encounter else ("Y 实战  U 空战  I 枪术  O 炫纹" if not h.editor_test else "Y 实战     Ctrl + P 编织"),Vector2(extent.x-216,bottom-32),13,PAPER,false,true)
+		h._txt("Tab 训练    R 重置    F1 隐藏" if g.encounter else "B  训练    R  重置    F1  隐藏",Vector2(extent.x-213,bottom-10),13,MUTED,false,true)
 	else:
 		_reference(h,extent,bottom,m)
 	_resources(h,g,m,now,mid,bottom,right,target,v)
@@ -137,7 +141,7 @@ static func _reference(h,extent: Vector2,bottom: float,m) -> void:
 
 static func _resources(h,g,m,now: int,mid: float,bottom: float,right: Vector2,target: StringName,v: Dictionary) -> void:
 	var panel:=Vector2(mid-291,bottom-118)
-	var compact: bool=g.duel!=null
+	var compact: bool=g.duel!=null or g.encounter!=null
 	if compact:panel.y=bottom-64
 	h._tile(panel,582,65 if compact else 119,DARK)
 	if compact:panel.y-=10
@@ -188,26 +192,36 @@ static func _resources(h,g,m,now: int,mid: float,bottom: float,right: Vector2,ta
 	if g.action==&"bolt_fire" and v.fire_until>now and m.cooldown(&"pierce")==0:status="1  穿步追击"
 	if g.push.in_rebound(target):status="火 · 回弹    左键接枪"
 	if g.action==&"bolt_water" and v.ice_until>now and m.cooldown(&"breaker")==0:status="2  断环碎冰"
-	if not g.duel and g.training.infinite_golem_health:h._txt("无限生命",right+Vector2(250,135),14,MUTED,true)
+	if g.training.practice and g.training.infinite_golem_health:h._txt("无限生命",right+Vector2(250,135),14,MUTED,true)
 	if g.action==&"weave":status="五符文编织   /   "+m.form.title
 	var hints: PackedStringArray=[]
 	if m.counter_link():hints.append("1   穿步追枪")
 	if m.air.has_return():hints.append("已预输入穿步" if m.air.reserve_pierce else "1  落地穿步")
 	if m.air.can_finish():hints.append("右键  赤贯")
+	if g.action==&"meteor" and g._airborne(g.HERO) and m.charges>0:
+		hints.append("已预输入斜落闪避" if m._pending.has(&"dodge") else "方向 + Shift    命中后斜落闪避")
 	if g.action==&"meteor" and not g._airborne(g.HERO) and m._in_window(&"landing") and m._ready_target(m.air.target,5.8) and m.victim(m.air.target).grounded_until>now:
 		hints.append("左键  点星")
 		if m.cooldown(&"pierce")==0:hints.append("1  穿步")
 	if not m.qte.is_empty():
-		var who: String="精英" if g.duel else "魔像 %d"%(1+g.targets.find(m.qte_target))
+		var who: String=g.enemy_label(m.qte_target) if g.encounter else ("精英" if g.duel else "魔像 %d"%(1+g.targets.find(m.qte_target)))
 		if m.qte==&"riposte":
-			hints.append("X  折镜     向前挑起  /  向后抽身")
+			if m.pursuit_risk(m.qte_target,44):
+				hints.append("夹击风险    后 + X 抽身    /    前 + X 挑起")
+			else:
+				hints.append("X  折镜     向前挑起  /  向后抽身")
 		else:
 			hints.append("X   "+String(g.config.graph.node_for(m.qte).display_name).split(" · ")[0]+"  ·  "+who)
 	if m.air.active(g.action) and m.qte.is_empty() and g.action not in [&"meteor",&"pursue"]:
-		if g.action!=&"sky_sting":hints.append("左键  空中枪术")
-		hints.append("右键  流星坠")
+		if m.pursuit_risk(m.air.target,24):
+			hints.append("来袭    右键  流星坠")
+			if m.charges>0:hints.append("接 Shift  斜落闪避")
+			if g.action!=&"sky_sting":hints.append("左键  续连")
+		else:
+			if g.action!=&"sky_sting":hints.append("左键  空中枪术")
+			hints.append("右键  流星坠")
 		if ready:hints.append("E  "+Spell.label(m.slots[0])+"炫纹")
 	if not m.execute_target.is_empty() and not g._airborne(g.HERO):
-		hints.append("Z   星坠处决"+("  ·  魔像 %d"%(1+g.targets.find(m.execute_target)) if not g.duel else ""))
+		hints.append("Z   星坠处决"+("  ·  "+g.enemy_label(m.execute_target) if g.encounter else ("  ·  魔像 %d"%(1+g.targets.find(m.execute_target)) if not g.duel else "")))
 	if not hints.is_empty():h._txt("       ".join(hints),Vector2(mid,bottom-172),21,GOLD,true,true)
 	if not status.is_empty():h._txt(status,Vector2(mid,bottom-139),19,ICE,true,true)

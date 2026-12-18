@@ -166,8 +166,9 @@ func _run() -> void:
 	trial.set_physics_process(false)
 	await physics_frame
 	var game := trial.game
-	check(CDCharacterConfig.configured_characters() == [game.BLADE, game.ELITE, game.SHADOW, game.MAGE] and game.config == game.BLADE,
-			"Iris stays the default with independent elite, assassin and mage editor slots")
+	check(CDCharacterConfig.configured_characters() == [game.BLADE, game.ELITE, game.SHADOW, game.MAGE,
+			game.Encounter.FIST, game.Encounter.BELL, game.Encounter.CAPTAIN, game.Encounter.WARDEN] and game.config == game.BLADE,
+			"Iris stays the default with independent elite, assassin, mage and courtyard enemy editor slots")
 	check(game.config==game.BLADE and game.alive()==1,"entry")
 	check(trial._views[game.targets[0]].target is Stage.View.Golem,"training target")
 	var pos := game.pos(P)

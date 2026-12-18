@@ -12,6 +12,8 @@ enum Mode { LINE, GROUND, HOMING }
 @export var active_from: int = 0
 @export var active_until: int = 40
 @export var interval: int = 40
+## Sample a ground hazard throughout each pulse, sharing one victim ledger.
+@export var continuous_ground := false
 @export var speed: float = 12.0
 @export var reach: float = 8.0
 @export var turn_degrees: float = 3.0

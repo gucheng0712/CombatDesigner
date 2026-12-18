@@ -1,0 +1,130 @@
+{
+  "stage": "P12-02b",
+  "date": "2026-12-18",
+  "base_commit": "92cdf5b0",
+  "engine": "4.8.rc.custom_build.a98fd89c1",
+  "platform": "macOS arm64, Metal Forward+",
+  "checks": {
+    "check_ai": 53,
+    "check_view": 15,
+    "playfinal": 29
+  },
+  "handoff": {
+    "role": "iris",
+    "step": 62,
+    "first": "bell_1",
+    "end": 214,
+    "result": "win"
+  },
+  "editor": {
+    "trace_restored": true,
+    "timelines": [
+      {
+        "lock": 25,
+        "birth": 49,
+        "hit": 50,
+        "revision": "aaa6adba788c9092ccf48db4f1961eb6798f6bbc1a1cbd3160d50cffea8834c5",
+        "checks": 43
+      },
+      {
+        "lock": 25,
+        "birth": 55,
+        "hit": 56,
+        "revision": "8eabe89725c6ebc07849ef7fc8c6e8b18b5f17032de0a8133b8b16997d73c8f9",
+        "checks": 43
+      },
+      {
+        "lock": 25,
+        "birth": 49,
+        "hit": 50,
+        "revision": "aaa6adba788c9092ccf48db4f1961eb6798f6bbc1a1cbd3160d50cffea8834c5",
+        "checks": 43
+      }
+    ]
+  },
+  "regression": {
+    "old_encounters": {
+      "phase10/finale": 60,
+      "phase10/finale_editor": 92,
+      "phase10/sky": 1522,
+      "phase10/test_trial": 65,
+      "phase10/duel": 49,
+      "phase10/air_combo": 819,
+      "phase10/pose": 316,
+      "phase10/assassin_presentation": 200,
+      "phase10/assassin_graph": 98,
+      "phase10/stealth": 81,
+      "phase10/ground": 48,
+      "phase10/ground_editor": 29,
+      "phase10/decoy": 101,
+      "phase9/duel": 119,
+      "phase9/impact_editor": 53,
+      "phase9/impact_reaction": 34,
+      "phase9/editor": 95,
+      "phase9/impact": 36,
+      "phase9/play": 51,
+      "phase9/impact_camera": 51,
+      "freestyle/flow": 429,
+      "freestyle/courtyard": 98,
+      "phase11/mage_air": 123,
+      "phase11/mage_air_duel": 25,
+      "phase11/mage_air_duel_fire": 22,
+      "phase11/mage_air_duel_manual": 25,
+      "phase11/mage_cast_pose": 57,
+      "phase11/mage_chaser": 158,
+      "phase11/mage_chaser_duel": 23,
+      "phase11/mage_chaser_duel_manual": 23,
+      "phase11/mage_check": 259,
+      "phase11/mage_duel": 15,
+      "phase11/mage_duel_manual": 15,
+      "phase11/mage_editor": 15,
+      "phase11/mage_final_duel": 31,
+      "phase11/mage_final_duel_manual": 31,
+      "phase11/mage_final_editor": 118,
+      "phase11/mage_fire": 172,
+      "phase11/mage_ground": 79,
+      "phase11/mage_ground_duel": 72,
+      "phase11/mage_ground_duel_manual": 72,
+      "phase11/mage_insert": 116,
+      "phase11/mage_response": 39,
+      "phase11/mage_return": 66,
+      "phase11/iris": 17,
+      "phase11/assassin": 24,
+      "phase11/mage_weave_check": 71
+    },
+    "phase11_editor_round_trip": true,
+    "phase7_rules": 65,
+    "phase8_rules": 46,
+    "phase8_edges": 15,
+    "phase8_editor": 18
+  },
+  "video": {
+    "file": "bell-court.mp4",
+    "sha256": "6479c30e82e12879ad57b8d832634ed70dfc0197a8c1e689adfe63fdf100adbb",
+    "frames": 1511,
+    "fps": 60,
+    "chapters": [
+      {
+        "record": "iris.json",
+        "start_frame": 0,
+        "steps": 286,
+        "hp": 100,
+        "first": "fist_1"
+      },
+      {
+        "record": "assassin.json",
+        "start_frame": 377,
+        "steps": 540,
+        "hp": 80,
+        "first": "bell_1"
+      },
+      {
+        "record": "mage.json",
+        "start_frame": 1008,
+        "steps": 412,
+        "hp": 74,
+        "first": "fist_1"
+      }
+    ]
+  }
+}

@@ -1,0 +1,53 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Script" path="res://addons/combat_designer/spatial/attack_region.gd" id="region"]
+
+[sub_resource type="Resource" id="contact"]
+script = ExtResource("region")
+region_id = &"punch_contact"
+offset = Vector3(0, 0.9, -1.15)
+radius = 0.88
+sweep = true
+damage = 10
+block_cost = 0
+attacker_freeze = 2
+target_freeze = 2
+
+[sub_resource type="Resource" id="attack"]
+script = ExtResource("track")
+track_id = &"punch_strike"
+kind = &"attack"
+start_frame = 24
+end_frame = 30
+regions = Array[Resource]([SubResource("contact")])
+
+[sub_resource type="Resource" id="response"]
+script = ExtResource("track")
+track_id = &"reversal"
+kind = &"window"
+follow_attack = &"punch_strike"
+start_frame = 24
+end_frame = 31
+
+[sub_resource type="Resource" id="lock"]
+script = ExtResource("track")
+track_id = &"lock"
+kind = &"event"
+start_frame = 18
+end_frame = 19
+
+[sub_resource type="Resource" id="yield"]
+script = ExtResource("track")
+track_id = &"windup"
+kind = &"window"
+end_frame = 18
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"punch"
+frame_count = 54
+end_behavior = &"idle"
+turn_during_action = true
+tracks = Array[Resource]([SubResource("yield"), SubResource("lock"), SubResource("attack"), SubResource("response")])

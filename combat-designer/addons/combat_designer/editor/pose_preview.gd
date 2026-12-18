@@ -57,6 +57,7 @@ var _pair_choice := OptionButton.new()
 var _pair_step := HSlider.new()
 var _pair_time := Label.new()
 var _samples: Array[Dictionary] = []
+var _recorded := false
 var _heading := DEFAULT_HEADING
 var _pitch := DEFAULT_PITCH
 var _zoom := DEFAULT_ZOOM
@@ -166,7 +167,12 @@ func _ready() -> void:
 	_pair_choice.tooltip_text = I18n.t("pair_tip")
 	_pair_choice.item_selected.connect(func(_index: int) -> void:
 		_samples.clear()
+		if _recorded and _index == 0:
+			_recorded = false
+			_pair_choice.clear()
 		_refresh())
+	_pair_choice.fit_to_longest_item = false
+	_pair_choice.custom_minimum_size.x = 155
 	_pair_row.add_child(_pair_choice)
 	_pair_step.name = "PairStep"
 	_pair_step.size_flags_horizontal = SIZE_EXPAND_FILL
@@ -501,6 +507,7 @@ func show_frame(definition: Def, frame: int, target_hurt: Resource = null,
 	_samples.clear()
 	if definition == null or _definition == null or definition.behavior_id != _definition.behavior_id \
 			or frame != _frame or selected_track != _selected_track:
+		_recorded = false
 		_pair_choice.clear()
 		_pair_step.set_value_no_signal(0.)
 	if _anchor_toggle and (definition == null or _definition == null or definition.behavior_id != _definition.behavior_id
@@ -583,6 +590,22 @@ func _anchor_preview() -> Track:
 	return track if _anchor_toggle.button_pressed else null
 
 
+func show_replay(report: Dictionary, index: int) -> bool:
+	if not model or not model.has_method("replay_options") or not _definition:return false
+	var options: PackedStringArray = model.call("replay_options", report)
+	_recorded = index >= 0 and index < options.size()
+	_samples.clear()
+	_pair_choice.clear()
+	if not _recorded:
+		_refresh()
+		return false
+	_pair_choice.add_item(I18n.t("pair_off"))
+	for option in options:_pair_choice.add_item(option)
+	_pair_choice.select(index+1)
+	_refresh()
+	return not _samples.is_empty() and not _pose_state.is_empty()
+
+
 func _show_pair() -> bool:
 	_pair_row.hide()
 	if not _definition or not model or not model.has_method("pair_options"):return false
@@ -593,13 +616,19 @@ func _show_pair() -> bool:
 		for option in options:_pair_choice.add_item(option)
 	_pair_row.show()
 	var help: String=model.call("pair_help",_definition) if model.has_method("pair_help") else ""
+	if _recorded:help = _pair_choice.get_item_text(_pair_choice.selected)
 	_pair_choice.tooltip_text=help if not help.is_empty() else I18n.t("pair_tip")
 	var active := _pair_choice.selected>0
 	_pair_step.visible = active
 	_pair_time.visible = active
 	if not active:return false
 	if _samples.is_empty():
-		_samples = model.call("pair_samples",_definition,_pair_choice.selected-1)
+		if _recorded:
+			_samples = model.call("replay_samples",_pair_choice.selected-1)
+			_pair_step.max_value = maxi(0,_samples.size()-1)
+			_pair_step.set_value_no_signal(_samples.find_custom(func(row: Dictionary):return row.get("focus",false)))
+		else:
+			_samples = model.call("pair_samples",_definition,_pair_choice.selected-1)
 	if _samples.is_empty():
 		_pair_time.text = I18n.t("pair_missing") if help.is_empty() else "F8"
 		if help.is_empty():return false

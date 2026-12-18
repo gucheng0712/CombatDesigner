@@ -62,3 +62,10 @@ crashlytics-build.properties
 /docs/godot/evidence/**/windows/CombatDesigner*-win64/
 __pycache__/
 
+.DS_Store
+
+# P12 keeps the latest full squad recording and the earlier event logs.
+/docs/godot/evidence/phase12/bell-court.mp4
+/docs/godot/evidence/phase12/court-iris.mp4
+/docs/godot/evidence/phase12/court-assassin.mp4
+/docs/godot/evidence/phase12/court-mage.mp4

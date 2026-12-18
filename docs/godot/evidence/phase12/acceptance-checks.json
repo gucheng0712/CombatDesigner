@@ -1,0 +1,241 @@
+{
+  "stage": "P12-07",
+  "date": "2026-12-18",
+  "base": "92cdf5b036a44f54bd33396831773b6d40c9e216",
+  "engine": "4.8.rc.custom_build.a98fd89c1",
+  "platform": "macOS arm64, Metal Forward+",
+  "player_acceptance": "pending",
+  "runtime": {
+    "check_ai": 53,
+    "check_boss": 53,
+    "check_control": 84,
+    "check_view": 28,
+    "bell_play": 29,
+    "final_play": 63
+  },
+  "editor": {
+    "bell_track": {
+      "before": {
+        "checks": 43,
+        "lock": 25,
+        "birth": 49,
+        "hit": 50,
+        "revision": "aaa6adba788c9092ccf48db4f1961eb6798f6bbc1a1cbd3160d50cffea8834c5"
+      },
+      "delayed": {
+        "checks": 43,
+        "lock": 25,
+        "birth": 55,
+        "hit": 56,
+        "revision": "8eabe89725c6ebc07849ef7fc8c6e8b18b5f17032de0a8133b8b16997d73c8f9"
+      },
+      "restored": {
+        "checks": 43,
+        "lock": 25,
+        "birth": 49,
+        "hit": 50,
+        "revision": "aaa6adba788c9092ccf48db4f1961eb6798f6bbc1a1cbd3160d50cffea8834c5"
+      }
+    },
+    "replay": 64,
+    "traces_restored": [
+      "bell",
+      "pair"
+    ],
+    "contact_tracks": {
+      "squad_W63": "sweep_strike",
+      "boss_W182": "emit_echo"
+    },
+    "clip_capacity": 64
+  },
+  "legacy": {
+    "combat": {
+      "phase10/finale": 60,
+      "phase10/finale_editor": 92,
+      "phase10/sky": 1522,
+      "phase10/test_trial": 65,
+      "phase10/duel": 49,
+      "phase10/air_combo": 819,
+      "phase10/pose": 316,
+      "phase10/assassin_presentation": 200,
+      "phase10/assassin_graph": 100,
+      "phase10/stealth": 81,
+      "phase10/ground": 48,
+      "phase10/ground_editor": 29,
+      "phase10/decoy": 101,
+      "phase9/duel": 119,
+      "phase9/impact_editor": 53,
+      "phase9/impact_reaction": 34,
+      "phase9/editor": 95,
+      "phase9/impact": 36,
+      "phase9/play": 51,
+      "phase9/impact_camera": 51,
+      "freestyle/flow": 429,
+      "freestyle/courtyard": 98,
+      "phase11/mage_air": 123,
+      "phase11/mage_air_duel": 25,
+      "phase11/mage_air_duel_fire": 22,
+      "phase11/mage_air_duel_manual": 25,
+      "phase11/mage_cast_pose": 57,
+      "phase11/mage_chaser": 158,
+      "phase11/mage_chaser_duel": 23,
+      "phase11/mage_chaser_duel_manual": 23,
+      "phase11/mage_check": 259,
+      "phase11/mage_duel": 15,
+      "phase11/mage_duel_manual": 15,
+      "phase11/mage_editor": 15,
+      "phase11/mage_final_duel": 31,
+      "phase11/mage_final_duel_manual": 31,
+      "phase11/mage_final_editor": 118,
+      "phase11/mage_fire": 172,
+      "phase11/mage_ground": 79,
+      "phase11/mage_ground_duel": 72,
+      "phase11/mage_ground_duel_manual": 72,
+      "phase11/mage_insert": 116,
+      "phase11/mage_response": 39,
+      "phase11/mage_return": 66,
+      "phase11/iris": 17,
+      "phase11/assassin": 24,
+      "phase11/mage_weave_check": 71,
+      "phase7/rules": 65,
+      "phase8/rules": 46,
+      "phase8/edges": 15,
+      "phase8/editor": 18
+    },
+    "p11_editor": [
+      119,
+      119
+    ]
+  },
+  "handoff": {
+    "role": "iris",
+    "encounter": "squad",
+    "step": 175,
+    "first_victim": "bell_1",
+    "first_ko": 296
+  },
+  "playback": {
+    "size": [
+      1920,
+      1080
+    ],
+    "fps": 60,
+    "codec": "H.264",
+    "audio": "48 kHz AAC stereo",
+    "comparison": "tools/phase12/check_play.py",
+    "axis_tolerance": 1e-06
+  },
+  "movies": [
+    {
+      "file": "court-iris.mp4",
+      "sha256": "7d4629c95a037c8a30739599079b7a730bcd17662deb8010bead24a12a38f4f3",
+      "frames": 2486,
+      "lufs": -15.8,
+      "true_peak_dbfs": -2.1,
+      "chapters": [
+        {
+          "record": "iris-squad.json",
+          "sha256": "124f7d22ffa29f024bd9e335c8178046ec3f2d48410e1e2f3cf32cc3511c4712",
+          "start_frame": 0,
+          "steps": 687,
+          "hp": 70,
+          "kills": [
+            "fist_1",
+            "bell_1",
+            "captain"
+          ],
+          "phase_change": null,
+          "contacts": 37,
+          "max_axis_delta": 0.0
+        },
+        {
+          "record": "iris-boss.json",
+          "sha256": "b35e549b13b99bd76d9b1975155dcd970e7d57ca9d21e9a4259c688fad899250",
+          "start_frame": 778,
+          "steps": 1617,
+          "hp": 22,
+          "kills": [
+            "warden"
+          ],
+          "phase_change": 753,
+          "contacts": 52,
+          "max_axis_delta": 0.0
+        }
+      ]
+    },
+    {
+      "file": "court-assassin.mp4",
+      "sha256": "6f829ee1faf091aee53b80ed615676e90b4f96ad545e77f2e3d5c01ed6e16942",
+      "frames": 3757,
+      "lufs": -16.2,
+      "true_peak_dbfs": -2.2,
+      "chapters": [
+        {
+          "record": "assassin-squad.json",
+          "sha256": "5a82260c8d73e5c464d5e38e842cce9b10890e277e739c5cfaa71ddc97851576",
+          "start_frame": 0,
+          "steps": 1185,
+          "hp": 46,
+          "kills": [
+            "bell_1",
+            "fist_1",
+            "captain"
+          ],
+          "phase_change": null,
+          "contacts": 55,
+          "max_axis_delta": 0.0
+        },
+        {
+          "record": "assassin-boss.json",
+          "sha256": "a83d04ec43e38cba62e9aeaeab6658c118f2838ce29cdd105e4a95652bf9a574",
+          "start_frame": 1276,
+          "steps": 2390,
+          "hp": 36,
+          "kills": [
+            "warden"
+          ],
+          "phase_change": 1345,
+          "contacts": 95,
+          "max_axis_delta": 8.940696699655248e-08
+        }
+      ]
+    },
+    {
+      "file": "court-mage.mp4",
+      "sha256": "415eeb24ccd0bc9e34a8ce0477b889e9c8034af0f14428894f769a32423e6194",
+      "frames": 3514,
+      "lufs": -19.3,
+      "true_peak_dbfs": -2.7,
+      "chapters": [
+        {
+          "record": "mage-squad.json",
+          "sha256": "fbf7500a3e96fe34fdcd00f6e8bcef71fb76b8d991e74606583bf10093519229",
+          "start_frame": 0,
+          "steps": 1022,
+          "hp": 38,
+          "kills": [
+            "fist_1",
+            "bell_1",
+            "captain"
+          ],
+          "phase_change": null,
+          "contacts": 54,
+          "max_axis_delta": 0.0
+        },
+        {
+          "record": "mage-boss.json",
+          "sha256": "9445ca5322f96662e02f9a8ff11e3379c72ef10175dd733d97920f1594565906",
+          "start_frame": 1113,
+          "steps": 2310,
+          "hp": 26,
+          "kills": [
+            "warden"
+          ],
+          "phase_change": 1251,
+          "contacts": 93,
+          "max_axis_delta": 5.960464499743523e-08
+        }
+      ]
+    }
+  ]
+}

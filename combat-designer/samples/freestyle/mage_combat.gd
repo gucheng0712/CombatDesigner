@@ -131,6 +131,7 @@ func victim(id: StringName) -> Dictionary:
 	return _victims[id]
 
 func stunned(id: StringName) -> bool:
+	if g.boss:return g.boss.broken()
 	return victim(id).broken > g._step or (id == _executing and not id.is_empty())
 
 # Losing one exchange is distinct from breaking posture. A frozen opponent
@@ -141,6 +142,19 @@ func controlled(id: StringName) -> bool:
 
 func held(id: StringName) -> bool:
 	return stunned(id) or controlled(id)
+
+# Advisory only. The manual X follow-up stays available even in a crowd.
+func pursuit_risk(focus: StringName, window: int) -> bool:
+	if g.drill!=g.SQUAD or not g.encounter:return false
+	for cue:Dictionary in g.encounter.cues.values():
+		if cue.get("preparing",false):continue
+		var due:int=cue.first-cue.frame
+		if due>=0 and due<=window:return true
+	for id in g.targets:
+		if id==focus or id==&"bell_1" or not g._live(id):continue
+		if g.flat(g.pos(id)-g.pos(HERO)).length()<1.8 and not held(id) and not g._airborne(id):
+			return true
+	return false
 
 func chaser_pose(id: StringName) -> Array:
 	var v:=victim(id)
@@ -242,7 +256,10 @@ func sample(inputs: Array, keys: Array) -> void:
 		if intent.is_empty():continue
 		var heading: Vector3 = g.move
 		if intent == &"dodge" and heading.is_zero_approx():heading = -g.face
-		_pending[intent] = {"left":11,"aim":heading}
+		# Keep a plunge-start dodge until the first eligible hit confirm.
+		# Direction is sampled on the tap. The graph still requires the hit.
+		var buffer:=12 if hero.behavior==&"meteor" and intent==&"dodge" else 11
+		_pending[intent] = {"left":buffer,"aim":heading}
 	if hero.freeze>0:return
 	for intent: StringName in _pending.keys():
 		var tap: Dictionary = _pending[intent]
@@ -440,6 +457,10 @@ func motion(actor: World.Actor) -> bool:
 					goal-=_line*(.44 if key==&"reel" else .24)*smoothstep(onset,onset+5,f)
 	var velocity: Vector3 = (g.on_deck(goal)-g.flat(p))*60.
 	velocity.y=g.space.bodies[HERO].velocity.y
+	# A confirmed plunge can break diagonally into the normal dodge.
+	# Keep descending through collision resolution, never snap to ground.
+	if key==&"dodge" and g._airborne(HERO):
+		velocity.y=minf(velocity.y,-18.)
 	if _chase_height>0. and key in [&"pursue",&"ascend"] and f<=14:
 		var leap:=smoothstep(0.,8.,f)*(1.-smoothstep(9.,13.,f))
 		velocity.y=clampf((_chase_height*leap-p.y)*60.,-30.,22.)+g.Space.GRAVITY/60.
@@ -458,8 +479,11 @@ func _open_qte(key: StringName, id: StringName) -> void:
 
 func _pressure(id: StringName, amount: int) -> void:
 	if stunned(id) or not g._live(id):return
+	if g.boss:
+		g.boss.damage(amount,&"mage")
+		return
 	var state := victim(id)
-	state.posture=maxi(0,state.posture-(amount if g.duel else ceili(amount*1.45)))
+	state.posture=maxi(0,state.posture-(amount if g.is_elite(id) else ceili(amount*1.45)))
 	state.recover=maxi(state.recover,g._step+108)
 	if state.posture==0:
 		state.broken=g._step+BREAK_STEPS
@@ -498,7 +522,7 @@ func _age() -> void:
 	if now%20==0:
 		if infused==&"water":_heal(1)
 		if field.mask==2 and _in_field(HERO):_heal(3)
-	if not g.duel and now-_activity>=RETAIN and not slots.is_empty() and g.world.node_for(HERO)==&"idle":
+	if g.training.practice and now-_activity>=RETAIN and not slots.is_empty() and g.world.node_for(HERO)==&"idle":
 		slots.clear()
 		_say("脱战 · 符文消散")
 	if qte_end<=now or not _ready_target(qte_target,5.5) or (qte in [&"ascend",&"sky_chase"] and not g._airborne(qte_target)):
@@ -520,9 +544,10 @@ func _age() -> void:
 			# Persistent field pressure never opens a new hit or release window.
 			_pressure(id,state.burn_damage)
 		if state.broken>now:
+			if g.boss and (not g.boss.allow_launch() or g._airborne(id)):continue
 			if _ready_target(id,4.1) and _executing.is_empty() and (execute_target.is_empty() or g.target==id):
 				execute_target=id
-		elif _executing!=id:
+		elif not g.boss and _executing!=id:
 			if state.posture==0:state.posture=100
 			if now>=state.recover and now%2==0:state.posture=mini(100,state.posture+1)
 
@@ -559,7 +584,7 @@ func _incoming(c: Dictionary, actors: Dictionary) -> void:
 	if source.settled.get(c.segment,{}).has(HERO):return
 	c.block_cost=0
 	c.guard_damage=0
-	c.guardable=attack!=&"leap" and not ward_spent and c.get("guard_front",true)
+	c.guardable=c.get("guardable",true) and attack!=&"leap" and not ward_spent and c.get("guard_front",true)
 	if shield_end>g._step:
 		c.mage_protected=true
 		return
@@ -579,16 +604,17 @@ func _incoming(c: Dictionary, actors: Dictionary) -> void:
 	c.damage=maxi(1,roundi(c.damage*(1.-reduction)))
 	if g.action==&"weave" and _formed_execution==g._last_action and attack not in [&"crush",&"leap"]:
 		c.interrupt=false
-	elif g.action==&"stone" and g.frame in range(8,19) and attack in [&"ram",&"flurry",&"attack"]:
+	elif g.action==&"stone" and g.frame in range(8,19) and attack in [&"ram",&"flurry",&"attack",&"punch"]:
 		c.interrupt=false
-	elif infused==&"earth" and attack in [&"ram",&"flurry",&"attack"] and g.action not in [&"weave",&"infuse"]:
+	elif infused==&"earth" and attack in [&"ram",&"flurry",&"attack",&"punch"] and g.action not in [&"weave",&"infuse"]:
 		c.interrupt=false
 	elif g.action==&"broken":
 		c.interrupt=false
 	else:c.interrupt=true
 
 func _armoured(actor: World.Actor, id: StringName) -> bool:
-	if not g.duel or stunned(id):return false
+	if g.boss:return not g.boss.can_lift
+	if not g.is_elite(id) or stunned(id):return false
 	if victim(id).recover_control>g._step:return true
 	var key:=actor.behavior.behavior_id
 	if key==&"leap":return true
@@ -612,7 +638,7 @@ func _outgoing(c: Dictionary, actor: World.Actor) -> bool:
 			if id!=g.target:return false
 			_single_target=id
 		c.damage=form.damage
-		if form.mask==12 and not victim(id).protected and (not g.duel or form.count[2]>=3 or stunned(id)):
+		if form.mask==12 and (not g.boss or g.boss.allow_launch()) and not victim(id).protected and (not g.is_elite(id) or form.count[2]>=3 or stunned(id)):
 			_armed_lifts[id]=true
 			c.interrupt=true
 			c.reaction=&"hurt"
@@ -628,7 +654,7 @@ func _outgoing(c: Dictionary, actor: World.Actor) -> bool:
 			c.impact_velocity=Vector3.ZERO
 			if key==&"bolt_wind":
 				_armed_lifts[id]=true
-				c.impact_velocity=Vector3.UP*(7.55 if g.duel and not stunned(id) else AIR_SPEED)
+				c.impact_velocity=Vector3.UP*(7.55 if g.is_elite(id) and not stunned(id) else AIR_SPEED)
 				if flying:
 					c.impact_velocity=Vector3.UP*sqrt(2.*g.Space.GRAVITY*clampf(Air.MAX_HEIGHT-g.pos(id).y,.1,1.76))
 			elif flying and key==&"bolt_fire":
@@ -662,9 +688,9 @@ func _outgoing(c: Dictionary, actor: World.Actor) -> bool:
 			c.target_freeze+=3
 	if victim(id).ice_until>g._step and key not in BOLTS and key!=&"weave":
 		c.damage+=12 if key in SMASH else 5
-	if not g.duel:
+	if not g.is_elite(id):
 		c.interrupt=true
-		if key==&"finish":c.damage=maxi(c.damage,g.world.values.health(id))
+		if key==&"finish" and g.training.practice:c.damage=maxi(c.damage,g.world.values.health(id))
 	if stunned(id) and not c.get("explicit_impact",false):c.interrupt=false
 	return true
 
@@ -683,17 +709,17 @@ func contacts(actors: Dictionary, result: Dictionary) -> void:
 	if _broken and not actors[HERO].defeated and not g._frozen:
 		actors[HERO].script_requests.append({"target":&"broken","priority":200,"order":0,"track":&"posture"})
 	for id: StringName in g.targets:
-		if not stunned(id) or actors[id].defeated:continue
+		if g.boss or not stunned(id) or actors[id].defeated:continue
 		var node: StringName = actors[id].behavior.behavior_id
 		if node not in [&"idle",&"hurt",&"stagger",&"dead"]:
-			actors[id].script_requests.append({"target":&"stagger" if g.duel else &"hurt",
+			actors[id].script_requests.append({"target":&"stagger" if g.is_elite(id) else &"hurt",
 				"priority":200,"order":0,"track":&"posture"})
 	var keep := []
 	for c: Dictionary in result.contacts:
 		if c.source==HERO:
 			if not _outgoing(c,actors[c.target]):continue
 		elif c.target==HERO:
-			if held(c.source):continue
+			if not c.has("entity") and held(c.source):continue
 			_incoming(c,actors)
 			if c.get("mage_protected",false):continue
 		keep.append(c)
@@ -733,7 +759,7 @@ func _spell_hit(id: StringName, state: Dictionary) -> void:
 			if _armed_lifts.has(id) and g.space.bodies[id].velocity.y>0.:
 				_launch_target=id
 				_launch_deadline=now+22
-	if form.push>0:
+	if form.push>0 and (not g.boss or g.boss.can_lift):
 		var direction: Vector3=g.face
 		if form.mask in [13,15]:
 			var radial: Vector3=g.flat(g.pos(id)-g.pos(HERO))
@@ -741,16 +767,27 @@ func _spell_hit(id: StringName, state: Dictionary) -> void:
 		state.push=direction*form.push*11.
 
 func _can_transfer_fire(id: StringName) -> bool:
-	return not victim(id).protected
+	return not victim(id).protected and (not g.boss or g.boss.can_lift)
 
 func _chaser_hit(key: StringName, id: StringName, state: Dictionary, execution: int) -> void:
 	var now: int=g._step
 	if key==&"bolt_water":state.recover=now+280
 	if _resisted.has(id):
+		if g.boss and not g.boss.armored() and now>=g.boss.recovery_end and not state.protected:
+			if key==&"bolt_fire":
+				state.push=g.face*4.0
+				_say("火 · 短推削势",id)
+				return
+			if key==&"bolt_water":
+				state.chaser_at=now
+				state.ice_until=now+16
+				state.chaser_dir=g.face
+				_say("水 · 短冻",id)
+				return
 		state.resist_at=now
 		_say("抗控 · 仍削架势",id)
 		return
-	var elite: bool=g.duel and not stunned(id)
+	var elite: bool=g.is_elite(id) and not stunned(id)
 	g.push.stop(id)
 	state.push=Vector3.ZERO
 	state.chaser_dir=g.face.normalized()
@@ -835,7 +872,7 @@ func _hit(e: Dictionary) -> void:
 			elif key==&"riposte" and _stride<0:_say("折镜 · 抽身",id)
 		# Resolve recoil only on contact. enemy_motion integrates at 60 Hz.
 		if key in [&"riposte",&"whorl",&"flare"]:
-			var guarded: bool=g.duel and g.report.actors[id].behavior in [&"leap",&"crush"] and not stunned(id)
+			var guarded: bool=g.is_elite(id) and g.report.actors[id].behavior in [&"leap",&"crush"] and not stunned(id)
 			if (not guarded or _flank_hit or _counter_lift) and not controlled(id):
 				var delta: Vector3=g.flat(g.pos(id)-g.pos(HERO))
 				var limit:=2.38 if key==&"riposte" else 2.12
@@ -843,7 +880,7 @@ func _hit(e: Dictionary) -> void:
 				if _counter_lift:travel=1.85
 				elif _flank_hit:travel=1.02
 				elif key==&"flare" and _stride>0:travel=1.08
-				if travel>0.:state.push=delta.normalized()*(travel*60.*(1.-.78))
+				if travel>0. and (not g.boss or g.boss.can_lift):state.push=delta.normalized()*(travel*60.*(1.-.78))
 		# Wind pursuit is part of the spent rune. Only a subsequent,
 		# independently entered strike can restart the two-second window.
 		last_target=id
@@ -874,10 +911,10 @@ func resolve() -> void:
 		elif e.actor==HERO:
 			_activity=g._step
 			if e.kind=="block":
-				if _in_window(&"perfect") and (g.duel or not g.golem_resists_parry):
+				if _in_window(&"perfect") and (not g.training.practice or not g.golem_resists_parry):
 					perfect_step=g._step
 					deflections[e.source]=g._step
-					_pressure(e.source,30)
+					_pressure(e.source,18 if g.boss else 30)
 					_open_qte(&"riposte",e.source)
 					_say("完美招架 · 硬直",e.source)
 				else:

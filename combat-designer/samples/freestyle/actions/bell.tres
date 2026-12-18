@@ -1,0 +1,34 @@
+[gd_resource type="Resource" script_class="CDBehaviorDef" format=3]
+
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_def.gd" id="def"]
+[ext_resource type="Script" path="res://addons/combat_designer/behavior_track.gd" id="track"]
+[ext_resource type="Resource" path="res://samples/freestyle/actions/bell_drop.tres" id="drop"]
+
+[sub_resource type="Resource" id="yield"]
+script = ExtResource("track")
+track_id = &"windup"
+kind = &"window"
+end_frame = 24
+
+[sub_resource type="Resource" id="lock"]
+script = ExtResource("track")
+track_id = &"lock"
+kind = &"event"
+start_frame = 24
+end_frame = 25
+
+[sub_resource type="Resource" id="cast"]
+script = ExtResource("track")
+track_id = &"emit_bell"
+kind = &"spawn"
+start_frame = 48
+end_frame = 49
+skill = ExtResource("drop")
+
+[resource]
+script = ExtResource("def")
+behavior_id = &"bell"
+frame_count = 84
+end_behavior = &"idle"
+turn_during_action = true
+tracks = Array[Resource]([SubResource("yield"), SubResource("lock"), SubResource("cast")])

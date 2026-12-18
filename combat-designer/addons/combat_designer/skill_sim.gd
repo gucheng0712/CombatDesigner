@@ -16,6 +16,9 @@ var queries := 0
 var serial := 0
 var step := 0
 var ground_valid: Callable
+## A released ground strike can have line of sight from its own origin
+## even when the caster has since been pushed behind cover.
+var ground_contact: Callable
 var obstacle_mask: int = 1
 var _aim := {}
 var _shapes := {}
@@ -220,13 +223,15 @@ func _advance(e: Dictionary, actors: Dictionary, contacts: Array) -> void:
 		for r: Region in skill.regions:
 			wall = minf(wall,_wall(e.source,e.position+_offset(e,r),motion,r.radius))
 	var age: int = e.age - skill.active_from
-	if age >= 0 and e.age < skill.active_until and (not ground or age % skill.interval == 0):
+	if age >= 0 and e.age < skill.active_until and (not ground or skill.continuous_ground or age % skill.interval == 0):
 		var pulse := floori(float(age)/skill.interval)
 		if pulse != e.pulse:
 			e.pulse = pulse
 			e.ledger.clear()
 		for victim: Actor in actors.values():
-			if not _eligible(e.source,victim.id,actors): continue
+			if ground and ground_contact.is_valid():
+				if victim.defeated or victim.id == e.source or not ground_contact.call(e.source, e.position, victim.id): continue
+			elif not _eligible(e.source,victim.id,actors): continue
 			for r: Region in skill.regions: _sample(e,r,victim,motion,limit,wall,contacts)
 	e.position += motion * minf(limit,wall)
 	e.distance += motion.length() * minf(limit,wall)

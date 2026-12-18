@@ -275,6 +275,7 @@ func prepare(c: Dictionary,actor) -> void:
 	# pursuit it just opened. The next spear impact takes over the juggle.
 	if state.protected and key!=&"meteor":return
 	if m._armoured(actor,id) and state.juggle_until<=g._step and state.ice_until<=g._step and state.wind_until<=g._step:return
+	if g.boss and not g.boss.can_lift:return
 	if key==&"vault" and (g._airborne(id) or m.controlled(id)):return
 	if key==&"sky_chase" and not g._airborne(id):return
 	var speed:=0.

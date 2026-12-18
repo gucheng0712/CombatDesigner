@@ -33,6 +33,13 @@ start_frame = 10
 end_frame = 20
 regions = Array[Resource]([SubResource("volume")])
 
+[sub_resource type="Resource" id="escape"]
+script = ExtResource("tr")
+track_id = &"escape"
+kind = &"window"
+start_frame = 11
+end_frame = 34
+
 [sub_resource type="Resource" id="link"]
 script = ExtResource("tr")
 track_id = &"link"
@@ -60,4 +67,4 @@ behavior_id = &"meteor"
 pose_profile = &"mage/meteor"
 frame_count = 39
 end_behavior = &""
-tracks = Array[Resource]([SubResource("meteor"), SubResource("link"), SubResource("landing"), SubResource("cast")])
+tracks = Array[Resource]([SubResource("meteor"), SubResource("escape"), SubResource("link"), SubResource("landing"), SubResource("cast")])

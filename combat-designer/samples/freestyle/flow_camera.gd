@@ -21,6 +21,8 @@ const PRESETS := {
 	&"air3": [Dir.RIGHT, 0.45, 6], &"pull": [Dir.BACK, 0.25, 4],
 	&"storm": [Dir.RIGHT, 0.25, 4], &"storm_30": [Dir.LEFT, 0.25, 4],
 	&"ram": [Dir.FORWARD, 0.50, 6], &"sweep": [Dir.SWEEP, 0.60, 7],
+	&"punch": [Dir.FORWARD, 0.52, 6], &"bell_drop": [Dir.DOWN, 0.82, 9],
+	&"bell_echo": [Dir.DOWN, 1.02, 10],
 	&"flurry_left": [Dir.LEFT, 0.35, 5], &"flurry_right": [Dir.RIGHT, 0.60, 7],
 	&"crush": [Dir.DOWN, 0.80, 9], &"leap": [Dir.DOWN, 1.00, 10],
 	&"block": [Dir.FORWARD, 0.20, 4], &"parry": [Dir.BACK, 0.75, 6],
@@ -124,6 +126,14 @@ func reset() -> void:
 # A hit's behavior belongs to the victim. Recover the source frame before
 # any interruption at the end of this step changes its current graph node.
 static func _strike(game: Match, event: Dictionary) -> Dictionary:
+	# The caster may have moved or been interrupted since the bell was cast.
+	if event.has("entity") and event.id in [&"bell_drop",&"bell_echo"] and game.encounter:
+		var config: CDCharacterConfig = game.encounter.configs[event.source]
+		for track: CDBehaviorTrack in config.graph.node_for(&"bell").definition.tracks:
+			if not track.skill or track.skill.segment != event.id:continue
+			for region: CDAttackRegion in track.skill.regions:
+				if region.region_id == event.region:
+					return {"action":event.id,"custom":region.camera_impulse,"tangent":Vector3.ZERO}
 	if game.mage and event.source==HERO and event.id in Match.Mage.BOLTS and game.mage.air.impact==game._step:
 		var bolt:=game.config.graph.node_for(event.id).definition.attack_for(event.id)
 		return {"action":event.id,"custom":bolt.regions[0].camera_impulse,"tangent":Vector3.ZERO}
@@ -263,7 +273,11 @@ func append_trace(report: Dictionary) -> void:
 func _bounds(game: Match, viewport: Vector2) -> Rect2:
 	var rect := Rect2(Vector2.ZERO, Vector2.ZERO)
 	var target := ELITE if game.duel else game.target
-	for id: StringName in [HERO, target]:
+	var subjects := [HERO, target]
+	if game.encounter:
+		for other: StringName in game.targets:
+			if other != target and game._live(other):subjects.append(other)
+	for id: StringName in subjects:
 		if id.is_empty():continue
 		for y: float in [0., 2.1]:
 			var pixel := base.unproject_position(game.pos(id) + Vector3.UP * y)

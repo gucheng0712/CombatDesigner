@@ -20,6 +20,10 @@ var monitor := Monitor.new()
 var monitor_toggle := CheckButton.new()
 var contacts_only := CheckButton.new()
 var filterbar := HFlowContainer.new()
+var actor_menu := MenuButton.new()
+var target_menu := MenuButton.new()
+var stages := MenuButton.new()
+var replay_button: Button
 
 
 func _ready() -> void:
@@ -49,7 +53,7 @@ func _ready() -> void:
 	monitor_toggle.name = "MonitorVariables"
 	monitor_toggle.text = UI.t("Variable monitor", "变量监视")
 	monitor_toggle.toggled.connect(_toggle_monitor)
-	var options := HBoxContainer.new()
+	var options := HFlowContainer.new()
 	add_child(options)
 	options.add_child(monitor_toggle)
 	contacts_only.name = "ResolvedContacts"
@@ -57,6 +61,17 @@ func _ready() -> void:
 	contacts_only.tooltip_text = UI.t("Show hits and blocks only, then locate the attack segment", "只看已结算的命中和防御，选中后可定位攻击段")
 	contacts_only.toggled.connect(func(_on: bool) -> void: refresh())
 	options.add_child(contacts_only)
+	_bind_instances(options, actor_menu, "actor", UI.t("Actor", "角色实例"))
+	_bind_instances(options, target_menu, "target_actor", UI.t("Victim", "受击者"))
+	stages.text = UI.t("Chapters", "阶段索引") + " ▾"
+	options.add_child(stages)
+	stages.hide()
+	stages.get_popup().index_pressed.connect(func(index: int) -> void:
+		_clear_filters()
+		filters.world_step.text = str(int(report.encounter_replay.chapters[index].step))
+		refresh())
+	replay_button = UI.button(options, UI.t("Replay", "接触回放"), _replay, "ReplayContact")
+	replay_button.hide()
 	monitor.size_flags_vertical = SIZE_EXPAND_FILL
 	monitor.locate.connect(locate.emit)
 	add_child(monitor)
@@ -72,7 +87,7 @@ func _ready() -> void:
 		["attack_instance","Instance","攻击实例"],
 		["entity","Skill instance","技能实例"],
 		["segment","Segment","攻击段"],
-		["target_actor","Victim","敌方角色"],
+		["target_actor","Victim","受击者"],
 		["outcome","Outcome","结果"],
 		["rule", "Rule", "规则"],
 		["input_sequence", "Input", "输入"],
@@ -114,8 +129,47 @@ func _ready() -> void:
 	refresh()
 
 
+func _bind_instances(bar: Container, button: MenuButton, key: String, label: String) -> void:
+	bar.add_child(button)
+	button.text = label + " ▾"
+	button.hide()
+	var popup := button.get_popup()
+	popup.index_pressed.connect(func(index: int) -> void:
+		(filters[key] as LineEdit).text = popup.get_item_text(index) if index > 0 else ""
+		refresh())
+
+
+func _load_instances() -> void:
+	# Use the roster, not the graph path. Several instances may share a graph.
+	var roster: Variant = report.get("revision_by_actor")
+	var ids: Array = roster.keys() if roster is Dictionary else []
+	ids.sort()
+	for button: MenuButton in [actor_menu, target_menu]:
+		button.visible = not monitor_toggle.button_pressed and ids.size() > 1
+		var popup := button.get_popup()
+		popup.clear()
+		popup.add_item(UI.t("All", "全部"))
+		for id: String in ids:
+			popup.add_item(id)
+	var replay: Dictionary = report.get("encounter_replay", {})
+	stages.visible = not monitor_toggle.button_pressed and not replay.is_empty()
+	replay_button.visible = stages.visible
+	var chapters := stages.get_popup()
+	chapters.clear()
+	for chapter: Dictionary in replay.get("chapters",[]):
+		chapters.add_item("W%d · %s" % [chapter.step,chapter.label])
+
+
+func _replay() -> void:
+	if not selected.has("replay_clip"):return
+	var record := selected.duplicate()
+	record["playback"] = true
+	locate.emit(record,true)
+
+
 func _toggle_monitor(active: bool) -> void:
 	contacts_only.visible = not active
+	_load_instances()
 	filterbar.visible = not active
 	rows.visible = not active
 	detail.visible = not active
@@ -159,19 +213,30 @@ func open_report(path: String) -> bool:
 	if not parsed is Dictionary or not parsed.get("records") is Array:
 		message.emit(UI.t("Invalid trace report", "记录格式无效"))
 		return false
+	if parsed.has("encounter_replay"):
+		var replay: Variant = parsed.encounter_replay
+		if not replay is Dictionary or not replay.get("frames") is Dictionary or not replay.get("chapters") is Array \
+				or not replay.get("clips") is Array or not replay.has("last_step") or not parsed.get("revision_by_actor") is Dictionary:
+			message.emit(UI.t("Invalid replay index", "回放索引无效"))
+			return false
 	report = parsed
+	_load_instances()
 	refresh()
 	return true
 
 
 static func resolved_contact(record: Dictionary) -> bool:
-	return record.get("phase") == "contact" and record.get("reason") in ["hit", "block"]
+	# Independent skills carry their own execution and spawn track. Keep
+	# those rows intact so locating a hit jumps back to the cast.
+	return record.get("phase") in ["contact", "entity"] and record.get("reason") in ["hit", "block"]
 
 
 func refresh() -> void:
 	rows.clear()
 	detail.text = ""
 	selected = {}
+	replay_button.disabled = true
+	replay_button.tooltip_text = UI.t("Select a recorded contact", "选择带片段的命中或格挡记录")
 	if monitor.visible: monitor.present(report.get("records", []), selected)
 	if report.is_empty():
 		range_label.text = UI.t("No trace loaded", "未载入记录")
@@ -182,6 +247,12 @@ func refresh() -> void:
 	var trunc := UI.t("Truncated", "已截断") if report.get("truncated", false) else UI.t("Complete", "完整")
 	range_label.text = "%s–%s · %s" % [first_s, last_s, trunc]
 	range_label.tooltip_text = "%s %s – %s · %s" % [UI.t("World steps", "世界步"), first_s, last_s, trunc]
+	var replay: Dictionary = report.get("encounter_replay",{})
+	if not replay.is_empty():
+		var status := UI.t("Highlights", "关键片段")
+		if replay.get("truncated",false):status += UI.t(" truncated", "已截断")
+		range_label.text = status + " · Trace " + range_label.text
+		range_label.tooltip_text += "\n%s · %d / %d" % [status, replay.frames.size(),replay.last_step]
 
 	var ok_ic := get_theme_icon("StatusSuccess", "EditorIcons") if has_theme_icon("StatusSuccess", "EditorIcons") else null
 	var warn_ic := get_theme_icon("StatusWarning", "EditorIcons") if has_theme_icon("StatusWarning", "EditorIcons") else null
@@ -229,6 +300,8 @@ func refresh() -> void:
 			if contacts_only.button_pressed:
 				label = "#%d · %s / %s / %s → %s · %s" % [record.world_step, record.actor,
 						record.get("source",""), record.get("segment",""), record.get("target_actor",""), reason]
+				if record.has("entity"):
+					label += " · %s #%d" % [record.get("track",""), record.entity]
 			elif record.has("target_actor"):
 				label+="  ·  %s → %s" % [record.get("segment",record.get("source","")),record.target_actor]
 			if record.has("variable_id"):
@@ -248,6 +321,9 @@ func refresh() -> void:
 
 func _select(i: int) -> void:
 	selected = rows.get_item_metadata(i)
+	replay_button.disabled = not selected.has("replay_clip")
+	if not replay_button.disabled:
+		replay_button.tooltip_text = UI.t("Replay in Timeline", "在 Timeline 中回放接触双方与场地预警")
 	detail.text = JSON.stringify(selected, "  ")
 	var absent := UI.t("Not recorded","未记录")
 	var summary_line := "%s → %s   ·   %s %s   ·   %s %s" % [selected.get("source",""),selected.get("target",""),

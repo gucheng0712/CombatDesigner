@@ -1403,6 +1403,10 @@ func _locate_record(record: Dictionary, jump_window: bool) -> void:
 		select(source, rule, true)
 	if jump_window and node.definition != null:
 		show_timeline.emit(node.definition.resource_path, StringName(record.get("track",record.get("window", ""))))
+		if record.get("playback",false) and timeline != null:
+			if not timeline.preview.show_replay(trace.report,int(record.replay_clip)):
+				notice(UI.t("Clip missing or roster changed", "片段缺失或参战角色修订已变化"), _editor_color("warning_color", Color("#d9b45b")))
+				return
 	else:
 		tabs.current_tab = TAB_PROPERTIES
 		_focus_node(source)

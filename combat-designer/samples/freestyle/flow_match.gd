@@ -7,6 +7,20 @@ const Courtyard := preload("courtyard.gd")
 const CounterPush := preload("counter_push.gd")
 const Duel = preload("elite_duel.gd")
 const DUEL := 3
+const MIXED := 4
+const PAIR := 5
+const FIST := 6
+const BELL := 7
+const SQUAD := 8
+const BOSS := 9
+const Posture = preload("warden_posture.gd")
+var boss: Posture
+var manual_target: StringName
+const Encounter = preload("bell_encounter.gd")
+var encounter: Encounter
+# Local Editor Test overrides, indexed by actor instance.
+var encounter_configs := {}
+var encounter_opening: StringName
 const ELITE := preload("elite.tres")
 var elite_config: CDCharacterConfig = ELITE
 var duel: Duel
@@ -62,6 +76,7 @@ var target: StringName
 var _intents: Array[StringName] = []
 var _scored := {}
 var _pull := {}
+var _gather_slots := {}
 var _last_action := -1
 var _crowd_center := Vector3.ZERO
 var _lifted := {}
@@ -106,12 +121,13 @@ var _air_anchor := 0.0
 
 class TrainingValues extends "res://addons/combat_designer/value_rules.gd":
 	var infinite_golem_health := false
+	var practice := true
 
 	func evaluate_contact(contact: Dictionary, available: int, effects: Dictionary) -> Dictionary:
 		if contact.get("substituted", false):
 			return {"kind":"block", "settles":true, "damage":0, "stamina_cost":0, "interrupt":false}
 		var result := super(contact, available, effects)
-		if infinite_golem_health and contact.target not in [HERO, Duel.ID] and result.settles:
+		if practice and infinite_golem_health and contact.target not in [HERO, Duel.ID] and result.settles:
 			result["health_loss"] = 0
 		return result
 
@@ -142,11 +158,15 @@ func _setup(mode: int, hp: int) -> void:
 	_bodies = Node3D.new()
 	add_child(_bodies)
 	training.reset()
+	training.practice = mode < DUEL
 	world = World.new(training)
 	space = Space.new()
 	world.trace_capacity = 0
 	world.impact_step = space.set_velocity
 	world.spatial_step = _motion
+	if encounter:
+		world.contact_step = _review_contacts
+		world.detailed_targets = true
 	space.can_contact = _opposing
 	drill = mode
 	config = loadout
@@ -166,6 +186,7 @@ func _setup(mode: int, hp: int) -> void:
 	targets.clear()
 	_intents.clear()
 	_pull.clear()
+	_gather_slots.clear()
 	_lifted.clear()
 	_pending_bounces.clear()
 	bounced.clear()
@@ -193,7 +214,7 @@ func _setup(mode: int, hp: int) -> void:
 	if duel:
 		if not duel.opening.is_empty():
 			spawn = Vector3(-2.75 if duel.opening == &"leap" else -.85, 0, 0)
-	else:
+	elif not encounter:
 		spawn = [Vector3(1.04,0,-.52),Vector3(-3.65,0,1.26),Vector3(-1.5,0,0)][mode]
 	if lineup:spawn=Vector3(-1.9,0,-1)
 	face = Vector3.RIGHT if lineup else -spawn.normalized()
@@ -202,8 +223,16 @@ func _setup(mode: int, hp: int) -> void:
 	focus = Vector3.ZERO
 	_body(HERO,spawn,face)
 	if not world.add_graph_actor(HERO,config,5 if assassin else 0,100): push_error("player graph")
-	var count: int = 1 if duel else SETS[mode]
+	var count: int = encounter.ids.size() if encounter else (1 if duel else SETS[mode])
 	for i: int in count:
+		if encounter:
+			var enemy: StringName = encounter.ids[i]
+			targets.append(enemy)
+			var where: Vector3 = encounter.positions[enemy]
+			_body(enemy,where,(pos(HERO)-where).normalized())
+			if not world.add_graph_actor(enemy,encounter.configs[enemy],100,encounter.hp[enemy]):
+				push_error("Invalid encounter graph for %s" % enemy)
+			continue
 		var id := Duel.ID if duel else StringName("sentinel_%d"%i)
 		targets.append(id)
 		var p: Vector3 = -spawn if mode==0 or duel else SLOTS[i]
@@ -211,13 +240,48 @@ func _setup(mode: int, hp: int) -> void:
 		if lineup:p=Vector3(-.2+i*1.48,0,-1)
 		_body(id,p,(pos(HERO)-p).normalized())
 		if not world.add_graph_actor(id,elite_config if duel else FOE,100,hp): push_error("golem graph")
+	if encounter and world.skills:
+		world.skills.space = space
+		world.skills.ground_contact = _ground_contact
 	report = world.snapshot()
 	target = targets[0]
 
+func outcome() -> StringName:
+	if encounter:return encounter.result
+	return duel.result if duel else &""
+
+func is_elite(id: StringName) -> bool:
+	return id in [Duel.ID, &"captain", Posture.ID]
+
+func switch_target(delta: int) -> void:
+	if not encounter or not outcome().is_empty():return
+	if delta == 0:
+		manual_target = &""
+		return
+	var start_at := targets.find(manual_target if _live(manual_target) else target)
+	for offset in range(1,targets.size()+1):
+		var id := targets[posmod(start_at+delta*offset,targets.size())]
+		if _live(id):
+			manual_target = id
+			return
+
+func enemy_label(id: StringName) -> String:
+	if id == &"captain":return "领阵魔像"
+	if id == Posture.ID:return "裂钟守卫"
+	if encounter:
+		if id == &"bell_1":return "鸣钟手"
+		if drill == PAIR:return "拳卫  " + ("甲" if id == &"fist_1" else "乙")
+		return "拳卫"
+	return "精英魔像" if duel else "训练魔像"
+
+func _ground_contact(source: StringName, point: Vector3, victim: StringName) -> bool:
+	if (source==HERO) == (victim==HERO):return false
+	return Duel.obstruction(space,point,pos(victim)).is_empty()
+
 func _opposing(source: StringName, victim: StringName) -> bool:
-	if push.velocity.has(source):return false
+	if push.velocity.has(source) or (source == Posture.ID and boss and boss.broken()):return false
 	if assassin and source == HERO and not assassin.accepts(victim):return false
-	if (duel or assassin or mage) and not Duel.obstruction(space, pos(source), pos(victim)).is_empty():
+	if (encounter or duel or assassin or mage) and not Duel.obstruction(space, pos(source), pos(victim)).is_empty():
 		return false
 	if source==HERO and action==&"counter":return victim==counter_target
 	return (source==HERO) != (victim==HERO)
@@ -278,6 +342,7 @@ func _step_world(move_direction: Vector3, aim_direction: Vector3) -> Dictionary:
 	move = flat(move_direction).limit_length(1)
 	aim = flat(aim_direction).normalized()
 	_step = world.world_step+1
+	if boss:boss.begin_step()
 	_select()
 	var inputs := []
 	# Both perfect guards interrupt the actual attacker, including a pending
@@ -292,7 +357,9 @@ func _step_world(move_direction: Vector3, aim_direction: Vector3) -> Dictionary:
 	else:
 		_sword_inputs(inputs)
 	_intents.clear()
-	if duel:
+	if encounter:
+		encounter.choose(self,inputs)
+	elif duel:
 		var busy := push.velocity.has(Duel.ID) or (is_assassin() and assassin.held(Duel.ID))
 		duel.choose(report, space, busy or (mage and mage.held(Duel.ID)), inputs, _seen())
 	elif drill==2 and _step%157==48:
@@ -320,7 +387,7 @@ func _step_world(move_direction: Vector3, aim_direction: Vector3) -> Dictionary:
 					if mage.deflections.get(e.source,-1)==_step and _live(e.source):
 						parried.append(e.source)
 					continue
-				if action==&"guard" and (duel or not golem_resists_parry) and _live(e.source):
+				if action==&"guard" and (encounter or duel or not golem_resists_parry) and _live(e.source):
 					parried.append(e.source)
 					counter_target=e.source
 					counter_end=_step+COUNTER_STEPS
@@ -332,6 +399,9 @@ func _step_world(move_direction: Vector3, aim_direction: Vector3) -> Dictionary:
 		elif e.kind=="hit" and e.source==HERO:
 			_register_hit(e)
 	_resolve_bounces()
+	if boss:boss.settle()
+	if encounter:encounter.observe(self)
+	if not manual_target.is_empty() and not _live(manual_target):manual_target = &""
 	if duel:
 		var deadline := counter_end
 		if mage:
@@ -353,7 +423,7 @@ func _resolve_bounces() -> void:
 		# A bounce starts on the actual contact surface. Keep the same
 		# apex over a pier so the next ground strike can still reach it.
 		var lift := 7.85
-		if duel:
+		if duel or encounter:
 			lift = sqrt(2.0 * Space.GRAVITY * maxf(.1, 1.58 - pos(id).y))
 		space.set_velocity(id,direction*.85+Vector3.UP*lift)
 		_lifted[id]=_step+REBOUND_HOLD_STEPS
@@ -363,7 +433,7 @@ func _resolve_bounces() -> void:
 # In the duel, a landed opener is spent for this combo. It can always
 # be followed up. Training remains unrestricted.
 func spent(skill: StringName) -> bool:
-	return duel != null and skill in [&"rise", &"dash"] and combo_moves.has(skill)
+	return (duel != null or encounter != null) and skill in [&"rise", &"dash"] and combo_moves.has(skill)
 
 
 func _clear_combo() -> void:
@@ -371,8 +441,48 @@ func _clear_combo() -> void:
 	combo=0
 	combo_moves.clear()
 
+# Pick a compact triangle in the fixed arena axes. Only the enemies struck by
+# the pull travel to these slots, using the regular collision-limited motion.
+# Keep the slots through both hits so a crossing never flips the formation.
+func _plan_gather() -> void:
+	_gather_slots.clear()
+	if drill != SQUAD:return
+	var order := targets.filter(_live)
+	if order.size() < 2:return
+	var back := Vector3(2.6,0,8.5).normalized()
+	var axis := Vector3.UP.cross(back)
+	order.sort_custom(func(a: StringName, b: StringName) -> bool:
+		var d := (pos(a)-pos(b)).dot(axis)
+		return d < 0. if absf(d) > .0001 else String(a)<String(b))
+	var count := order.size()
+	var best := INF
+	# Fit against the rim, keep the nearest guard out of the sword hand,
+	# and prefer the short path round the group over pulling through it.
+	for flip in [-1.,1.]:
+		for skew in [-.44,.44]:
+			var cost := 0.
+			var slots := {}
+			for i in count:
+				var id: StringName = order[i]
+				var side := float(i)-.5*(count-1)
+				var depth: float = skew*side + (flip*(.82-1.23*absf(side)) if count==3 else 0.)
+				var goal := focus + axis*side*(1.01 if count==3 else 1.58) + back*depth
+				# Rotate the near wing towards the centre without compressing
+				# the formation behind the sword hand.
+				if count==3 and side!=0. and absf(depth)>.4 and goal.distance_to(destination)<1.65:
+					goal-=axis*side*.54
+					goal+=back*signf(depth)*.35
+				var point := on_deck(goal)
+				cost += 12.*goal.distance_squared_to(point) + .12*flat(pos(id)).distance_to(point)
+				cost += 9.*maxf(0.,1.02-point.distance_to(destination))
+				slots[id] = point
+			if cost < best:
+				best = cost
+				_gather_slots = slots
+
+
 func _score_hit(e: Dictionary) -> void:
-	if duel:
+	if duel or encounter:
 		if action == &"chase":
 			_chase_spent = true
 		elif action == &"counter" or action == &"rise" or (action == &"plunge" and not combo_moves.has(action)):
@@ -387,15 +497,22 @@ func _score_hit(e: Dictionary) -> void:
 		_scored[e.id]=true
 		if world.values.stamina(HERO)<CHARGE:
 			world.values.commit(HERO,1,0)
+	if boss and not boss.can_lift:return
 	if action==&"pull":
 		# A low staggered front instead of snapping every enemy into a ring.
 		var i := targets.find(id)
 		var lateral := (float(i%3)-1.0)*1.03+.14*sin(i*1.8)
 		var depth := (floorf(i/3.0)-.8)*.86 if targets.size()>4 else .23*cos(i*2.2)
 		var point := focus+face.cross(Vector3.UP)*lateral+face*depth
-		_pull[id] = {"end":_step+26,"point":on_deck(point)}
+		_pull[id] = {"end":_step+26,"point":_gather_slots.get(id,on_deck(point))}
 	elif action==&"rise":
-		space.set_velocity(id,Vector3.UP*8.2)
+		# Stagger the apex of a shared launch by mass. Pursuit still
+		# tracks the actual chosen victim and requires a real hit.
+		var lift := 8.2
+		if drill==SQUAD and alive()>1:
+			if id==&"captain":lift=7.55
+			if id==&"bell_1":lift=8.85
+		space.set_velocity(id,Vector3.UP*lift)
 	elif action==&"chase" and pos(id).y>0.2:
 		_lifted[id] = _step+12
 	elif action==&"final":
@@ -429,7 +546,7 @@ func _start_action(actor: World.Actor) -> void:
 		&"final":
 			destination = origin
 			# A blocked burst leaves the victim in front of the sword.
-			if start.distance_to(origin) > (.4 if duel else .001):
+			if start.distance_to(origin) > (.4 if duel or encounter else .001):
 				face=start.direction_to(origin)
 		&"jump":
 			destination=start+move*2.8
@@ -444,6 +561,7 @@ func _start_action(actor: World.Actor) -> void:
 			destination = start+face*clampf(start.distance_to(_crowd_center)-1.55,0,2.7)
 			focus = on_deck(destination+face*1.45)
 	destination=on_deck(destination)
+	if action==&"pull":_plan_gather()
 	if action==&"burst" and start.distance_to(destination)>.001:
 		face=start.direction_to(destination)
 	if action not in [&"idle",&"guard",&"guard_hold"]:counter_end=-1
@@ -452,7 +570,7 @@ func _start_action(actor: World.Actor) -> void:
 func _clamp_travel() -> void:
 	# Clamp the entire path once. Repeatedly seeking an unreachable
 	# destination used to accumulate speed and slide around the far corner.
-	if duel and action in [&"burst", &"final", &"dash"]:
+	if (encounter or duel) and action in [&"burst", &"final", &"dash"]:
 		var body: CharacterBody3D = space.bodies[HERO]
 		var hit := body.move_and_collide(destination - start, true)
 		if hit and hit.get_normal().dot(Vector3.UP) < .5:
@@ -534,7 +652,14 @@ func _move_target(id: StringName, actor: World.Actor) -> void:
 		space.drive(id,Vector3.ZERO,delta.normalized())
 		space.set_velocity(id,push.motion_velocity(id,v.y,actor.behavior.gravity_scale))
 		return
-	if duel:
+	var facing := delta.normalized()
+	var intent := {}
+	if encounter:
+		intent = encounter.motion(self,id,actor)
+		wish = intent.walk
+		facing = intent.facing
+	elif duel:
+		facing = duel.facing(node, actor.frame, actor.behavior, delta)
 		if node == &"idle":
 			wish = duel.walk
 	elif node==&"idle" and drill==2 and not lineup and delta.length()>1.88:
@@ -550,7 +675,7 @@ func _move_target(id: StringName, actor: World.Actor) -> void:
 		var away := flat(p-pos(other))
 		if away.length()<0.94:wish+=away.normalized()*(0.94-away.length())*9.0
 	if _lifted.get(id,0)>=_step and v.y<.32 and p.y>1.38:
-		if duel:
+		if duel or encounter:
 			v.y = maxf(-2.4, v.y - .10) + Space.GRAVITY/60
 		else:
 			v.y=Space.GRAVITY/60
@@ -562,9 +687,12 @@ func _move_target(id: StringName, actor: World.Actor) -> void:
 	var speed := (new_p-flat(p))*60
 	speed.y=v.y
 	if mage:speed=mage.air.adjust_enemy(id,speed)
-	var facing := duel.facing(node, actor.frame, actor.behavior, delta) if duel else delta.normalized()
 	if drill in [0,1] and fixed_facing:
 		facing = -space.bodies[id].basis.z
+	if intent.has("velocity"):speed = intent.velocity
+	if boss and boss.broken():facing = -space.bodies[id].basis.z
+	if boss and boss.busy() and node in [&"ram",&"sweep",&"crush",&"bell"]:
+		speed = Vector3.UP * v.y
 	if duel and node == &"leap":
 		speed = duel.leap_velocity(space.bodies[id],delta,actor.frame,actor.behavior)
 	space.drive(id,Vector3.ZERO,facing)
@@ -576,6 +704,23 @@ func _motion(step: int, actors: Dictionary) -> Dictionary:
 	for id in targets: _enemy_motion(id,actors[id])
 	var result := space.advance(step,actors)
 	push.resolve(space,targets,actors,result.movement)
+	if encounter:
+		if boss:boss.motion(actors[Posture.ID])
+		encounter.prepare_spawns(self,actors)
+	else:
+		_apply_combat_rules(actors,result)
+	return result
+
+func _review_contacts(actors: Dictionary, contacts: Array, movement: Dictionary) -> Dictionary:
+	var result := {"contacts":contacts, "movement":movement}
+	for c: Dictionary in contacts:
+		if c.segment in [&"bell_drop",&"bell_echo"] or (c.source == Posture.ID and actors[c.source].behavior.behavior_id == &"crush") or (c.source == &"captain" and actors[c.source].behavior.behavior_id == &"leap"):
+			c.guardable = false
+	_apply_combat_rules(actors,result)
+	if boss:boss.review(actors,result)
+	return result
+
+func _apply_combat_rules(actors: Dictionary, result: Dictionary) -> void:
 	if assassin:assassin.contacts(actors, result)
 	if mage:mage.contacts(actors, result)
 	elif action==&"counter":
@@ -584,13 +729,19 @@ func _motion(step: int, actors: Dictionary) -> Dictionary:
 		for contact: Dictionary in result.contacts:
 			if contact.source==HERO and actors[contact.target].behavior.behavior_id==&"stagger":
 				contact.interrupt=false
-	return result
 
 func reset(mode: int) -> void:
 	if mode!=2:lineup=false
 	if mode != DUEL:practice_opening = &""
 	var opening := trial_opening if not trial_opening.is_empty() else practice_opening
 	duel = Duel.new(opening) if mode == DUEL else null
+	manual_target = &""
+	boss = Posture.new(self) if mode == BOSS else null
+	encounter = Encounter.new(mode) if mode >= MIXED else null
+	if encounter:
+		encounter.opening = encounter_opening
+		for id: StringName in encounter.ids:
+			if encounter_configs.has(id):encounter.configs[id] = encounter_configs[id]
 	target_health = 450 if duel else (225 if mode==0 else 175)
 	_setup(mode,target_health)
 	hold_rise=false
@@ -618,10 +769,18 @@ func _near_lift() -> bool:
 
 func _select() -> void:
 	_nearest_target()
+	if _live(manual_target):target = manual_target
 	if assassin:
 		assassin.select()
 		return
-	if _live(_pinned) and _step<=_pin_end and aim.is_zero_approx() and flat(pos(_pinned)-pos(HERO)).length()<5.8:
+	if mage and encounter:
+		if _live(mage.air.target) and world.node_for(HERO) in mage.Air.CAST:
+			target = mage.air.target
+			return
+		if _live(mage._executing):
+			target = mage._executing
+			return
+	if manual_target.is_empty() and _live(_pinned) and _step<=_pin_end and aim.is_zero_approx() and flat(pos(_pinned)-pos(HERO)).length()<5.8:
 		target=_pinned
 	if _live(lift_target) and (world.node_for(HERO) in AIR or world.node_for(HERO)==&"rise"):
 		target=lift_target
@@ -655,7 +814,7 @@ func _intent(value: StringName) -> StringName:
 	return _ground_intent(value)
 
 func advance(direction: Vector3, aim_direction: Vector3) -> Dictionary:
-	if duel and not duel.result.is_empty():
+	if not outcome().is_empty():
 		return report
 	if world.node_for(HERO)==&"rise" and hold_rise and not _auto_follow and _live(lift_target) and pos(lift_target).y>.12:
 		_auto_follow=true
@@ -672,7 +831,7 @@ func advance(direction: Vector3, aim_direction: Vector3) -> Dictionary:
 func _update_follow(state: Dictionary) -> void:
 	can_follow=false
 	# Self-propelled flight is not a confirmed launcher or rebound.
-	if duel and world.node_for(Duel.ID) == &"leap":
+	if (duel and world.node_for(Duel.ID) == &"leap") or (lift_target == &"captain" and world.node_for(lift_target) == &"leap"):
 		lift_target = &""
 		return
 	# The last airborne input can commit on the landing step, one step before
@@ -694,7 +853,7 @@ func _update_follow(state: Dictionary) -> void:
 	if not launcher and &"late_chase" in node.blocked_globals:return
 	var reach := _chase_rule.target_distance
 	if reach>0.0 and flat(pos(HERO)-pos(lift_target)).length()>reach:return
-	if duel and not _opposing(HERO, lift_target):return
+	if (duel or encounter) and not _opposing(HERO, lift_target):return
 	var link := node.definition.find_window(_chase_rule.window_id if launcher else &"link")
 	can_follow=link!=null and state.frame>=link.start_frame and state.frame<link.end_frame
 
@@ -704,6 +863,7 @@ func _register_hit(event: Dictionary) -> void:
 	var id: StringName = event.actor
 	push.velocity.erase(id)
 	if not _live(id):return
+	if boss and not boss.can_lift:return
 	if id==target or not _live(_pinned) or _pin_end<_step:
 		_pinned=id
 		_pin_end=_step+70
@@ -719,19 +879,19 @@ func _register_hit(event: Dictionary) -> void:
 		&"cut3":
 			# The heavier opponent plants its feet after the ground finisher.
 			# Dedicated launches and plunges still use their full air routes.
-			space.set_velocity(id, face * 4.5 if duel else face * 10.5 + Vector3.UP * 2.35)
+			space.set_velocity(id, face * 4.5 if is_elite(id) else face * 10.5 + Vector3.UP * 2.35)
 		&"break_cut":
 			_pull.erase(id)
 			space.set_velocity(id,face*1.9+Vector3.UP*5.55)
 		&"rise":
 			if id==target or not _live(lift_target):
 				lift_target=id
-			_lifted[id]=_step+(42 if duel else LAUNCH_HOLD_STEPS)
+			_lifted[id]=_step+(42 if duel or encounter else LAUNCH_HOLD_STEPS)
 			_pull.erase(id)
 		&"chase",&"air1",&"air2",&"air3":
 			if pos(id).y>.12:
 				if not _live(lift_target) or id==target:lift_target=id
-				_lifted[id]=_step+(23 if duel else 36)
+				_lifted[id]=_step+(23 if duel or encounter else 36)
 				var response := 3.15 if action==&"air3" else 1.85
 				space.set_velocity(id,face*response+Vector3.UP*.95)
 		&"plunge":
@@ -765,7 +925,17 @@ func _begin(actor: World.Actor) -> void:
 		if action==&"chase":reach=4.6
 		if action==&"step":reach=.22
 		var stop := .73 if action==&"plunge" else 1.28
-		destination=on_deck(start+face*clampf(to.length()-stop,0,reach))
+		var retreat := 0.
+		# A single-target dive may cross the near edge of a gathered pack.
+		# Land at sword reach so the grounded sweep starts outside the crowd.
+		if drill==SQUAD and action==&"plunge" and alive()>1:
+			stop = 1.35
+		if encounter and action in [&"rise",&"chase",&"air1",&"air2",&"air3"] and alive() > 1:
+			# A gathered pair can close in while the sword is rising. Keep
+			# the near edge of the arc open instead of entering their bodies.
+			stop = 1.62
+			retreat = .44 if action == &"chase" else .18
+		destination=on_deck(start+face*clampf(to.length()-stop,-retreat,reach))
 		focus=on_deck(destination+face*1.16)
 		if action==&"dash" and to.length()<1.6:destination=on_deck(start+face*.33)
 	_clamp_travel()
@@ -825,11 +995,11 @@ func _enemy_motion(id: StringName, actor: World.Actor) -> void:
 			v.y=minf(9.0,(HEIGHT-p.y)*8.0)+Space.GRAVITY/60
 		elif p.y>1.08:
 			var anchor := HEIGHT
-			if duel and action in [&"air1", &"air2", &"air3"]:
+			if (duel or encounter) and action in [&"air1", &"air2", &"air3"]:
 				# Lose height between impacts, lift briefly on contact.
 				var age := clampf((_step - last_hit) / 20., 0., 1.)
 				anchor += .15*sin(PI*age) - .23*age*age
-			v.y=clampf((anchor-p.y)*(12 if duel else 9),-3.0,3.5)+Space.GRAVITY/60
+			v.y=clampf((anchor-p.y)*(12 if duel or encounter else 9),-3.0,3.5)+Space.GRAVITY/60
 		var gap:=flat(pos(HERO)-p)
 		if not push.velocity.has(id) and gap.length()>1.45 and gap.length()<2.9:
 			v+=gap.normalized()*minf((gap.length()-1.45)*6,2.7)

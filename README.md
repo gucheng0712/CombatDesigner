@@ -2,6 +2,12 @@
 
 本分支是 CombatDesigner 的 Godot 实现，使用 GD-SNG 开发。打开 [工程](combat-designer/project.godot)，按 F5 运行唯一的可玩示例 [演武庭 · 自由连段](combat-designer/samples/freestyle/README.md)。
 
+**[第十二阶段 · 钟庭守卫](docs/godot/第十二阶段开发计划.md)**　[P12-08f 三职业群战与接管](docs/godot/evidence/phase12/README.md#p12-08f) · [Editor 改招与回放](docs/godot/evidence/phase12/editor.md)
+
+**[三职业 1v3 完整实战 · 47.6 秒](docs/godot/evidence/phase12/court-squad.mp4)**　剑士 00:00 · 刺客 00:10 · 战斗法师 00:29　｜　[双阶段 Boss 战报](docs/godot/evidence/phase12/README.md#p12-07)
+
+**F5** 后按 **7** 进入钟庭 1v2，**8** 挑战领阵魔像 1v3，**9** 挑战双阶段 Boss 裂钟守卫。**P** 从满血演示，移动或出招即可接管。滚轮切敌，中键恢复自动选敌。**R** 重开，**Tab** 返回训练后用 **J / K** 切换职业。
+
 **[第十一阶段技术验收通过 · 战斗法师](docs/godot/第十一阶段开发计划.md#phase11-signoff)**　[P11-07 检查结果与复测](docs/godot/evidence/phase11/README.md#phase11-checks) · [实战评审](docs/godot/战斗法师实战评审与改版.md) · [Combat Timeline 与 Behavior Graph 回放](docs/godot/evidence/phase11/README.md) · [战斗机制和连招](docs/godot/战斗法师战斗与连招设计.md)
 
 剑士和法师都能完美招架打出长硬直。剑士逆刃后原地接斩。法师按 **E** 可取消地面枪术的前后摇，火弹还能把沿途魔像一起撞退。按 **F5 → K → T** 后打 **轻轻重 → E** 试三人列阵。

@@ -29,13 +29,14 @@ var _force := Vector3.ZERO
 var _mage_struck_at := -100
 
 
-func show_silhouette(amount: float) -> void:
+func show_silhouette(amount: float, occluded_only := false) -> void:
 	if not _silhouette:
 		_silhouette = ShaderMaterial.new()
-		_silhouette.shader = preload("silhouette.gdshader")
 		var model: Node3D = mage if mage else (assassin if assassin else _rig)
 		for part: MeshInstance3D in model.find_children("*","MeshInstance3D",true,false):
 			part.material_overlay = _silhouette
+	var shader := preload("court_contour.gdshader") if occluded_only else preload("silhouette.gdshader")
+	if _silhouette.shader != shader:_silhouette.shader = shader
 	_silhouette.set_shader_parameter("amount", amount)
 
 
