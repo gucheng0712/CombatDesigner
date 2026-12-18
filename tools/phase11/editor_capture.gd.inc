@@ -230,7 +230,7 @@ func _timeline() -> void:
 	_mount(workspace,"timeline","01   Combat Timeline",Color("61ebd0"))
 	workspace.open_path(behavior_path)
 	var before:=JSON.stringify(Graph._content(workspace.doc.draft))
-	for i in range(3,-1,-1):
+	for i in range(workspace.doc.draft.tracks.size()-1,-1,-1):
 		workspace.selection=i
 		workspace._delete()
 	ResourceSaver.save(workspace.doc.draft,behavior_path)
@@ -270,19 +270,23 @@ func _timeline() -> void:
 	_chapter(4,"自定义 Camera Impulse   /   沿出招方向，7 步回正")
 	await _section("camera")
 	await _field("camera_mode",2)
-	await _field("camera_strength",.538)
+	await _field("camera_strength",.72)
 	await _field("camera_steps",7)
 	await _hold(9)
 	_chapter(5,"在第 15 帧添加 seal_fire 事件，标记火闭合。命中后才获得符文")
 	await _track(&"event","seal_fire",15,16)
 	await _hold(10)
-	_chapter(5,"从第 20 帧开放 link，允许在收招时接外放或满槽编织")
+	_chapter(5,"从第 20 帧开放 link，满槽时可以接编织")
 	await _track(&"window","link",20,38)
 	await _hold(10)
 	_chapter(5,"从第 23 帧开放 escape，允许用闪避取消后摇")
 	await _track(&"window","escape",23,38)
 	await _hold(10)
-	_chapter(6,"保存并从磁盘重新载入，检查四条轨道和判定球")
+	_chapter(5,"第 9 至 12 帧开放 charge，长按重击可转天穹挑击")
+	await _track(&"window","charge",9,13)
+	_chapter(5,"整段开放 cast，持有炫纹并满足命中条件时按 E 可取消前后摇")
+	await _track(&"window","cast",0,38)
+	_chapter(6,"保存并从磁盘重新载入，检查六条轨道和判定球")
 	await _point(workspace.save_button)
 	workspace.save_button.pressed.emit()
 	await _hold(15)
@@ -349,10 +353,21 @@ func _connect_route(source: StringName,dest: StringName,intent: String,priority:
 	line_origin=Vector2.INF
 	pressed_at=false
 	canvas.connection_request.emit(left.name,slot,right.name,0)
+	await _route_fields(source,dest,intent,priority)
+
+func _route_fields(source: StringName,dest: StringName,intent: String,priority: int) -> void:
+	var w:=graph_workspace
 	await _hold(15)
 	var scroll:=w.inspector.get_parent().get_parent() as ScrollContainer
 	scroll.scroll_vertical=0
 	await _prop("rule_id",String(source)+"_"+String(dest))
+	if dest==&"ward":
+		var targets:=w.inspector.fields.target as OptionButton
+		for i in targets.item_count:
+			if targets.get_item_metadata(i)==dest:
+				await _prop("target",i)
+				break
+		await _prop("required_hit",1)
 	await _prop("intent",intent)
 	await _prop("priority",priority)
 	await _prop("footing",1)
@@ -368,7 +383,9 @@ func _graph() -> void:
 	w.open_path(graph_path)
 	var baseline:=w.doc.draft.revision() as String
 	print("ui>revision ",baseline)
-	for pair: Array in [[&"arc",&"arc_flare"],[&"arc",&"arc_reel"],[&"point",&"point_arc"]]:
+	# The graph revision includes rule order. Recreate the hit-confirmed
+	# wards after the light and heavy branches, just as in the saved graph.
+	for pair: Array in [[&"arc",&"arc_ward"],[&"point",&"point_ward"],[&"arc",&"arc_flare"],[&"arc",&"arc_reel"],[&"point",&"point_arc"]]:
 		w.select(pair[0],pair[1])
 		w.delete_selection()
 	w.save()
@@ -384,12 +401,20 @@ func _graph() -> void:
 	await _connect_route(&"arc",&"reel","light",32)
 	_chapter(4,"从弦月再接赤贯   /   在相同窗口输入 heavy，优先级 33")
 	await _connect_route(&"arc",&"flare","heavy",33)
+	_chapter(5,"点星和弦月命中后还可以按 F 接战纹，需命中段选当前枪术")
+	for source: StringName in [&"point",&"arc"]:
+		w.select(source,&"")
+		w.add_rule()
+		await _route_fields(source,&"ward","ward",80)
 	_chapter(5,"检查弦月的两条分支   /   轻击接挽花，重击接赤贯")
 	w.select(&"arc",&"")
 	await _hold(24)
 	w.select(&"arc",&"arc_flare")
 	await _hold(17)
-	_chapter(5,"应用并保存，确认全图包含 36 个动作和 113 条规则")
+	var graph:=w.doc.draft as Graph
+	var rules:=graph.global_rules.size()
+	for node in graph.nodes:rules+=node.rules.size()
+	_chapter(5,"应用并保存，确认全图包含 %d 个动作和 %d 条规则"%[graph.nodes.size(),rules])
 	await _point(w._save_btn)
 	w._save_btn.pressed.emit()
 	await _hold(23)

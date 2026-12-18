@@ -735,8 +735,13 @@ func _chain(p: Vector2) -> void:
 	draw_line(a, a + Vector2(110, 0), Color(MILK, .2), 3)
 	draw_line(a, a + Vector2(110 * clampf(1. - float(age) / Match.COMBO_TIME, 0., 1.), 0), _accent, 3)
 
+func _stagger_label(id: StringName) -> String:
+	# A parry interrupts a strike without necessarily breaking posture.
+	return "失衡" if game.mage and game.mage.stunned(id) else "硬直"
+
+
 func _stagger_meter(id: StringName, mark: Vector2) -> void:
-	_txt("失衡",mark-Vector2(0,9),17,_accent,true,true)
+	_txt(_stagger_label(id),mark-Vector2(0,9),17,_accent,true,true)
 	if game.counter_target==id and game.counter_end>_time:
 		var left := float(game.counter_end-_time)/Match.COUNTER_STEPS
 		draw_line(mark-Vector2(36,0),mark+Vector2(36,0),INK,8)
@@ -762,6 +767,18 @@ func _target_bars(camera: Camera3D, zoom: float) -> void:
 		draw_rect(Rect2(left,Vector2(scale_x*hp,4)),Color(Color("ff9958"),alpha))
 
 
+func _training_prompt(left: int) -> String:
+	if game.mage:
+		return MageHud.guard_prompt(game, left)
+	if game.is_assassin() and _counter_window(left):
+		return "2  替身术" if _ready_counter() else "Shift  错步"
+	var guard := game.config.graph.node_for(&"guard")
+	if not guard or left >= guard.definition.frame_count:return "蓄势"
+	if game.action==&"guard_hold":return "格挡中"
+	if game.action==&"guard":return "架招中"
+	return "右键格挡" if game.golem_resists_parry else "右键弹反"
+
+
 func _contacts(camera: Camera3D, zoom: float) -> void:
 	var bars := tips and game.drill == 1 and not game.training.infinite_golem_health
 	if bars:_target_bars(camera,zoom)
@@ -783,7 +800,7 @@ func _contacts(camera: Camera3D, zoom: float) -> void:
 			var mark := camera.unproject_position(game.pos(Match.Duel.ID) + Vector3.UP*2.25) / zoom
 			_stagger_meter(Match.Duel.ID, mark)
 		return
-	if game.drill != 2:
+	if not tips or game.drill != 2:
 		return
 	var strike := Match.FOE.graph.node_for(&"cut1").definition.attack_for(&"cut1_42")
 	if not strike:
@@ -800,15 +817,5 @@ func _contacts(camera: Camera3D, zoom: float) -> void:
 		var p := camera.unproject_position(game.pos(id) + Vector3.UP * 2.1) / zoom
 		draw_line(p - Vector2(36, 0), p + Vector2(36, 0), INK, 8)
 		draw_line(p - Vector2(36, 0), p + Vector2(72. * actor.frame / maxi(1, impact) - 36, 0), Color("ff9962"), 5)
-		var prompt := "蓄势"
-		if game.is_assassin() and _counter_window(impact - actor.frame):
-			prompt = "2  替身术" if _ready_counter() else "Shift  错步"
-		var guard := game.config.graph.node_for(&"guard")
-		if guard and actor.frame >= impact + 1 - guard.definition.frame_count:
-			if game.action==&"guard_hold":
-				prompt = "格挡中"
-			elif game.action==&"guard":
-				prompt = "架招中"
-			else:
-				prompt = "右键格挡" if game.golem_resists_parry else "右键弹反"
+		var prompt := _training_prompt(impact - actor.frame)
 		_txt(prompt, p - Vector2(0, 9), 16, Color("ffba78"), true, true)

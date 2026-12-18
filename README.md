@@ -2,7 +2,7 @@
 
 本分支是 CombatDesigner 的 Godot 实现，使用 GD-SNG 开发。打开 [工程](combat-designer/project.godot)，按 F5 运行唯一的可玩示例 [演武庭 · 自由连段](combat-designer/samples/freestyle/README.md)。
 
-**[第十一阶段待验收 · 战斗法师](docs/godot/第十一阶段开发计划.md)**　[实战评审](docs/godot/战斗法师实战评审与改版.md) · [Combat Timeline 与 Behavior Graph 回放](docs/godot/evidence/phase11/README.md) · [战斗机制和连招](docs/godot/战斗法师战斗与连招设计.md)
+**[第十一阶段技术验收通过 · 战斗法师](docs/godot/第十一阶段开发计划.md#phase11-signoff)**　[P11-07 检查结果与复测](docs/godot/evidence/phase11/README.md#phase11-checks) · [实战评审](docs/godot/战斗法师实战评审与改版.md) · [Combat Timeline 与 Behavior Graph 回放](docs/godot/evidence/phase11/README.md) · [战斗机制和连招](docs/godot/战斗法师战斗与连招设计.md)
 
 剑士和法师都能完美招架打出长硬直。剑士逆刃后原地接斩。法师按 **E** 可取消地面枪术的前后摇，火弹还能把沿途魔像一起撞退。按 **F5 → K → T** 后打 **轻轻重 → E** 试三人列阵。
 

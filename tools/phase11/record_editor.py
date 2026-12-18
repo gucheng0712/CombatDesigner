@@ -14,6 +14,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--godot", required=True, type=Path)
 parser.add_argument("--ffmpeg", default="ffmpeg")
 parser.add_argument("--output", default=root / "build/phase11", type=Path)
+parser.add_argument("--check-only", action="store_true", help="Verify both workspaces without encoding videos")
 args = parser.parse_args()
 args.output.mkdir(parents=True, exist_ok=True)
 work = Path(tempfile.mkdtemp(prefix="authoring-", dir=args.output)).resolve()
@@ -56,6 +57,9 @@ for which, checks in [
     ("tl", ["timeline reload identical true", "CAP completed timeline"]),
     ("graph", ["graph reload identical true", "issues=0", "ui>return res://samples/freestyle/actions/mage/flare.tres"]),
 ]:
-    run(which, ["--resolution", "1200x830", "--quit-after", "6000"], checks + ["DONE"])
+    run(("dry-" if args.check_only else "") + which,
+        ["--resolution", "1200x830", "--quit-after", "6000"], checks + ["DONE"])
+if args.check_only:
+    sys.exit(0)
 subprocess.run([sys.executable, str(here / "encode_editor.py"), str(work / "ui"),
                 str(args.output), "--ffmpeg", args.ffmpeg], check=True)

@@ -606,7 +606,11 @@ func _outgoing(c: Dictionary, actor: World.Actor) -> bool:
 	if key==&"weave":
 		if form.mask==0 or _formed_execution!=g._last_action or _gap(id)>form.radius:return false
 		if form.mask in [1,9] and g.face.dot(g.pos(HERO).direction_to(g.pos(id)))<.28:return false
-		if form.mask in [7,10] and id!=g.target:return false
+		# Keep a single mark even if auto-target picks a survivor during
+		# the remaining active frames of this cast.
+		if form.mask in [7,10] and _single_target.is_empty():
+			if id!=g.target:return false
+			_single_target=id
 		c.damage=form.damage
 		if form.mask==12 and not victim(id).protected and (not g.duel or form.count[2]>=3 or stunned(id)):
 			_armed_lifts[id]=true
@@ -729,7 +733,12 @@ func _spell_hit(id: StringName, state: Dictionary) -> void:
 			if _armed_lifts.has(id) and g.space.bodies[id].velocity.y>0.:
 				_launch_target=id
 				_launch_deadline=now+22
-	if form.push>0:state.push=g.face*form.push*11.
+	if form.push>0:
+		var direction: Vector3=g.face
+		if form.mask in [13,15]:
+			var radial: Vector3=g.flat(g.pos(id)-g.pos(HERO))
+			if not radial.is_zero_approx():direction=radial.normalized()
+		state.push=direction*form.push*11.
 
 func _can_transfer_fire(id: StringName) -> bool:
 	return not victim(id).protected

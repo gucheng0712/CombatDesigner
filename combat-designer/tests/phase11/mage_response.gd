@@ -15,6 +15,7 @@ func _run() -> void:
 		if take>0:_tap(KEY_R)
 		print("TAKE ",take," START ",Engine.get_physics_frames())
 		await _run_take(take)
+	if not movie:await _training_prompts()
 	print("MAGE_RESPONSE checks=",checks," failures=",failures)
 	trial.queue_free()
 	await process_frame
@@ -51,7 +52,12 @@ func _run_take(take: int) -> void:
 		if g.action==&"whorl":distance=maxf(distance,absf(side.dot(g.pos(P)-entry)))
 		if g.push.in_rebound(E):wall=true
 		if wall and g.action==&"weight" and step<202:saw_action=true
-		if g.mage.slots==[&"earth"] and g.mage.stunned(E):dealt_break=true
+		if not dealt_break and g.mage.slots==[&"earth"] and g.mage.stunned(E):
+			dealt_break=true
+			check(trial.hud._stagger_label(E)=="失衡","broken posture is distinct from parry stagger")
+		if take==2 and step in [144,260]:
+			check(g.mage.release_end>step and not g.mage.slots.is_empty() and trial.hud.MageHud.can_release(g)==(step==144),
+				"highlight E during spear recovery but not during infusion")
 		for event: Dictionary in g.report.events:
 			if event.kind=="block":
 				saw_block=true
@@ -68,6 +74,7 @@ func _run_take(take: int) -> void:
 			check(g.mage.qte==(&"riposte" if perfect else &""),"X is optional and requires a perfect ward")
 			check(g.mage.victim(E).posture==(70 if perfect else 100),"posture only on a perfect ward")
 			check(g.mage.posture==(100 if perfect else 76),"ordinary ward spends posture")
+			if perfect:check(trial.hud._stagger_label(E)=="硬直" and g.mage.execute_target.is_empty(),"parry alone does not offer execution")
 	check(saw_block,"one opening punch")
 	if take==2:
 		check(distance>.65,"dodge follow-up crosses the original attack line")
@@ -75,3 +82,30 @@ func _run_take(take: int) -> void:
 		check(dealt_break,"two heavies break posture and earn one earth")
 	else:
 		check(g.world.values.health(E)==450,"ward alone cannot deal counter damage")
+
+func _training_prompts() -> void:
+	var g:=trial.game
+	_tap(KEY_B)
+	_tap(KEY_T)
+	var id:=g.targets[0]
+	var impact:=g.FOE.graph.node_for(&"cut1").definition.attack_for(&"cut1_42").start_frame
+	for cue in ["F 格挡","F 弹反","右键弹反","2  替身术"]:
+		if cue=="F 弹反":_tap(KEY_R)
+		if cue in ["右键弹反","2  替身术"]:_tap(KEY_J)
+		await physics_frame
+		var pressed:=false
+		for i in 110:
+			var enemy: Dictionary=g.report.actors[id]
+			if not pressed and enemy.behavior==&"cut1" and trial.hud._training_prompt(impact-enemy.frame)==cue:
+				pressed=true
+				if g.mage:_tap(KEY_F)
+				elif g.is_assassin():_tap(KEY_2)
+				else:
+					button(false,true)
+					button(false,false)
+			tick()
+		check(pressed and g.world.values.health(P)==100,"first visible cue works: "+cue)
+		if cue.ends_with("弹反"):
+			check(g.world.node_for(id)==&"stagger" and trial.hud._stagger_label(id)=="硬直","parry stagger: "+cue)
+		elif cue=="F 格挡":
+			check(g.mage.posture==76 and g.world.node_for(id)!=&"stagger","early F is a block")

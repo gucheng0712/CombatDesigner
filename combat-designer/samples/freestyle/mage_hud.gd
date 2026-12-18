@@ -14,6 +14,31 @@ const KEYS := {&"light":"轻", &"heavy":"重",&"ward":"F 战纹",&"dodge":"Shift
 	&"breaker":"2 断环",&"jump":"Space",&"vault":"长按重"}
 const ROUTES := ["轻  轻  重","重  轻  轻","重  重","轻  轻  轻  轻"]
 
+static func guard_prompt(g, left: int) -> String:
+	# The training target's snapshot points at the next simulated frame.
+	var hero: Dictionary = g.report.actors[g.HERO]
+	if hero.behavior == &"ward":return "战纹中" if not g.mage.ward_spent else "已格挡"
+	var ward: CDBehaviorDef = g.config.graph.node_for(&"ward").definition
+	var perfect := ward.find_window(&"perfect")
+	for track: CDBehaviorTrack in ward.tracks:
+		if track.kind != &"effect" or track.signal_key() != &"guard":continue
+		if left < track.start_frame:return "出拳"
+		if left >= track.end_frame:continue
+		if not g.golem_resists_parry and perfect and left >= perfect.start_frame and left < perfect.end_frame:
+			return "F 弹反"
+		return "F 格挡"
+	return "蓄势"
+
+static func can_release(g) -> bool:
+	var m = g.mage
+	if m.slots.is_empty() or m.release_end <= g._step + 1 or not m.air.shot.is_empty():return false
+	var hero: Dictionary = g.report.actors[g.HERO]
+	if g._airborne(g.HERO):return m.air.can_fire(hero.behavior)
+	var node: CDBehaviorNode = g.config.graph.node_for(hero.behavior)
+	if StringName("all_bolt_" + String(m.slots[0])) in node.blocked_globals:return false
+	var cast := node.definition.find_window(&"cast")
+	return cast != null and hero.frame >= cast.start_frame and hero.frame < cast.end_frame
+
 static func _bar(h, at: Vector2, w: float, amount: float, ink: Color, height:=6.) -> void:
 	h.draw_rect(Rect2(at,Vector2(w,height)),DIM)
 	if amount>0.:h.draw_rect(Rect2(at,Vector2(w*clampf(amount,0,1),height)),ink)
@@ -144,8 +169,9 @@ static func _resources(h,g,m,now: int,mid: float,bottom: float,right: Vector2,ta
 		if filled:h._txt(Spell.label(m.slots[i]),p+Vector2(0,6),17,DARK,true,true,0)
 		else:h._txt(str(i+1),p+Vector2(0,5),13,MUTED,true)
 	if not compact:h._txt("队首",panel+Vector2(193,82),12,ICE,true)
-	var cast: String="穿插" if release and g.action!=&"idle" and (m.air.can_fire(g.action) or m._in_window(&"cast")) else "外放"
-	h._txt("E   "+cast+("  %.1f s"%(release/60.) if release else ""),panel+Vector2(488,33),16,ICE if release else MUTED,true,true,1)
+	var ready := can_release(g)
+	var cast: String="穿插" if ready and g.action!=&"idle" else "外放"
+	h._txt("E   "+cast+("  %.1f s"%(release/60.) if release else ""),panel+Vector2(488,33),16,ICE if ready else MUTED,true,true,1)
 	_bar(h,panel+Vector2(429,42),119,release/120.,ICE,3.)
 	h._txt("C   内化",panel+Vector2(488,62 if compact else 70),16,PAPER if not m.slots.is_empty() else MUTED,true)
 	if not compact and m.slots.size()>1:h._txt("最新",panel+Vector2(193+(m.slots.size()-1)*49,82),12,MUTED,true)
@@ -180,7 +206,7 @@ static func _resources(h,g,m,now: int,mid: float,bottom: float,right: Vector2,ta
 	if m.air.active(g.action) and m.qte.is_empty() and g.action not in [&"meteor",&"pursue"]:
 		if g.action!=&"sky_sting":hints.append("左键  空中枪术")
 		hints.append("右键  流星坠")
-		if m.air.can_fire(g.action):hints.append("E  "+Spell.label(m.slots[0])+"炫纹")
+		if ready:hints.append("E  "+Spell.label(m.slots[0])+"炫纹")
 	if not m.execute_target.is_empty() and not g._airborne(g.HERO):
 		hints.append("Z   星坠处决"+("  ·  魔像 %d"%(1+g.targets.find(m.execute_target)) if not g.duel else ""))
 	if not hints.is_empty():h._txt("       ".join(hints),Vector2(mid,bottom-172),21,GOLD,true,true)

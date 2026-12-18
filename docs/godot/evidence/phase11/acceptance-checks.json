@@ -1,0 +1,125 @@
+{
+  "stage": "P11-07",
+  "date": "2026-12-18",
+  "base_commit": "d91b38cfddc99e919a6c3a39c2a03206b468cccc",
+  "tested": "working tree including P11-07 fixes",
+  "platform": "Darwin arm64",
+  "engine": "Godot Engine v4.8.rc.custom_build.a98fd89c1 (2026-12-02 19:58:54 UTC) - https://godotengine.org",
+  "baseline": "final-checks.json",
+  "checks": 6112,
+  "failures": 0,
+  "suites": {
+    "phase10/finale": 60,
+    "phase10/finale_editor": 92,
+    "phase10/sky": 1522,
+    "phase10/test_trial": 65,
+    "phase10/duel": 49,
+    "phase10/air_combo": 819,
+    "phase10/pose": 316,
+    "phase10/assassin_presentation": 200,
+    "phase10/assassin_graph": 96,
+    "phase10/stealth": 81,
+    "phase10/ground": 48,
+    "phase10/ground_editor": 29,
+    "phase10/decoy": 101,
+    "phase9/duel": 119,
+    "phase9/impact_editor": 53,
+    "phase9/impact_reaction": 34,
+    "phase9/editor": 95,
+    "phase9/impact": 36,
+    "phase9/play": 51,
+    "phase9/impact_camera": 51,
+    "freestyle/flow": 429,
+    "freestyle/courtyard": 98,
+    "phase11/mage_air": 123,
+    "phase11/mage_air_duel": 25,
+    "phase11/mage_air_duel_fire": 22,
+    "phase11/mage_air_duel_manual": 25,
+    "phase11/mage_cast_pose": 57,
+    "phase11/mage_chaser": 158,
+    "phase11/mage_chaser_duel": 23,
+    "phase11/mage_chaser_duel_manual": 23,
+    "phase11/mage_check": 259,
+    "phase11/mage_duel": 15,
+    "phase11/mage_duel_manual": 15,
+    "phase11/mage_editor": 15,
+    "phase11/mage_final_duel": 31,
+    "phase11/mage_final_duel_manual": 31,
+    "phase11/mage_final_editor": 118,
+    "phase11/mage_fire": 172,
+    "phase11/mage_ground": 79,
+    "phase11/mage_ground_duel": 72,
+    "phase11/mage_ground_duel_manual": 72,
+    "phase11/mage_insert": 116,
+    "phase11/mage_response": 39,
+    "phase11/mage_return": 66,
+    "phase11/iris": 17,
+    "phase11/assassin": 24,
+    "phase11/mage_weave_check": 71
+  },
+  "mage_recipes": "RECIPES 56 BODIES 15",
+  "mage_demos": {
+    "P": {
+      "end_step": 1035,
+      "hp": 91,
+      "keyboard_mouse_match": true
+    },
+    "O": {
+      "end_step": 1056,
+      "hp": 82,
+      "keyboard_mouse_match": true
+    },
+    "I": {
+      "end_step": 966,
+      "hp": 88,
+      "keyboard_mouse_match": true
+    },
+    "U": {
+      "end_step": 1018,
+      "hp": 86,
+      "keyboard_mouse_match": true
+    },
+    "Y": {
+      "end_step": 971,
+      "hp": 88,
+      "keyboard_mouse_match": true
+    }
+  },
+  "duels": {
+    "mage": {
+      "outcome": "END 971 hp=88 checks=31 failures=0",
+      "contacts": 40,
+      "event_log_matches": true,
+      "video_sha256_matches": true
+    },
+    "iris": {
+      "outcome": "END iris 1132 [1132, 88, 0, 5] contacts=30",
+      "contacts": 30,
+      "event_log_matches": true,
+      "video_sha256_matches": true
+    },
+    "assassin": {
+      "outcome": "END assassin 970 [970, 100, 0, 1] contacts=31",
+      "contacts": 31,
+      "event_log_matches": true,
+      "video_sha256_matches": true
+    }
+  },
+  "editor_separate_from_check_count": [
+    "P11 RELOAD damage=25 priority=34",
+    "P11 RELOAD damage=24 priority=33",
+    "P11 PAIR bolt_earth 实战  182  ·  空二 · 旋月  f11    土 · 逆震命中",
+    "P11 PAIR bolt_wind 实战  516  ·  空二 · 旋月  f12    风 · 飞羽命中",
+    "P11 PAIR bolt_water 实战  869  ·  空一 · 掠星  f10    水 · 冰封命中",
+    "P11 EDITOR contacts=40 shots=3 revision=5aa9f3e72202decc93d758eec9f67b0d2371b889ca4291b58b965eb1ce27177e",
+    "P11 Trace identical before and after editor round trip"
+  ],
+  "authoring": [
+    "CAP timeline 42 6 保存并从磁盘重新载入，检查六条轨道和判定球",
+    "ui>timeline reload identical true",
+    "CAP graph 42 5 应用并保存，确认全图包含 36 个动作和 145 条规则",
+    "ui>graph saved 已保存 · res://samples/freestyle/mage_graph.tres dirty=false issues=0",
+    "ui>graph reload identical true 5aa9f3e72202decc93d758eec9f67b0d2371b889ca4291b58b965eb1ce27177e",
+    "ui>return res://samples/freestyle/actions/mage/flare.tres"
+  ]
+}
