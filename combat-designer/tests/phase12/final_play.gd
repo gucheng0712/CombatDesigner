@@ -94,12 +94,24 @@ func _fight(role: String, boss: bool) -> StringName:
 	if boss:
 		check(data.phases.size()==2 and data.phases[1][2]<=500 and not data.echo.is_empty(),"phase II and independent echo")
 		check(data.posture.any(func(p):return p[1]==0) and data.posture.any(func(p):return p[1]==100),"break and recover")
+		var air_counts: Array[int] = []
+		var hits := 0
+		for row in data.contacts:
+			if row[1]!=P:continue
+			if row[3] in [&"chase_10",&"launch",&"sky_chase"]:hits=0
+			if row[3] in [&"air1_08",&"air2_09",&"air3_12",&"kick1",&"kick2",&"kick3",&"sky_arc",&"sky_spin",&"sky_sting"]:hits+=1
+			if row[3] in [&"plunge_14",&"slam",&"meteor"]:air_counts.append(hits)
+		check(1 in air_counts and 3 in air_counts,"both early landing and full air string")
 		if role=="iris":
+			check(6 in air_counts and data.inputs.any(func(r):return r[1]==&"jump"),"step off the broken warden to extend one pursuit")
+			check(data.echo.size()>=2 and data.echo[-1][5]==data.echo[-1][6] and not &"bell_echo" in keys,"guard and wait outside the second echo")
 			check(&"plunge_14" in keys and &"counter_14" in keys and &"final_08" in keys,"counter, air and burst")
 			check(data.echo.any(func(e):return e[5]>0 and e[6]==0),"lure the boss into the echo for a break")
 		elif role=="assassin":
 			check(&"backstab" in keys and &"kick3" in keys and &"slam" in keys,"backstab to triple kick and throw")
-		else:check(&"bolt_fire" in keys and &"bolt_water" in keys and &"meteor" in keys and &"riposte" in keys,"chaser elements, aerial and riposte")
+		else:
+			check(&"whorl" in keys and &"pierce" in keys and keys.back()==&"finish","flank, re-enter and execute")
+			check(&"bolt_fire" in keys and &"bolt_water" in keys and &"meteor" in keys and &"riposte" in keys,"chaser elements, aerial and riposte")
 	elif role=="iris":
 		check(keys.count(&"pull_16")>=2 and keys.count(&"rise_12")>=2,"multi-target sweep")
 		for hit in [&"plunge_14",&"storm_14",&"storm_30",&"storm_46"]:
@@ -108,6 +120,8 @@ func _fight(role: String, boss: bool) -> StringName:
 	elif role=="assassin":
 		check(&"whirl" in keys and &"backstab" in keys and &"slam" in keys,"decoy, switch and grab")
 		check(data.kills.front()==B,"cut off the back line first")
+		check(not data.contacts.any(func(row):return row[2]==P and row[3]==&"flurry_right" and row[5]>0),
+				"commit the throw, evade the second punch")
 		var kicks:=[]
 		var throws:=[]
 		for row in data.contacts:
@@ -302,8 +316,13 @@ func _handoff() -> void:
 	_tap(KEY_9)
 	_tap(KEY_P)
 	await physics_frame
-	tick(1450)
+	# Find the actual armed echo. Different tactics can cross half HP
+	# during a throw, rather than on a fixed demonstration frame.
+	for step in 4500:
+		tick()
+		if g.encounter.echo or g.outcome():break
 	check(g.encounter.phase==2 and g.encounter.echo and g.world.skills.live,"restart during armed echo")
+	check(trial.hud.echo_hint().contains("引肩撞入印"),"prompt to lure before locking the shoulder")
 	_tap(KEY_R)
 	await physics_frame
 	check(g.boss.posture==100 and g.world.values.health(W)==1000 and g.world.values.health(P)==100 and
@@ -329,12 +348,17 @@ func _run() -> void:
 	var args:=OS.get_cmdline_user_args()
 	movie=args.has("--movie")
 	var squad_only:=args.has("--squad-only")
+	var boss_only:=args.has("--boss-only")
 	var roles:=["iris","assassin","mage"]
 	for arg in args:
 		if arg.begins_with("--only="):roles=[arg.trim_prefix("--only=")]
 		if arg.begins_with("--evidence-dir="):
 			output=arg.trim_prefix("--evidence-dir=")
 			DirAccess.make_dir_recursive_absolute(output)
+	if boss_only and (squad_only or args.has("--handoff") or roles.size()!=1):
+		printerr("--boss-only requires --only=<role> without --squad-only or --handoff")
+		quit(2)
+		return
 	if squad_only and (args.has("--handoff") or roles.size()!=3):
 		printerr("--squad-only requires the complete three-class lineup")
 		quit(2)
@@ -352,10 +376,10 @@ func _run() -> void:
 	await physics_frame
 	var first:={}
 	for role:String in roles:
-		first[await _fight(role,false)]=true
+		if not boss_only:first[await _fight(role,false)]=true
 		if not squad_only:await _fight(role,true)
 	if roles.size()>1:check(first.size()>=2,"multiple first kills")
-	if not movie and not squad_only:await _handoff()
+	if not movie and not squad_only and not boss_only:await _handoff()
 	trial.sounds.reset()
 	trial.free()
 	print("COURT_PLAY checks=",checks," failures=",failures)

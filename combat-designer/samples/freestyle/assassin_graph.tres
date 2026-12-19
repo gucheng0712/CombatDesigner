@@ -578,11 +578,22 @@ end_target = &"fall"
 landing_target = &"idle"
 grounded_end_target = &"idle"
 
+[sub_resource type="Resource" id="slam_to_dodge"]
+script = ExtResource("rule")
+rule_id = &"dodge"
+intent = &"dodge"
+target = &"dodge"
+window_id = &"escape"
+priority = 100
+required_hit = &"slam"
+footing = 1
+
 [sub_resource type="Resource" id="node_slam"]
 script = ExtResource("node")
 node_id = &"slam"
 display_name = "里莲华 · 砸地"
 definition = ExtResource("slam")
+rules = Array[Resource]([SubResource("slam_to_dodge")])
 end_target = &"idle"
 
 [resource]

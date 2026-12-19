@@ -30,10 +30,22 @@ void fragment() {
 		float teeth = step(.975, cos(a*24.));
 		float spokes = step(.98, cos(a*4.));
 		if (echo) {
-			float counter = step(fract(a/TAU+.25),charge);
-			rim *= step(-.92,cos(8.*a));
-			teeth *= mix(.28,1.,counter);
-			detail = ink(r-.834,.021)*counter;
+			// Eight bright sectors count down the return strike without
+			// moving the actual boundary. The last beat points inward.
+			float turn = fract(a/TAU+.25);
+			float segment = step(.085,fract(turn*8.));
+			float left = step(charge,turn);
+			rim = max(rim,.7 * ink(r-.957,.019));
+			detail = ink(r-.857,.038)*segment*mix(.08,1.,left);
+			teeth = 0.;
+			spokes = 0.;
+			if (locked && impact < 0.) {
+				vec2 q = abs(local);
+				float axis = min(q.x,q.y);
+				float head = .68 - .32*smoothstep(.79,1.,charge);
+				float dart = ink(max(q.x,q.y)-axis-head,.024)*(1.-smoothstep(.12,.19,axis));
+				detail = max(detail,dart);
+			}
 		} else if (!locked) {
 			rim *= step(-.49, cos(a*(crush ? 8. : 16.)));
 		}
@@ -51,11 +63,12 @@ void fragment() {
 		rim *= .7 + .3 * step(local.y, .0);
 	}
 	float tint = locked ? .21 : .06;
+	if (echo) tint = locked ? .34 : .135;
 	float fade = 1. - smoothstep(.33,1.,impact);
 	vec3 paint = bell ? vec3(1.8,.53,.019) : vec3(1.15,.095,.017);
 	if (locked) paint = bell ? vec3(2.8,.21,.01) : vec3(2.95,.028,.01);
 	if (crush) paint = locked ? vec3(2.9,.03,.14) : vec3(1.86,.062,.31);
-	if (echo) paint = locked ? vec3(3.,.015,.055) : vec3(1.7,.053,.53);
+	if (echo) paint = locked ? vec3(3.,.004,.15) : vec3(1.36,.02,1.);
 	ALBEDO = mix(paint,vec3(3.,1.96,.5),max(detail,flash));
 	ALPHA = max(max(rim,detail),max(tint*inside,flash))*fade*step(max(abs(floor_xz.x),abs(floor_xz.y)),6.32);
 }

@@ -28,6 +28,17 @@ func _screen(v: Vector3) -> Vector3:
 func _ready(key: StringName, delay := 8) -> bool:
 	return _step >= _pressed.get(key,-100)+delay
 
+# Both routes read the live mark. Stay a stride outside it before
+# returning to melee so that the delayed contact cannot catch the feet.
+func _leaving_echo(g: Match) -> bool:
+	var mark: Dictionary = g.encounter.echo
+	if mark.is_empty():return false
+	var out := g.flat(g.pos(g.HERO) - mark.point)
+	if out.length() >= mark.radius + .35:return false
+	direction = _screen(out.normalized() if out.length() > .1 else -_advance)
+	return true
+
+
 func tick(g: Match) -> StringName:
 	_step=g.world.world_step+1
 	if _step>4500:complete=true
@@ -81,6 +92,14 @@ func _choose(g: Match) -> StringName:
 			if t>=125 and t<136:direction=_screen(_side)
 			if t==125:return &"dodge"
 			if t<181:return &""
+		# Once the initial lure has played out, stay off the old mark.
+		# A shoulder can be parried, but committing to a counter would
+		# carry us back through the delayed hit.
+		if not g.assassin and not g.mage and g.encounter.echo:
+			_leaving_echo(g)
+			if _move == &"ram" and _danger <= 7 and _danger >= 1 and _ready(&"guard",20):
+				return &"guard"
+			return &""
 	if _step<_dodge_until:
 		direction=_screen(_side)
 		return &""
@@ -137,6 +156,15 @@ func _sword(g: Match) -> StringName:
 	if g.counter_end>=_step and _node in [&"idle",&"guard",&"guard_hold"] and _ready(&"attack"):return &"attack"
 	if _node==&"burst" and _frame>=37 and _ready(&"burst",25):return &"burst"
 	if _node==&"rise" and _frame>=15 and _ready(&"storm"):return &"storm"
+	if g.boss and g.encounter.phase == 2:
+		# Spend the air step on a healthy broken target. With a finisher
+		# already charged, bring a low target down for the ground punish.
+		var hp: int = g.world.values.health(g.target)
+		if _node == &"step" and _frame >= 4 and _ready(&"attack"):return &"attack"
+		if _node == &"air3" and _frame >= 14 and g.can_step and hp > 200:
+			if _pressed.get(&"jump",-1) < g.boss.break_at:return &"jump"
+		if _node == &"air1" and _frame >= 10 and hp <= 135 and g.world.values.stamina(g.HERO) >= g.CHARGE:
+			return &"storm" if _ready(&"storm") else &""
 	if _node in [&"chase",&"air1",&"air2"] and _frame>=10 and _ready(&"attack"):return &"attack"
 	if _node==&"air3" and _frame>=14 and _ready(&"storm"):return &"storm"
 	if _node==&"cut1" and _frame>=11 and _ready(&"attack"):return &"attack"
@@ -154,16 +182,33 @@ func _sword(g: Match) -> StringName:
 
 func _shadow(g: Match) -> StringName:
 	var a=g.assassin
+	# Commit to the throw, then buffer a grounded exit from an incoming
+	# second hit. The graph requires the slam to actually land first.
+	if not g.boss and _node == &"slam" and _danger <= 11 and _ready(&"dodge",22):
+		var release := g.config.graph.node_for(&"slam").definition.find_window(&"escape")
+		if release and _frame + a.BUFFER > release.start_frame and _frame < release.end_frame:
+			var flank := g.flat(g.pos(g.HERO) - g.pos(_enemy)).normalized().cross(Vector3.UP)
+			if flank.dot(g.pos(g.HERO)) > 0:flank = -flank
+			direction = _screen(flank)
+			return &"dodge"
 	# Once the bell is down, leave the knife string open for substitution
 	# against either surviving melee attacker.
 	if not g.boss and not g._live(&"bell_1") and _node in [&"idle",&"knife1",&"knife2",&"knife3",&"dodge"]:
 		if _move in [&"ram",&"punch",&"flurry"] and _danger<=23 and a.cooldown(&"substitute")==0 and not a.hidden:
 			return &""
-	if a.can_grab() and (a.kicks>=3 or (not g.boss and _danger<=48 and a.kicks>=1)) and _ready(&"attack"):return &"attack"
+	# Once the shell has cracked, finish a short opening before the
+	# next cycle. A fresh break from substitution still gets all three.
+	var early:bool=_danger<=48
+	if g.boss:early=g.world.values.health(g.target)<=54 or (g.encounter.phase==2 and g.boss.remaining<45)
+	if a.can_grab() and (a.kicks>=3 or (early and a.kicks>=1)) and _ready(&"attack"):return &"attack"
 	if a.can_kick() and _ready(&"launch"):return &"launch"
 	if a.can_launch() and _ready(&"launch"):return &"launch"
-	if a.hidden and _node!=&"backstab" and _ready(&"attack"):return &"attack"
-	if _node in [&"knife1",&"knife2"] and (g.boss or _danger>10) and _frame>=8 and _ready(&"attack"):return &"attack"
+	if a.hidden and _node!=&"backstab":
+		if g.boss and a.cooldown(&"backstab")>0:
+			if a.cooldown(&"whirl")==0 and _ready(&"stealth"):return &"stealth"
+			return &""
+		if _ready(&"attack"):return &"attack"
+	if _node in [&"knife1",&"knife2"] and _danger>(18 if g.boss else 10) and _frame>=8 and _ready(&"attack"):return &"attack"
 	if _node!=&"idle":return &""
 	# Circle towards open ground at melee range when the counter and
 	# launcher will both be ready within the next knife string.
@@ -173,11 +218,16 @@ func _shadow(g: Match) -> StringName:
 			if flank.dot(g.pos(g.HERO))>0:flank=-flank
 			direction=_screen((flank+_advance*(_gap-1.7)).normalized())
 			return &""
-	if g.boss and g.boss.allow_launch() and g.boss.remaining>55 and a.cooldown(&"stealth")==0:
+	if g.boss and g.boss.allow_launch() and g.boss.remaining>40 and a.cooldown(&"stealth")==0 and a.cooldown(&"backstab")<=10:
 		if not a._behind(g.target):
-			direction=_screen(_advance)
+			# Circle the open shoulder. Walking directly into the centre
+			# hides the assassin inside the shell and misses the rear arc.
+			var rear:Vector3=g.space.bodies[g.target].basis.z
+			var flank:=_advance.cross(Vector3.UP)
+			if flank.dot(rear)<0.:flank=-flank
+			direction=_screen((flank+_advance*(_gap-1.3)).normalized())
 			return &""
-		if _ready(&"stealth"):return &"stealth"
+		if _gap<4.5 and _ready(&"stealth"):return &"stealth"
 	if _danger<(25 if g.boss else 5):return &""
 	if _gap>2.35:direction=_screen(_advance)
 	elif _ready(&"attack"):return &"attack"
@@ -185,13 +235,28 @@ func _shadow(g: Match) -> StringName:
 
 func _mage(g: Match) -> StringName:
 	var m=g.mage
-	if m.qte in [&"riposte",&"sky_chase",&"ascend"] and _ready(&"qte",9):
-		direction=_screen(_advance)
+	var hp:=g.world.values.health(g.target)
+	if _leaving_echo(g):return &""
+	# Whorl cancels invulnerability. Wait out the active frames of a
+	# shoulder or hammer before going back through the hitbox.
+	if _node==&"dodge" and _frame<14:return &""
+	# During an attack only a dodge can cancel recovery. Keep the
+	# shield for standing counters. Turn back in with Whorl on a read.
+	if _move in [&"sweep",&"ram"] and _danger==5 and _node!=&"idle" and m.charges>0 and _ready(&"dodge",22):
+		var flank:=_advance.cross(Vector3.UP)
+		if flank.dot(g.pos(g.HERO))>0:flank=-flank
+		direction=_screen(flank)
+		return &"dodge"
+	if m.qte in [&"riposte",&"whorl",&"sky_chase",&"ascend"] and _ready(&"qte",9):
+		direction=_screen(-_advance if m.qte==&"riposte" and g.boss.posture>16 else _advance)
 		return &"qte"
+	if _node==&"sky_arc" and _frame>=9 and (hp<=23 or g.encounter.phase==2) and _ready(&"heavy"):return &"heavy"
 	if _node in [&"sky_chase",&"sky_arc",&"sky_spin"] and _frame>=9 and _ready(&"light"):return &"light"
 	if _node==&"sky_sting" and _frame>=10 and _ready(&"heavy"):return &"heavy"
 	if _danger<=25 and _move in [&"bell",&"crush"] and _node==&"idle":return &""
 	if _danger<=17:return &""
+	if m.counter_link() and _frame>=10 and _ready(&"pierce",20):return &"pierce"
+	if hp<=75 and m.execute_target and m._in_window(&"link") and _ready(&"finish"):return &"finish"
 	if _node in [&"point",&"weight",&"tide"] and _frame>=10 and _ready(&"light") and _step>=hold_end:return &"light"
 	if _node==&"arc" and _frame>=11 and _ready(&"heavy"):return &"heavy"
 	if m.slots and m.release_end>_step and _node in [&"flare",&"flow",&"idle"] and _ready(&"release",20):
@@ -201,8 +266,7 @@ func _mage(g: Match) -> StringName:
 	if _gap>2.65:
 		if m.cooldown(&"pierce")==0 and _ready(&"pierce",20):return &"pierce"
 		direction=_screen(_advance)
-	elif g.boss and g.boss.allow_launch() and _ready(&"heavy",24):
-		if g.world.values.health(g.target)<=160 and m.execute_target:return &"finish"
+	elif g.boss.allow_launch() and _ready(&"heavy",24):
 		hold_end=_step+17
 		m.air.heavy_held=true
 		return &"heavy"
@@ -243,6 +307,9 @@ func _squad_mage(g: Match) -> StringName:
 		return &""
 	if _node in [&"bolt_fire",&"bolt_water"]:
 		_need_cast=false
+	# Once the bell is committed, leave enough recovery for a dodge.
+	# The short follow-up to Tide can still cancel before impact.
+	if _move == &"bell" and _danger <= 24 and _node != &"tide":return &""
 	if _danger<=16:return &""
 	if m.counter_link() and _frame>=10 and _ready(&"pierce",20):
 		return &"pierce"

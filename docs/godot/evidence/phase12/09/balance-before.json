@@ -1,0 +1,760 @@
+[
+	{
+		"body_transfers": [],
+		"health": 100,
+		"hits_taken": [],
+		"kills": [
+			"fist_1",
+			"bell_1",
+			"captain"
+		],
+		"layout": "default",
+		"lost_hp": 0,
+		"multi": [
+			[
+				100,
+				"6/pull_16",
+				3
+			],
+			[
+				111,
+				"6/pull_26",
+				3
+			],
+			[
+				133,
+				"7/rise_12",
+				3
+			],
+			[
+				189,
+				"10/plunge_14",
+				3
+			],
+			[
+				217,
+				"11/storm_14",
+				3
+			],
+			[
+				235,
+				"11/storm_30",
+				3
+			],
+			[
+				253,
+				"11/storm_46",
+				3
+			]
+		],
+		"multi_count": 7,
+		"positions_xz": {
+			"bell_1": [
+				2.77999997138977,
+				-0.720000028610229
+			],
+			"captain": [
+				0.839999973773956,
+				2.57999992370605
+			],
+			"fist_1": [
+				-0.219999998807907,
+				0.0
+			]
+		},
+		"result": "win",
+		"role": "iris",
+		"seconds": 8.73,
+		"steps": 524,
+		"triple_count": 7
+	},
+	{
+		"body_transfers": [],
+		"health": 72,
+		"hits_taken": [
+			[
+				395,
+				"sweep_strike",
+				14,
+				"dodge"
+			],
+			[
+				536,
+				"flurry_right",
+				14,
+				"slam"
+			]
+		],
+		"kills": [
+			"bell_1",
+			"fist_1",
+			"captain"
+		],
+		"layout": "default",
+		"lost_hp": 28,
+		"multi": [],
+		"multi_count": 0,
+		"positions_xz": {
+			"bell_1": [
+				2.77999997138977,
+				-0.720000028610229
+			],
+			"captain": [
+				0.839999973773956,
+				2.57999992370605
+			],
+			"fist_1": [
+				-0.219999998807907,
+				0.0
+			]
+		},
+		"result": "win",
+		"role": "assassin",
+		"seconds": 17.58,
+		"steps": 1055,
+		"triple_count": 0
+	},
+	{
+		"body_transfers": [
+			[
+				65,
+				"bell_1"
+			],
+			[
+				74,
+				"fist_1"
+			]
+		],
+		"health": 66,
+		"hits_taken": [
+			[
+				57,
+				"bell_drop",
+				16,
+				"bolt_fire"
+			],
+			[
+				264,
+				"punch_strike",
+				10,
+				"bolt_fire"
+			],
+			[
+				322,
+				"flurry_left",
+				8,
+				"tide"
+			]
+		],
+		"kills": [
+			"fist_1",
+			"bell_1",
+			"captain"
+		],
+		"layout": "default",
+		"lost_hp": 34,
+		"multi": [
+			[
+				510,
+				"36/breaker",
+				2
+			]
+		],
+		"multi_count": 1,
+		"positions_xz": {
+			"bell_1": [
+				2.77999997138977,
+				-0.720000028610229
+			],
+			"captain": [
+				0.839999973773956,
+				2.57999992370605
+			],
+			"fist_1": [
+				-0.219999998807907,
+				0.0
+			]
+		},
+		"result": "win",
+		"role": "mage",
+		"seconds": 16.73,
+		"steps": 1004,
+		"triple_count": 0
+	},
+	{
+		"body_transfers": [],
+		"health": 100,
+		"hits_taken": [],
+		"kills": [
+			"fist_1",
+			"bell_1",
+			"captain"
+		],
+		"layout": "wide",
+		"lost_hp": 0,
+		"multi": [
+			[
+				100,
+				"6/pull_16",
+				2
+			],
+			[
+				112,
+				"6/pull_26",
+				3
+			],
+			[
+				133,
+				"7/rise_12",
+				3
+			],
+			[
+				189,
+				"10/plunge_14",
+				2
+			],
+			[
+				222,
+				"11/storm_14",
+				3
+			],
+			[
+				240,
+				"11/storm_30",
+				3
+			],
+			[
+				258,
+				"11/storm_46",
+				3
+			]
+		],
+		"multi_count": 7,
+		"positions_xz": {
+			"bell_1": [
+				3.79999995231628,
+				-3.20000004768372
+			],
+			"captain": [
+				0.839999973773956,
+				2.57999992370605
+			],
+			"fist_1": [
+				-0.219999998807907,
+				0.0
+			]
+		},
+		"result": "win",
+		"role": "iris",
+		"seconds": 10.12,
+		"steps": 607,
+		"triple_count": 5
+	},
+	{
+		"body_transfers": [],
+		"health": 50,
+		"hits_taken": [
+			[
+				490,
+				"sweep_strike",
+				14,
+				"knife2"
+			],
+			[
+				676,
+				"flurry_left",
+				8,
+				"slam"
+			],
+			[
+				847,
+				"sweep_strike",
+				14,
+				"knife3"
+			],
+			[
+				925,
+				"sweep_strike",
+				14,
+				"dodge"
+			]
+		],
+		"kills": [
+			"bell_1",
+			"fist_1",
+			"captain"
+		],
+		"layout": "wide",
+		"lost_hp": 50,
+		"multi": [],
+		"multi_count": 0,
+		"positions_xz": {
+			"bell_1": [
+				3.79999995231628,
+				-3.20000004768372
+			],
+			"captain": [
+				0.839999973773956,
+				2.57999992370605
+			],
+			"fist_1": [
+				-0.219999998807907,
+				0.0
+			]
+		},
+		"result": "win",
+		"role": "assassin",
+		"seconds": 22.58,
+		"steps": 1355,
+		"triple_count": 0
+	},
+	{
+		"body_transfers": [],
+		"health": 38,
+		"hits_taken": [
+			[
+				60,
+				"bell_drop",
+				16,
+				"bolt_fire"
+			],
+			[
+				1050,
+				"bell_drop",
+				16,
+				"tide"
+			],
+			[
+				1124,
+				"sweep_strike",
+				14,
+				"flow"
+			],
+			[
+				1290,
+				"bell_drop",
+				16,
+				"bolt_water"
+			]
+		],
+		"kills": [
+			"fist_1",
+			"captain",
+			"bell_1"
+		],
+		"layout": "wide",
+		"lost_hp": 62,
+		"multi": [],
+		"multi_count": 0,
+		"positions_xz": {
+			"bell_1": [
+				3.79999995231628,
+				-3.20000004768372
+			],
+			"captain": [
+				0.839999973773956,
+				2.57999992370605
+			],
+			"fist_1": [
+				-0.219999998807907,
+				0.0
+			]
+		},
+		"result": "win",
+		"role": "mage",
+		"seconds": 23.78,
+		"steps": 1427,
+		"triple_count": 0
+	},
+	{
+		"body_transfers": [],
+		"health": 100,
+		"hits_taken": [],
+		"kills": [
+			"fist_1",
+			"bell_1",
+			"captain"
+		],
+		"layout": "mirror",
+		"lost_hp": 0,
+		"multi": [
+			[
+				100,
+				"6/pull_16",
+				3
+			],
+			[
+				111,
+				"6/pull_26",
+				3
+			],
+			[
+				133,
+				"7/rise_12",
+				3
+			],
+			[
+				189,
+				"10/plunge_14",
+				2
+			],
+			[
+				222,
+				"11/storm_14",
+				3
+			],
+			[
+				240,
+				"11/storm_30",
+				3
+			],
+			[
+				258,
+				"11/storm_46",
+				3
+			]
+		],
+		"multi_count": 7,
+		"positions_xz": {
+			"bell_1": [
+				2.77999997138977,
+				0.720000028610229
+			],
+			"captain": [
+				0.839999973773956,
+				-2.57999992370605
+			],
+			"fist_1": [
+				-0.219999998807907,
+				0.0
+			]
+		},
+		"result": "win",
+		"role": "iris",
+		"seconds": 10.12,
+		"steps": 607,
+		"triple_count": 6
+	},
+	{
+		"body_transfers": [],
+		"health": 34,
+		"hits_taken": [
+			[
+				195,
+				"flurry_left",
+				8,
+				"knife1"
+			],
+			[
+				232,
+				"flurry_right",
+				14,
+				"dodge"
+			],
+			[
+				313,
+				"punch_strike",
+				10,
+				"knife3"
+			],
+			[
+				445,
+				"sweep_strike",
+				14,
+				"knife1"
+			],
+			[
+				652,
+				"punch_strike",
+				10,
+				"knife3"
+			],
+			[
+				733,
+				"punch_strike",
+				10,
+				"idle"
+			]
+		],
+		"kills": [
+			"bell_1",
+			"fist_1",
+			"captain"
+		],
+		"layout": "mirror",
+		"lost_hp": 66,
+		"multi": [],
+		"multi_count": 0,
+		"positions_xz": {
+			"bell_1": [
+				2.77999997138977,
+				0.720000028610229
+			],
+			"captain": [
+				0.839999973773956,
+				-2.57999992370605
+			],
+			"fist_1": [
+				-0.219999998807907,
+				0.0
+			]
+		},
+		"result": "win",
+		"role": "assassin",
+		"seconds": 23.5,
+		"steps": 1410,
+		"triple_count": 0
+	},
+	{
+		"body_transfers": [
+			[
+				65,
+				"bell_1"
+			],
+			[
+				85,
+				"fist_1"
+			]
+		],
+		"health": 2,
+		"hits_taken": [
+			[
+				57,
+				"bell_drop",
+				16,
+				"bolt_fire"
+			],
+			[
+				198,
+				"bell_drop",
+				16,
+				"flare"
+			],
+			[
+				317,
+				"bell_drop",
+				16,
+				"tide"
+			],
+			[
+				377,
+				"flurry_left",
+				8,
+				"tide"
+			],
+			[
+				472,
+				"bell_drop",
+				16,
+				"tide"
+			],
+			[
+				593,
+				"punch_strike",
+				10,
+				"bolt_water"
+			],
+			[
+				926,
+				"bell_drop",
+				16,
+				"bolt_water"
+			]
+		],
+		"kills": [
+			"fist_1",
+			"captain",
+			"bell_1"
+		],
+		"layout": "mirror",
+		"lost_hp": 98,
+		"multi": [],
+		"multi_count": 0,
+		"positions_xz": {
+			"bell_1": [
+				2.77999997138977,
+				0.720000028610229
+			],
+			"captain": [
+				0.839999973773956,
+				-2.57999992370605
+			],
+			"fist_1": [
+				-0.219999998807907,
+				0.0
+			]
+		},
+		"result": "win",
+		"role": "mage",
+		"seconds": 18.38,
+		"steps": 1103,
+		"triple_count": 0
+	},
+	{
+		"body_transfers": [],
+		"health": 100,
+		"hits_taken": [],
+		"kills": [
+			"fist_1",
+			"bell_1",
+			"captain"
+		],
+		"layout": "wide_mirror",
+		"lost_hp": 0,
+		"multi": [
+			[
+				100,
+				"6/pull_16",
+				3
+			],
+			[
+				111,
+				"6/pull_26",
+				3
+			],
+			[
+				133,
+				"7/rise_12",
+				3
+			],
+			[
+				189,
+				"10/plunge_14",
+				3
+			],
+			[
+				217,
+				"11/storm_14",
+				3
+			],
+			[
+				235,
+				"11/storm_30",
+				3
+			],
+			[
+				253,
+				"11/storm_46",
+				3
+			]
+		],
+		"multi_count": 7,
+		"positions_xz": {
+			"bell_1": [
+				3.79999995231628,
+				3.20000004768372
+			],
+			"captain": [
+				0.839999973773956,
+				-2.57999992370605
+			],
+			"fist_1": [
+				-0.219999998807907,
+				0.0
+			]
+		},
+		"result": "win",
+		"role": "iris",
+		"seconds": 8.83,
+		"steps": 530,
+		"triple_count": 7
+	},
+	{
+		"body_transfers": [],
+		"health": 74,
+		"hits_taken": [
+			[
+				503,
+				"sweep_strike",
+				14,
+				"dodge"
+			],
+			[
+				674,
+				"ram_strike",
+				12,
+				"idle"
+			]
+		],
+		"kills": [
+			"bell_1",
+			"fist_1",
+			"captain"
+		],
+		"layout": "wide_mirror",
+		"lost_hp": 26,
+		"multi": [],
+		"multi_count": 0,
+		"positions_xz": {
+			"bell_1": [
+				3.79999995231628,
+				3.20000004768372
+			],
+			"captain": [
+				0.839999973773956,
+				-2.57999992370605
+			],
+			"fist_1": [
+				-0.219999998807907,
+				0.0
+			]
+		},
+		"result": "win",
+		"role": "assassin",
+		"seconds": 18.43,
+		"steps": 1106,
+		"triple_count": 0
+	},
+	{
+		"body_transfers": [],
+		"health": 56,
+		"hits_taken": [
+			[
+				60,
+				"bell_drop",
+				16,
+				"bolt_fire"
+			],
+			[
+				949,
+				"ram_strike",
+				12,
+				"flare"
+			],
+			[
+				1198,
+				"bell_drop",
+				16,
+				"flow"
+			]
+		],
+		"kills": [
+			"fist_1",
+			"captain",
+			"bell_1"
+		],
+		"layout": "wide_mirror",
+		"lost_hp": 44,
+		"multi": [],
+		"multi_count": 0,
+		"positions_xz": {
+			"bell_1": [
+				3.79999995231628,
+				3.20000004768372
+			],
+			"captain": [
+				0.839999973773956,
+				-2.57999992370605
+			],
+			"fist_1": [
+				-0.219999998807907,
+				0.0
+			]
+		},
+		"result": "win",
+		"role": "mage",
+		"seconds": 23.9,
+		"steps": 1434,
+		"triple_count": 0
+	}
+]

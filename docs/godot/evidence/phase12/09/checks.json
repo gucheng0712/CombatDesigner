@@ -1,0 +1,233 @@
+{
+  "stage": "P12-09",
+  "date": "2026-12-19",
+  "base_commit": "04b2a689401e574459b096ac1d32e22422b28e35",
+  "engine": "v4.8.rc.custom_build.a98fd89c1",
+  "platform": "macOS arm64, Metal Forward+",
+  "player_acceptance": "accepted",
+  "runtime": {
+    "check_ai": 53,
+    "check_boss": 59,
+    "check_control": 84,
+    "check_spacing": 19,
+    "check_footing": 42,
+    "check_cadence": 12,
+    "check_view": 49,
+    "check_escape": 624,
+    "check_throw_escape": 98,
+    "check_balance": 94,
+    "bell_play": 29,
+    "final_play": 87
+  },
+  "editor": {
+    "checks": 193,
+    "restored_traces_identical": true,
+    "timeline": [
+      {
+        "lock": 25,
+        "birth": 49,
+        "hit": 50,
+        "revision": "aaa6adba788c9092ccf48db4f1961eb6798f6bbc1a1cbd3160d50cffea8834c5"
+      },
+      {
+        "lock": 25,
+        "birth": 55,
+        "hit": 56,
+        "revision": "8eabe89725c6ebc07849ef7fc8c6e8b18b5f17032de0a8133b8b16997d73c8f9"
+      },
+      {
+        "lock": 25,
+        "birth": 49,
+        "hit": 50,
+        "revision": "aaa6adba788c9092ccf48db4f1961eb6798f6bbc1a1cbd3160d50cffea8834c5"
+      }
+    ]
+  },
+  "legacy": {
+    "combat_suites": 47,
+    "combat_checks": 6117,
+    "phase7_and_8": 144,
+    "phase11_editor": [
+      119,
+      119
+    ]
+  },
+  "input": "P",
+  "resolution": [
+    1920,
+    1080
+  ],
+  "fps": 60,
+  "audio": "AAC 48 kHz stereo",
+  "movies": [
+    {
+      "file": "iris-boss.mp4",
+      "sha256": "824c828bdc6e8589dfce1a27a64b71b98ee5db61b044f6c612a6cc8fee5112d1",
+      "frames": 1795,
+      "seconds": 29.917,
+      "lufs": -15.8,
+      "true_peak_dbfs": -1.8,
+      "chapters": [
+        {
+          "record": "iris-boss.json",
+          "sha256": "37b3bd02a2c930931d23ac7159d491fe5f375c1d056bb2786c7816e6fb3d75ff",
+          "start_frame": 0,
+          "steps": 1704,
+          "hp": 54,
+          "result": "win",
+          "contacts": 53,
+          "phase_change": 753,
+          "byte_identical_to_headless": true,
+          "max_axis_delta": 0.0
+        }
+      ]
+    },
+    {
+      "file": "court-iris.mp4",
+      "sha256": "385b48c54997fac56d02b06f7d623b7210c11f673ff1b611065c60a02adc45df",
+      "frames": 2410,
+      "seconds": 40.167,
+      "lufs": -15.7,
+      "true_peak_dbfs": -1.8,
+      "chapters": [
+        {
+          "record": "iris-squad.json",
+          "sha256": "aad8049cc441b0b73d3b7eabb6822050137e5c3df91afadc76c3072b56fe3b08",
+          "start_frame": 0,
+          "steps": 524,
+          "hp": 100,
+          "result": "win",
+          "contacts": 35,
+          "phase_change": null,
+          "byte_identical_to_headless": true,
+          "max_axis_delta": 0.0
+        },
+        {
+          "record": "iris-boss.json",
+          "sha256": "37b3bd02a2c930931d23ac7159d491fe5f375c1d056bb2786c7816e6fb3d75ff",
+          "start_frame": 615,
+          "steps": 1704,
+          "hp": 54,
+          "result": "win",
+          "contacts": 53,
+          "phase_change": 753,
+          "byte_identical_to_headless": true,
+          "max_axis_delta": 0.0
+        }
+      ]
+    },
+    {
+      "file": "assassin-boss.mp4",
+      "sha256": "cec442724106e7d24e30a2dd73c8cfa7413db160674e66b1748d1cdf38875d35",
+      "frames": 2198,
+      "seconds": 36.633,
+      "lufs": -16.2,
+      "true_peak_dbfs": -2.4,
+      "chapters": [
+        {
+          "record": "assassin-boss.json",
+          "sha256": "45e8e0ef11cf827d188d480cf9b50d7a090321127354d58670ff24e1a7081162",
+          "start_frame": 0,
+          "steps": 2107,
+          "hp": 52,
+          "result": "win",
+          "contacts": 83,
+          "phase_change": 1076,
+          "byte_identical_to_headless": true,
+          "max_axis_delta": 0.0
+        }
+      ]
+    },
+    {
+      "file": "court-assassin.mp4",
+      "sha256": "138b7bf9de470479295531ec0559df96079f5d7f95a3cf5f8244c7d041254ee1",
+      "frames": 3347,
+      "seconds": 55.783,
+      "lufs": -16.1,
+      "true_peak_dbfs": -2.3,
+      "chapters": [
+        {
+          "record": "assassin-squad.json",
+          "sha256": "e6150e7502760a8ae921849e40cd303f7e02ad58a1fba8039ce2f3658b5834c3",
+          "start_frame": 0,
+          "steps": 1058,
+          "hp": 86,
+          "result": "win",
+          "contacts": 41,
+          "phase_change": null,
+          "byte_identical_to_headless": true,
+          "max_axis_delta": 0.0
+        },
+        {
+          "record": "assassin-boss.json",
+          "sha256": "45e8e0ef11cf827d188d480cf9b50d7a090321127354d58670ff24e1a7081162",
+          "start_frame": 1149,
+          "steps": 2107,
+          "hp": 52,
+          "result": "win",
+          "contacts": 83,
+          "phase_change": 1076,
+          "byte_identical_to_headless": true,
+          "max_axis_delta": 0.0
+        }
+      ]
+    },
+    {
+      "file": "mage-boss.mp4",
+      "sha256": "9cd258861047a7ed1e59c825236d748d913ece823f1d0736be073737a90a7d6a",
+      "frames": 2415,
+      "seconds": 40.25,
+      "lufs": -19.3,
+      "true_peak_dbfs": -4.4,
+      "chapters": [
+        {
+          "record": "mage-boss.json",
+          "sha256": "aac1020397092248689c209f1d947e642ab1b7748cf95efbfcc81eb0a890d664",
+          "start_frame": 0,
+          "steps": 2324,
+          "hp": 40,
+          "result": "win",
+          "contacts": 92,
+          "phase_change": 1118,
+          "byte_identical_to_headless": true,
+          "max_axis_delta": 0.0
+        }
+      ]
+    },
+    {
+      "file": "court-mage.mp4",
+      "sha256": "7372541fffef9e534a40891ebaef80b0ff2d7bb7263b76b4ec7788f6989522b7",
+      "frames": 3510,
+      "seconds": 58.5,
+      "lufs": -19.0,
+      "true_peak_dbfs": -4.5,
+      "chapters": [
+        {
+          "record": "mage-squad.json",
+          "sha256": "74e91fdaa04583790017239a4903116db6d560a27b577c2ecd770626714faac2",
+          "start_frame": 0,
+          "steps": 1004,
+          "hp": 66,
+          "result": "win",
+          "contacts": 52,
+          "phase_change": null,
+          "byte_identical_to_headless": true,
+          "max_axis_delta": 0.0
+        },
+        {
+          "record": "mage-boss.json",
+          "sha256": "aac1020397092248689c209f1d947e642ab1b7748cf95efbfcc81eb0a890d664",
+          "start_frame": 1095,
+          "steps": 2324,
+          "hp": 40,
+          "result": "win",
+          "contacts": 92,
+          "phase_change": 1118,
+          "byte_identical_to_headless": true,
+          "max_axis_delta": 0.0
+        }
+      ]
+    }
+  ],
+  "player_acceptance_date": "2026-12-19"
+}

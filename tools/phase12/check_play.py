@@ -40,18 +40,28 @@ def compare(reference, candidate):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("directory", type=Path, help="--evidence-dir from bell_play and final_play")
-    parser.add_argument("--squad-only", action="store_true", help="Compare just the three 1v3 runs")
-    parser.add_argument("--squad-baseline", choices=("08abc", "08de", "08f"), default="08f",
-                        help="Select the 1v3 reference recording (default: 08f)")
+    group = parser.add_mutually_exclusive_group()
+    group.add_argument("--squad-only", action="store_true", help="Compare just the three 1v3 runs")
+    group.add_argument("--boss-only", action="store_true", help="Compare just the three Boss runs")
+    group.add_argument("--court-only", action="store_true", help="Compare 1v3 and Boss without 1v2")
+    parser.add_argument("--squad-baseline", choices=("08abc", "08de", "08f", "09"), default="09",
+                        help="Select the recording set (default: 09, older sets use the original Boss logs)")
     args = parser.parse_args()
+    chapters = ("squad", "boss")
+    if args.squad_only:
+        chapters = ("squad",)
+    elif args.boss_only:
+        chapters = ("boss",)
     for role in ROLES:
         first = role + ".json"
-        if not args.squad_only and (EVIDENCE / first).read_bytes() != (args.directory / first).read_bytes():
-            raise ValueError(f"1v2 replay diverged for {role}")
-        for chapter in (("squad",) if args.squad_only else ("squad", "boss")):
+        if not (args.squad_only or args.boss_only or args.court_only):
+            if (EVIDENCE / first).read_bytes() != (args.directory / first).read_bytes():
+                raise ValueError(f"1v2 replay diverged for {role}")
+            print(first, "OK")
+        for chapter in chapters:
             name = f"{role}-{chapter}.json"
             # The original two-chapter recordings retain their own logs.
-            baseline = EVIDENCE / args.squad_baseline if chapter == "squad" else EVIDENCE
+            baseline = EVIDENCE / args.squad_baseline if chapter == "squad" or args.squad_baseline == "09" else EVIDENCE
             error = compare(baseline / name, args.directory / name)
             print(name, "OK", f"max axis delta {error:.2g}")
 

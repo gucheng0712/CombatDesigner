@@ -63,23 +63,63 @@ func leaders() -> void:
 	await physics_frame
 	game.world.values.commit(&"warden",0,-500)
 	game.report = game.world.snapshot()
-	tick(20)
 	rig = trial._views.warden.target._warden
+	tick(7)
+	var brace: float = trial._views.warden.target._chest.position.y
+	check(not rig._core.visible and not view._rupture.visible, "warden braces before the bell splits")
+	tick()
+	var split = view._rupture
+	check(split.visible and not split.broken and split.birth == game.encounter.phase_at+7,
+			"bronze fracture starts on the split beat")
+	var fragment: Vector3 = split.pieces[0].position
+	tick(12)
 	check(rig._core.visible and rig._plates[1].position.z > .05, "second phase exposes the inner bell")
+	check(trial._views.warden.target._chest.position.y > brace+.18
+			and split.pieces[0].position.x < fragment.x-.3, "warden rises as the band flies apart")
 	tick(70)
 	var follow: Dictionary = game.encounter.echo
 	check(not follow.is_empty() and view._echo.visible, "separate echo projection")
 	var due: int = follow.due
 	var point := view._echo.position
-	tick(due-game.world.world_step-1)
+	for step in 60:
+		var shoulder: Dictionary = game.encounter.cues.get(&"warden",{})
+		if shoulder.get("move") == &"ram" and shoulder.locked:break
+		tick()
+	check(game.encounter.cues.get(&"warden",{}).get("locked",false) and not trial.hud.echo_hint().contains("引肩撞"),
+			"shoulder is committed, prompt for actual ring position")
+	tick(due-game.world.world_step-21)
+	check(not split.visible and not view._echo.lock and view._echo.warning.get_shader_parameter("echo"),
+			"transition fragments cleared before the echo countdown")
+	tick()
+	check(view._echo.lock and is_equal_approx(view._echo.warning.get_shader_parameter("charge"),76./96.),
+			"echo closes inward for its last twenty steps")
+	check(trial.hud.echo_hint().contains("离开旧印"), "warn while inside the mark")
+	tick(19)
+	check(trial.hud.echo_hint().contains("0.1 s"), "never announce zero before the hit")
 	check(view._echo.position == point and view._echo.lock and view._echo.struck < 0,"echo stays anchored")
 	tick()
+	check(trial.hud.echo_hint().is_empty(), "no stale prompt after the hit")
 	check(view._echo.struck == due and game.encounter.echo.is_empty()
 			and impulse().is_equal_approx(Vector2(0,1.02)), "one echo feedback on entity retirement")
 	trial._reset(Match.BOSS)
 	await physics_frame
 	check(not view._echo.visible and not trial._views.warden.target._warden._core.visible
-			and impulse().is_zero_approx(), "restart clears the crack and echo")
+			and not view._rupture.visible and impulse().is_zero_approx(), "restart clears the crack and echo")
+	trial._reset(Match.BOSS,true)
+	await physics_frame
+	for i in 360:
+		tick()
+		if game.boss.broken():break
+	check(game.boss.broken() and view._rupture.visible and view._rupture.broken
+			and view._rupture.birth == game.boss.break_at, "cyan fracture follows a real posture break")
+	var at := view._rupture.position
+	tick(21)
+	check(not view._rupture.visible and view._rupture.position == at, "fracture stays behind and clears")
+	for i in 400:
+		tick()
+		if game.encounter.cues.get(&"warden",{}).get("move") == &"bell":break
+	check(game._step < game.boss.recovery_end and trial.hud.threat_hint().contains("抗控"),
+			"do not advise interrupting the protected bell after armour recovery")
 
 
 func squad() -> void:

@@ -14,6 +14,7 @@ var _helmet_bone := -1
 var _hold_size := 0
 var _bells: Array[AudioStreamPlayer] = []
 var _echo: Tell
+var _rupture: Rupture
 var _second := {}
 var _last_feedback := -1
 var _armor_glow := false
@@ -34,6 +35,9 @@ func reset(game, views: Dictionary) -> void:
 		_echo.hide()
 		_echo.queue_free()
 		_echo = null
+		_rupture.hide()
+		_rupture.queue_free()
+		_rupture = null
 	_second.clear()
 	_last_feedback = -1
 	_armor_glow = false
@@ -56,6 +60,8 @@ func reset(game, views: Dictionary) -> void:
 			add_child(_echo)
 			_echo.setup(true,1)
 			_echo.warning.set_shader_parameter("echo",true)
+			_rupture = Rupture.new()
+			add_child(_rupture)
 		elif id == &"captain":
 			views[id].target.make_captain()
 		else:
@@ -89,20 +95,21 @@ func render(game, views: Dictionary, camera: Camera3D, sounds, fx, finish_age: i
 			tell.hit_at = game.world.world_step
 			tell.hp = hp
 		tell.update_cue(cue,game.space.bodies[id],game.world.world_step+finish_age,fx,sounds,_bells)
-	if _echo:_warden(game,views[&"warden"].target,fx,sounds,finish_age)
+	if _echo:_warden(game,views[&"warden"].target,camera,fx,sounds,finish_age)
 	_frame(game,views,camera,finish_age)
 	_bars.visible = finish_age == 0
 	_bars.queue_redraw()
 
 
-func _warden(game, rig, fx, sounds, finish_age: int) -> void:
+func _warden(game, rig, camera: Camera3D, fx, sounds, finish_age: int) -> void:
 	var encounter = game.encounter
 	var step: int = game.world.world_step
 	var age: int = step-encounter.phase_at
 	var boss = game.boss
-	rig._warden.state(encounter.phase,age,boss.armored(),boss.broken())
+	rig._warden.state(encounter.phase,age,boss.armored(),boss.broken(),step-boss.break_at)
 	if finish_age > 0:
 		_echo.hide()
+		_rupture.hide()
 		return
 	var body: CharacterBody3D = game.space.bodies[&"warden"]
 	var gap: float = body.position.distance_to(game.pos(HERO))
@@ -110,17 +117,18 @@ func _warden(game, rig, fx, sounds, finish_age: int) -> void:
 	if _last_feedback != step:
 		_last_feedback = step
 		var point := body.position + Vector3.UP*1.31
-		if age == 0:
+		if age == 0 and _bells:_bells[1].play()
+		if encounter.phase == 2 and age == rig._warden.SPLIT_STEP:
+			_rupture.start(step,point+body.basis.z*.48,camera.global_basis,false)
 			sounds.play(&"burst_hit")
-			if _bells:_bells[1].play()
-			fx.cast(&"finish",point+body.basis.z*.57,body.basis.x,1)
 		if boss.break_at == step:
-			fx.cast(&"wall",point,-body.basis.z)
+			_rupture.start(step,point,camera.global_basis,true)
 			sounds.play(&"parry")
 		if boss.armored() and not _armor_glow:
 			fx.cast(&"deflect",point,-body.basis.z)
 			sounds.play(&"guard")
 		_armor_glow = boss.armored()
+	_rupture.sample(step)
 	# The entity leaves the simulation on the exact tick it strikes. Keep
 	# its last committed position for that frame and the cosmetic decay.
 	if not encounter.echo.is_empty():_second = encounter.echo.duplicate()
@@ -133,6 +141,51 @@ func _warden(game, rig, fx, sounds, finish_age: int) -> void:
 			cue = {"frame":96-remaining,"first":96,"locked":remaining<=20,
 					"radius":_second.radius,"move":&"bell","point":_second.point}
 	_echo.update_cue(cue,body,step,fx,sounds,_bells)
+
+
+# A split bronze hoop marks the phase change. The shorter blue fracture
+# matches the posture meter. Both stay at the impact, even during a launch.
+class Rupture extends Node3D:
+	const ANGLES := [-.38,.33,1.01,-1.06]
+	var birth := -1
+	var broken := false
+	var pieces: Array[Node3D] = []
+	var metal := Court.material("ffce70",.23)
+
+	func _ready() -> void:
+		hide()
+		metal.emission_enabled = true
+		metal.cull_mode = BaseMaterial3D.CULL_DISABLED
+		for i in 8:
+			var part := Node3D.new()
+			add_child(part)
+			pieces.append(part)
+			var angle := .57 if i < 4 else .25
+			var arc := Court.ring(part,.84,.074,metal,0.,angle)
+			arc.position = Vector3.LEFT*.81
+			arc.rotation = Vector3(PI*.5,0.,angle*.5)
+
+	func start(step: int, point: Vector3, axes: Basis, opening: bool) -> void:
+		birth = step
+		broken = opening
+		transform = Transform3D(axes,point)
+		metal.albedo_color = Color("91ffff" if broken else "ffb449")
+
+	func sample(step: int) -> void:
+		var t := (step-birth)/(21. if broken else 28.)
+		visible = birth >= 0 and t < 1.
+		if not visible:return
+		metal.emission = (Color(.08,1.68,2.) if broken else Color(2.,.81,.07))*(1.-t)
+		var outward := 1.-(1.-t)*(1.-t)
+		for i in pieces.size():
+			var part := pieces[i]
+			var side := 1. if i%2 else -1.
+			var angle: float = ANGLES[i>>1]
+			var distance := .79+(.61+.34*absf(angle))*outward
+			part.position = Vector3(side*cos(angle)*distance,
+					sin(angle)*distance+.72*t-1.22*t*t,.86)
+			part.rotation = Vector3(side*t,0.,(0. if side > 0 else PI)+side*(angle+sin(i*6.7)*t*1.6))
+			part.scale = Vector3.ONE*maxf(.001,1.-smoothstep(.42,1.,t))
 
 
 class Tell extends Node3D:

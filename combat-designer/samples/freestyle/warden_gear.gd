@@ -9,6 +9,7 @@ const RED := Color("a6202c")
 const CORD := Color("ff662e")
 const EDGE := Color("ffcf76")
 const BRONZE := Color("bb702b")
+const SPLIT_STEP := 7
 var _pauldrons: Array[MeshInstance3D] = []
 var _shins: Array[MeshInstance3D] = []
 var _sleeves: Array[MeshInstance3D] = []
@@ -19,6 +20,7 @@ var _gold := StandardMaterial3D.new()
 var _light := StandardMaterial3D.new()
 var _vow := StandardMaterial3D.new()
 var _midpoint := -1
+var _break_age := -1
 var _shattered := false
 var _broken := false
 var close_guard := 0.
@@ -153,23 +155,32 @@ func _build_hammer(rig) -> void:
 		badge.rotation.z = PI*.25
 
 
-func state(phase: int, age: int, armored: bool, broken: bool) -> void:
+func state(phase: int, age: int, armored: bool, broken: bool, break_age := -1) -> void:
 	_midpoint = age if phase == 2 else -1
+	_break_age = break_age if broken else -1
 	_shattered = phase == 2
 	_broken = broken
-	var flash := 1.-smoothstep(3,18,age) if phase == 2 else 0.
-	var crack := smoothstep(0,12,age) if phase == 2 else 0.
-	_core.visible = _shattered
+	var crack := smoothstep(SPLIT_STEP-1,SPLIT_STEP+6,_midpoint)
+	var flash := crack*(1.-smoothstep(13,27,_midpoint))
+	_core.visible = crack > 0.
 	_gold.albedo_color = Color("ff9a6a") if _shattered else Color.WHITE
-	_gold.emission = Color(1.,.42,.032)*flash
-	_light.emission = Color(2.73,.049,.003)*(1. if _shattered else .23)
+	_gold.emission = Color(.46,.13,.012)*flash
+	_light.emission = Color(2.73,.049,.003)*(.23+.77*crack)+Color(2.,1.2,.35)*flash
 	_vow.emission = Color(2.1,1.06,.18) if armored else Color.BLACK
+	if _broken:
+		var burst := 1.-smoothstep(2,15,_break_age) if _break_age >= 0 else 0.
+		_vow.emission = Color(.01,.53,.78)*(.16+.84*burst)
 	for i in _plates.size():
 		var plate: Node3D = _plates[i]
-		var jolt := (.36+.21*sin(i*5.)) * flash
-		plate.position.z = (.035 + .133*(i%3) + jolt)*crack
-		plate.position.y = (.097*sin(i*3.)+.15*jolt)*crack
-		plate.rotation.x = -.36*crack*(i%2)
+		# Fan the outer ribs above the shoulder line, leaving the inner
+		# plates close to the back so they never stab through the chest.
+		var angle := i*TAU/12.
+		var free := smoothstep(-.85,-.05,cos(angle))
+		var spread := absf(sin(angle))*free
+		var jolt := (.12*free+.38*spread)*flash
+		plate.position.z = ((.054+.052*(i%3))*free+.23*spread)*crack+jolt
+		plate.position.y = (.106*sin(i*3.)*free+.144*spread)*crack+.66*jolt
+		plate.rotation.x = -.36*crack*(i%2)*free-jolt
 
 
 func bind(definition: CDBehaviorDef) -> void:
@@ -251,15 +262,25 @@ func pose(rig, action: StringName, frame: int, duration: int) -> void:
 		axis = axis.lerp(wind,raised).lerp(swing,drop).lerp(axis,recover).normalized()
 		head.rotation.y -= chest.rotation.y*.54
 	if _midpoint >= 0 and _midpoint < 36 and not armed:
-		var crack := sin(PI*smoothstep(0,36,_midpoint))
-		chest.rotation += Vector3(.4,0,.2)*crack
-		head.rotation.x += .52*crack
-		grip += Vector3(-.24,-.32,.11)*crack
+		# Brace low, then throw the shoulders open as the bronze splits.
+		var release := smoothstep(SPLIT_STEP-1,13,_midpoint)
+		var brace := smoothstep(0,SPLIT_STEP-1,_midpoint)*(1.-release)
+		var arch := release*(1.-smoothstep(18,35,_midpoint))
+		chest.position += Vector3(0,-.19,-.11)*brace+Vector3(0,.105,.18)*arch
+		chest.rotation += Vector3(-.47,.18,0)*brace+Vector3(.44,-.27,.09)*arch
+		head.rotation.x += .17*arch-.23*brace
+		grip += Vector3(.25,-.31,-.13)*brace+Vector3(-.12,.25,.16)*arch
+		axis = axis.lerp(Vector3(-.89,.31,-.33),arch).normalized()
+		weight += 1.9*arch
 	if _broken and not armed and action in [&"idle",&"broken",&"hurt",&"stagger"]:
-		chest.position.y -= .289
-		chest.rotation.x -= .41
-		head.rotation.x -= .34
-		grip.y -= .30
+		# Let the first impact kick the guard open before the hammer
+		# drops. A scrubbed replay without an age shows the settled pose.
+		var flinch := 1.-smoothstep(2,10,_break_age) if _break_age >= 0 else 0.
+		chest.position += Vector3(-.088,-.267,-.054)*(1.-flinch)
+		chest.rotation += Vector3(-.44,.16,.13).lerp(Vector3(.29,-.19,-.09),flinch)
+		head.rotation.x -= .36-.56*flinch
+		grip += Vector3(-.08,-.34,.0).lerp(Vector3(-.14,.17,.13),flinch)
+		weight += 1.85*flinch
 	if recoil:
 		grip.z += .23
 		axis = Vector3(-.84,.02,-.51)

@@ -130,11 +130,13 @@ func lead_echo(pre_damage: int) -> void:
 			"phase animation before first bell")
 	run_to(66)
 	var mark: Vector3 = g.encounter.cues[W].point
+	var opener: int = g.encounter.cues[W].start
 	check(g.encounter.cues[W].locked and g.encounter.cues[W].move == &"bell","phase two opens with bell")
 	run_to(84,Vector3.LEFT)
 	run_to(85)
 	check(g.encounter.echo.point == mark and g.encounter.echo.due == 182 and
 			g.world.skills.live.size() == 2,"distinct delayed entity")
+	var echo_id: int = g.encounter.echo.entity
 	run_to(125)
 	check(g.encounter.cues[W].move == &"ram" and g.encounter.cues[W].locked and
 			g.encounter.cues[W].stop.distance_to(mark) < 1.3,"player lures locked shoulder into old mark")
@@ -148,13 +150,44 @@ func lead_echo(pre_damage: int) -> void:
 			and g.boss.broken() == (pre_damage >= 50),"echo reduces exactly 50 posture, no player contact")
 	var rows := events(&"exchange",&"echo_break")
 	check(rows.size() == 1 and rows[0].source == &"bell" and rows[0].track == &"emit_echo" and
-			rows[0].entity == 2 and rows[0].world_step == 182,"echo traced to original spawn")
+			rows[0].entity == echo_id and rows[0].world_step == 182,"echo traced to original spawn")
 	run_to(190)
 	check(g.encounter.echo.is_empty() and g.world.skills.live.is_empty() and
 			events(&"exchange",&"echo_break").size() == 1 and g.world.values.health(W) == 500,"single self impact without HP loss")
+	if pre_damage > 0:
+		# Walk back into melee during the break. At this distance the
+		# normal shoulder follow-up is a sweep, not another ground mark.
+		run_to(210)
+		run_to(230,g.pos(P).direction_to(g.pos(W)))
+		check(g.pos(P).distance_to(g.pos(W)) < 2.6 and g.boss.broken(),"pressure the broken warden at close range")
+		for i in 150:
+			g.advance(Vector3.ZERO,Vector3.ZERO)
+			if g.encounter.cues.has(W):break
+		var start := g._step
+		check(g.encounter.cues.get(W,{}).get("move") == &"bell" and start < g.boss.recovery_end
+				and start >= opener + Court.BELL_COOLDOWN,"on recovery, mark the melee player when cooldown permits")
+		run_to(start+48)
+		check(g.encounter.echo.get("due") == start+49+96,"second bell keeps release and echo timing")
+		run_to(start+145)
+		check(g.encounter.echo.is_empty() and events(&"entity",&"hit").size() == 2,
+				"stationary player still has to leave the second mark")
+		run_to(start+180)
+		check(g.encounter.cues.get(W,{}).get("move") == &"sweep","resume a blockable attack after the repeat")
 
 
 func echo_edges() -> void:
+	await boss_at(500)
+	run_to(120)
+	var opener: int = g.encounter.phase_at + Court.CHANGE_STEPS
+	g.boss.damage(100,&"fixture")
+	run_to(205)
+	run_to(238,g.pos(P).direction_to(g.pos(W)))
+	for i in 42:
+		g.advance(Vector3.ZERO,Vector3.ZERO)
+		if g.encounter.cues.has(W):break
+	check(g.encounter.cues.get(W,{}).get("move") == &"sweep" and g._step < g.boss.recovery_end
+			and g._step < opener + Court.BELL_COOLDOWN,
+			"early shoulder break cannot bypass bell cooldown")
 	await boss_at(500)
 	run_to(182)
 	var hits := events(&"entity",&"hit")

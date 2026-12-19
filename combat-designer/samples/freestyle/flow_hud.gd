@@ -224,7 +224,10 @@ func threat_hint() -> String:
 		if game.targets.size()>1:
 			source = "领队" if id==&"captain" else game.enemy_label(id)
 		if cue.move == &"bell":
-			hint = "落钟 · 出圈" if cue.locked else "落钟 · 可打断"
+			if cue.locked:hint = "落钟 · 出圈"
+			elif id == Match.Posture.ID and game._step < game.boss.recovery_end:
+				hint = "悬钟 · 抗控，准备出圈"
+			else:hint = "落钟 · 可打断"
 		elif cue.move in [&"ram",&"punch",&"flurry"]:
 			hint = {&"ram":"肩撞",&"punch":"直拳",&"flurry":"连拳"}[cue.move] + (" · 替身" if game.assassin else " · 可招架")
 		elif cue.move==&"sweep":hint="横扫 · 闪避" if game.assassin else "横扫 · 可招架"
@@ -234,6 +237,22 @@ func threat_hint() -> String:
 
 func encounter_title() -> String:
 	return {Match.MIXED:"钟庭  1v2",Match.SQUAD:"领阵  1v3",Match.BOSS:"裂钟守卫",Match.PAIR:"双拳卫",Match.FIST:"拳卫试招",Match.BELL:"鸣钟手试招"}.get(game.drill,"钟庭")
+
+# The ring is a ground hazard. Report the current footing, not a
+# prediction of the dodge, phase transition or shoulder collision.
+func echo_hint() -> String:
+	var mark: Dictionary = game.encounter.echo
+	if mark.is_empty():return ""
+	var left: int = maxi(1,mark.due-game._step)
+	var seconds := ceilf(left/6.)*.1
+	var offset := Match.flat(game.pos(Match.HERO)-mark.point)
+	var prompt := "引肩撞入印"
+	var shoulder: Dictionary = game.encounter.cues.get(Match.Posture.ID,{})
+	var tracking: bool = shoulder.get("move",&"") == &"ram" and not shoulder.locked
+	if not tracking and not game.encounter.waiting_for_shoulder(game):
+		prompt = "离开旧印" if offset.length() <= mark.radius else "留在圈外"
+	return "回响  %.1f s   ·   %s" % [seconds,prompt]
+
 
 func _boss_status(extent: Vector2) -> void:
 	var shield := game.boss
@@ -258,17 +277,25 @@ func _boss_status(extent: Vector2) -> void:
 	if ratio>0:_tile(Vector2(x+16,74),(span-32.)*ratio,6,ICE if open else Color("ffda83"))
 	var cue := threat_hint()
 	if shield.armored():cue="碎地霸体   ·   横移避让"
-	elif open:cue="破防   ·   可挑空" if shield.allow_launch() else "破防   ·   追击"
+	elif open:
+		cue="破防   ·   追击"
+		if shield.allow_launch():
+			if game.assassin:cue="破防   ·   背刺接挑空"
+			elif game.mage:cue="破防   ·   挑空或处决"
+			else:cue="破防   ·   F 挑空"
 	elif game.world.node_for(Match.Posture.ID)==&"stagger":cue="招架成功   ·   硬直"
 	elif cue.is_empty():cue="移动或攻击接管" if watch else "P  实战     Tab  训练"
-	var extra := "回响  %.1f s   ·   引入旧印"%(maxi(0,enemy.echo.due-now)/60.) if enemy.echo else ""
-	if enemy.echo and enemy.echo.due-now<=30:
-		extra="回响  %.1f s   ·   闪避出圈"%(maxi(0,enemy.echo.due-now)/60.)
+	var extra := echo_hint()
 	if extra.is_empty() and now<shield.notice_until:extra=shield.message
+	elif extra.is_empty() and open:extra="追击至落地" if not shield.allow_launch() else "钟甲破碎"
 	if enemy.phase==2 and now<enemy.phase_at+enemy.CHANGE_STEPS:extra="钟壳开裂   ·   留意回响"
 	_tile(Vector2(extent.x-286,20),263,76,PANEL)
 	_txt(cue,Vector2(extent.x-155,49),18,MILK,true,true)
-	_txt(extra if extra else ("悬钟将再次回响" if enemy.phase==2 else "反制削势   ·   破甲后追击"),Vector2(extent.x-155,79),15,color,true)
+	_txt(extra if extra else ("悬钟将再次回响" if enemy.phase==2 else "反制削势   ·   破甲后追击"),Vector2(extent.x-155,79),15,ICE if open and not enemy.echo else color,true)
+	if enemy.echo:
+		var fraction := clampf(float(enemy.echo.due-now)/(enemy.echo.due-enemy.echo.birth-1),0.,1.)
+		_tile(Vector2(extent.x-274,88),239,3,Color("583043"))
+		_tile(Vector2(extent.x-274,88),maxf(8.,239*fraction),3,ROSE if enemy.echo.due-now>20 else Color("ff6949"))
 
 func switch_hint() -> String:
 	if game.targets.size()<2:return ""
@@ -599,6 +626,12 @@ func _lotus_strip(base: Vector2) -> void:
 		label = "空连伤害    " + " + ".join(hits) + result
 	elif status != &"grabbed" and not game.assassin.reason.is_empty():
 		label = game.assassin.reason
+	if game.action == &"slam" and status == &"grabbed":
+		var window := game.config.graph.node_for(&"slam").definition.find_window(&"escape")
+		if window:
+			var ready := game.frame + Match.Assassin.BUFFER >= window.start_frame
+			_tile(base - Vector2(262, 86), 524, 44, ICE if ready else VIOLET)
+			_txt("接近落地时按方向 + Shift    ·    命中后错步", base - Vector2(0, 58), 18, INK if ready else MILK, true, true, 0)
 	_tile(base - Vector2(263, 29), 526, 58, VIOLET)
 	_tile(base - Vector2(263, 29), 121, 58, ROSE)
 	_txt("里莲华", base + Vector2(-202, 8), 22, INK, true, true, 0)

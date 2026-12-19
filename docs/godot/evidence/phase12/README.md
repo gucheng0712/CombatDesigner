@@ -1,14 +1,20 @@
 # P12 · 钟庭守卫集中验收
 
-2026-12-18　·　macOS arm64　·　GD-SNG 4.8 RC　·　[试玩操作](../../../../combat-designer/samples/freestyle/README.md)　·　[Editor 改招与回放](editor.md)　·　[P12-07 原版校验](acceptance-checks.json)
+2026-12-19　·　macOS arm64　·　GD-SNG 4.8 RC　·　[试玩操作](../../../../combat-designer/samples/freestyle/README.md)　·　[Editor 改招与回放](editor.md)　·　[P12-07 原版校验](acceptance-checks.json)
+
+## P12-09 · 2026 年 12 月 19 日正式签收
+
+**1v3 与双阶段 Boss**　[剑士](09/court-iris.mp4) · [刺客](09/court-assassin.mp4) · [战斗法师](09/court-mage.mp4)
+
+[三职业 Boss 战报、多 Agent 评审、四种站位与 Editor 复验](09/README.md)。下方 08f 是前一版群战存档，刺客砸地后的操作与当前版有差异。
 
 <a id="p12-08f"></a>
 
 ## P12-08f · 聚怪遮挡与流星坠脱身
 
-[观看三职业完整实战](court-squad.mp4)　·　47.60 秒　·　1920×1080　·　60 FPS　·　48 kHz AAC stereo
+[观看三职业完整实战](https://github.com/gucheng0712/CombatDesigner/blob/04b2a689401e574459b096ac1d32e22422b28e35/docs/godot/evidence/phase12/court-squad.mp4)　·　47.60 秒　·　1920×1080　·　60 FPS　·　48 kHz AAC stereo
 
-选好职业后按 **8 → P** 可复现相应的 1v3。三场都从满血开始，按正常规则消耗技能资源。仓库保留本版全屏录像和各版战报。新旧分屏、局部慢放及早期录像保留在本地。
+选好职业后按 **8 → P** 可复现相应的 1v3。三场都从满血开始，按正常规则消耗技能资源。本版录像链接指向 08f 的历史提交，各版战报继续保留。新旧分屏、局部慢放及早期录像保留在本地。
 
 | 章节 | MovieWriter 战报 | 击倒顺序 | 结算 | 建议复看 |
 |---|---|---|---|---|
@@ -100,7 +106,7 @@
 
 **破甲与保护**　常态抗强控。火弹短推，水弹短冻 16 步，碎地护臂亮起时继续承伤削势。破防开放 140 个有效步，合法空连可跨过倒计时，落地后重铸并短暂抗控。剑士用挑空技打破钟甲时可再按 F 真正挑起，刺客用背刺破甲时享有 32 步眩晕，法师 Z 处决基础伤害固定 75。三职业在先中首响和肩撞后都能在恢复操作时用 Shift 躲开回响。
 
-**验收边界**　近距离聚怪、穿身和重叠浮空时仍可能短暂互相遮挡。请重点看轮廓、地面预警和剩余反应时间。镜头在最后一击后先保留落地过程，再收向胜利角色。F8 保存有上限的关键片段，每局最多 64 段，具体范围见 [Editor 记录](editor.md)。当前已完成本地技术验证，三职业手感及难度待玩家签收。
+**验收边界**　近距离聚怪、穿身和重叠浮空时仍可能短暂互相遮挡。请重点看轮廓、地面预警和剩余反应时间。镜头在最后一击后先保留落地过程，再收向胜利角色。F8 保存有上限的关键片段，每局最多 64 段，具体范围见 [Editor 记录](editor.md)。以上是 P12-07 的验收范围，正式签收见 [P12-09](09/README.md)。
 
 ### 回归与战报格式
 
@@ -142,7 +148,7 @@ do
     HOME="$work/home" "$GODOT" --headless --path "$work/game" --fixed-fps 60 \
         --script "res://tests/$test.gd"
 done
-for test in phase12/check_ai phase12/check_boss phase12/check_control phase12/check_spacing phase12/check_footing phase12/check_cadence phase12/check_view phase12/check_escape phase12/bell_play phase12/final_play
+for test in phase12/check_ai phase12/check_boss phase12/check_control phase12/check_spacing phase12/check_footing phase12/check_cadence phase12/check_view phase12/check_escape phase12/check_throw_escape phase12/check_balance phase12/bell_play phase12/final_play
 do
     HOME="$work/home" "$GODOT" --headless --path "$work/game" --fixed-fps 60 \
         --script "res://tests/$test.gd" -- --evidence-dir="$work"
@@ -159,6 +165,6 @@ do
 done
 ```
 
-只录本次三职业 1v3 可单独执行上面的 `--squad-only` 命令。输出目录包含 `court-squad.mp4` 和三份 `*-squad.json`。用 `python3 tools/phase12/check_play.py <输出目录> --squad-only` 核对本版。默认核对 08f。核对旧的录制目录时可加 `--squad-baseline 08de` 或 `--squad-baseline 08abc`。
+只录本次三职业 1v3 可单独执行上面的 `--squad-only` 命令。输出目录包含 `court-squad.mp4` 和三份 `*-squad.json`。用 `python3 tools/phase12/check_play.py <输出目录> --squad-only` 核对本版。默认核对 09。核对旧的录制目录时可加 `--squad-baseline 08f`、`--squad-baseline 08de` 或 `--squad-baseline 08abc`。
 
 [1v2 首次试玩归档](checks.json) 记录了 P12-02b 的版本与检查数。最新复跑以本页首部的验收记录为准。

@@ -1,4 +1,4 @@
-"""Record three live 1v2 or 1v3 fights, or one class's full 1v3 and Boss run."""
+"""Record three live 1v2 or 1v3 fights, or one class's full Boss run with optional 1v3."""
 import argparse
 import os
 from pathlib import Path
@@ -15,7 +15,7 @@ FINAL = {"squad": "领阵魔像 · 1v3", "boss": "裂钟守卫 · 双阶段 Boss
 SQUAD = {role: title.split(" · ")[0] + " · 钟庭 1v3" for role, title in ROLES.items()}
 
 
-def record(engine, role, squad_only=False):
+def record(engine, role, squad_only=False, boss_only=False):
     parent = ROOT / "build/phase12"
     parent.mkdir(parents=True, exist_ok=True)
     take = Path(tempfile.mkdtemp(prefix="movie.", dir=parent))
@@ -41,15 +41,17 @@ def record(engine, role, squad_only=False):
     script = "final_play" if role or squad_only else "bell_play"
     options = [f"--only={role}"] if role else []
     limit = "9800" if role else "2100"
+    if boss_only:
+        options.append("--boss-only")
     if squad_only:
         options = ["--squad-only"]
         limit = "14000"  # Three 4500-step encounters, including victory holds and resets.
-    run("shoot", "--fixed-fps", "60", "--write-movie", take / "fight.avi", "--quit-after", limit,
+    run("shoot", "--disable-vsync", "--fixed-fps", "60", "--write-movie", take / "fight.avi", "--quit-after", limit,
         "--script", f"res://tests/phase12/{script}.gd", "--", "--movie", *options, f"--evidence-dir={take}")
     return take
 
 
-def chapter_plan(log):
+def chapter_plan(log, boss_only=None):
     # Three squad chapters share the same encounter id. Pair starts and
     # settlements by occurrence, retaining the role for each chapter.
     starts = re.findall(r"^START (\w+) (\d+)(?: (\w+))?$", log, re.M)
@@ -64,6 +66,10 @@ def chapter_plan(log):
     elif modes == list(ROLES):
         chapters = ROLES
         title, name = "钟庭 1v2 · 三职业实战", "bell-court"
+    elif modes == ["boss"] and cast[0] in ROLES:
+        chapters = {"boss": FINAL["boss"]}
+        title = ROLES[cast[0]].split(" · ")[0] + " · 裂钟守卫"
+        name = cast[0] + "-boss"
     elif modes == list(FINAL) and cast[0] == cast[1] and cast[0] in ROLES:
         chapters = FINAL
         title = ROLES[cast[0]].split(" · ")[0] + " · 领阵与裂钟守卫"
@@ -75,16 +81,30 @@ def chapter_plan(log):
     total = int(re.search(r"^(\d+) frames at 60 FPS", log, re.M)[1]) - first
     cuts = [int(frame) - 1 - first for _, frame, _ in starts] + [total]
     for role, start, stop, (_, duration) in zip(chapters, cuts, cuts[1:], ends):
+        if chapters is not ROLES and stop - start != int(duration) + 91:
+            raise ValueError(f"Frame count mismatch for {role}, expected {int(duration)+91}, got {stop-start}")
         if stop - start < int(duration) + 88:
             raise ValueError(f"Truncated victory hold for {role}")
+    if boss_only:
+        if chapters is ROLES or "boss" not in chapters or cast[-1] != boss_only:
+            raise ValueError(f"No Boss fight recorded for {boss_only}")
+        if chapters is FINAL:
+            # Export from the original capture, retaining the reset pose
+            # and the entire victory hold. Audio is sampled at 800 samples/frame.
+            start = cuts[1]
+            first += start
+            cuts = [0, total - start]
+            chapters = {"boss": FINAL["boss"]}
+            title = ROLES[boss_only].split(" · ")[0] + " · 裂钟守卫"
+            name = boss_only + "-boss"
     return chapters, title, name, first, cuts
 
 
-def encode(take, ffmpeg):
+def encode(take, ffmpeg, boss_only=None):
     log = (take / "shoot.log").read_text()
     if "failures=0" not in log or "ERROR" in log or "FAIL " in log:
         raise ValueError("Capture failed scene checks")
-    chapters, title, name, first, cuts = chapter_plan(log)
+    chapters, title, name, first, cuts = chapter_plan(log, boss_only)
     total = cuts[-1]
     meta = take / "chapters.txt"
     with meta.open("w", encoding="utf-8") as out:
@@ -100,7 +120,7 @@ def encode(take, ffmpeg):
     elif chapters is SQUAD:
         params = ["-crf", "19", "-maxrate", "9500k", "-bufsize", "19000k"]
     trim = f"trim=start_frame={first}"
-    if chapters is SQUAD:
+    if chapters is not ROLES:
         # MovieWriter draws one cleared viewport after the trial is freed.
         # Hold the previous victory frame for that tick, keeping audio and chapter times.
         trim += f":end_frame={first+total-1},tpad=stop_mode=clone:stop=1"
@@ -117,16 +137,16 @@ def encode(take, ffmpeg):
     report = subprocess.run([ffmpeg, "-hide_banner", "-xerror", "-nostats", "-i", movie, "-af",
                              "ebur128=peak=true:framelog=verbose", "-f", "null", "-"],
                             check=True, capture_output=True, text=True).stderr
-    (take / "av.log").write_text(report)
+    (take / ("boss-av.log" if boss_only else "av.log")).write_text(report)
     if int(re.search(r"frame=\s*(\d+)", report)[1]) != total or not all(
             s in report for s in ["1920x1080", "60 fps", "48000 Hz, stereo", *chapters.values()]):
         raise ValueError("Unexpected video, audio or chapter data")
-    if chapters is SQUAD:
+    if chapters is not ROLES:
         tail = subprocess.check_output([ffmpeg, "-v", "error", "-sseof", "-0.1", "-i", movie,
                                         "-an", "-vf", "scale=96:54", "-pix_fmt", "gray", "-f", "rawvideo", "-"])
         last = tail[-96*54:]
         if len(last) != 96*54 or max(last) - min(last) < 30:
-            raise ValueError("Missing victory image at the end of the squad recording")
+            raise ValueError("Missing victory image at the end of the recording")
     print(movie, total, "frames. Chapter starts in seconds", [round(c/60, 3) for c in cuts[:-1]])
 
 
@@ -137,7 +157,10 @@ if __name__ == "__main__":
     source.add_argument("--take", type=Path, help="Existing directory containing shoot.log and fight.avi")
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--role", choices=ROLES, help="Record this class in both complete encounters")
+    mode.add_argument("--boss-only", choices=ROLES, help="Record one complete two-phase Boss fight")
     mode.add_argument("--squad-only", action="store_true", help="Record all three classes in 1v3 only")
     parser.add_argument("--ffmpeg", default="ffmpeg")
     args = parser.parse_args()
-    encode(args.take or record(args.godot.resolve(), args.role, args.squad_only), args.ffmpeg)
+    take = args.take or record(args.godot.resolve(), args.role or args.boss_only,
+                               args.squad_only, bool(args.boss_only))
+    encode(take, args.ffmpeg, args.boss_only)

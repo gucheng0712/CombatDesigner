@@ -11,6 +11,7 @@ const WARDEN := preload("warden.tres")
 const WARDEN_MOVES := [&"ram",&"sweep",&"crush",&"bell"]
 const CHANGE_STEPS := 36
 const RAM_LEAD := 12
+const BELL_COOLDOWN := 245
 const HERO := &"player"
 const RESPONSE := 30
 const RESET_STEPS := 24
@@ -201,6 +202,19 @@ func _phase_check(g) -> void:
 	_log(g,&"warden",&"decision",&"phase_change",{"health":health,"stage_number":phase})
 
 
+func waiting_for_shoulder(g) -> bool:
+	return _follow and not echo.is_empty() and not g.boss.broken() and g._step + _timeline(configs[&"warden"],&"ram").end + RESPONSE <= echo.due
+
+
+func _bell_ready(g, m: Dictionary, distance: float) -> bool:
+	if g._step < _next_bell or m.last in [&"bell",&"crush"]:return false
+	# In phase II, punish pressure after a shoulder break by marking the
+	# ground during the existing armour recovery. Keep the normal sweep
+	# follow-up after a clean shoulder and the overhead after a sweep.
+	var counter_pressure: bool = phase == 2 and m.last == &"ram" and g._step < g.boss.recovery_end
+	return counter_pressure or distance > 3.4 or m.turn % 4 == 3
+
+
 func _leader(g, id: StringName, at: Vector3, goal: Vector3, blocked: Dictionary) -> StringName:
 	var m: Dictionary = _members[id]
 	var distance := at.distance_to(goal)
@@ -214,7 +228,7 @@ func _leader(g, id: StringName, at: Vector3, goal: Vector3, blocked: Dictionary)
 			# End the shoulder in time to clear the second bell. Missing the
 			# window never postpones the independently ticking area.
 			m.move = &"ram"
-			if not _follow or g._step + _timing(id).end + RESPONSE > echo.due:
+			if not waiting_for_shoulder(g):
 				return &"echo_wait"
 		elif _phase_opener:
 			m.move = &"bell"
@@ -222,7 +236,7 @@ func _leader(g, id: StringName, at: Vector3, goal: Vector3, blocked: Dictionary)
 			m.move = first_move
 		elif m.turn == 0:
 			m.move = &"ram"
-		elif g._step >= _next_bell and m.last not in [&"bell",&"crush"] and (distance > 3.4 or m.turn % 4 == 3):
+		elif _bell_ready(g,m,distance):
 			m.move = &"bell"
 		elif distance > 2.6:
 			m.move = &"ram"
@@ -520,7 +534,7 @@ func motion(g, id: StringName, actor: Actor) -> Dictionary:
 			m.turn += 1
 			_phase_opener = false
 			_follow = false
-			if m.move == &"bell":_next_bell = g._step + 245
+			if m.move == &"bell":_next_bell = g._step + BELL_COOLDOWN
 		_log(g,id,&"decision",&"start",{"wait":m.wait})
 		if timing.preparing:_log(g,id,&"decision",&"prepare")
 		m.wait = 0
